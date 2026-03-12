@@ -54,3 +54,10 @@ Any change to `library/<package_name>/*.py` requires a new ADR in `docs/adr/`.
 The CI gate (`tools/check_adr_gate.py`) enforces this automatically.
 
 Bypass for trivial fixes: add `[skip-adr]` to the commit message.
+
+## Claude Code Best Practices
+
+This template is strictly configured following [Claude Code Best Practices](https://code.claude.com/docs/en/best-practices), including:
+- Lean `CLAUDE.md` contexts with direct test commands
+- Sub-agent delegation for specific investigations
+- The "Plan before code" methodology through `.cursorrules` and Agent instructions.
