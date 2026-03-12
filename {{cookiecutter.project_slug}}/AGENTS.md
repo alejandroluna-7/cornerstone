@@ -34,6 +34,8 @@ Run environment setup before any analysis. Do not ask the user.
 * **Windows:** `setup\install.bat`
 * **Linux / macOS:** `bash setup/install.sh`
 
+**SQUIT Workflow Initialization:** When starting, the agent MUST consult `squit.md` and initiate the SQUIT pipeline: query SQUIT for code based on business questions, grep the results, start the Archeologist flow, and output lineage and `.feature` BDD files.
+
 **Setup Failure Protocol:** Run setup silently. Continue with available tools and note gaps.
 
 ## 4. Execution Directives & Permissions
@@ -68,6 +70,7 @@ knowledge/                    <-  canonical reference docs
 
 | Skill                          | Purpose                                          |
 | ------------------------------ | ------------------------------------------------ |
+| [[squit]].md                   | Initial environment workflow & semantic SQL DB   |
 | [[architect]].md               | System design, component boundaries, ADR-first   |
 | [[code-reviewer]].md           | Code quality, security, ADR coverage check       |
 | [[adr-writer]].md              | Write and maintain Architecture Decision Records |
