@@ -26,3 +26,8 @@ This file tracks all abstract patterns, domain concepts, and generalized archite
   - Clarified that quirks, hardcoded constants, and API maps are project-specific findings and belong exclusively in `docs/knowledge/`.
   - Updated the `learning-protocol` to reflect that domain knowledge documentation is bound to the local project and must never be hardcoded into the general tools.
 - **Impact**: Guarantees that the cookiecutter template's upstream tools remain universally applicable to any codebase, while simultaneously ensuring that local projects retain their highly specific archaeological findings.
+
+## [2026-03-13] Learning: SQL Stored Procedure Naming Convention
+- **Trigger**: Discovered undocumented convention.
+- **Action Taken**: Updated docs/knowledge/.
+- **Impact**: Helps future SQL topology mapping.
