@@ -1,5 +1,8 @@
+---
+name: decision-logger
+description: Use when code contains hardcoded values, timing parameters, magic numbers, protocol selections, or architectural choices whose rationale needs to be extracted and catalogued. The "Why" layer on top of what the code does.
+---
 # Decision Logger Agent — Tier 3 Cross-cutting
-## Activated when: retro-engineer requests decision log, or user invokes /decision-log
 
 ---
 

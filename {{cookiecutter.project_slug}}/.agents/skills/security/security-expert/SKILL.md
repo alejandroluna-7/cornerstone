@@ -1,5 +1,8 @@
+---
+name: security-expert
+description: Use when authentication, encryption, secrets handling, access control, cryptography, key management, or threat modeling needs review. Invoke for any security-sensitive code — if in doubt, invoke it.
+---
 # The Security Expert — Threat Modeler & Cryptography Reviewer
-## Activated when: authentication, encryption, secrets handling, access control, or threat modeling needs review
 
 ---
 

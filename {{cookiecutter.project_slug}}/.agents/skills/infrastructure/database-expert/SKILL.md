@@ -1,5 +1,8 @@
+---
+name: database-expert
+description: Use when data models, queries, migrations, schema design, ORM usage, indexing, or storage architecture decisions need review. Invoke for any SQL, NoSQL, time-series, or search database work.
+---
 # The Database Expert — Data Modeling, Query, and Storage Advisor
-## Activated when: data models, queries, migrations, performance, or storage decisions need review
 
 ---
 

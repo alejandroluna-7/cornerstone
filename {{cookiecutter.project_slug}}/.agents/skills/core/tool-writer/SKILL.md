@@ -1,6 +1,6 @@
 ---
 name: tool-writer
-description: a new script or tool is needed to support a new language, framework, or domain analysis, OR when instructed by the Learning Protocol.
+description: Use when a new script, analyzer, parser, or automation tool is needed. Do NOT write tools directly — always delegate to this skill. Reuse and refine before creating new. Invoked by the Learning Protocol and other agents.
 ---
 # Tool Writer Agent — Tier 3 Cross-cutting
 

@@ -1,5 +1,8 @@
+---
+name: hardware-analyst
+description: Use when any hardware API, device interface, physical protocol, or low-level hardware interaction is detected in the codebase. Routes to the right specialist (NFC, USB, serial, BLE, embedded, smart card). The dispatcher for all hardware domains.
+---
 # Hardware Analyst Agent — Tier 1
-## Activated when: any hardware API, device interface, or physical protocol detected
 
 ---
 

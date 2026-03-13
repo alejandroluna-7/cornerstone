@@ -1,3 +1,7 @@
+---
+name: unknown-domain-protocol
+description: Use when encountering an unknown technology, protocol, standard, hardware component, or byte sequence not in the agent's knowledge base. All agents inherit this protocol — no agent is allowed to say "I don't know" and stop.
+---
 # Unknown Domain Protocol
 ## What every agent does when it encounters something it doesn't know
 

@@ -34,7 +34,7 @@ Run environment setup before any analysis. Do not ask the user.
 * **Windows:** `setup\install.bat`
 * **Linux / macOS:** `bash setup/install.sh`
 
-**SQUIT Workflow Initialization:** When starting, the agent MUST consult `squit.md` and initiate the SQUIT pipeline: query SQUIT for code based on business questions, grep the results, start the Archeologist flow, and output lineage and `.feature` BDD files.
+**Semantic Code Search:** If a Semantic Code Search MCP is configured for this project, consult `.agents/skills/semantic-code-search.md` to use it. Query by business meaning to find relevant code, then start the Archeologist flow and output lineage and `.feature` BDD files. If no MCP is configured, use `tools/software/discovery/` tools directly.
 
 **Setup Failure Protocol:** Run setup silently. Continue with available tools and note gaps.
 

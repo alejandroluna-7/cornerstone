@@ -1,6 +1,6 @@
 ---
 name: software-archeologist
-description: user requests to MAKE THE SOFTWARE ARCHEOLOGY, GENERATE THE EXECUTIONS GRAPH, or BACKTRACK the codebase
+description: Use when reverse engineering, analyzing, or bactracking a codebase — generating the executions graph, mapping call trees, extracting external API inventory, and building the findings ledger. The entry point for all deep codebase analysis.
 ---
 # Software Archeologist Agent — Tier 1 Specialist
 

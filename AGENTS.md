@@ -53,3 +53,5 @@ docs/adr/    <-  open ADR only when a decision is made
 2. **Write the ADR** -- create `docs/adr/ADR-NNNN-<decision-title>.md`
 3. **Then write the code** -- commit the ADR and the code change together
 
+
+9. **COBOL Analysis**: If asked to parse COBOL copybooks, you MUST read/activate `.agents/skills/software/discovery/cobol-analyst/SKILL.md`.

@@ -31,3 +31,15 @@ Use this template for new findings:
 - **Context**: `hooks/post_gen_project.py`
 - **Finding**: Uses Python to replace variable placeholders like `__LIBRARY_PATH__` in files that are specified in `_copy_without_render` (such as `.github/workflows/ci.yml` and `tools/check_adr_gate.py`).
 - **Implication**: The template execution is active, and the hook ensures that non-rendered files receive necessary project specifics after the primary cookiecutter render cycle.
+
+### F-004: Architecture Mapped
+- **Date**: 2026-03-13
+- **Context**: `/`
+- **Finding**: Generated executions graph and API inventory.
+- **Implication**: Archeology complete.
+
+### F-005: Payment Processing Order
+- **Date**: 2026-03-13
+- **Context**: `payment/service.py`
+- **Finding**: `process_payment` calls `validate_card` before `charge` as a fail-fast security mandate.
+- **Implication**: Must preserve this ordering.

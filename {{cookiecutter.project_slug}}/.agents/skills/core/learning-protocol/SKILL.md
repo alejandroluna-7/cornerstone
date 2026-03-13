@@ -1,6 +1,6 @@
 ---
 name: learning-protocol
-description: an agent discovers a new reusable pattern, solves a novel problem, or creates a new specialized sub-agent.
+description: Use when an agent discovers a new reusable pattern, solves a recurring issue, learns a new domain concept, or creates a new sub-agent. Always invoke to persist knowledge — never let learnings die with the session.
 ---
 # Learning Protocol
 
@@ -44,10 +44,56 @@ When you figure out how a complex subsystem works, discover an undocumented API 
 3. **Commit the Learning**: Stage and commit these changes immediately. Use a semantic commit message starting with `docs(learning): ...` to indicate that the repository's local knowledge base has expanded.
 
 ### 2. For Creating New Sub-Agents
-When you encounter a problem space so specific or repetitive that it requires a dedicated expert (e.g., `usb-hid-specialist`, `legacy-parser-agent`), and you define a set of instructions/skills for it:
-1. **Save the Agent**: Write the agent's definition (including Identity, Input Sources, Protocol, and Output Format) to a new file in the `.agents/skills/` directory (e.g., `.agents/skills/[domain]-specialist.md`).
-2. **Register the Agent**: Update the central `AGENTS.md` file to list the new agent, its purpose, its trigger conditions, and its expected outputs.
-3. **Commit the Agent**: Stage and commit the new agent to the repository using a message like `feat(agents): create [domain]-specialist for [reason]`.
+
+When you encounter a problem space so specific or repetitive that it requires a dedicated expert (e.g., `usb-hid-specialist`, `legacy-parser-agent`), **do not write a SKILL.md manually**. You must use the **Skill Creator workflow** to produce a tested, well-formed skill:
+
+#### 2.1 Use the Skill Creator
+
+Invoke `document-skills:skill-creator` (or read its SKILL.md at `.agents/skills/` if the plugin is unavailable). The Skill Creator will guide you through:
+
+1. **Capture Intent** — define what the skill should do, when it triggers, and what it outputs.
+2. **Write the SKILL.md** — every skill MUST have YAML frontmatter with `name` and `description`. The description is the primary trigger mechanism; make it specific and slightly "pushy" to avoid undertriggering.
+   ```yaml
+   ---
+   name: my-specialist
+   description: Use when <specific signals> are detected. Always invoke for <domain> work, even if the user doesn't explicitly ask.
+   ---
+   ```
+3. **Create Evals** — save test prompts to `evals/evals.json` next to the SKILL.md (see structure below). Evals ensure the skill works before it ships.
+4. **Iterate** — run the test prompts, review outputs, revise the skill. Repeat until outputs are correct.
+
+#### 2.2 Evals Structure
+
+Every new skill must ship with evals at `<skill-dir>/evals/evals.json`:
+
+```json
+{
+  "skill_name": "<name>",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Realistic user prompt that should trigger and exercise the skill",
+      "expected_output": "Description of what a correct response looks like",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Output contains a structured findings table",
+          "passed": null,
+          "evidence": ""
+        }
+      ]
+    }
+  ]
+}
+```
+
+Write at least 2 evals: one for the core happy path, one for an edge case or a near-miss that should NOT trigger the skill.
+
+#### 2.3 Register and Commit
+
+After the skill passes its evals:
+1. **Register**: Update `AGENTS.md` with the new skill, its trigger conditions, and its expected outputs.
+2. **Commit**: `feat(agents): create [name] skill with evals for [reason]`
 
 ### 3. For Creating New Tools & Scripts (The "New Stack" Protocol)
 When you encounter a **new stack**, language, framework, or domain that the system does not currently understand, **you MUST NOT try to parse or understand it manually**. 
