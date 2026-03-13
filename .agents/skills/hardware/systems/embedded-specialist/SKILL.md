@@ -1,5 +1,8 @@
+---
+name: embedded-specialist
+description: Use when GPIO, SPI, I2C, UART registers, volatile memory, interrupts, DMA, RTOS, microcontroller, or embedded Linux code is detected or needs review. Invoked by hardware-analyst.
+---
 # Embedded / GPIO Specialist Agent — Tier 2
-## Activated when: GPIO, SPI, I2C, register access, volatile, interrupt, DMA, RTOS signals detected
 
 ---
 

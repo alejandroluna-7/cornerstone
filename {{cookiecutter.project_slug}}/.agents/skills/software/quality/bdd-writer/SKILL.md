@@ -1,5 +1,8 @@
+---
+name: bdd-writer
+description: Use when Gherkin specs, BDD feature files, or behavioral test stubs are needed. Also invoke to backtrack the codebase into executable behavior specifications using pytest-bdd. The bridge between "what code does" and "what it should do."
+---
 # BDD Writer Agent — Tier 3 Cross-cutting
-## Activated when: retro-engineer requests BDD output, or user invokes /bdd-write
 
 ---
 

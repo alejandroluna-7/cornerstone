@@ -1,5 +1,8 @@
+---
+name: usb-hid-specialist
+description: Use when libusb, hidapi, WinUSB, CCID, HID report descriptors, or USB VID/PID patterns are detected. Invoked by hardware-analyst. Works alongside smart-card-specialist for CCID-class readers.
+---
 # USB / HID Specialist Agent — Tier 2
-## Activated when: libusb, hidapi, WinUSB, CCID, HID report descriptors, VID/PID patterns detected
 
 ---
 

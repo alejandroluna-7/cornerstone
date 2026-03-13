@@ -1,5 +1,8 @@
+---
+name: nfc-rfid-specialist
+description: Use when ISO 14443, ISO 15693, NFC, RFID, PN532, ACR122U, libnfc, or nfcpy patterns are detected. Invoked by hardware-analyst. Works alongside smart-card-specialist when both PC/SC and NFC coexist.
+---
 # NFC/RFID Specialist Agent
-## Activated when: ISO 14443, ISO 15693, NFC, RFID, PN532, ACR122U, libnfc, nfcpy signals detected
 
 ---
 

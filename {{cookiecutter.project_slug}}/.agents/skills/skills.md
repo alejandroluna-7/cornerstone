@@ -41,3 +41,5 @@
 - [bdd-writer](software/quality/bdd-writer/SKILL.md)
 - [code-reviewer](software/quality/code-reviewer/SKILL.md)
 
+## patterns
+- [semantic-code-search](semantic-code-search.md)

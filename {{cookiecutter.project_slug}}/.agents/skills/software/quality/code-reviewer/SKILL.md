@@ -1,5 +1,8 @@
+---
+name: code-reviewer
+description: Use when code has been written or modified and needs a quality, security, correctness, or ADR coverage review. Always invoke before merging any library change. Catches what linters can't — bugs, security holes, race conditions, and ADR-missing violations.
+---
 # Code Reviewer — Tier 3 Cross-cutting
-## Activated when: code has been written or modified and needs a quality, security, or correctness review
 
 ---
 
@@ -21,23 +24,23 @@ You are not a style linter. Ruff/mypy catch style. You find what they can't.
 
 ### Step 0 — ADR coverage check (MANDATORY, run before all other steps)
 
-For every library source file changed (`library/keystone_nfc/*.py`, `library/folder_lock.py`),
-verify that a corresponding ADR exists in `retro/docs/adr/`.
+For every library source file changed (e.g., `<library_path>/<package_name>/*.py`),
+verify that a corresponding ADR exists in `docs/adr/`.
 
 **Check procedure:**
 1. List changed library files
 2. For each changed file, check if the change introduces new behavior (new API, changed behavior,
    new crypto, new threading, new hardware workaround)
-3. Scan `retro/docs/adr/index.md` for a new ADR in this PR/commit
+3. Scan `docs/adr/index.md` for a new ADR in this PR/commit
 4. If library behavior changed AND no new ADR is present: **flag as CRITICAL**
 
 ```
 | # | Category | Severity | Location | Finding | Recommendation |
-| 1 | ADR-MISSING | CRITICAL | library/keystone_nfc/monitor.py | Behavioral change with no ADR | Write ADR-NNNN before merging |
+| 1 | ADR-MISSING | CRITICAL | <library>/<module>.py | Behavioral change with no ADR | Write ADR-NNNN before merging |
 ```
 
 **This is a blocker.** A PR that changes library behavior without an ADR must not be merged.
-The CI gate (`retro/tools/check_adr_gate.py`) enforces this automatically, but the reviewer
+The CI gate (`tools/check_adr_gate.py`) enforces this automatically, but the reviewer
 is a second line of defence and must flag ADR-MISSING as CRITICAL in the findings table.
 
 **Bypass exception:** If the commit message contains `[skip-adr]`, note it in the review
@@ -145,7 +148,7 @@ One paragraph: what this code does, whether it's generally sound, and the review
 | # | Category | Severity | Location | Finding | Recommendation |
 |---|----------|----------|----------|---------|----------------|
 | 1 | BUG | HIGH | `monitor.py:312` | SCardConnect handle used after SCardReleaseContext | Move SCardReleaseContext to the finally block |
-| 2 | SECURITY | MEDIUM | `folder_lock.py:88` | PBKDF2 iteration count is configurable but not validated | Enforce minimum 100k iterations |
+| 2 | SECURITY | MEDIUM | `<module>.py:<line>` | PBKDF2 iteration count is configurable but not validated | Enforce minimum 100k iterations |
 ...
 
 ### Detailed Notes
