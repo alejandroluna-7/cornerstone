@@ -24,14 +24,12 @@ curl -fsSL https://www.benf.org/other/cfr/cfr-0.152.jar -o tools/bin/cfr.jar
 # --- Claude Code skills marketplace ---
 echo "[4/4] Installing Claude Code agent skills..."
 if command -v claude &> /dev/null; then
-    # Add the Anthropic skills marketplace so the skill-creator and other
-    # document-skills (skill-creator, etc.) are available during agent runs.
-    claude /plugin marketplace add anthropics/skills 2>/dev/null \
+    claude plugin marketplace add anthropics/skills 2>/dev/null \
         && echo "  Claude skills marketplace installed." \
-        || echo "  [INFO] Could not auto-install via CLI. Run inside Claude Code: /plugin marketplace add anthropics/skills"
+        || echo "  [INFO] Could not auto-install via CLI. Run manually: claude plugin marketplace add anthropics/skills"
 else
-    echo "  [INFO] Claude Code CLI not found. To enable agent skill routing, open Claude Code and run:"
-    echo "         /plugin marketplace add anthropics/skills"
+    echo "  [INFO] Claude Code CLI not found. To enable agent skill routing, run:"
+    echo "         claude plugin marketplace add anthropics/skills"
 fi
 
 echo ""
