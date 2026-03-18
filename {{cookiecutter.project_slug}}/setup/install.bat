@@ -28,17 +28,16 @@ REM --- Claude Code skills marketplace ---
 echo [4/4] Installing Claude Code agent skills...
 where claude >nul 2>&1
 if %errorlevel% equ 0 (
-    claude /plugin marketplace add anthropics/skills 2>nul
+    claude plugin marketplace add anthropics/skills 2>nul
     if %errorlevel% equ 0 (
         echo   Claude skills marketplace installed.
     ) else (
-        echo   [INFO] Could not auto-install via CLI. Run inside Claude Code:
-        echo          /plugin marketplace add anthropics/skills
+        echo   [INFO] Could not auto-install via CLI. Run manually:
+        echo          claude plugin marketplace add anthropics/skills
     )
 ) else (
     echo   [INFO] Claude Code CLI not found. To enable agent skill routing,
-    echo          open Claude Code and run:
-    echo          /plugin marketplace add anthropics/skills
+    echo          run: claude plugin marketplace add anthropics/skills
 )
 
 echo.
