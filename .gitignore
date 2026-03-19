@@ -16,3 +16,6 @@ venv/
 # at runtime, but the template sources must be committed here.
 !{{cookiecutter.project_slug}}/context/
 !{{cookiecutter.project_slug}}/output/
+
+# Observability service secrets
+services/observability/.env

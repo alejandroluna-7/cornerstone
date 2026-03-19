@@ -49,8 +49,17 @@ SKIP_TOKEN = "[skip-adr]"
 # ---------------------------------------------------------------------------
 
 def _normalise(path: str) -> str:
-    """Return a forward-slash path string with no leading './' or '/'."""
-    p = path.strip().replace("\\", "/").lstrip("./")
+    """Return a forward-slash path string with no leading './' or '/'.
+
+    Returns an empty string for paths containing traversal sequences ('..') or
+    absolute paths so they are silently excluded from pattern matching rather
+    than accidentally matching a guarded pattern.  See ADR-0007 F4.
+    """
+    p = path.strip().replace("\\", "/")
+    # Reject absolute paths and traversal sequences (OWASP A01 / ADR-0007 F4)
+    if p.startswith("/") or ".." in p.split("/"):
+        return ""
+    p = p.lstrip("./")
     return p
 
 
