@@ -4,15 +4,15 @@ services:
   postgres:
     image: postgres:16-alpine
     environment:
-      POSTGRES_DB: agentic_telemetry
-      POSTGRES_USER: telemetry
-      POSTGRES_PASSWORD: telemetry_secret
+      POSTGRES_DB: ${POSTGRES_DB:-agentic_telemetry}
+      POSTGRES_USER: ${POSTGRES_USER:-telemetry}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     ports:
       - "5432:5432"
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U telemetry -d agentic_telemetry"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-telemetry} -d ${POSTGRES_DB:-agentic_telemetry}"]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -20,7 +20,7 @@ services:
   api:
     build: .
     environment:
-      DATABASE_URL: postgresql+asyncpg://telemetry:telemetry_secret@postgres:5432/agentic_telemetry
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-telemetry}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-agentic_telemetry}
     ports:
       - "8000:8000"
     depends_on:

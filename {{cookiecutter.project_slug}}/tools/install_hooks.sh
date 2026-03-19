@@ -21,19 +21,16 @@ fi
 # ── pre-commit ────────────────────────────────────────────────────────────────
 PRE_COMMIT="$HOOKS_DIR/pre-commit"
 
-cat > "$PRE_COMMIT" << 'HOOK'
-#!/usr/bin/env bash
-# Cornerstone ADR gate — pre-commit hook
+CORNERSTONE_BANNER="# cornerstone:adr-gate"
+
+HOOK_BODY='#!/usr/bin/env bash
+# cornerstone:adr-gate — ADR gate pre-commit hook (DO NOT REMOVE THIS LINE)
 # Blocks commits that modify guarded library source without a new ADR staged.
+# Installed by tools/install_hooks.sh — re-run to update.
 set -euo pipefail
 
-# Files staged for this commit (all statuses)
 STAGED=$(git diff --cached --name-only 2>/dev/null || true)
-
-# Files that are new (Added) in this commit
 NEW_FILES=$(git diff --cached --name-only --diff-filter=A 2>/dev/null || true)
-
-# Commit message (read from COMMIT_EDITMSG if available, else empty)
 COMMIT_MSG=""
 if [[ -f ".git/COMMIT_EDITMSG" ]]; then
   COMMIT_MSG=$(cat ".git/COMMIT_EDITMSG")
@@ -42,9 +39,30 @@ fi
 python tools/check_adr_gate.py \
   --changed-files "$STAGED" \
   --new-files     "$NEW_FILES" \
-  --commit-message "$COMMIT_MSG"
-HOOK
+  --commit-message "$COMMIT_MSG"'
 
-chmod +x "$PRE_COMMIT"
-echo "[cornerstone:hooks] Installed: $PRE_COMMIT"
+if [[ -f "$PRE_COMMIT" ]]; then
+  if grep -q "cornerstone:adr-gate" "$PRE_COMMIT" 2>/dev/null; then
+    # Already installed by Cornerstone — overwrite safely (update in place)
+    echo "$HOOK_BODY" > "$PRE_COMMIT"
+    chmod +x "$PRE_COMMIT"
+    echo "[cornerstone:hooks] Updated existing Cornerstone hook: $PRE_COMMIT"
+  else
+    # A non-Cornerstone hook exists — append a call rather than overwriting
+    echo "" >> "$PRE_COMMIT"
+    echo "# --- BEGIN cornerstone:adr-gate (appended by install_hooks.sh) ---" >> "$PRE_COMMIT"
+    echo 'STAGED=$(git diff --cached --name-only 2>/dev/null || true)' >> "$PRE_COMMIT"
+    echo 'NEW_FILES=$(git diff --cached --name-only --diff-filter=A 2>/dev/null || true)' >> "$PRE_COMMIT"
+    echo 'COMMIT_MSG=$(cat .git/COMMIT_EDITMSG 2>/dev/null || true)' >> "$PRE_COMMIT"
+    echo 'python tools/check_adr_gate.py --changed-files "$STAGED" --new-files "$NEW_FILES" --commit-message "$COMMIT_MSG"' >> "$PRE_COMMIT"
+    echo "# --- END cornerstone:adr-gate ---" >> "$PRE_COMMIT"
+    echo "[cornerstone:hooks] Appended ADR gate to existing hook: $PRE_COMMIT"
+    echo "[cornerstone:hooks] WARNING: existing hook was preserved — verify merged behavior."
+  fi
+else
+  echo "$HOOK_BODY" > "$PRE_COMMIT"
+  chmod +x "$PRE_COMMIT"
+  echo "[cornerstone:hooks] Installed: $PRE_COMMIT"
+fi
+
 echo "[cornerstone:hooks] ADR gate will run on every commit."
