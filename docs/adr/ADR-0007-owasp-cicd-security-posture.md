@@ -34,7 +34,7 @@ authority for all security-motivated changes to the template.
 | OWASP ID | Name | Assessment |
 |---|---|---|
 | CICD-SEC-1 | Insufficient Flow Control Mechanisms | ✅ Mitigated — ADR gate at pre-commit, Claude hook, and CI |
-| CICD-SEC-2 | Inadequate Identity and Access Management | ⚠️ Partial — no dashboard auth, no telemetry ingest auth |
+| CICD-SEC-2 | Inadequate Identity and Access Management | ✅ Mitigated (POC) — HTTP Basic Auth on dashboard/query; ingest open by design |
 | CICD-SEC-3 | Dependency Chain Abuse | ⚠️ Partial — `sync_agents.sh` clones without signature verification |
 | CICD-SEC-4 | Poisoned Pipeline Execution (PPE) | ⚠️ Partial — agent hook prompt uses unsanitized `$ARGUMENTS` |
 | CICD-SEC-5 | Insufficient PBAC | ✅ Mitigated — GitHub Actions jobs scoped to repository |
@@ -42,7 +42,7 @@ authority for all security-motivated changes to the template.
 | CICD-SEC-7 | Insecure System Configuration | ⚠️ Partial — observability dashboard unauthenticated; HTTP not HTTPS on telemetry |
 | CICD-SEC-8 | Ungoverned 3rd Party Services | ⚠️ Partial — SQUIT response content not validated |
 | CICD-SEC-9 | Improper Artifact Integrity Validation | ❌ Not addressed — downloaded skills have no checksum or signature |
-| CICD-SEC-10 | Insufficient Logging and Visibility | ⚠️ Partial — ADR gate bypasses logged to stdout only; not auditable |
+| CICD-SEC-10 | Insufficient Logging and Visibility | ✅ Mitigated — ADR gate bypasses appended to `.adr-gate-bypasses.log` |
 
 ---
 
@@ -155,14 +155,23 @@ to `services/observability/README.md` mandating TLS in production.
 All telemetry events (CI runs, commit SHAs, project metadata) are readable by
 anyone with network access to port 8000.
 
-**Decision:** For Phase F1, accept this risk with the network-level compensating
-control that the observability service is deployed on an internal network segment
-only accessible from DeAcero VPN/VPC. No unauthenticated internet exposure is
-permitted.
+**Decision:** Implement HTTP Basic Auth at the application layer for the POC phase.
+Deployment context is VPS/containers — GCP IAP is not available.
+Credentials are read from `DASHBOARD_USERNAME` / `DASHBOARD_PASSWORD` environment
+variables. When both are empty, auth is silently skipped (local dev convenience).
+The ingest endpoint (`POST /v1/events`) intentionally requires no auth so that CI
+agents can push telemetry without credential distribution.
 
-**Deferred to Phase F2:** Add HTTP Basic Auth or OAuth2 (GCP Identity-Aware Proxy)
-to the observability service dashboard. Separate the ingest endpoint (`:8000/v1/events`)
-from the dashboard (`:8001/`) to allow different auth policies per endpoint.
+**Implementation:** `secrets.compare_digest` in `app/main.py` middleware + Depends() on
+query router. Credentials in `.env` (never committed). Documented in
+`services/observability/README.md`.
+
+**Compensating controls for POC:**
+- Service is not directly internet-exposed; nginx/Caddy terminates TLS (see F6)
+- Docker Compose binds to `127.0.0.1:8000` by default — no direct external access
+
+**Production upgrade path (Phase F2):** Replace application-level Basic Auth with
+GCP Identity-Aware Proxy (or equivalent IdP) when the stack migrates off VPS.
 
 ---
 
@@ -172,13 +181,19 @@ from the dashboard (`:8001/`) to allow different auth policies per endpoint.
 **Evidence:** `[skip-adr]` in a commit message allows bypassing the gate.
 The bypass is logged only to `stdout` during the pre-commit run, not persisted.
 
-**Decision:** For Phase F1, the commit message itself (`[skip-adr]`) is the audit
-trail — it appears permanently in `git log`. This is sufficient for the current
-team size.
+**Decision:** Implement structured bypass audit log in `check_adr_gate.py`.
+On every bypass (either `--skip-adr` flag or `[skip-adr]` commit token),
+append a record to `.adr-gate-bypasses.log` containing: UTC timestamp, bypass
+reason, list of bypassed guarded files, and commit message snippet (truncated
+at 120 chars). Log writes are non-fatal — an `OSError` is silently swallowed
+to ensure the log never blocks a commit.
 
-**Deferred to Phase F2:** Add a structured `.adr-gate-bypasses.log` appended by
-`check_adr_gate.py` when a bypass is detected. Include: timestamp, bypassed files,
-commit message snippet.
+**Implementation:** `_record_bypass()` helper in `check_adr_gate.py`, called in
+both bypass branches. `.adr-gate-bypasses.log` is committed to the project
+repository (not gitignored) and is therefore auditable via `git log`.
+
+**Note:** The commit message `[skip-adr]` token remains a valid audit trail on
+its own; the structured log adds machine-readable traceability.
 
 ---
 
@@ -237,12 +252,16 @@ a future tool-writer sprint. This is a reliability improvement, not a security g
 
 ## Implementation Checklist
 
-- [ ] F1: Move `POSTGRES_PASSWORD` to env var in `docker-compose.yml`
-- [ ] F2: Replace internal IP in `{{cookiecutter.project_slug}}/.env.example`
-- [ ] F3: Add existence check + merge logic to `install_hooks.sh`
-- [ ] F4: Add `..` rejection to `_normalise()` in `check_adr_gate.py`
-- [ ] F6: Update `.env.example` placeholder to use `https://`
-- [ ] F6: Add TLS mandate note to `services/observability/README.md`
+- [x] F1: Move `POSTGRES_PASSWORD` to env var in `docker-compose.yml`
+- [x] F2: Replace internal IP in `{{cookiecutter.project_slug}}/.env.example`
+- [x] F3: Add existence check + merge logic to `install_hooks.sh`
+- [x] F4: Add `..` rejection to `_normalise()` in `check_adr_gate.py`
+- [x] F6: Update `.env.example` placeholder to use `https://`
+- [x] F6: Add TLS mandate note to `services/observability/README.md`
+- [x] F7: HTTP Basic Auth in `app/main.py` + credentials via env vars
+- [x] F8: `_record_bypass()` appends to `.adr-gate-bypasses.log` on each bypass
+- [ ] F5: Skill sync artifact integrity (SHA-256 + signed manifest) — Phase F2
+- [ ] F7 (prod): Replace Basic Auth with GCP IAP on production migration — Phase F2
 
 ---
 
