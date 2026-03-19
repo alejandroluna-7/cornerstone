@@ -53,6 +53,9 @@ jobs:
       run:
         working-directory: __LIBRARY_PATH__
 
+    env:
+      AGENTIC_TELEMETRY_URL: ${{ secrets.AGENTIC_TELEMETRY_URL }}
+
     steps:
       - uses: actions/checkout@v4
 
@@ -72,3 +75,17 @@ jobs:
 
       - name: Run tests
         run: pytest tests/ -v --tb=short
+
+      - name: Emit CI telemetry
+        if: always()
+        working-directory: .
+        env:
+          AGENTIC_TELEMETRY_URL: ${{ secrets.AGENTIC_TELEMETRY_URL }}
+        run: |
+          python tools/emit_ci_event.py \
+            --adr-gate-passed "${{ needs.adr-gate.result == 'success' }}" \
+            --tests-passed "${{ job.status == 'success' }}" \
+            --lint-passed "${{ job.status == 'success' }}" \
+            --run-id "${{ github.run_id }}" \
+            --ref "${{ github.ref }}" \
+            --commit-sha "${{ github.sha }}"

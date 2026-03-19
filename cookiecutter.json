@@ -8,8 +8,12 @@
   "python_version": "3.11",
   "library_path": "library",
   "adr_path": "docs/adr",
+  "squit_api_key": "",
+  "agentic_telemetry_url": "",
+  "enable_otel": false,
   "_copy_without_render": [
     "tools/check_adr_gate.py",
+    "tools/emit_ci_event.py",
     ".github/workflows/ci.yml"
   ]
 }
