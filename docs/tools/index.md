@@ -97,6 +97,35 @@ git diff --name-only $BEFORE $SHA | python tools/check_adr_gate.py \
 
 ---
 
+### `install_hooks`
+
+```yaml
+path:         "{{cookiecutter.project_slug}}/tools/install_hooks.sh"
+domain:       ci
+status:       stable
+output:       text-stdout   # confirmation; exits 0 on success
+dependencies: [bash, git]
+invoked_by:   [hooks/post_gen_project.py (auto), manual]
+```
+
+**How to Use**
+
+```bash
+bash tools/install_hooks.sh
+```
+
+**When to Use**
+
+- Automatically called by `post_gen_project.py` at project generation time.
+- Call manually after cloning on a new machine or after `.git/hooks/` is lost.
+
+**Constraints**
+
+- Requires `.git/` directory. Overwrites any existing `pre-commit` hook without backup.
+- Installed hook calls `python tools/check_adr_gate.py` — Python must be on PATH.
+
+---
+
 ### `emit_ci_event`
 
 ```yaml

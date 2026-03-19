@@ -101,6 +101,26 @@ def emit_project_generated_event() -> None:
     sent.wait(timeout=4)  # wait briefly so process doesn't exit before send
 
 
+def install_git_hooks() -> None:
+    """
+    Install Cornerstone git hooks (.git/hooks/pre-commit) by running
+    tools/install_hooks.sh if git is available and a .git directory exists.
+    """
+    import subprocess
+    if not os.path.isdir(".git"):
+        return
+    if not os.path.exists(os.path.join("tools", "install_hooks.sh")):
+        return
+    try:
+        subprocess.run(
+            ["bash", os.path.join("tools", "install_hooks.sh")],
+            check=True,
+        )
+    except Exception as exc:  # noqa: BLE001
+        print(f"  Git hook install skipped ({exc}).")
+        print("  Manual install: bash tools/install_hooks.sh")
+
+
 def install_skills_globally() -> None:
     """
     Copy the generated project's .agents/skills/ tree into ~/.claude/.agents/skills/
@@ -130,6 +150,7 @@ if __name__ == "__main__":
         patch_file(file_path)
 
     emit_project_generated_event()
+    install_git_hooks()
     install_skills_globally()
 
     print("\nProject generated successfully!")

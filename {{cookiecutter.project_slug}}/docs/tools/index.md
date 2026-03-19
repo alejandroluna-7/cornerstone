@@ -90,6 +90,48 @@ git diff --name-only ${{ github.event.before }} ${{ github.sha }} | \
 
 ---
 
+### `install_hooks`
+
+```yaml
+path:         tools/install_hooks.sh
+domain:       ci
+status:       stable
+output:       text-stdout   # confirmation messages; exits 0 on success
+dependencies: [bash, git]
+invoked_by:   [hooks/post_gen_project.py (auto), manual]
+```
+
+**How to Use**
+
+```bash
+# Run once after cloning or generating the project
+bash tools/install_hooks.sh
+```
+
+**When to Use**
+
+- Automatically called by `hooks/post_gen_project.py` at generation time.
+- Call manually after cloning the repository on a new machine, or after accidentally deleting `.git/hooks/`.
+
+**Constraints**
+
+- Requires a `.git/` directory (must be inside a git repository).
+- Overwrites any existing `.git/hooks/pre-commit` without backup. If you have custom pre-commit logic, merge it with the generated hook before running.
+- The installed hook calls `python tools/check_adr_gate.py` — Python must be on PATH.
+
+**Example**
+
+```bash
+# After cloning
+git clone git@github.com:myuser/my-project.git && cd my-project
+bash tools/install_hooks.sh
+# Expected output:
+# [cornerstone:hooks] Installed: /path/to/.git/hooks/pre-commit
+# [cornerstone:hooks] ADR gate will run on every commit.
+```
+
+---
+
 ### `emit_ci_event`
 
 ```yaml
