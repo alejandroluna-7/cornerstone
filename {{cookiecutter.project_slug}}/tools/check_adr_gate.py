@@ -22,7 +22,8 @@ Usage:
 import argparse
 import fnmatch
 import sys
-from pathlib import PurePosixPath
+from datetime import datetime, timezone
+from pathlib import Path, PurePosixPath
 
 
 # ---------------------------------------------------------------------------
@@ -42,6 +43,8 @@ EXCLUSION_PATTERNS = [
 ADR_PATTERN = "__ADR_PATH__/ADR-*.md"
 
 SKIP_TOKEN = "[skip-adr]"
+
+BYPASS_LOG = ".adr-gate-bypasses.log"
 
 
 # ---------------------------------------------------------------------------
@@ -90,6 +93,21 @@ def _is_new_adr(path: str) -> bool:
     return fnmatch.fnmatch(path, ADR_PATTERN)
 
 
+def _record_bypass(reason: str, guarded_changed: list[str], commit_message: str) -> None:
+    """Append a structured bypass record to BYPASS_LOG (ADR-0007, F8)."""
+    ts = datetime.now(tz=timezone.utc).isoformat(timespec="seconds")
+    files_snippet = ", ".join(guarded_changed[:5])
+    if len(guarded_changed) > 5:
+        files_snippet += f" … (+{len(guarded_changed) - 5} more)"
+    msg_snippet = (commit_message or "").replace("\n", " ")[:120]
+    line = f"{ts} | reason={reason} | files=[{files_snippet}] | msg={msg_snippet!r}\n"
+    try:
+        with Path(BYPASS_LOG).open("a", encoding="utf-8") as fh:
+            fh.write(line)
+    except OSError:
+        pass  # Non-fatal — do not block the commit if the log cannot be written
+
+
 # ---------------------------------------------------------------------------
 # Core gate logic
 # ---------------------------------------------------------------------------
@@ -124,10 +142,12 @@ def run_gate(
 
     if skip_flag:
         print("\n[WARN] --skip-adr flag detected. Gate bypassed. Use only for trivial fixes.")
+        _record_bypass("--skip-adr flag", guarded_changed, commit_message)
         return 0
 
     if SKIP_TOKEN in (commit_message or ""):
         print(f"\n[WARN] '{SKIP_TOKEN}' found in commit message. Gate bypassed.")
+        _record_bypass(SKIP_TOKEN, guarded_changed, commit_message)
         return 0
 
     new_adrs = [f for f in new_files if _is_new_adr(f)]
