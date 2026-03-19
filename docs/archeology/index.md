@@ -1,6 +1,6 @@
 # Software Archeology Index
 
-This is the central index mapping the architecture and key components of the `cookiecutter-agentic-ci` template repository.
+This is the central index mapping the architecture and key components of the `Cornerstone` template repository.
 
 ## 1. Technology Stack
 - **Languages**: Python (Hooks), Markdown (Documentation, Skills), JSON (Configuration), YAML (GitHub Actions).
@@ -17,7 +17,7 @@ This is the central index mapping the architecture and key components of the `co
   - `/.github/workflows/ci.yml`: The GitHub Actions pipeline running the ADR gate and tests.
 
 ## 3. Data Flow
-1. User runs `cookiecutter gh:deagentic/cookiecutter-agentic-ci`
+1. User runs `cookiecutter gh:deagentic/Cornerstone`
 2. Cookiecutter prompts user based on `cookiecutter.json`.
 3. Cookiecutter renders the `{{cookiecutter.project_slug}}` directory structure and replaces variables inside files.
 4. Cookiecutter skips rendering for files listed in `_copy_without_render`.

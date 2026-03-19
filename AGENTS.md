@@ -1,11 +1,11 @@
-# AGENTS.md — Cookiecutter Agentic CI Template
+# AGENTS.md — Cornerstone
 **READ THIS FIRST. Every agent, every session, no exceptions.**
 
 ## 1. Project Mandate
 
-* **Repository:** `github.com/deagentic/cookiecutter-agentic-ci`
-* **Description:** A Cookiecutter template for scaffolding Python projects with Agentic CI infrastructure.
-* **Core Objective:** Evolve, document, and improve the Agentic CI template, including its core agent skills (`.agents/skills/`) and ADR mandate enforcement.
+* **Repository:** `github.com/deagentic/cornerstone`
+* **Description:** Cornerstone — the Cookiecutter template that scaffolds Python projects with Agentic CI infrastructure for DeAcero.
+* **Core Objective:** Evolve, document, and improve Cornerstone, including its core agent skills (`.agents/skills/`) and ADR mandate enforcement.
 
 ## 2. Core Routing Directives
 You are operating within the Agentic CI template repository itself. Your behavior must be highly structured and strictly delegated to specialized sub-agents. All agent skills and instructions are located in `.agents/skills/`.
@@ -19,7 +19,7 @@ Depending on your platform (Gemini, Claude, Cursor), either use the `/activate_s
 5. **Decision Logging**: If analyzing code to extract why a hardcoded value or architectural choice was made, read/activate `.agents/skills/software/architecture/decision-logger/SKILL.md`.
 6. **Architecture Decision Records**: If an architectural decision is made or confirmed, read/activate `.agents/skills/software/architecture/adr-writer/SKILL.md` to document it.
 7. **The Learning Protocol**: If you learn a new domain concept, solve a recurring issue, discover a reusable pattern, or create a new generalized sub-agent, you MUST read/activate `.agents/skills/core/learning-protocol/SKILL.md` and persist the knowledge to the repository.
-8. **Self-Repair Mandate**: If you detect any discrepancies in agent documentation or configurations (e.g., outdated file paths pointing to `skills/` instead of `.agents/skills/`), you must self-repair them by fixing the references across the workspace and committing the fix locally. Furthermore, if the issue stems from a template, you must clone the upstream template repository (`git clone git@github.com:deagentic/cookiecutter-agentic-ci.git` or equivalent), apply the same self-repairing changes there, and submit a Pull Request to fix the issue at the source.
+8. **Self-Repair Mandate**: If you detect any discrepancies in agent documentation or configurations (e.g., outdated file paths pointing to `skills/` instead of `.agents/skills/`), you must self-repair them by fixing the references across the workspace and committing the fix locally. Furthermore, if the issue stems from a template, you must clone the upstream template repository (`git clone git@github.com:deagentic/cornerstone.git` or equivalent), apply the same self-repairing changes there, and submit a Pull Request to fix the issue at the source.
 
 ## 3. DEDUPLICATION MANDATE
 Before writing any new tool, script, or proposing a new agent, you MUST consult this `AGENTS.md` and `docs/tools/index.md`. Reuse and refine existing capabilities. If merging two similar tools, keep the CLI contract compatible.

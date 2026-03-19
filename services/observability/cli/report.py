@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-agentic-ci report — CLI for querying the Agentic CI observability service.
+cornerstone report — CLI for querying the Agentic CI observability service.
 
 Install: pip install -e services/observability/
 Usage:
-    agentic-ci report summary [--url URL] [--project SLUG] [--from DATE] [--to DATE] [--format table|json|csv]
-    agentic-ci report events  [--url URL] [--event-type TYPE] [--limit N] [--format table|json]
-    agentic-ci report cost    [--url URL] [--from DATE] [--to DATE] [--group-by project|model|skill]
+    cornerstone report summary [--url URL] [--project SLUG] [--from DATE] [--to DATE] [--format table|json|csv]
+    cornerstone report events  [--url URL] [--event-type TYPE] [--limit N] [--format table|json]
+    cornerstone report cost    [--url URL] [--from DATE] [--to DATE] [--group-by project|model|skill]
 """
 
 from __future__ import annotations
@@ -100,7 +100,7 @@ def cmd_summary(args) -> None:
         ("Costo total estimado (USD)", f"${data.get('total_cost_usd', 0):.6f}"),
     ]
 
-    print("\n=== Resumen de Agentic CI ===\n")
+    print("\n=== Resumen de Cornerstone ===\n")
     for label, value in rows:
         print(f"  {label:<35} {value}")
 
@@ -175,7 +175,7 @@ def cmd_cost(args) -> None:
 # ---------------------------------------------------------------------------
 
 def main() -> None:
-    parser = argparse.ArgumentParser(prog="agentic-ci", description="Agentic CI CLI")
+    parser = argparse.ArgumentParser(prog="cornerstone", description="Cornerstone CLI")
     sub = parser.add_subparsers(dest="command")
 
     # report

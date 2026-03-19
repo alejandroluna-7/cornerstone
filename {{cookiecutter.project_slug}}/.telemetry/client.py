@@ -1,5 +1,5 @@
 """
-Telemetry client for agentic-ci.
+Telemetry client for Cornerstone.
 
 Fires events to AGENTIC_TELEMETRY_URL/v1/events in a background thread.
 If AGENTIC_TELEMETRY_URL is unset or empty, all calls are silent no-ops.

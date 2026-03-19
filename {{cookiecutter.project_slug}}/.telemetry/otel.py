@@ -3,7 +3,7 @@ Optional OpenTelemetry / OpenLLMetry bridge.
 
 Only active when `opentelemetry-sdk` is installed. When active, automatically
 instruments Anthropic and Google GenAI SDK calls via OpenLLMetry, converting
-spans to agentic-ci telemetry events.
+spans to Cornerstone telemetry events.
 
 To enable:
     pip install opentelemetry-sdk opentelemetry-exporter-otlp-proto-http
@@ -18,7 +18,7 @@ Environment variables:
 from __future__ import annotations
 
 
-def setup_otel_if_available(service_name: str = "agentic-ci") -> bool:
+def setup_otel_if_available(service_name: str = "cornerstone") -> bool:
     """
     Attempt to configure OpenTelemetry SDK with OTLP exporter.
 

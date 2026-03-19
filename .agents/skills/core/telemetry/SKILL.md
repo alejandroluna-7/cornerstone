@@ -46,7 +46,7 @@ if not is_telemetry_enabled():
 | A tool in `tools/` is executed | `tool.executed` | `@tool_span` decorator or explicit call |
 | A new ADR, skill, domain doc, or tool is created | `knowledge.created` | `track_knowledge_created()` |
 | An existing skill, ADR, or domain doc is read/used | `knowledge.used` | `track_knowledge_used()` |
-| User asks for cost/usage report | — | Use `agentic-ci report` CLI or `GET /v1/summary` |
+| User asks for cost/usage report | — | Use `cornerstone report` CLI or `GET /v1/summary` |
 
 ## Emitting Events
 
@@ -100,13 +100,13 @@ track_knowledge_used(kind="skill", path=".agents/skills/software/discovery/softw
 
 ```bash
 # Summary (last 30 days)
-agentic-ci report summary --url $AGENTIC_TELEMETRY_URL
+cornerstone report summary --url $AGENTIC_TELEMETRY_URL
 
 # Cost by model
-agentic-ci report cost --url $AGENTIC_TELEMETRY_URL --group-by model
+cornerstone report cost --url $AGENTIC_TELEMETRY_URL --group-by model
 
 # Recent events
-agentic-ci report events --url $AGENTIC_TELEMETRY_URL --event-type skill.invoked --limit 20
+cornerstone report events --url $AGENTIC_TELEMETRY_URL --event-type skill.invoked --limit 20
 ```
 
 Or directly via HTTP:

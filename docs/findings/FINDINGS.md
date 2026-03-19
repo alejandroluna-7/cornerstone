@@ -16,7 +16,7 @@ Use this template for new findings:
 
 ### F-001: Template Structure Detection
 - **Date**: 2026-03-12
-- **Context**: `/cookiecutter-agentic-ci`
+- **Context**: `/cornerstone`
 - **Finding**: The repository is a Cookiecutter template structure rather than a raw Python application. It uses `{{cookiecutter.project_slug}}` syntax for directory generation.
 - **Implication**: Archeology must analyze the *template structure* and its generated hooks, not a traditional execution path. The executions graph will represent the template generation and hook execution flow rather than a runtime call tree.
 
