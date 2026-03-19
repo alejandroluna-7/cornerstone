@@ -46,9 +46,12 @@ if __name__ == "__main__":
     parser.add_argument("--action", required=True, choices=["search", "get_code", "deps"])
     parser.add_argument("--query", help="Search query or object name")
     parser.add_argument("--id", help="Object ID for get_code")
-    parser.add_argument("--key", default="f6d0f3e1c5f8f4ea054ac19ca8cfc5f84fd967418b714c0be1f0ccd98c53cd1c")
-    
+    parser.add_argument("--key", default=os.environ.get("SQUIT_API_KEY", ""))
+
     args = parser.parse_args()
+    if not args.key:
+        print("[ERROR] SQUIT_API_KEY not set. Add it to your .env file or pass --key.", file=sys.stderr)
+        sys.exit(1)
     client = SquitClient(args.key)
     
     if args.action == "search":
