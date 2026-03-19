@@ -1,6 +1,7 @@
 ---
 name: bluetooth-specialist
 description: Use when BlueZ, CoreBluetooth, GATT, BLE, HCI, Bluetooth, WinRT Bluetooth, bleak, or PyBluez patterns are detected. Invoked by hardware-analyst.
+version: "1.0.0"
 ---
 # Bluetooth / BLE Specialist Agent — Tier 2
 

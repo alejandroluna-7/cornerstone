@@ -11,6 +11,7 @@
   "squit_api_key": "",
   "agentic_telemetry_url": "",
   "enable_otel": false,
+  "adr_gate_timeout": 60,
   "_copy_without_render": [
     "tools/check_adr_gate.py",
     "tools/emit_ci_event.py",

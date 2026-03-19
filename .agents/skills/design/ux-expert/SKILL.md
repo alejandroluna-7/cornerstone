@@ -1,6 +1,7 @@
 ---
 name: ux-expert
 description: Use when UI/UX flows, interaction patterns, error messages, onboarding, accessibility, or security UX need review. Invoke for any user-facing design decision, even if the user doesn't explicitly ask for a UX review.
+version: "1.0.0"
 ---
 # The UX Expert — User Experience & Interface Design Advisor
 

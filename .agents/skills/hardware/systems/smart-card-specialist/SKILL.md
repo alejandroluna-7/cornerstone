@@ -1,6 +1,7 @@
 ---
 name: smart-card-specialist
 description: Use when SCard, winscard, pcsclite, APDU, ATR, T=0/T=1, PC/SC, ISO 7816, JavaCard, or smart card patterns are detected. Invoked by hardware-analyst. Works alongside nfc-rfid-specialist when both NFC and PC/SC coexist.
+version: "1.0.0"
 ---
 # Smart Card / PC-SC Specialist Agent
 

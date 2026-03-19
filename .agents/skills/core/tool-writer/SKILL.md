@@ -1,6 +1,7 @@
 ---
 name: tool-writer
 description: Use when a new script, analyzer, parser, or automation tool is needed. Do NOT write tools directly — always delegate to this skill. Reuse and refine before creating new. Invoked by the Learning Protocol and other agents.
+version: "1.0.0"
 ---
 # Tool Writer Agent — Tier 3 Cross-cutting
 

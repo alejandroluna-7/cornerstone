@@ -5,6 +5,7 @@ and emits a project.generated telemetry event if AGENTIC_TELEMETRY_URL is config
 import datetime
 import json
 import os
+import shutil
 import threading
 import urllib.request
 
@@ -15,12 +16,18 @@ SUBSTITUTIONS = {
     "__ADR_PATH__": "{{ cookiecutter.adr_path }}",
     "__PYTHON_VERSION__": "{{ cookiecutter.python_version }}",
     "__AGENTIC_TELEMETRY_URL__": "{{ cookiecutter.agentic_telemetry_url }}",
+    # ADR gate timeout: replace the default 60s in settings.json with the
+    # user-configured value from cookiecutter.json (adr_gate_timeout).
+    # settings.json is rendered by Jinja for string fields but cannot use Jinja
+    # for numeric fields without breaking JSON validity, so we patch post-generation.
+    '"timeout": 60': '"timeout": {{ cookiecutter.adr_gate_timeout }}',
 }
 
 FILES_TO_PATCH = [
     os.path.join("tools", "check_adr_gate.py"),
     os.path.join("tools", "emit_ci_event.py"),
     os.path.join(".github", "workflows", "ci.yml"),
+    os.path.join(".claude", "settings.json"),
 ]
 
 
@@ -94,14 +101,37 @@ def emit_project_generated_event() -> None:
     sent.wait(timeout=4)  # wait briefly so process doesn't exit before send
 
 
+def install_skills_globally() -> None:
+    """
+    Copy the generated project's .agents/skills/ tree into ~/.claude/.agents/skills/
+    so skills are available globally across all Claude Code sessions.
+
+    Falls back to printing the correct manual command if the copy fails.
+    """
+    src = os.path.join(".agents", "skills")
+    dst = os.path.expanduser(os.path.join("~", ".claude", ".agents", "skills"))
+
+    if not os.path.isdir(src):
+        return
+
+    try:
+        print(f"\n  Note: existing skills in {dst} will be updated.")
+        os.makedirs(dst, exist_ok=True)
+        shutil.copytree(src, dst, dirs_exist_ok=True)
+        print(f"  Skills installed to {dst}")
+    except Exception as exc:  # noqa: BLE001
+        print(f"  Auto-install skipped ({exc}).")
+        print(f"  Manual install: cp -r .agents/skills/* {dst}")
+
+
 if __name__ == "__main__":
     print("\nPatching template placeholders...")
     for file_path in FILES_TO_PATCH:
         patch_file(file_path)
 
     emit_project_generated_event()
+    install_skills_globally()
 
     print("\nProject generated successfully!")
     print("  cd {{ cookiecutter.project_slug }}")
     print("  Open docs/adr/index.md — write ADR-0001 before any code.")
-    print("  Copy .agents/skills/*.md to ~/.claude/.agents/skills/ to install agent skills globally.")

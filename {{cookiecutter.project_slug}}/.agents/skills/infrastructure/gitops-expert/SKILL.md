@@ -1,6 +1,7 @@
 ---
 name: gitops-expert
 description: Use when branching strategy, CI/CD pipelines, deployments, release management, secrets management, IaC, or repository hygiene need review. Invoke for any GitHub Actions, GitLab CI, Docker, Terraform, or deployment work.
+version: "1.0.0"
 ---
 # The GitOps Expert — Source Control, CI/CD, and Deployment Advisor
 

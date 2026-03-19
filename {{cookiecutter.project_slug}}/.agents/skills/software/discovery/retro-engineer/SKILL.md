@@ -1,6 +1,7 @@
 ---
 name: retro-engineer
 description: Use to perform automated structural analysis of a codebase — runs tools/retro/main.py, produces retro-report.md, and delegates to hardware-analyst for any hardware-domain signals. The fast, tool-assisted path for reverse engineering.
+version: "1.0.0"
 ---
 Perform a comprehensive reverse engineering analysis of the codebase.
 

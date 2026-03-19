@@ -1,6 +1,7 @@
 ---
 name: learning-protocol
 description: Use when an agent discovers a new reusable pattern, solves a recurring issue, learns a new domain concept, or creates a new sub-agent. Always invoke to persist knowledge — never let learnings die with the session.
+version: "1.0.0"
 ---
 # Learning Protocol
 
@@ -38,10 +39,13 @@ Before initiating the creation of any new sub-agent or tool:
 Only proceed to the steps below if you are filling a genuine gap in the repository's collective intelligence.
 
 ### 1. For New Domain Knowledge or Reusable Patterns (Project-Specific)
-When you figure out how a complex subsystem works, discover an undocumented API quirk, or establish a convention that other agents should follow **within this specific project**:
-1. **Document it**: Create or update a targeted Markdown file in `docs/knowledge/` or `context/` with your specific findings. This knowledge is bound to the current project and should never be hardcoded into general tools.
-2. **Update the Context**: If the knowledge is critical for future agent executions, add a concise summary to `AGENTS.md` or the relevant domain context file (e.g., `context/[domain]/run_context.md`).
-3. **Commit the Learning**: Stage and commit these changes immediately. Use a semantic commit message starting with `docs(learning): ...` to indicate that the repository's local knowledge base has expanded.
+When you figure out how a complex subsystem works, discover an undocumented API quirk, or establish a convention that other agents should follow **within this specific project**, follow the canonical knowledge flow exactly:
+
+1. **Capture the raw finding** — Append to `output/findings/FINDINGS.md` using the F-XXX format (sequential, zero-padded). Include: date, source file/procedure, what was found, impact, and next step. This is the **first and mandatory capture point** — never skip it.
+2. **Promote confirmed facts** — Once independently verified (cross-referenced or confirmed by a tool run), add a concise entry to `context/run_context.md` under "Confirmed Architecture Facts". Speculation stays in FINDINGS only.
+3. **Canonicalize reusable knowledge** — If the finding represents a general pattern or reusable reference, create or update a file in `knowledge/` (e.g., `knowledge/sql-patterns.md`). This knowledge is project-bound and must never be hardcoded into general tools.
+4. **Open an ADR** — Only if the finding implies an architectural decision (new component, changed boundary, adopted pattern). Use the `adr-writer` skill. ADRs go in `{{ cookiecutter.adr_path }}/`.
+5. **Commit the learning** — Stage and commit all touched files immediately: `docs(learning): <short title>`.
 
 ### 2. For Creating New Sub-Agents
 
