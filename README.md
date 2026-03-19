@@ -1,63 +1,123 @@
 # Cornerstone
 
-**Cornerstone** is the [cookiecutter](https://cookiecutter.readthedocs.io/) template that scaffolds Python projects
-with a complete **Agentic CI/CD infrastructure**, **ADR-first mandate**, and **DeAcero agent skill ecosystem**.
+**Cornerstone** es el template [cookiecutter](https://cookiecutter.readthedocs.io/) de DeAcero para scaffoldear proyectos Python con infraestructura completa de Agentic CI/CD, mandato ADR-first, y el ecosistema de agentes IA de DeAcero preconfigurado.
 
-## What you get
+> **Misión:** Comprimir el tiempo y costo de modernización de sistemas legacy via Agentic Pipelines — de forma horizontal, entre todos los equipos de desarrollo del grupo.
 
-| Component | Location | Purpose |
-|-----------|----------|---------|
-| `AGENTS.md` | repo root | Single source of truth for all AI agents |
-| `CLAUDE.md` | repo root | Claude Code entry point (imports AGENTS.md) |
-| `.agents/skills/` | repo root | 5 cross-cutting agent skills |
-| `.github/workflows/ci.yml` | workflows | ADR gate + test job |
-| `docs/adr/index.md` | repo | ADR index (start here) |
-| `tools/check_adr_gate.py` | repo | ADR enforcement gate script |
+---
 
 ## Quickstart
 
 ```bash
+# Prerequisitos
 pip install cookiecutter
+gh auth login          # requerido para sync de skills
+
+# Generar proyecto
 cookiecutter gh:deagentic/cornerstone
 ```
 
-Or from a local copy:
+O desde una copia local:
 
 ```bash
 cookiecutter path/to/cornerstone
 ```
 
-## Template variables
+---
 
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `project_name` | My Project | Human-readable project name |
-| `project_slug` | my-project | Repo / directory name (kebab-case) |
-| `package_name` | my_package | Python package name (snake_case) |
-| `github_username` | myuser | GitHub username or org |
-| `description` | ... | One-line project description |
-| `author` | Your Name | Author name |
-| `python_version` | 3.11 | Minimum Python version for CI |
-| `library_path` | library | Subdirectory containing the Python package |
-| `adr_path` | docs/adr | Subdirectory for ADR files |
+## Qué obtienes
 
-## After generation
+| Componente | Ubicación | Propósito |
+|---|---|---|
+| Instrucciones de agente | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursorrules` | Punto de entrada para Claude, Gemini y Cursor |
+| Skills de agentes | `.agents/skills/` | 21 skills en 7 dominios — se sincronizan automáticamente |
+| Herramientas de discovery | `tools/software/discovery/` | SQUIT client, SQL topology, call tree, y más |
+| ADR gate | `tools/check_adr_gate.py` | Bloquea merges sin ADR en cambios de librería |
+| CI/CD | `.github/workflows/ci.yml` | ADR gate + tests + emisión de telemetría |
+| SDK de telemetría | `.telemetry/` | Observabilidad de agentes — fire-and-forget, opt-in via env var |
+| Variables de entorno | `.env` / `.env.example` | Todas las vars del proyecto en un solo lugar |
+| Setup multiplataforma | `setup/install.sh`, `setup/install.bat` | Instalación de dependencias en Linux/Mac y Windows |
+| Sync automático | `tools/sync_agents.sh` | Actualiza skills al inicio de cada sesión Claude Code |
 
-1. `cd {{project_slug}}`
-2. Copy `.agents/skills/*.md` to `~/.claude/.agents/skills/` to install agent skills globally
-3. Open `docs/adr/index.md` -- write ADR-0001 before any code
-4. Push to GitHub -- the ADR gate runs automatically on every PR
+---
 
-## The ADR-first mandate
+## Variables del template
 
-Any change to `library/<package_name>/*.py` requires a new ADR in `docs/adr/`.
-The CI gate (`tools/check_adr_gate.py`) enforces this automatically.
+| Variable | Default | Descripción |
+|---|---|---|
+| `project_name` | My Project | Nombre legible del proyecto |
+| `project_slug` | my-project | Nombre del repo (kebab-case) |
+| `package_name` | my_package | Nombre del paquete Python (snake_case) |
+| `github_username` | myuser | Usuario u org de GitHub |
+| `description` | ... | Descripción de una línea |
+| `author` | Your Name | Nombre del autor |
+| `python_version` | 3.11 | Versión mínima de Python para CI |
+| `library_path` | library | Subdirectorio del paquete Python |
+| `adr_path` | docs/adr | Subdirectorio para ADRs |
+| `squit_api_key` | — | API key de SQUIT (búsqueda semántica SQL) |
+| `agentic_telemetry_url` | — | URL del servicio de observabilidad central |
 
-Bypass for trivial fixes: add `[skip-adr]` to the commit message.
+---
 
-## Claude Code Best Practices
+## Después de generar
 
-This template is strictly configured following [Claude Code Best Practices](https://code.claude.com/docs/en/best-practices), including:
-- Lean `CLAUDE.md` contexts with direct test commands
-- Sub-agent delegation for specific investigations
-- The "Plan before code" methodology through `.cursorrules` and Agent instructions.
+```bash
+cd <project_slug>
+
+# 1. Configurar variables de entorno
+cp .env.example .env       # ya pre-llenado con los valores del cookiecutter
+# editar .env si es necesario
+
+# 2. Instalar dependencias
+bash setup/install.sh      # Linux/Mac
+# setup\install.bat        # Windows
+
+# 3. Abrir el índice de ADRs — escribir ADR-0001 antes de cualquier código
+open docs/adr/index.md
+```
+
+El sync de skills corre automáticamente la próxima vez que abras el proyecto en Claude Code.
+Para forzarlo manualmente: `bash tools/sync_agents.sh --force`
+
+---
+
+## El mandato ADR-first
+
+Cualquier cambio en `<library_path>/<package_name>/*.py` requiere un nuevo ADR en `docs/adr/`.
+El CI gate (`tools/check_adr_gate.py`) lo enforcea automáticamente en cada PR.
+
+**Bypass para fixes triviales:** agrega `[skip-adr]` al mensaje de commit.
+
+---
+
+## Skills disponibles
+
+Los skills son instrucciones especializadas para agentes IA. Se sincronizan desde `deagentic/cornerstone` al inicio de cada sesión.
+
+| Dominio | Skills |
+|---|---|
+| `core` | learning-protocol, tool-writer |
+| `software/architecture` | architect, adr-writer, decision-logger |
+| `software/discovery` | software-archeologist, retro-engineer, unknown-domain-protocol |
+| `software/quality` | bdd-writer, code-reviewer |
+| `infrastructure` | database-expert, gitops-expert |
+| `security` | security-expert |
+| `design` | ux-expert |
+| `hardware` | embedded-specialist, hardware-analyst, smart-card, serial, usb-hid, bluetooth, nfc-rfid |
+
+---
+
+## Prerequisitos
+
+- Python 3.11+
+- `pip install cookiecutter`
+- [GitHub CLI](https://cli.github.com/) instalado y autenticado (`gh auth login`) — requerido para sync de skills
+- Docker (opcional, para levantar el servicio de observabilidad)
+
+---
+
+## Documentación
+
+- [Arquitectura General](docs/general_architecture.md)
+- [Roadmap y Visión](docs/future.md)
+- [ADRs del template](docs/adr/index.md)
