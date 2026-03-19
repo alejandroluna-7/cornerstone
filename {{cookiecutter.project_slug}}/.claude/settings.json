@@ -1,5 +1,18 @@
 {
   "permissions": {
     "defaultMode": "default"
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash tools/sync_agents.sh 2>/dev/null || true"
+          }
+        ]
+      }
+    ]
   }
 }
