@@ -1,7 +1,12 @@
 """
-Post-generation hook: substitutes placeholder tokens in _copy_without_render files.
+Post-generation hook: substitutes placeholder tokens in _copy_without_render files
+and emits a project.generated telemetry event if AGENTIC_TELEMETRY_URL is configured.
 """
+import datetime
+import json
 import os
+import threading
+import urllib.request
 
 
 SUBSTITUTIONS = {
@@ -9,10 +14,12 @@ SUBSTITUTIONS = {
     "__PACKAGE_NAME__": "{{ cookiecutter.package_name }}",
     "__ADR_PATH__": "{{ cookiecutter.adr_path }}",
     "__PYTHON_VERSION__": "{{ cookiecutter.python_version }}",
+    "__AGENTIC_TELEMETRY_URL__": "{{ cookiecutter.agentic_telemetry_url }}",
 }
 
 FILES_TO_PATCH = [
     os.path.join("tools", "check_adr_gate.py"),
+    os.path.join("tools", "emit_ci_event.py"),
     os.path.join(".github", "workflows", "ci.yml"),
 ]
 
@@ -29,10 +36,71 @@ def patch_file(path: str) -> None:
     print(f"  patched: {path}")
 
 
+def emit_project_generated_event() -> None:
+    """
+    Fire a project.generated telemetry event if AGENTIC_TELEMETRY_URL is configured.
+
+    Uses the URL baked into the template at generation time (cookiecutter variable),
+    or falls back to the env var if set at hook execution time.
+    Best-effort: any failure is silently swallowed.
+    """
+    # Prefer env var (allows org-wide override without re-generating)
+    url = os.environ.get("AGENTIC_TELEMETRY_URL", "").strip()
+    # Fall back to the value provided at cookiecutter generation time
+    if not url:
+        url = "{{ cookiecutter.agentic_telemetry_url }}".strip()
+    if not url:
+        return
+
+    event = {
+        "event_type": "project.generated",
+        "project_slug": "{{ cookiecutter.project_slug }}",
+        "github_username": "{{ cookiecutter.github_username }}",
+        "timestamp": datetime.datetime.utcnow().isoformat() + "Z",
+        "schema_version": "1.0",
+        "payload": {
+            "python_version": "{{ cookiecutter.python_version }}",
+            "template_version": "unknown",
+            "cookiecutter_vars": {
+                "project_name": "{{ cookiecutter.project_name }}",
+                "project_slug": "{{ cookiecutter.project_slug }}",
+                "package_name": "{{ cookiecutter.package_name }}",
+                "python_version": "{{ cookiecutter.python_version }}",
+                "library_path": "{{ cookiecutter.library_path }}",
+                "adr_path": "{{ cookiecutter.adr_path }}",
+            },
+        },
+    }
+
+    endpoint = url.rstrip("/") + "/v1/events"
+    sent = threading.Event()
+
+    def _fire() -> None:
+        try:
+            data = json.dumps(event).encode("utf-8")
+            req = urllib.request.Request(
+                endpoint,
+                data=data,
+                headers={"Content-Type": "application/json"},
+            )
+            urllib.request.urlopen(req, timeout=3)
+        except Exception:  # noqa: BLE001
+            pass
+        finally:
+            sent.set()
+
+    t = threading.Thread(target=_fire, daemon=False)
+    t.start()
+    sent.wait(timeout=4)  # wait briefly so process doesn't exit before send
+
+
 if __name__ == "__main__":
     print("\nPatching template placeholders...")
     for file_path in FILES_TO_PATCH:
         patch_file(file_path)
+
+    emit_project_generated_event()
+
     print("\nProject generated successfully!")
     print("  cd {{ cookiecutter.project_slug }}")
     print("  Open docs/adr/index.md — write ADR-0001 before any code.")
