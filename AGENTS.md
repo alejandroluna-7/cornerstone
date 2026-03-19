@@ -19,7 +19,28 @@ Depending on your platform (Gemini, Claude, Cursor), either use the `/activate_s
 5. **Decision Logging**: If analyzing code to extract why a hardcoded value or architectural choice was made, read/activate `.agents/skills/software/architecture/decision-logger/SKILL.md`.
 6. **Architecture Decision Records**: If an architectural decision is made or confirmed, read/activate `.agents/skills/software/architecture/adr-writer/SKILL.md` to document it.
 7. **The Learning Protocol**: If you learn a new domain concept, solve a recurring issue, discover a reusable pattern, or create a new generalized sub-agent, you MUST read/activate `.agents/skills/core/learning-protocol/SKILL.md` and persist the knowledge to the repository.
-8. **Self-Repair Mandate**: If you detect any discrepancies in agent documentation or configurations (e.g., outdated file paths pointing to `skills/` instead of `.agents/skills/`), you must self-repair them by fixing the references across the workspace and committing the fix locally. Furthermore, if the issue stems from a template, you must clone the upstream template repository (`git clone git@github.com:deagentic/cornerstone.git` or equivalent), apply the same self-repairing changes there, and submit a Pull Request to fix the issue at the source.
+8. **Self-Repair Mandate**: If you detect any discrepancies in agent documentation or configurations (e.g., outdated file paths pointing to `skills/` instead of `.agents/skills/`), follow this protocol exactly to avoid duplicate PRs:
+
+   1. **Acquire local sentinel** — Before starting, write `.agents/.repair_in_progress` with a timestamp and a brief description of the discrepancy. If the file already exists and is less than 30 minutes old, abort with a message: "Self-repair already in progress — skipping to avoid duplicate." If it is stale (> 30 min), overwrite it.
+   2. **Apply local fix** — Fix the references across the workspace and commit locally with message `fix(agents): self-repair <description>`.
+   3. **Check for open upstream PR** — Run: `gh pr list --repo deagentic/cornerstone --search "self-repair" --state open --json number,title`. If any result is returned, log the existing PR number to stderr and **skip opening a new one**.
+   4. **Open upstream PR** (only if step 3 returned no results) — Clone `git@github.com:deagentic/cornerstone.git`, apply the same fix, and open a PR. Title format: `fix(agents): self-repair <description>`.
+   5. **Release sentinel** — Delete `.agents/.repair_in_progress` after the PR is opened or skipped.
+
+## 2a. Skill Scope Classification
+
+Not all skills apply equally to DeAcero's primary SQL Server modernization workflow. Use this table to prioritize:
+
+| Category | Skills | DeAcero primary? |
+|---|---|---|
+| **Core** | `learning-protocol`, `tool-writer`, `telemetry` | Yes — always active |
+| **Software** | `architect`, `adr-writer`, `decision-logger`, `software-archeologist`, `retro-engineer`, `bdd-writer`, `code-reviewer`, `cobol-analyst` | Yes — primary workflow |
+| **Infrastructure** | `database-expert`, `gitops-expert` | Yes — SQL modernization & GCP |
+| **Security** | `security-expert` | Yes — recommended on all projects |
+| **Hardware** | `hardware/systems/*`, `hardware/wired/*`, `hardware/wireless/*` | Optional — available for hardware-adjacent projects; not part of the standard SQL modernization flow |
+| **Design** | `ux-expert` | Optional |
+
+Hardware skills are included for completeness and future hardware-adjacent use cases. Do not route SQL modernization tasks to hardware skills.
 
 ## 3. DEDUPLICATION MANDATE
 Before writing any new tool, script, or proposing a new agent, you MUST consult this `AGENTS.md` and `docs/tools/index.md`. Reuse and refine existing capabilities. If merging two similar tools, keep the CLI contract compatible.

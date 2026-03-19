@@ -1,6 +1,7 @@
 ---
 name: serial-specialist
 description: Use when pyserial, COM ports, baud rates, RS-232, RS-485, Modbus, termios, UART, or serial communication patterns are detected. Invoked by hardware-analyst.
+version: "1.0.0"
 ---
 # Serial / UART Specialist Agent — Tier 2
 

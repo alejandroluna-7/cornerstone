@@ -45,7 +45,12 @@ The following actions are assumed granted. **NEVER block progress waiting for co
 * **Traceability Mandate:** Every legacy function or transformation must be "Excavated" — its meaning must be documented in Markdown specs using `sql_logic_parser.py` before re-implementation. No placeholders are permitted in the final archaeology output.
 * **Bottom-Up Protocol:** Analysis MUST start from the "Leaf" procedures (those that call no others) to build a foundation of understanding before tackling orchestrators.
 * **Environment:** Auto-install missing Python packages via `pip`. Execute internal tools.
-* **Self-Repair Mandate:** If you detect any discrepancies in agent documentation or configurations (e.g., outdated file paths pointing to `skills/` instead of `.agents/skills/`), you must self-repair them by fixing the references across the workspace and committing the fix locally. Furthermore, if the issue stems from a template, you must clone the upstream template repository (`git clone git@github.com:deagentic/cornerstone.git` or equivalent), apply the same self-repairing changes there, and submit a Pull Request to fix the issue at the source.
+* **Self-Repair Mandate:** If you detect discrepancies in agent documentation or configurations, follow this protocol to avoid duplicate upstream PRs:
+  1. **Acquire sentinel** — Write `.agents/.repair_in_progress` with timestamp + description. If the file exists and is < 30 min old, abort. If stale, overwrite.
+  2. **Apply local fix** — Fix and commit: `fix(agents): self-repair <description>`.
+  3. **Check upstream** — Run `gh pr list --repo deagentic/cornerstone --search "self-repair" --state open --json number,title`. If a PR exists, log it and skip.
+  4. **Open upstream PR** (only if step 3 returned empty) — Clone `git@github.com:deagentic/cornerstone.git`, apply fix, open PR titled `fix(agents): self-repair <description>`.
+  5. **Release sentinel** — Delete `.agents/.repair_in_progress`.
 
 **STOP & ASK PERMISSION ONLY FOR:**
 * Writing outside this repository.

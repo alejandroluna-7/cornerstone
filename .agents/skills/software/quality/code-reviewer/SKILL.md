@@ -1,6 +1,7 @@
 ---
 name: code-reviewer
 description: Use when code has been written or modified and needs a quality, security, correctness, or ADR coverage review. Always invoke before merging any library change. Catches what linters can't — bugs, security holes, race conditions, and ADR-missing violations.
+version: "1.0.0"
 ---
 # Code Reviewer — Tier 3 Cross-cutting
 

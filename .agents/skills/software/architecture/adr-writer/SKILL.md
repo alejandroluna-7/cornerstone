@@ -1,6 +1,7 @@
 ---
 name: adr-writer
 description: Use when an architectural decision has been made or confirmed and needs to be documented in MADR format. Invoke via /adr-write, or when retro-engineer or architect identifies a significant decision. ADRs are immutable — write them before the code.
+version: "1.0.0"
 ---
 # ADR Writer Agent — Tier 3 Cross-cutting
 

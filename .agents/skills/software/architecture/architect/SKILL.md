@@ -1,6 +1,7 @@
 ---
 name: architect
 description: Use for system design decisions, component boundaries, integration patterns, technology choices, or structural trade-offs. Always invoke before making architectural changes — this skill mandates writing the ADR first, then the code.
+version: "1.0.0"
 ---
 # The Architect — Cross-cutting Technical Advisor
 
