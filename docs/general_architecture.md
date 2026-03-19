@@ -1,46 +1,79 @@
 # Arquitectura General — Cornerstone
 
-> Este documento describe la arquitectura del ecosistema Cornerstone: el template, los proyectos que genera, los servicios que los soportan, y los flujos de datos entre ellos.
+> Cornerstone es el scaffold de infraestructura agentic de DeAcero. Este documento describe sus componentes, cómo encajan entre sí, y cómo se integran con la Plataforma de Datos y Analítica del grupo.
 >
-> Los diagramas reflejan el estado actual. Para la visión futura ver [future.md](future.md).
+> Para la visión futura y el roadmap ver [future.md](future.md).
 
 ---
 
-## Diagrama de alto nivel
+## Posición en el ecosistema DeAcero
 
 ```mermaid
 graph TB
-    subgraph template["deagentic/cornerstone (template)"]
-        CJ[cookiecutter.json\nvariables]
-        HOOK[post_gen_project.py\nhook de generación]
+    subgraph deacero["Plataforma de Datos y Analítica — DeAcero"]
+        direction TB
+        subgraph legacy["Sistemas Legacy"]
+            SQL["250+ instancias SQL Server\n2005-2019"]
+            APPS["65 sistemas\n~13M líneas C#/VB.NET"]
+            BB["645 repos Bitbucket\n47 proyectos"]
+        end
+
+        subgraph modern["Plataforma Moderna (GCP)"]
+            BQ["BigQuery\nDWH central"]
+            DBT["dbt\nSilver/Gold"]
+            ALDB["AlloyDB ODS\n769 tablas"]
+            COMP["Cloud Composer 2\nOrquestación"]
+        end
+
+        subgraph agents["Capa Agentic (F3 target)"]
+            CS["⬡ Cornerstone\nScaffold + Skills + Telemetría"]
+            SQUIT_SVC["SQUIT MCP\n5.7M objetos SQL"]
+            OBS["Observability Service\nFastAPI + PostgreSQL"]
+        end
+    end
+
+    legacy -->|Archaeology Pipeline| CS
+    CS -->|modernización guiada| modern
+    CS -->|telemetría de agentes| OBS
+    CS -->|búsqueda semántica| SQUIT_SVC
+```
+
+---
+
+## Diagrama de componentes
+
+```mermaid
+graph TB
+    subgraph template["deagentic/cornerstone"]
+        CJ["cookiecutter.json\n11 variables"]
+        HOOK["post_gen_project.py\nhook post-generación"]
     end
 
     subgraph project["Proyecto generado (por equipo)"]
-        direction TB
-        INSTR[Instrucciones de agente\nAGENTS.md · CLAUDE.md · GEMINI.md]
-        SKILLS[.agents/skills/\n21 skills · 7 dominios]
-        TOOLS[tools/\nADR gate · discovery · emit_ci]
-        TEL[.telemetry/\nSDK de observabilidad]
-        CI[.github/workflows/ci.yml\nADR gate · tests · telemetría]
-        ENV[.env\nvariables de entorno]
+        INSTR["Instrucciones multi-plataforma\nAGENTS.md · CLAUDE.md · GEMINI.md · .cursorrules"]
+        SKILLS[".agents/skills/\n21 skills · 7 dominios"]
+        TOOLS["tools/\nADR gate · discovery · emit_ci"]
+        TEL[".telemetry/\nSDK fire-and-forget"]
+        CI[".github/workflows/ci.yml\nADR gate → tests → telemetría"]
+        ENV[".env\nSQUIT_API_KEY · AGENTIC_TELEMETRY_URL"]
     end
 
     subgraph services["Servicios centrales"]
         OBS["Observability Service\nFastAPI + PostgreSQL\nVPS-IP-REDACTED:8000"]
         SQUIT["SQUIT MCP\nsquit-mcp.deacero.us\n5.7M objetos SQL legacy"]
+        ATL["Atlassian MCP\nJira + Confluence\n117 espacios"]
     end
 
-    subgraph sync["Sincronización"]
-        SYNC[sync_agents.sh\nUserPromptSubmit hook\n24h throttle]
+    subgraph sync["Sincronización automática"]
+        SYNCH["sync_agents.sh\nUserPromptSubmit hook · 24h throttle\nRequiere: gh auth login"]
     end
 
     CJ --> HOOK
     HOOK -->|genera| project
+    SYNCH -->|gh CLI pull · rsync| SKILLS
+    SYNCH -.->|fuente| template
 
-    SYNC -->|gh CLI pull| template
-    SYNC -->|actualiza| SKILLS
-
-    TEL -->|fire-and-forget\nsi AGENTIC_TELEMETRY_URL set| OBS
+    TEL -->|AGENTIC_TELEMETRY_URL set| OBS
     CI  -->|ci.run event| OBS
     TOOLS -->|SQUIT_API_KEY| SQUIT
 
@@ -50,132 +83,158 @@ graph TB
 
 ---
 
-## Componentes
+## Los 4 Core Pipelines
 
-### 1. Template (deagentic/cornerstone)
-
-El repositorio es la fuente de verdad del ecosistema. Contiene:
-
-- **`cookiecutter.json`** — 11 variables prompts al scaffoldear (nombre, rutas, API keys)
-- **`hooks/post_gen_project.py`** — ejecuta post-generación: parchea placeholders en archivos `_copy_without_render`, emite evento `project.generated` si hay telemetría configurada
-- **`{{cookiecutter.project_slug}}/`** — blueprint del proyecto: todos los archivos que se copian/renderizan al generar
-
-### 2. Proyecto generado
-
-Cada equipo genera su proyecto una vez con `cookiecutter gh:deagentic/cornerstone`. El resultado es un repositorio Python con:
-
-#### Instrucciones de agente (multi-plataforma)
-| Archivo | Plataforma |
-|---|---|
-| `CLAUDE.md` | Claude Code (CLI) |
-| `AGENTS.md` | Todos los agentes — fuente de verdad |
-| `GEMINI.md` | Gemini CLI |
-| `.cursorrules` | Cursor IDE |
-
-Todos los archivos de instrucción importan `AGENTS.md` como fuente única de verdad.
-
-#### Skills (`.agents/skills/`)
-21 skills organizados en 7 dominios. Cada skill es un archivo `SKILL.md` con frontmatter YAML (`name`, `description`) y protocolo de ejecución para el agente.
-
-```
-.agents/skills/
-├── core/               learning-protocol, tool-writer
-├── software/
-│   ├── architecture/   architect, adr-writer, decision-logger
-│   ├── discovery/      software-archeologist, retro-engineer, unknown-domain-protocol
-│   └── quality/        bdd-writer, code-reviewer
-├── infrastructure/     database-expert, gitops-expert
-├── security/           security-expert
-├── design/             ux-expert
-└── hardware/           embedded, hardware-analyst, smart-card,
-                        serial, usb-hid, bluetooth, nfc-rfid
-```
-
-#### Tools (`tools/`)
-```
-tools/
-├── check_adr_gate.py        ← ADR gate (CI enforcement)
-├── emit_ci_event.py         ← emite ci.run al servicio de observabilidad
-├── sync_agents.sh           ← sincroniza skills desde deagentic/cornerstone
-└── software/discovery/      ← 17 herramientas de análisis de código legacy
-    ├── squit_client.py      ← cliente SQUIT MCP
-    ├── sql_topology.py      ← grafo de dependencias SQL
-    ├── call_tree.py         ← árbol de llamadas
-    ├── sql_logic_parser.py  ← parser de lógica en SPs
-    └── ...
-```
-
-#### SDK de Telemetría (`.telemetry/`)
-```python
-from .telemetry import send_event, skill_span, tool_span, track_knowledge_created
-
-# fire-and-forget — nunca bloquea, nunca lanza excepciones
-# no-op si AGENTIC_TELEMETRY_URL no está configurado
-```
-
-Módulos:
-- `client.py` — send_event, is_telemetry_enabled
-- `decorators.py` — @skill_span, @tool_span
-- `schema.py` — definiciones de los 6 tipos de evento
-- `cost_rates.py` — tabla de precios Claude + Gemini → USD
-- `otel.py` — bridge OpenTelemetry/OpenLLMetry (opcional)
-
-### 3. CI/CD Pipeline
+Cornerstone está estructurado alrededor de los 4 pipelines de agentic engineering de DeAcero:
 
 ```mermaid
 graph LR
-    PR[Push / PR] --> ADR{ADR gate\ncheck_adr_gate.py}
-    ADR -->|falla| BLOCK[❌ merge bloqueado]
-    ADR -->|pasa| TEST[Tests + Lint\npytest · ruff · mypy]
-    TEST --> EMIT[emit_ci_event.py\nci.run → Observability]
+    L["Sistema\nLegacy"] --> A
+    A["1. ARCHAEOLOGY\nEntender el sistema\nsoftware-archeologist\nretro-engineer\nSQUIT MCP"] --> D
+    D["2. DOCS\nDocumentar decisiones\nadr-writer\ndecision-logger\nlearning-protocol"] --> AR
+    AR["3. ARCHITECTURE\nDiseñar solución target\narchitect\nbdd-writer\ncode-reviewer"] --> R
+    R["4. RE-IMPLEMENTATION\nImplementar modernización\ntool-writer\ndatabase-expert\ngitops-expert"] --> M
+    M["Sistema\nModerno\n(GCP)"]
 ```
 
-El ADR gate verifica que cualquier cambio en `<library_path>/<package_name>/` esté acompañado de un nuevo `ADR-*.md`. Bypass con `[skip-adr]` en el mensaje de commit para fixes triviales.
+| Pipeline | Skill(s) activos | Herramientas | Artefactos de salida |
+|---|---|---|---|
+| **Archaeology** | software-archeologist, retro-engineer | squit_client, sql_topology, call_tree, decompiler_manager | executions-graph.dot, FINDINGS.md, BDD stubs |
+| **Docs** | adr-writer, decision-logger, learning-protocol | sql_logic_parser, decision_extractor | ADRs, docs/knowledge/, learning_log.md |
+| **Architecture** | architect, bdd-writer, code-reviewer | - | ADRs, .feature files, review reports |
+| **Re-implementation** | tool-writer, database-expert, gitops-expert | kedro_lineage_builder, api_mapper | código, tests, pipelines dbt/Kedro |
 
-### 4. Servicio de Observabilidad
+---
 
-Microservicio central FastAPI + PostgreSQL para visibilidad cross-team del uso de agentes IA.
+## Componentes en detalle
 
-**Deployment:** `VPS-IP-REDACTED:8000` (Docker, mismo servidor que code-server)
+### Template (deagentic/cornerstone)
 
-**6 tipos de evento:**
+Fuente de verdad del ecosistema. Un equipo corre `cookiecutter gh:deagentic/cornerstone` una sola vez.
 
-| Evento | Cuándo |
+- **`cookiecutter.json`** — 11 variables: nombre del proyecto, rutas, Python version, SQUIT API key, telemetry URL
+- **`hooks/post_gen_project.py`** — post-generación: parchea placeholders en `_copy_without_render`, emite evento `project.generated`
+
+### Instrucciones de agente (multi-plataforma)
+
+Cada archivo delega a `AGENTS.md` como fuente única de verdad:
+
+| Archivo | Plataforma | Costo en tokens |
+|---|---|---|
+| `CLAUDE.md` | Claude Code CLI | Lean — importa AGENTS.md |
+| `AGENTS.md` | Todos los agentes | Fuente de verdad completa |
+| `GEMINI.md` | Gemini CLI | Lean — importa AGENTS.md |
+| `.cursorrules` | Cursor IDE | Lean — importa AGENTS.md |
+
+### Skills (`.agents/skills/`) — 21 skills en 7 dominios
+
+```
+.agents/skills/
+├── core/               learning-protocol · tool-writer
+├── software/
+│   ├── architecture/   architect · adr-writer · decision-logger
+│   ├── discovery/      software-archeologist · retro-engineer · unknown-domain-protocol
+│   └── quality/        bdd-writer · code-reviewer
+├── infrastructure/     database-expert · gitops-expert
+├── security/           security-expert
+├── design/             ux-expert
+└── hardware/           embedded · hardware-analyst · smart-card
+                        serial · usb-hid · bluetooth · nfc-rfid
+```
+
+Cada skill tiene:
+- **Frontmatter YAML** (`name`, `description`) — usado por el LLM para trigger automático
+- **Protocolo de ejecución** — pasos concretos, output format, circuit breakers
+- **Evals** (`evals/evals.json`) — casos de prueba para validar el skill
+
+### Tools (`tools/`)
+
+```
+tools/
+├── check_adr_gate.py       ← ADR gate (CI enforcement)
+├── emit_ci_event.py        ← emite ci.run al Observability Service
+├── sync_agents.sh          ← sincroniza skills desde deagentic/cornerstone
+└── software/discovery/     ← 17 herramientas de análisis legacy
+    ├── squit_client.py     ← cliente SQUIT MCP (búsqueda semántica SQL)
+    ├── sql_topology.py     ← grafo de dependencias entre SPs
+    ├── call_tree.py        ← árbol de llamadas desde entry points
+    ├── sql_logic_parser.py ← extrae lógica de negocio de stored procedures
+    ├── structure_mapper.py ← mapa de módulos y dependencias Python
+    ├── api_mapper.py       ← inventario de llamadas a APIs externas
+    ├── decompiler_manager.py ← gestiona ILSpy/CFR para .NET y Java
+    └── ...
+```
+
+### SDK de Telemetría (`.telemetry/`)
+
+```python
+# fire-and-forget — nunca bloquea, nunca lanza excepciones
+# no-op completo si AGENTIC_TELEMETRY_URL no está configurado
+from .telemetry import send_event, skill_span, tool_span, track_knowledge_created
+```
+
+| Módulo | Propósito |
 |---|---|
-| `project.generated` | Al correr `cookiecutter gh:deagentic/cornerstone` |
-| `skill.invoked` | Cuando un agente activa un skill |
-| `tool.executed` | Cuando se ejecuta una herramienta de `tools/` |
-| `ci.run` | Al finalizar cada run del CI pipeline |
-| `knowledge.created` | Cuando se crea un ADR, skill, o doc de conocimiento |
-| `knowledge.used` | Cuando se lee/usa un artifact de conocimiento |
+| `client.py` | `send_event()`, `is_telemetry_enabled()` |
+| `decorators.py` | `@skill_span`, `@tool_span` — instrumentación con una línea |
+| `schema.py` | Definiciones de los 6 tipos de evento |
+| `cost_rates.py` | Tabla de precios Claude + Gemini → USD estimado |
+| `otel.py` | Bridge OpenTelemetry/OpenLLMetry (opcional) |
 
-**Schema:** Una sola tabla `events` con payload `JSONB` + vista materializada `mv_summary` para dashboards.
+### CI/CD Pipeline
 
-**API:**
+```mermaid
+graph LR
+    PR["Push / PR"] --> ADR{"ADR gate\ncheck_adr_gate.py"}
+    ADR -->|"library/*.py\nsin ADR nuevo"| BLOCK["❌ merge\nbloqueado"]
+    ADR -->|"pasa\no [skip-adr]"| TEST["Tests + Lint\npytest · ruff · mypy"]
+    TEST --> EMIT["emit_ci_event.py\nci.run → Observability"]
+    EMIT --> DONE["✅"]
 ```
-POST /v1/events          ← ingest (usado por SDK y emit_ci_event.py)
-GET  /v1/events          ← query con filtros
-GET  /v1/summary         ← métricas agregadas (skills top, costo por modelo, CI stats)
-GET  /health             ← health check
-```
+
+### Observability Service
+
+Microservicio central para visibilidad cross-team del uso de agentes IA en DeAcero.
+
+**Deployment:** `VPS-IP-REDACTED:8000` (Docker Compose — mismo servidor que code-server)
+
+**6 tipos de evento y su semántica:**
+
+| Evento | Cuándo | Datos clave |
+|---|---|---|
+| `project.generated` | `cookiecutter gh:deagentic/cornerstone` | project_slug, python_version |
+| `skill.invoked` | Agente activa un skill | skill_name, model, tokens, costo_usd |
+| `tool.executed` | Se ejecuta una tool | tool_name, tool_path, duration_ms |
+| `ci.run` | Finaliza un run de CI | adr_gate_passed, tests_passed, ref |
+| `knowledge.created` | Se crea ADR, skill, o doc | kind, path |
+| `knowledge.used` | Se lee un artifact de conocimiento | kind, path |
+
+**Schema:** Tabla única `events` con payload `JSONB` (ADR-0002). Vista materializada `mv_summary` para dashboards.
+
+**Multi-tenant:** Una instancia central. Cada proyecto se identifica por su `project_slug` único.
 
 **CLI:**
 ```bash
-cornerstone report summary --url $AGENTIC_TELEMETRY_URL
-cornerstone report cost    --url $AGENTIC_TELEMETRY_URL --group-by model
-cornerstone report events  --url $AGENTIC_TELEMETRY_URL --event-type skill.invoked
+cornerstone report summary  --url $AGENTIC_TELEMETRY_URL
+cornerstone report cost     --url $AGENTIC_TELEMETRY_URL --group-by model
+cornerstone report events   --url $AGENTIC_TELEMETRY_URL --event-type skill.invoked
 ```
 
-### 5. SQUIT MCP
+### SQUIT MCP
 
-Servicio de búsqueda semántica sobre 5.7 millones de objetos SQL legacy de DeAcero (stored procedures, vistas, funciones, tablas).
+Búsqueda semántica sobre **5.7 millones de objetos SQL legacy de DeAcero** (stored procedures, vistas, funciones, tablas de 250+ instancias SQL Server).
 
-- **URL:** `https://squit-mcp.deacero.us/mcp`
-- **Auth:** `SQUIT_API_KEY` (header `X-API-Key`)
-- **Tools expuestos:** `squit_search`, `squit_get_code`, `squit_dependencies`
-- **Cliente:** `tools/software/discovery/squit_client.py`
+| Atributo | Valor |
+|---|---|
+| URL | `https://squit-mcp.deacero.us/mcp` |
+| Auth | `SQUIT_API_KEY` (header `X-API-Key`) |
+| Tools | `squit_search`, `squit_get_code`, `squit_dependencies` |
+| Cliente | `tools/software/discovery/squit_client.py` |
+| Infraestructura | Docker en `VPS-IP-REDACTED`, GCP credentials |
 
-### 6. Sync de Skills
+SQUIT es el habilitador del **Archaeology Pipeline**: permite encontrar stored procedures por significado de negocio ("cálculo de precio mínimo", "ajuste de inventario") sin conocer el nombre del objeto.
+
+### Sync de Skills
 
 ```mermaid
 sequenceDiagram
@@ -185,65 +244,75 @@ sequenceDiagram
     participant G as deagentic/cornerstone
 
     C->>H: primer prompt de la sesión
-    H->>S: bash tools/sync_agents.sh
-    S->>S: leer .agents/.last_sync
-    alt < 24h desde último sync
-        S-->>H: exit 0 (silencioso)
-    else > 24h o primer run
+    H->>S: bash tools/sync_agents.sh 2>/dev/null || true
+    S->>S: leer .agents/.last_sync timestamp
+    alt menos de 24h
+        S-->>C: exit 0 silencioso
+    else más de 24h o primer run
         S->>G: gh repo clone --depth=1
         G-->>S: skills actualizados
-        S->>S: rsync .agents/skills/
+        S->>S: rsync → .agents/skills/
         S->>S: escribir timestamp
-        S-->>H: "Skills synced"
     end
-    H-->>C: continúa normalmente
 ```
 
-**Prerequisito:** `gh auth login` — el sync requiere acceso autenticado a GitHub para repos privados.
-
+**Prerequisito:** `gh auth login` — acceso a repos privados de deagentic.
 **Force sync:** `bash tools/sync_agents.sh --force`
 
 ---
 
 ## Variables de entorno
 
-Todas las variables están documentadas en `.env.example`. El `.env` generado incluye los valores del cookiecutter pre-llenados.
+Todas centralizadas en `.env`. El archivo se genera pre-llenado con los valores del cookiecutter.
 
 | Variable | Requerida | Descripción |
 |---|---|---|
-| `SQUIT_API_KEY` | Para SQUIT | API key de búsqueda semántica SQL |
-| `AGENTIC_TELEMETRY_URL` | Para telemetría | URL del Observability Service |
+| `SQUIT_API_KEY` | Para SQUIT | API key de búsqueda semántica SQL legacy |
+| `AGENTIC_TELEMETRY_URL` | Para observabilidad | URL del Observability Service (`http://VPS-IP-REDACTED:8000`) |
 | `AGENTIC_TELEMETRY_DEBUG` | Opcional | `1` para logs de telemetría en stderr |
-| `OTEL_EXPORTER_OTLP_ENDPOINT` | Opcional | Override del endpoint OTLP |
+| `OTEL_EXPORTER_OTLP_ENDPOINT` | Opcional | Override del endpoint OTLP (si se usa el bridge OTel) |
 
 ---
 
-## Flujos de datos principales
+## Flujos de datos
 
 ```mermaid
 flowchart LR
-    DEV[Developer\n+ AI Agent] -->|cookiecutter| GEN[Proyecto\ngenerado]
-    DEV -->|usa skill| SKILL_EV[skill.invoked]
-    DEV -->|corre tool| TOOL_EV[tool.executed]
-    DEV -->|crea ADR| KNO_EV[knowledge.created]
-    DEV -->|push/PR| CI_EV[ci.run]
+    DEV["Developer\n+ AI Agent"] -->|cookiecutter| GEN["Proyecto\ngenerado"]
+    DEV -->|activa skill| SK["skill.invoked"]
+    DEV -->|corre tool| TL["tool.executed"]
+    DEV -->|crea ADR| KN["knowledge.created"]
+    DEV -->|push/PR| CI["ci.run"]
+    DEV -->|busca SPs| SQ["SQUIT MCP\n5.7M objetos"]
 
-    SKILL_EV & TOOL_EV & KNO_EV & CI_EV -->|AGENTIC_TELEMETRY_URL| OBS[(Observability\nService)]
+    SK & TL & KN & CI -->|fire-and-forget\nsi URL set| OBS[("Observability\nService\nVPS-IP-REDACTED")]
 
-    OBS -->|cornerstone report| DASH[Dashboard\n+ CLI]
-
-    DEV -->|SQUIT_API_KEY| SQUIT[(SQUIT MCP\n5.7M SQL objects)]
+    OBS -->|cornerstone report| DASH["CLI + Dashboard\ncosto por modelo\ntop skills\nCI pass rate"]
 ```
 
 ---
 
-## Soporte multi-plataforma de agentes
+## Soporte multi-plataforma
 
-Cornerstone está diseñado para funcionar con cualquier plataforma de agentes IA:
-
-| Plataforma | Archivo de instrucciones | Estado |
+| Plataforma | Archivo | Estado |
 |---|---|---|
 | Claude Code | `CLAUDE.md` → `AGENTS.md` | ✅ Primario |
 | Gemini CLI | `GEMINI.md` → `AGENTS.md` | ✅ Soportado |
 | Cursor | `.cursorrules` → `AGENTS.md` | ✅ Soportado |
 | Cualquier agente | `AGENTS.md` | ✅ Agnóstico |
+
+---
+
+## MCPs disponibles en DeAcero
+
+| MCP | Estado | Propósito en proyectos Cornerstone |
+|---|---|---|
+| SQUIT | ✅ Producción | Archaeology de SQL legacy |
+| Atlassian (Jira + Confluence) | ✅ Producción | Contexto de decisiones, tickets, 117 espacios |
+| AlloyDB (postgres-mcp) | ✅ Producción (WPC/CPFR) | Consulta ODS en tiempo real |
+| BigQuery | 🔧 Por configurar | Acceso a DWH desde agentes |
+| dbt | 🔧 Por configurar | Lineaje y operación de transformaciones |
+| SQL Server | 🔧 Por configurar | Complemento a SQUIT para análisis directo |
+| Airflow / Cloud Composer 2 | 🔧 Por configurar | Orquestación de pipelines |
+| Dataplex | 🔧 Por configurar | Governance y catálogo de datos |
+| gcloud | 🔧 Por configurar | Operaciones GCP desde agentes |
