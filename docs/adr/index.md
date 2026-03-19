@@ -1,4 +1,4 @@
-# Architecture Decision Records — cookiecutter-agentic-ci
+# Architecture Decision Records — Cornerstone
 
 This index tracks all ADRs for the template itself (not for generated projects).
 

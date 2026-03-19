@@ -1,5 +1,5 @@
 """
-agentic-ci telemetry SDK.
+Cornerstone telemetry SDK.
 
 Public API:
     send_event(event)              — send a raw event dict

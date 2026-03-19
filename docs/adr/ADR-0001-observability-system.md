@@ -8,7 +8,7 @@
 
 ## Context and Problem Statement
 
-Multiple teams generate Python projects from the `cookiecutter-agentic-ci` template. Each project runs AI agents (Claude, Gemini, or any LLM) inside CI pipelines, invoking skills and discovery tools. Today there is no shared visibility into how agents behave across teams — which skills are used most, which models are called, what it costs in USD, whether ADR gates pass or fail, or when new knowledge artifacts are created.
+Multiple teams generate Python projects from the **Cornerstone** template. Each project runs AI agents (Claude, Gemini, or any LLM) inside CI pipelines, invoking skills and discovery tools. Today there is no shared visibility into how agents behave across teams — which skills are used most, which models are called, what it costs in USD, whether ADR gates pass or fail, or when new knowledge artifacts are created.
 
 The objective is to unify AI agent usage horizontally across all DeAcero development teams. Without a telemetry system, this mandate cannot be measured.
 
@@ -81,7 +81,7 @@ The objective is to unify AI agent usage horizontally across all DeAcero develop
 - SDK placement in template: `{{cookiecutter.project_slug}}/.telemetry/`
 - Central service: `services/observability/` (FastAPI + PostgreSQL + Docker Compose)
 - Dashboard: HTML static (Tier 1) + optional Grafana (Tier 2)
-- CLI: `agentic-ci report` subcommand
+- CLI: `cornerstone report` subcommand
 
 ## Links
 

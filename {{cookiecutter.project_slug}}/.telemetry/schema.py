@@ -1,5 +1,5 @@
 """
-Event schema definitions for agentic-ci telemetry.
+Event schema definitions for Cornerstone telemetry.
 
 All events share a common envelope. Payload varies by event_type.
 Uses stdlib dataclasses — no external dependencies required.

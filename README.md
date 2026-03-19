@@ -1,7 +1,7 @@
-# cookiecutter-agentic-ci
+# Cornerstone
 
-A [cookiecutter](https://cookiecutter.readthedocs.io/) template that scaffolds a Python project
-with a complete **agentic CI/CD infrastructure** and **ADR-first mandate**.
+**Cornerstone** is the [cookiecutter](https://cookiecutter.readthedocs.io/) template that scaffolds Python projects
+with a complete **Agentic CI/CD infrastructure**, **ADR-first mandate**, and **DeAcero agent skill ecosystem**.
 
 ## What you get
 
@@ -18,13 +18,13 @@ with a complete **agentic CI/CD infrastructure** and **ADR-first mandate**.
 
 ```bash
 pip install cookiecutter
-cookiecutter gh:deagentic/cookiecutter-agentic-ci
+cookiecutter gh:deagentic/cornerstone
 ```
 
 Or from a local copy:
 
 ```bash
-cookiecutter path/to/cookiecutter-agentic-ci
+cookiecutter path/to/cornerstone
 ```
 
 ## Template variables
