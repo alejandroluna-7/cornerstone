@@ -11,3 +11,8 @@ This index tracks all ADRs for the template itself (not for generated projects).
 | [ADR-0005](ADR-0005-session-start-skill-sync.md) | Sync Agent Skills at Session Start via UserPromptSubmit Hook | accepted |
 | [ADR-0006](ADR-0006-env-scaffold-and-secrets-at-generation-time.md) | Centralized `.env` Scaffold with Secrets Prompted at Generation Time | accepted |
 | [ADR-0007](ADR-0007-owasp-cicd-security-posture.md) | OWASP CI/CD Security Posture for Cornerstone | accepted |
+| [ADR-0008](ADR-0008-stitch-skills-replace-ux-expert.md) | Replace ux-expert with stitch-skills pipeline | accepted |
+| [ADR-0009](ADR-0009-problem-intake-skill.md) | Add problem-intake skill for archaeology brief generation | accepted |
+| [ADR-0010](ADR-0010-graph-service-centralized-mcp.md) | graph-service como MCP centralizado | proposed |
+| [ADR-0011](ADR-0011-cornerstone-builder-spec-driven-pipeline.md) | cornerstone-builder — pipeline spec-driven con arquetipos | proposed |
+| [ADR-0012](ADR-0012-characterization-tester-skill.md) | characterization-tester skill — Verificación de comportamiento legacy | accepted |

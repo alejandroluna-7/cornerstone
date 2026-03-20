@@ -39,6 +39,22 @@ If the tool does NOT exist, proceed with manual analysis below.
 
 ### Step 2 — Technology detection (if running manually)
 
+**Binary artifact check (run first):** Scan for compiled artifacts before reading source:
+
+| Glob pattern | Type | Decompiler |
+|---|---|---|
+| `**/*.dll`, `**/*.exe` | .NET / VB.NET | `ilspycmd` |
+| `**/*.jar`, `**/*.class` | Java bytecode | CFR → Procyon fallback |
+| `**/*.pyc` | Python bytecode | `decompyle3` → `uncompyle6` fallback |
+
+If found, run the decompiler router before any source analysis:
+```bash
+python tools/software/discovery/decompiler_manager.py <file>
+# Decompiled source → output/decompiled/<language>/<stem>/
+```
+
+Then continue analysis against the decompiled output.
+
 Use Glob to find files by extension. Count occurrences to determine primary language:
 - `**/*.py`, `**/*.c`, `**/*.cpp`, `**/*.cs`, `**/*.java`, `**/*.go`, `**/*.rs`, `**/*.js`, `**/*.ts`
 

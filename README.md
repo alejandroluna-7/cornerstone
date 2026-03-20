@@ -95,7 +95,7 @@ Los skills se sincronizan automáticamente desde `deagentic/cornerstone` al inic
 | `software/quality` | bdd-writer, code-reviewer |
 | `infrastructure` | database-expert, gitops-expert |
 | `security` | security-expert |
-| `design` | ux-expert |
+| `design/stitch` | stitch-design, enhance-prompt, design-md, stitch-loop, react-components, shadcn-ui, remotion |
 | `hardware` | embedded-specialist, hardware-analyst, smart-card, serial, usb-hid, bluetooth, nfc-rfid |
 
 ---

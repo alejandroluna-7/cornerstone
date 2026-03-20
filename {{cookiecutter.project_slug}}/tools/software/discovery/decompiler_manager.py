@@ -10,13 +10,13 @@ class DecompilerManager:
         self.output_base.mkdir(parents=True, exist_ok=True)
 
     def decompile_dotnet(self, file_path):
-        """Uses ilspycmd to decompile .NET assemblies."""
+        """Uses ilspycmd to decompile .NET assemblies (C# and VB.NET)."""
         out_dir = self.output_base / "dotnet" / Path(file_path).stem
         out_dir.mkdir(parents=True, exist_ok=True)
         print(f"[.NET] Decompiling {file_path} to {out_dir}...")
-        
+
         try:
-            # Command: ilspycmd -o <out_dir> -p <file_path>
+            # ilspycmd supports both C# and VB.NET assemblies; output is always C#
             subprocess.run(["ilspycmd", "-o", str(out_dir), "-p", str(file_path)], check=True)
             return True
         except FileNotFoundError:
@@ -26,38 +26,55 @@ class DecompilerManager:
         return False
 
     def decompile_java(self, file_path):
-        """Uses CFR to decompile Java .class or .jar files."""
+        """Uses CFR (primary) or Procyon (fallback) to decompile Java .class/.jar files."""
         out_dir = self.output_base / "java" / Path(file_path).stem
         out_dir.mkdir(parents=True, exist_ok=True)
         print(f"[Java] Decompiling {file_path} to {out_dir}...")
-        
-        # We expect cfr.jar to be in tools/bin or on path
+
         cfr_jar = Path("tools/bin/cfr.jar")
-        
-        try:
-            cmd = ["java", "-jar", str(cfr_jar), str(file_path), "--outputdir", str(out_dir)]
-            subprocess.run(cmd, check=True)
-            return True
-        except FileNotFoundError:
-            print("[ERROR] 'java' or 'cfr.jar' not found.")
-        except subprocess.CalledProcessError as e:
-            print(f"[ERROR] Java decompilation failed: {e}")
+        procyon_jar = Path("tools/bin/procyon.jar")
+
+        # Try CFR first (better for modern Java/Kotlin bytecode)
+        if cfr_jar.exists():
+            try:
+                cmd = ["java", "-jar", str(cfr_jar), str(file_path), "--outputdir", str(out_dir)]
+                subprocess.run(cmd, check=True)
+                return True
+            except subprocess.CalledProcessError as e:
+                print(f"[WARN] CFR failed ({e}), trying Procyon fallback...")
+
+        # Procyon fallback (better for older .class files and enum handling)
+        if procyon_jar.exists():
+            try:
+                cmd = ["java", "-jar", str(procyon_jar), "-o", str(out_dir), str(file_path)]
+                subprocess.run(cmd, check=True)
+                return True
+            except subprocess.CalledProcessError as e:
+                print(f"[ERROR] Procyon decompilation also failed: {e}")
+        else:
+            if not cfr_jar.exists():
+                print("[ERROR] Neither cfr.jar nor procyon.jar found in tools/bin/. Run setup/install.sh first.")
+
         return False
 
     def decompile_python(self, file_path):
-        """Uses uncompyle6 to decompile .pyc files."""
+        """Decompiles .pyc files. Uses decompyle3 for Python 3.9+ and uncompyle6 for <=3.8."""
         out_file = self.output_base / "python" / (Path(file_path).stem + ".py")
         out_file.parent.mkdir(parents=True, exist_ok=True)
         print(f"[Python] Decompiling {file_path} to {out_file}...")
-        
-        try:
-            with open(out_file, "w") as f:
-                subprocess.run(["uncompyle6", str(file_path)], stdout=f, check=True)
-            return True
-        except FileNotFoundError:
-            print("[ERROR] 'uncompyle6' not found. Install with: pip install uncompyle6")
-        except subprocess.CalledProcessError as e:
-            print(f"[ERROR] Python decompilation failed: {e}")
+
+        # Try decompyle3 first (supports Python 3.9–3.11)
+        for tool in ["decompyle3", "uncompyle6"]:
+            if shutil.which(tool):
+                try:
+                    with open(out_file, "w") as f:
+                        subprocess.run([tool, str(file_path)], stdout=f, check=True)
+                    print(f"  [OK] Used {tool}")
+                    return True
+                except subprocess.CalledProcessError:
+                    print(f"  [WARN] {tool} failed, trying next decompiler...")
+
+        print("[ERROR] No working .pyc decompiler found. Install with: pip install decompyle3 uncompyle6")
         return False
 
     def route_file(self, file_path):

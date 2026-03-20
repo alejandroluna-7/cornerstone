@@ -21,6 +21,7 @@
 ## software/quality `[primary]`
 - [bdd-writer](software/quality/bdd-writer/SKILL.md)
 - [code-reviewer](software/quality/code-reviewer/SKILL.md)
+- [characterization-tester](software/quality/characterization-tester/SKILL.md)
 
 ## infrastructure `[primary]`
 - [database-expert](infrastructure/database-expert/SKILL.md)
@@ -33,7 +34,14 @@
 - [semantic-code-search](semantic-code-search.md)
 
 ## design `[optional]`
-- [ux-expert](design/ux-expert/SKILL.md)
+> Entry point: `stitch-design` — delegates to the other stitch skills as needed.
+- [stitch-design](design/stitch/stitch-design/SKILL.md) — unified orchestrator
+- [enhance-prompt](design/stitch/enhance-prompt/SKILL.md)
+- [design-md](design/stitch/design-md/SKILL.md)
+- [stitch-loop](design/stitch/stitch-loop/SKILL.md)
+- [react-components](design/stitch/react-components/SKILL.md)
+- [shadcn-ui](design/stitch/shadcn-ui/SKILL.md)
+- [remotion](design/stitch/remotion/SKILL.md)
 
 ## hardware/systems `[optional — not part of SQL modernization workflow]`
 - [embedded-specialist](hardware/systems/embedded-specialist/SKILL.md)

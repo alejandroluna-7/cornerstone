@@ -137,7 +137,8 @@ Cada archivo delega a `AGENTS.md` como fuente única de verdad:
 │   └── quality/        bdd-writer · code-reviewer
 ├── infrastructure/     database-expert · gitops-expert
 ├── security/           security-expert
-├── design/             ux-expert
+├── design/stitch/      stitch-design · enhance-prompt · design-md
+│                       stitch-loop · react-components · shadcn-ui · remotion
 └── hardware/           embedded · hardware-analyst · smart-card
                         serial · usb-hid · bluetooth · nfc-rfid
 ```

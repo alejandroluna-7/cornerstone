@@ -38,7 +38,7 @@ Not all skills apply equally to DeAcero's primary SQL Server modernization workf
 | **Infrastructure** | `database-expert`, `gitops-expert` | Yes — SQL modernization & GCP |
 | **Security** | `security-expert` | Yes — recommended on all projects |
 | **Hardware** | `hardware/systems/*`, `hardware/wired/*`, `hardware/wireless/*` | Optional — available for hardware-adjacent projects; not part of the standard SQL modernization flow |
-| **Design** | `ux-expert` | Optional |
+| **Design** | `stitch-design` (+ stitch-skills pipeline: `enhance-prompt`, `design-md`, `stitch-loop`, `react-components`, `shadcn-ui`, `remotion`) | Optional — activate for any UI/frontend work |
 
 Hardware skills are included for completeness and future hardware-adjacent use cases. Do not route SQL modernization tasks to hardware skills.
 
@@ -76,3 +76,5 @@ docs/adr/    <-  open ADR only when a decision is made
 
 
 9. **COBOL Analysis**: If asked to parse COBOL copybooks, you MUST read/activate `.agents/skills/software/discovery/cobol-analyst/SKILL.md`.
+10. **Frontend & UI Design**: If asked to generate UI screens, design a frontend, convert designs to React components, build a website, or iterate on a UI, you MUST read/activate `.agents/skills/design/stitch/stitch-design/SKILL.md`.
+11. **Characterization Testing**: If working with `.feature` files marked `# status: hypothesis`, or if asked to verify inferred SP behavior, build a regression suite from legacy SQL, or surface undocumented behavior, you MUST read/activate `.agents/skills/software/quality/characterization-tester/SKILL.md`.
