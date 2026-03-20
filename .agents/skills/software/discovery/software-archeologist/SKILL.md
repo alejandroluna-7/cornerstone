@@ -57,6 +57,28 @@ Use tools like Glob and Grep to identify languages, build systems, and key frame
 - Build files: `CMakeLists.txt`, `package.json`, `Cargo.toml`, etc.
 - Domain APIs: OS-level calls, networking libraries, hardware interfaces.
 
+**Step 1b — Binary artifact detection (decompile before analyzing)**
+
+Before source analysis, scan for compiled binary artifacts:
+```
+Glob: **/*.dll, **/*.exe   → .NET / VB.NET assemblies → ilspycmd
+Glob: **/*.jar, **/*.class → Java bytecode            → CFR / Procyon
+Glob: **/*.pyc             → Python bytecode          → decompyle3 / uncompyle6
+```
+
+If any are found, decompile them first using the project's decompiler router:
+```bash
+python tools/software/discovery/decompiler_manager.py <file>
+# Output lands in output/decompiled/<language>/<stem>/
+```
+
+The decompiler router selects the best available tool automatically:
+- `.dll` / `.exe` → `ilspycmd` (covers both C# and VB.NET assemblies)
+- `.jar` / `.class` → CFR first, Procyon as fallback
+- `.pyc` → `decompyle3` first (Python 3.9+), `uncompyle6` as fallback (≤3.8)
+
+Run `setup/install.sh` (or `install.bat`) if any tool is missing. Treat the decompiled source in `output/decompiled/` as read-only source code and continue the rest of the steps against it. Add a FINDINGS.md entry for each binary artifact decompiled.
+
 **NEW STACK MANDATE:** If you detect a technology stack, framework, or language that the agentic system does not currently have specific tools to analyze, you MUST NOT proceed with manual, ad-hoc grepping. Instead:
 1. Immediately invoke the **Tool Writer** to create a completely generalizable set of tools to parse and understand that specific stack (e.g., AST parsers, dependency extractors). These tools will become part of the upstream cookiecutter.
 2. Iteratively use and improve those tools as you experiment with the new code, feeding the improvements back via the Learning Protocol.
