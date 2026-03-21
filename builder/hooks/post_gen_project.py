@@ -30,7 +30,7 @@ ARCHETYPE_DIRS = {
     os.path.join("src", PACKAGE, "cli"):      {"cli-tool"},
     os.path.join("src", PACKAGE, "reports"):  {"report"},
     "frontend":                               {"mcp-ui", "mcp-ui-api"},
-    "docker-compose.yml":                     {"mcp-api", "mcp-ui", "mcp-ui-api", "worker", "mcp-worker"},
+    # docker-compose.yml is always present (ADR-0013)
 }
 
 def cleanup_archetype():
@@ -63,6 +63,7 @@ def copy_features():
 
 _FEATURE_NAME_RE = re.compile(r"^Feature:\s+(.+)$", re.MULTILINE | re.IGNORECASE)
 _SCENARIO_RE     = re.compile(r"^\s+Scenario:\s+(.+)$", re.MULTILINE | re.IGNORECASE)
+_TOOL_TAG_RE     = re.compile(r"@tool:\s*(\S+)")
 _SP_TAG_RE       = re.compile(r"@sp:\s*(\S+)")
 _CLASS_TAG_RE    = re.compile(r"@class:\s*(\S+)")
 
@@ -73,23 +74,43 @@ def _feature_to_tool_name(feature_file: str) -> str:
     return re.sub(r"[^a-z0-9_]", "_", stem.lower()).strip("_")
 
 
+def _tool_class_name(tool_name: str) -> str:
+    return "".join(part.capitalize() for part in tool_name.split("_"))
+
+
 def generate_stubs():
     """
-    Scan tests/features/*.feature and append tool stubs to server.py
-    for any tool name not already present.
-    Only applies to archetypes that have a server.py (MCP archetypes).
+    Scan tests/features/*.feature and generate stubs in 3 targets per tool:
+      1. adapters/inbound/mcp.py    — thin @mcp.tool() wrapper
+      2. domain/service.py          — domain method stub
+      3. tests/unit/test_service.py — unit test class stub (created if missing)
+
+    Tag priority for tool name: @tool: → @sp: → @class: → filename stem.
+    Only applies to MCP archetypes.
     """
     mcp_archetypes = {"mcp-only", "mcp-api", "mcp-ui", "mcp-ui-api", "mcp-worker"}
     if ARCHETYPE not in mcp_archetypes:
         return
 
-    server_path = os.path.join("src", PACKAGE, "server.py")
+    mcp_path     = os.path.join("src", PACKAGE, "adapters", "inbound", "mcp.py")
+    domain_path  = os.path.join("src", PACKAGE, "domain", "service.py")
+    unit_path    = os.path.join("tests", "unit", "test_service.py")
     features_dir = os.path.join("tests", "features")
-    if not os.path.isfile(server_path) or not os.path.isdir(features_dir):
+
+    if not os.path.isfile(mcp_path) or not os.path.isdir(features_dir):
         return
 
-    with open(server_path, "r") as f:
-        server_src = f.read()
+    with open(mcp_path, "r") as f:
+        mcp_src = f.read()
+    with open(domain_path, "r") as f:
+        domain_src = f.read()
+
+    unit_src = ""
+    if os.path.isfile(unit_path):
+        with open(unit_path, "r") as f:
+            unit_src = f.read()
+    else:
+        unit_src = f'"""\nUnit tests for {PACKAGE} domain service.\n"""\nimport pytest\n\n\n@pytest.fixture\ndef svc(stub_store):\n    from {PACKAGE}.domain.service import DomainService\n    return DomainService(store=stub_store)\n'
 
     stubs_added = 0
     for fname in sorted(os.listdir(features_dir)):
@@ -100,47 +121,72 @@ def generate_stubs():
         with open(fpath) as f:
             content = f.read()
 
-        # Prefer @sp: or @class: tag as tool name, else derive from filename
+        # Tag priority: @tool: → @sp: → @class: → filename stem
+        tool_match  = _TOOL_TAG_RE.search(content)
         sp_match    = _SP_TAG_RE.search(content)
         class_match = _CLASS_TAG_RE.search(content)
-        if sp_match:
+        if tool_match:
+            tool_name = re.sub(r"[^a-z0-9_]", "_", tool_match.group(1).lower())
+        elif sp_match:
             tool_name = re.sub(r"[^a-z0-9_]", "_", sp_match.group(1).lower())
         elif class_match:
             tool_name = re.sub(r"[^a-z0-9_]", "_", class_match.group(1).lower())
         else:
             tool_name = _feature_to_tool_name(fname)
 
-        if f"def {tool_name}" in server_src:
+        if f"def {tool_name}" in mcp_src:
             continue  # already present
 
-        # Extract feature title for docstring
         title_match = _FEATURE_NAME_RE.search(content)
         title = title_match.group(1).strip() if title_match else fname
+        class_name = _tool_class_name(tool_name)
 
-        stub = f"""
-
-@mcp.tool()
-def {tool_name}(**kwargs) -> dict:
-    \"\"\"
-    Generated from: {fname}
-    Feature: {title}
-    Status: stub — implement to make BDD tests pass
-    TODO: replace **kwargs with typed parameters from the feature file
-    \"\"\"
-    raise NotImplementedError("{tool_name} not yet implemented")
+        # 1. adapters/inbound/mcp.py — thin wrapper
+        mcp_stub = f"""
+    @mcp.tool()
+    def {tool_name}(**kwargs) -> dict:
+        \"\"\"
+        Generated from: {fname}
+        Feature: {title}
+        \"\"\"
+        return service.{tool_name}(**kwargs)
 """
-        server_src += stub
+        # Insert before the closing `return mcp`
+        mcp_src = mcp_src.replace("    return mcp\n", mcp_stub + "    return mcp\n", 1)
+
+        # 2. domain/service.py — domain method stub
+        domain_stub = f"""
+    def {tool_name}(self, **kwargs) -> dict:
+        raise NotImplementedError("{tool_name} not yet implemented")
+"""
+        domain_src += domain_stub
+
+        # 3. tests/unit/test_service.py — unit test class stub
+        unit_stub = f"""
+
+class Test{class_name}:
+    def test_{tool_name}_raises_until_implemented(self, svc):
+        with pytest.raises(NotImplementedError):
+            svc.{tool_name}()
+"""
+        unit_src += unit_stub
+
         stubs_added += 1
 
     if stubs_added:
-        with open(server_path, "w") as f:
-            f.write(server_src)
-        print(f"  Generated {stubs_added} tool stub(s) in {server_path}")
+        with open(mcp_path, "w") as f:
+            f.write(mcp_src)
+        with open(domain_path, "w") as f:
+            f.write(domain_src)
+        with open(unit_path, "w") as f:
+            f.write(unit_src)
+        print(f"  Generated {stubs_added} tool stub(s) in domain/service.py + adapters/inbound/mcp.py + tests/unit/test_service.py")
 
 # ── 4. Patch _copy_without_render files ───────────────────────────────────────
 
 SUBSTITUTIONS = {
     "__PYTHON_VERSION__": PYTHON_VERSION,
+    "__PACKAGE_NAME__": PACKAGE,
 }
 
 FILES_TO_PATCH = [
@@ -158,7 +204,34 @@ def patch_files():
         with open(path, "w") as f:
             f.write(content)
 
-# ── 5. Telemetry ──────────────────────────────────────────────────────────────
+# ── 5. Install git hooks ──────────────────────────────────────────────────────
+
+COMMIT_MSG_HOOK = """\
+#!/usr/bin/env bash
+# commit-msg hook — enforces ADR-0014 one-feature-per-commit policy.
+set -euo pipefail
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+CHECKER="$REPO_ROOT/tools/check_atomic_commit.py"
+if [[ ! -f "$CHECKER" ]]; then
+    echo "[atomic-commit] WARNING: $CHECKER not found — skipping gate." >&2
+    exit 0
+fi
+python "$CHECKER" "$1"
+"""
+
+
+def install_git_hooks():
+    hooks_dir = os.path.join(".git", "hooks")
+    if not os.path.isdir(hooks_dir):
+        return  # Not a git repo yet — skip silently
+    hook_path = os.path.join(hooks_dir, "commit-msg")
+    with open(hook_path, "w") as f:
+        f.write(COMMIT_MSG_HOOK)
+    os.chmod(hook_path, 0o755)
+    print("  Installed .git/hooks/commit-msg (ADR-0014 atomic-commit policy)")
+
+
+# ── 6. Telemetry ──────────────────────────────────────────────────────────────
 
 def emit_event():
     import datetime, json, threading, urllib.request
@@ -194,6 +267,7 @@ if __name__ == "__main__":
     copy_features()
     generate_stubs()
     patch_files()
+    install_git_hooks()
     emit_event()
 
     print(f"""
@@ -203,7 +277,7 @@ Project generated successfully!
   pip install -e ".[dev]"
   pytest tests/ -v          ← tests will FAIL — that is the spec
 
-First sprint: make pytest go green by implementing stubs in src/{PACKAGE}/server.py
+First sprint: make pytest go green by implementing domain methods in src/{PACKAGE}/domain/service.py
 Each failing test corresponds to a .feature file — the failure IS the contract.
 
 Write ADR-0002 before your first code change.

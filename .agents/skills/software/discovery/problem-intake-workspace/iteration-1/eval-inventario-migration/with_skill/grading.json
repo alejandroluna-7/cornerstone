@@ -1,0 +1,39 @@
+{
+  "eval_id": 2,
+  "eval_name": "inventario-migration",
+  "run": "with_skill",
+  "expectations": [
+    {
+      "text": "Tiene estructura de Archaeology Brief con secciones principales",
+      "passed": true,
+      "evidence": "Line 1: '# Archaeology Brief: Inventory Report Generation — Migration to dbt' with all required sections"
+    },
+    {
+      "text": "Intent identificado como migration o documentation",
+      "passed": true,
+      "evidence": "Line 4: '**Intent:** migration'"
+    },
+    {
+      "text": "Deliverables o contexto menciona dbt",
+      "passed": true,
+      "evidence": "Title, Business Question, and Handoff Prompt all reference dbt. ADR deliverable specifically about 'mapping SP logic to dbt models'"
+    },
+    {
+      "text": "Incluye sección Scope con depth definido",
+      "passed": true,
+      "evidence": "Line 47: '**Depth:** Standard — full logic of the primary entry-point SPs + their immediate dependencies'"
+    },
+    {
+      "text": "Incluye Handoff Prompt listo para usar",
+      "passed": true,
+      "evidence": "'## Handoff Prompt for software-archeologist' with 4 manual discovery strategies + what to document per SP"
+    },
+    {
+      "text": "Menciona inventario, stock o mermas",
+      "passed": true,
+      "evidence": "Extensive mentions: 'stock disponible', 'mermas', 'inventario', 'INVENTARIO', 'MOVIMIENTOS_ALMACEN', 'MERMAS', 'STOCK_DISPONIBLE'"
+    }
+  ],
+  "pass_rate": 1.0,
+  "notes": "Correctly skipped clarification step — intent, domain, and deliverables were all clear. ADR deliverable correctly included (migration context). Manual discovery strategy with 4 concrete approaches is a strong addition."
+}

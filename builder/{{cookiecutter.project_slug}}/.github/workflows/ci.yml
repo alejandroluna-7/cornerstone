@@ -25,6 +25,12 @@ jobs:
       - name: Type check
         run: mypy src/
 
+      - name: Run unit tests
+        run: pytest tests/unit/ -v
+
+      - name: Check hexagonal structure
+        run: python tools/check_hexagonal_structure.py src/__PACKAGE_NAME__
+
       - name: Run BDD tests
         run: pytest tests/ -v
 

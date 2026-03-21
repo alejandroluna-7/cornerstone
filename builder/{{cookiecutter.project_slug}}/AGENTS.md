@@ -18,12 +18,26 @@
 ├── input/features/         ← verified .feature files from characterization-tester
 ├── src/
 │   └── {{cookiecutter.package_name}}/
-│       ├── server.py       ← MCP server (archetype: {{cookiecutter.archetype}})
-│       └── __init__.py
+│       ├── server.py            ← composition root (< 20 lines)
+│       ├── domain/
+│       │   └── service.py       ← pure Python business logic; zero framework imports
+│       ├── ports/
+│       │   └── interfaces.py    ← Protocol definitions (StorePort, etc.)
+│       └── adapters/
+│           ├── inbound/
+│           │   └── mcp.py       ← thin @mcp.tool() wrappers via create_mcp_app()
+│           └── outbound/
+│               └── store.py     ← JsonFileStore implements StorePort
 ├── tests/
-│   ├── features/           ← BDD feature files (copied from input/features/)
+│   ├── unit/                    ← domain layer only; no FastMCP, no I/O
+│   ├── integration/             ← full stack via FastMCP in-process client
+│   ├── features/                ← BDD feature files (copied from input/features/)
 │   └── step_defs/
-│       └── conftest.py     ← pytest-bdd step definitions
+│       └── conftest.py          ← pytest-bdd step definitions; hexagonal fixtures
+├── tools/
+│   ├── check_adr_gate.py        ← enforces ADR-first mandate
+│   └── check_hexagonal_structure.py ← layer invariant checker
+├── docker-compose.yml
 ├── pyproject.toml
 ├── Dockerfile
 └── .github/workflows/ci.yml
@@ -50,9 +64,13 @@ The project starts with failing BDD tests — that is intentional.
 
 1. Read `tests/features/*.feature` to understand what each tool must do
 2. Write an ADR for each significant implementation decision
-3. Implement the stub in `src/{{cookiecutter.package_name}}/server.py`
-4. Run `pytest tests/ -v` — green = done
-5. Repeat per feature file
+3. Implement domain methods in `src/{{cookiecutter.package_name}}/domain/service.py`
+   - The inbound adapter (`adapters/inbound/mcp.py`) delegates to these methods
+   - The outbound adapter (`adapters/outbound/store.py`) handles persistence
+4. Run `pytest tests/unit/ -v` first (fast feedback, no I/O)
+5. Run `pytest tests/ -v` — all green = done
+6. Verify hexagonal invariants: `python tools/check_hexagonal_structure.py src/{{cookiecutter.package_name}}`
+7. Repeat per feature file
 
 ## 6. Environment
 
