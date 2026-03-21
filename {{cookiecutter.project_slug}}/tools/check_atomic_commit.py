@@ -91,8 +91,8 @@ def run_gate(message: str) -> int:
     subject = lines[0].strip() if lines else ""
     body = "\n".join(lines[1:]) if len(lines) > 1 else ""
 
-    # ── Bypass ────────────────────────────────────────────────────────────
-    if SKIP_TOKEN in message:
+    # ── Bypass (subject line only — body may reference the token by name) ─
+    if SKIP_TOKEN in subject:
         print(f"\n[WARN] '{SKIP_TOKEN}' detected — gate bypassed.")
         _record_bypass(subject, SKIP_TOKEN)
         return 0
