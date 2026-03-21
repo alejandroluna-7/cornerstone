@@ -1,0 +1,39 @@
+{
+  "eval_id": 1,
+  "eval_name": "facturacion-bug",
+  "run": "with_skill",
+  "expectations": [
+    {
+      "text": "El output contiene '# Archaeology Brief:' con título descriptivo",
+      "passed": true,
+      "evidence": "Line 1: '# Archaeology Brief: Incorrect Invoice Amounts in Order Billing Process'"
+    },
+    {
+      "text": "El intent se identifica como 'bug'",
+      "passed": true,
+      "evidence": "Line 4: '**Intent:** bug' — correctly inferred bug intent despite user saying 'entender'"
+    },
+    {
+      "text": "Incluye sección Entry Points con TBD + tip SQUIT",
+      "passed": true,
+      "evidence": "Entry Points table with TBD row + SQUIT tip. Also provides keyword list for manual search: factura, facturar, generar_factura, pedido, monto, precio"
+    },
+    {
+      "text": "Incluye sección Handoff Prompt lista para usar",
+      "passed": true,
+      "evidence": "Section '## Handoff Prompt for software-archeologist' with full self-contained prompt including 5 key questions"
+    },
+    {
+      "text": "Incluye sección Business Question clara",
+      "passed": true,
+      "evidence": "Line 11-12: Single precise question about why amounts are sometimes wrong and which logic path is responsible"
+    },
+    {
+      "text": "Menciona el dominio de facturación/billing",
+      "passed": true,
+      "evidence": "Multiple mentions: 'invoice amounts', 'billing process', 'factura', 'facturar', 'generar_factura'"
+    }
+  ],
+  "pass_rate": 1.0,
+  "notes": "Outstanding: agent correctly re-classified intent from discovery to bug, elevated 'a veces' (intermittency) as primary diagnostic signal, and bounded scope deliberately excluding post-issuance payment processing."
+}

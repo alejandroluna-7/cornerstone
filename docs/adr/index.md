@@ -16,3 +16,5 @@ This index tracks all ADRs for the template itself (not for generated projects).
 | [ADR-0010](ADR-0010-graph-service-centralized-mcp.md) | graph-service como MCP centralizado | proposed |
 | [ADR-0011](ADR-0011-cornerstone-builder-spec-driven-pipeline.md) | cornerstone-builder — pipeline spec-driven con arquetipos | proposed |
 | [ADR-0012](ADR-0012-characterization-tester-skill.md) | characterization-tester skill — Verificación de comportamiento legacy | accepted |
+| [ADR-0013](ADR-0013-hexagonal-architecture-standard.md) | Hexagonal Architecture as Standard for cornerstone-builder Archetypes | accepted |
+| [ADR-0014](ADR-0014-atomic-commit-policy.md) | One-Feature-per-Commit Policy Enforced via commit-msg Hook | accepted |
