@@ -19,3 +19,5 @@ venv/
 
 # Observability service secrets
 services/observability/.env
+
+claude-desktop-debian
