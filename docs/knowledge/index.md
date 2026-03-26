@@ -1,0 +1,33 @@
+# DeAcero Knowledge Base
+
+Welcome to the central Knowledge Base.
+
+This directory contains deep-dive explanations, architectural rationale, and
+internal mechanisms documented by the `technical-writer` agents.  It answers
+the **"Why"** and **"How"** behind the implementation of Cornerstone tools and
+structures — information that is not derivable from the code alone.
+
+---
+
+## Cornerstone Tooling
+
+| Article | Summary |
+|---------|---------|
+| [Cornerstone CLI — `status` Command](cornerstone-cli-status-command.md) | How the four health checks work, why each one exists, and how to add new checks. |
+| [Atomic Commit Gate](atomic-commit-gate.md) | Rule-by-rule rationale for the `commit-msg` hook, including why `[skip-atomic]` is audited. |
+| [Hexagonal Architecture Stub Generator](hexagonal-architecture-stub-generator.md) | Spec-first workflow, layer responsibilities, `Protocol` vs ABC, and idempotency design. |
+| [Collaboration Mandate Injection](collaboration-mandate-injection.md) | Why a script is needed instead of a template, the insertion strategy, and how to update the mandate. |
+
+---
+
+## Domain Knowledge
+
+| Article | Summary |
+|---------|---------|
+| [SQL Stored Procedure Naming Convention](sql-stored-procedure-naming-convention.md) | Internal standards for naming stored procedures in DeAcero's databases. |
+| [Learning Log](learning_log.md) | Running log of non-obvious lessons learned by agents operating in this repository. |
+
+---
+
+*This index is maintained by the `technical-writer` agent.  When adding a new
+knowledge article, add a row to the appropriate table above.*
