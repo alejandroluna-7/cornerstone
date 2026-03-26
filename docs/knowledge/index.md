@@ -25,6 +25,7 @@ structures — information that is not derivable from the code alone.
 | Article | Summary |
 |---------|---------|
 | [SQL Stored Procedure Naming Convention](sql-stored-procedure-naming-convention.md) | Internal standards for naming stored procedures in DeAcero's databases. |
+| [Windows Developer Guide](windows-developer-guide.md) | Resolving ExecutionPolicy, CRLF, and Git hooks on Windows OS. |
 | [Learning Log](learning_log.md) | Running log of non-obvious lessons learned by agents operating in this repository. |
 
 ---

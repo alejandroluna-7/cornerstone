@@ -44,7 +44,7 @@ When you figure out how a complex subsystem works, discover an undocumented API 
 1. **Capture the raw finding** — Append to `output/findings/FINDINGS.md` using the F-XXX format (sequential, zero-padded). Include: date, source file/procedure, what was found, impact, and next step. This is the **first and mandatory capture point** — never skip it.
 2. **Promote confirmed facts** — Once independently verified (cross-referenced or confirmed by a tool run), add a concise entry to `context/run_context.md` under "Confirmed Architecture Facts". Speculation stays in FINDINGS only.
 3. **Canonicalize reusable knowledge** — If the finding represents a general pattern or reusable reference, create or update a file in `knowledge/` (e.g., `knowledge/sql-patterns.md`). This knowledge is project-bound and must never be hardcoded into general tools.
-4. **Open an ADR** — Only if the finding implies an architectural decision (new component, changed boundary, adopted pattern). Use the `adr-writer` skill. ADRs go in `{{ cookiecutter.adr_path }}/`.
+4. **Open an ADR** — Only if the finding implies an architectural decision (new component, changed boundary, adopted pattern). Use the `adr-writer` skill.
 5. **Commit the learning** — Stage and commit all touched files immediately: `docs(learning): <short title>`.
 
 ### 2. For Creating New Sub-Agents

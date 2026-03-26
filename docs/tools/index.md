@@ -196,6 +196,32 @@ bash tools/sync_agents.sh --force
 - Template placeholder `{{cookiecutter.project_slug}}` is used to locate skills within the cloned upstream repo.
 - Overwrites `.agents/skills/` content from upstream; local-only additions may be lost on next sync.
 
+### `run_swarm_eval`
+
+```yaml
+path:         "tools/run_swarm_eval.py"
+domain:       ci
+status:       experimental
+output:       text-stdout   # CLI progress and final Swarm report
+dependencies: [stdlib, cookiecutter]
+invoked_by:   [manual, technical committee]
+```
+
+**How to Use**
+
+```bash
+# Safely verify sandbox scaffolding
+python tools/run_swarm_eval.py --dry-run
+
+# Execute full token-intensive Swarm evaluation 
+python tools/run_swarm_eval.py
+```
+
+**When to Use**
+
+- When proposing profound changes to `.agents/skills` or core template architecture.
+- Evaluates the "butterfly effect" of prompt changes on the Swarm's collaborative output by dropping the AIs inside a polyglot test maze.
+
 ---
 
 ## Domain: `software/discovery` — Codebase Analysis
@@ -600,7 +626,36 @@ invoked_by:   [software-archeologist, retro-engineer]
 |---|---|---|
 | FastAPI app | `services/observability/app/` | Ingest and query telemetry events |
 | Dashboard | `services/observability/dashboard/` | Visual summary of cross-team metrics |
+| CLI | `tools/cornerstone.py status` | System health check and diagnostic tool |
 | CLI | `cornerstone report` | Query summary, cost, and event data |
+
+---
+
+### `cornerstone.py status`
+
+```yaml
+path:         "{{cookiecutter.project_slug}}/tools/cornerstone.py"
+domain:       observability
+status:       stable
+output:       text-stdout | json-stdout
+dependencies: [stdlib]
+invoked_by:   [manual, CI]
+```
+
+**How to Use**
+
+```bash
+python tools/cornerstone.py status
+python tools/cornerstone.py status --json
+```
+
+**When to Use**
+
+- To perform real-time health checks of the project's agentic infrastructure (observability connection, `.env` file, skills freshness, `gh` auth).
+
+**Constraints**
+
+- Requires `AGENTIC_TELEMETRY_URL` and `SQUIT_API_KEY` defined in `.env` to pass all checks.
 
 ---
 

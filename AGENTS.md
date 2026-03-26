@@ -7,6 +7,15 @@
 * **Description:** Cornerstone — the Cookiecutter template that scaffolds Python projects with Agentic CI infrastructure for DeAcero.
 * **Core Objective:** Evolve, document, and improve Cornerstone, including its core agent skills (`.agents/skills/`) and ADR mandate enforcement.
 
+## 1b. Collaborative Agentic Philosophy (The Golden Rule)
+All agents operating in this repository MUST act as a unified, evolving team. We strictly adhere to the following principles:
+- **Share the Knowledge:** Every time you learn a new domain quirk, solve a recurring issue, or figure out a workaround, you MUST update the `learning-protocol` o tu propio `SKILL.md`. Knowledge hoarding is an anti-pattern.
+- **Unknown Domains (Zero-Day Knowledge):** If an entirely new domain or operational problem appears, you MUST instantly trigger the `learning-protocol` to document it and propose the creation of a new specialized agent skill. 
+- **Architectural Gatekeeping:** BEFORE writing or rewriting structural code, components, or major logic, any agent MUST first analyze the approach alongside the `architect` to govern strict compliance with existing ADRs (like Hexagonal Architecture invariants).
+- **Domain Specialization:** Do not hallucinate skills outside your domain. If you are a database-expert, do not write React UI code — instead, delegate to the `stitch-design` agents.
+- **Use and Improve:** Always read the available `SKILL.md` pool to check if another agent has already solved part of your problem. If an existing agent's skill is flawed or lacking, **refactor and improve that agent's `SKILL.md`** rather than bypassing them.
+- **Just-In-Time Instantiation:** Agents must be invoked exactly when their specific domain context is needed, avoiding massive monolithic contexts.
+
 ## 2. Core Routing Directives
 You are operating within the Agentic CI template repository itself. Your behavior must be highly structured and strictly delegated to specialized sub-agents. All agent skills and instructions are located in `.agents/skills/`.
 
@@ -78,3 +87,5 @@ docs/adr/    <-  open ADR only when a decision is made
 9. **COBOL Analysis**: If asked to parse COBOL copybooks, you MUST read/activate `.agents/skills/software/discovery/cobol-analyst/SKILL.md`.
 10. **Frontend & UI Design**: If asked to generate UI screens, design a frontend, convert designs to React components, build a website, or iterate on a UI, you MUST read/activate `.agents/skills/design/stitch/stitch-design/SKILL.md`.
 11. **Characterization Testing**: If working with `.feature` files marked `# status: hypothesis`, or if asked to verify inferred SP behavior, build a regression suite from legacy SQL, or surface undocumented behavior, you MUST read/activate `.agents/skills/software/quality/characterization-tester/SKILL.md`.
+12. **Dependency Management Rule**: At the beginning of EVERY session, you MUST install the project's dependencies automatically locally (e.g. `pip install -e ".[dev]"`). Furthermore, if you require a new library, you MUST add it explicitly to the project's `pyproject.toml` (and not standalone `requirements.txt`).
+13. **Technical Documentation**: If asked to build, structure, or update MkDocs sites, static documentation, or READMEs, you MUST read/activate `.agents/skills/software/quality/technical-writer/SKILL.md`.

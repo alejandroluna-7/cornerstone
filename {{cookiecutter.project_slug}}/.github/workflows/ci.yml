@@ -76,6 +76,9 @@ jobs:
       - name: Run tests
         run: pytest tests/ -v --tb=short
 
+      - name: Build docs (Strict Mode)
+        run: mkdocs build --strict
+
       - name: Emit CI telemetry
         if: always()
         working-directory: .

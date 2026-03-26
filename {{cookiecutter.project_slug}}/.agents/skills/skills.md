@@ -21,6 +21,7 @@
 ## software/quality `[primary]`
 - [bdd-writer](software/quality/bdd-writer/SKILL.md)
 - [code-reviewer](software/quality/code-reviewer/SKILL.md)
+- [characterization-tester](software/quality/characterization-tester/SKILL.md)
 
 ## infrastructure `[primary]`
 - [database-expert](infrastructure/database-expert/SKILL.md)

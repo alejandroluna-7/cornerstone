@@ -122,6 +122,8 @@ For every significant finding, recommend whether an ADR should be created or upd
 5. **Explicit over implicit**: no hidden global state, no magic
 6. **Fail fast, fail loud**: errors should surface immediately and clearly
 7. **The cost of change grows with coupling**: every extra coupling doubles future pain
+8. **Hexagonal Architecture (ADR-0013)**: Enforce the `domain/`, `ports/`, and `adapters/` directory layout.
+9. **Import Contracts**: Automatically write and maintain `import-linter` contracts (`pyproject.toml` or `.importlinter`) when designing or updating architectures to strictly enforce layer isolation.
 
 ---
 
