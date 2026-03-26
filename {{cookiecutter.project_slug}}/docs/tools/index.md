@@ -82,10 +82,12 @@ python tools/check_adr_gate.py --skip-adr
 
 ```bash
 # In .github/workflows/ci.yml:
+{% raw %}
 git diff --name-only ${{ github.event.before }} ${{ github.sha }} | \
   python tools/check_adr_gate.py \
     --new-files "$(git diff --name-only --diff-filter=A ${{ github.event.before }} ${{ github.sha }})" \
     --commit-message "${{ github.event.head_commit.message }}"
+{% endraw %}
 ```
 
 ---

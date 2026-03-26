@@ -18,3 +18,8 @@ This index tracks all ADRs for the template itself (not for generated projects).
 | [ADR-0012](ADR-0012-characterization-tester-skill.md) | characterization-tester skill — Verificación de comportamiento legacy | accepted |
 | [ADR-0013](ADR-0013-hexagonal-architecture-standard.md) | Hexagonal Architecture as Standard for cornerstone-builder Archetypes | accepted |
 | [ADR-0014](ADR-0014-atomic-commit-policy.md) | One-Feature-per-Commit Policy Enforced via commit-msg Hook | accepted |
+| [ADR-0015](ADR-0015-kubernetes-ecosystem-environments.md) | Adopt Kubernetes, Artifact Registry, and Automated Env Stages | accepted |
+| [ADR-0016](ADR-0016-cornerstone-status-command.md) | Implement cornerstone status command | accepted |
+| [ADR-0017](ADR-0017-root-pyproject-toml-dependency-management.md) | Root pyproject.toml for Dependency Management | accepted |
+| [ADR-0018](ADR-0018-mkdocs-and-technical-writer.md) | MkDocs Material and Technical Writer Agent | accepted |
+| [ADR-0019](ADR-0019-swarm-e2e-evaluations.md) | Swarm End-to-End Evaluations (Sandbox Benchmarking) | accepted |

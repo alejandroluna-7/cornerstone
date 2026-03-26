@@ -1,0 +1,12 @@
+site_name: {{cookiecutter.project_name}}
+theme:
+  name: material
+  features:
+    - navigation.tabs
+    - search.suggest
+docs_dir: docs
+nav:
+  - Home: index.md
+  - Architecture Decision Records: 
+    - Index: adr/index.md
+  - Knowledge Base: knowledge/index.md

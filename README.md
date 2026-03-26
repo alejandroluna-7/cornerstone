@@ -12,7 +12,7 @@ Cornerstone es el punto de entrada operativo hacia la **Fase F3 "Agents operate"
 
 DeAcero opera **250+ instancias SQL Server** (versiones 2005-2019), **645 repositorios Bitbucket** en 47 proyectos, **~13 millones de líneas de código** predominantemente en C#/VB.NET, y **65 sistemas legacy** con tickets activos. La Plataforma de Datos y Analítica tiene como meta un **Índice de Madurez Analítica de 4.5 para 2026**.
 
-El camino de modernización está estructurado en **4 fases** (F0-F3). Cornerstone habilita la fase final:
+El camino de modernización está estructurado en **4 fases** (F0-F3). Cornerstone habilita la fase primera, y ultima
 
 | Fase | Periodo | Lema | Rol de Cornerstone |
 |------|---------|------|--------------------|
@@ -92,7 +92,7 @@ Los skills se sincronizan automáticamente desde `deagentic/cornerstone` al inic
 | `core` | learning-protocol, tool-writer |
 | `software/architecture` | architect, adr-writer, decision-logger |
 | `software/discovery` | software-archeologist, retro-engineer, unknown-domain-protocol |
-| `software/quality` | bdd-writer, code-reviewer |
+| `software/quality` | bdd-writer, code-reviewer, technical-writer |
 | `infrastructure` | database-expert, gitops-expert |
 | `security` | security-expert |
 | `design/stitch` | stitch-design, enhance-prompt, design-md, stitch-loop, react-components, shadcn-ui, remotion |
@@ -110,8 +110,9 @@ cp .env.example .env
 # editar .env: SQUIT_API_KEY y AGENTIC_TELEMETRY_URL
 
 # 2. Instalar dependencias
-bash setup/install.sh      # Linux/Mac
-# setup\install.bat        # Windows
+pip install -e ".[dev]"    # Instalar herramientas base, testing y linting
+bash setup/install.sh      # Instalar pre-commit hooks (Linux/Mac)
+# setup\install.bat        # Instalar pre-commit hooks (Windows)
 
 # 3. Abrir el índice de ADRs — escribir ADR-0001 antes de cualquier código
 open docs/adr/index.md

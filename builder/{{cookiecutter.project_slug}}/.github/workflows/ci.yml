@@ -29,7 +29,7 @@ jobs:
         run: pytest tests/unit/ -v
 
       - name: Check hexagonal structure
-        run: python tools/check_hexagonal_structure.py src/__PACKAGE_NAME__
+        run: lint-imports
 
       - name: Run BDD tests
         run: pytest tests/ -v

@@ -1,0 +1,46 @@
+[project]
+name = "{{cookiecutter.package_name}}"
+version = "0.1.0"
+description = "{{cookiecutter.description}}"
+requires-python = ">={{cookiecutter.python_version}}"
+dependencies = [
+    "fastmcp>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-bdd>=7.0",
+    "ruff>=0.4",
+    "mypy>=1.8",
+    "import-linter>=2.0",
+    "pre-commit>=3.7",
+    "mkdocs>=1.5",
+    "mkdocs-material>=9.0"
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.backends.legacy:build"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py{{cookiecutter.python_version | replace('.', '')}}"
+
+[tool.importlinter]
+root_package = "{{cookiecutter.package_name}}"
+
+[[tool.importlinter.contracts]]
+name = "Hexagonal architecture layers"
+type = "layers"
+layers = [
+    "{{cookiecutter.package_name}}.adapters",
+    "{{cookiecutter.package_name}}.ports",
+    "{{cookiecutter.package_name}}.domain",
+]
