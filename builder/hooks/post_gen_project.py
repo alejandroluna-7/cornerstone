@@ -83,6 +83,33 @@ def _tool_class_name(tool_name: str) -> str:
     return "".join(part.capitalize() for part in tool_name.split("_"))
 
 
+def _get_tool_name(content: str, fname: str) -> str:
+    tool_match = _TOOL_TAG_RE.search(content)
+    if tool_match:
+        return re.sub(r"[^a-z0-9_]", "_", tool_match.group(1).lower())
+    sp_match = _SP_TAG_RE.search(content)
+    if sp_match:
+        return re.sub(r"[^a-z0-9_]", "_", sp_match.group(1).lower())
+    class_match = _CLASS_TAG_RE.search(content)
+    if class_match:
+        return re.sub(r"[^a-z0-9_]", "_", class_match.group(1).lower())
+    return _feature_to_tool_name(fname)
+
+
+def _read_or_create_unit_src(unit_path: str) -> str:
+    if os.path.isfile(unit_path):
+        with open(unit_path, "r", encoding="utf-8") as f:
+            return f.read()
+    return (
+        f'"""\nUnit tests for {PACKAGE} domain service.\n"""\n'
+        f"import pytest\n\n\n"
+        f"@pytest.fixture\n"
+        f"def svc(stub_store):\n"
+        f"    from {PACKAGE}.domain.service import DomainService\n"
+        f"    return DomainService(store=stub_store)\n"
+    )
+
+
 def generate_stubs():
     """
     Scan tests/features/*.feature and generate stubs in 3 targets per tool:
@@ -110,12 +137,7 @@ def generate_stubs():
     with open(domain_path, "r", encoding="utf-8") as f:
         domain_src = f.read()
 
-    unit_src = ""
-    if os.path.isfile(unit_path):
-        with open(unit_path, "r", encoding="utf-8") as f:
-            unit_src = f.read()
-    else:
-        unit_src = f'"""\nUnit tests for {PACKAGE} domain service.\n"""\nimport pytest\n\n\n@pytest.fixture\ndef svc(stub_store):\n    from {PACKAGE}.domain.service import DomainService\n    return DomainService(store=stub_store)\n'
+    unit_src = _read_or_create_unit_src(unit_path)
 
     stubs_added = 0
     for fname in sorted(os.listdir(features_dir)):
@@ -126,18 +148,7 @@ def generate_stubs():
         with open(fpath, encoding="utf-8") as f:
             content = f.read()
 
-        # Tag priority: @tool: → @sp: → @class: → filename stem
-        tool_match = _TOOL_TAG_RE.search(content)
-        sp_match = _SP_TAG_RE.search(content)
-        class_match = _CLASS_TAG_RE.search(content)
-        if tool_match:
-            tool_name = re.sub(r"[^a-z0-9_]", "_", tool_match.group(1).lower())
-        elif sp_match:
-            tool_name = re.sub(r"[^a-z0-9_]", "_", sp_match.group(1).lower())
-        elif class_match:
-            tool_name = re.sub(r"[^a-z0-9_]", "_", class_match.group(1).lower())
-        else:
-            tool_name = _feature_to_tool_name(fname)
+        tool_name = _get_tool_name(content, fname)
 
         if f"def {tool_name}" in mcp_src:
             continue  # already present
