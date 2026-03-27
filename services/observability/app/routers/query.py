@@ -4,7 +4,7 @@ from datetime import datetime, timedelta, timezone
 from typing import Optional
 
 from fastapi import APIRouter, Depends, Query
-from sqlalchemy import func, select, text
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from ..db import get_db
@@ -21,7 +21,7 @@ from ..schemas import (
 router = APIRouter(prefix="/v1", tags=["query"])
 
 
-@router.get("/events", response_model=EventListResponse)
+@router.get("/events")
 async def list_events(
     event_type: Optional[str] = Query(None),
     project_slug: Optional[str] = Query(None),
@@ -57,7 +57,7 @@ async def list_events(
     return EventListResponse(items=items, total=total)
 
 
-@router.get("/summary", response_model=SummaryResponse)
+@router.get("/summary")
 async def summary(
     project_slug: Optional[str] = Query(None),
     from_dt: Optional[datetime] = Query(None, alias="from"),
@@ -92,7 +92,9 @@ async def summary(
     # CI stats
     ci_total = await count_type("ci.run")
     ci_passed_q = base_filter(
-        select(func.count()).select_from(Event).where(Event.event_type == "ci.run")
+        select(func.count())
+        .select_from(Event)
+        .where(Event.event_type == "ci.run")
         .where(Event.payload["tests_passed"].astext == "true")
     )
     r = await db.execute(ci_passed_q)
@@ -112,7 +114,9 @@ async def summary(
         .limit(10)
     )
     r = await db.execute(top_skills_q)
-    top_skills = [SkillCount(skill_name=row.skill_name or "unknown", count=row.count) for row in r]
+    top_skills = [
+        SkillCount(skill_name=row.skill_name or "unknown", count=row.count) for row in r
+    ]
 
     # Top models + cost
     top_models_q = (
@@ -131,7 +135,11 @@ async def summary(
     )
     r = await db.execute(top_models_q)
     top_models = [
-        ModelCount(model=row.model or "unknown", count=row.count, total_cost_usd=row.total_cost_usd or 0.0)
+        ModelCount(
+            model=row.model or "unknown",
+            count=row.count,
+            total_cost_usd=row.total_cost_usd or 0.0,
+        )
         for row in r
     ]
 

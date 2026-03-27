@@ -8,13 +8,14 @@ Responsibilities:
   4. Patch _copy_without_render files (CI workflow)
   5. Emit telemetry event
 """
+
 import os
 import re
 import shutil
 
 ARCHETYPE = "{{ cookiecutter.archetype }}"
-PACKAGE   = "{{ cookiecutter.package_name }}"
-PROJECT   = "{{ cookiecutter.project_name }}"
+PACKAGE = "{{ cookiecutter.package_name }}"
+PROJECT = "{{ cookiecutter.project_name }}"
 FEATURES_PATH = "{{ cookiecutter.features_path }}"
 PYTHON_VERSION = "{{ cookiecutter.python_version }}"
 
@@ -23,15 +24,16 @@ PYTHON_VERSION = "{{ cookiecutter.python_version }}"
 # Directories that only exist for specific archetype groups.
 # Any dir listed here is removed if the archetype is not in the allowed set.
 ARCHETYPE_DIRS = {
-    os.path.join("src", PACKAGE, "api"):      {"mcp-api", "mcp-ui-api", "api-only"},
-    os.path.join("src", PACKAGE, "worker"):   {"worker", "mcp-worker"},
-    os.path.join("src", PACKAGE, "scheduler"):{"scheduled-job", "mcp-worker"},
-    os.path.join("src", PACKAGE, "etl"):      {"etl-pipeline"},
-    os.path.join("src", PACKAGE, "cli"):      {"cli-tool"},
-    os.path.join("src", PACKAGE, "reports"):  {"report"},
-    "frontend":                               {"mcp-ui", "mcp-ui-api"},
+    os.path.join("src", PACKAGE, "api"): {"mcp-api", "mcp-ui-api", "api-only"},
+    os.path.join("src", PACKAGE, "worker"): {"worker", "mcp-worker"},
+    os.path.join("src", PACKAGE, "scheduler"): {"scheduled-job", "mcp-worker"},
+    os.path.join("src", PACKAGE, "etl"): {"etl-pipeline"},
+    os.path.join("src", PACKAGE, "cli"): {"cli-tool"},
+    os.path.join("src", PACKAGE, "reports"): {"report"},
+    "frontend": {"mcp-ui", "mcp-ui-api"},
     # docker-compose.yml is always present (ADR-0013)
 }
+
 
 def cleanup_archetype():
     for path, allowed_archetypes in ARCHETYPE_DIRS.items():
@@ -41,7 +43,9 @@ def cleanup_archetype():
             elif os.path.isfile(path):
                 os.remove(path)
 
+
 # ── 2. Copy verified feature files ────────────────────────────────────────────
+
 
 def copy_features():
     src = FEATURES_PATH
@@ -59,13 +63,14 @@ def copy_features():
     print(f"  Copied {copied} feature file(s) from {src} → {dst}/")
     return copied
 
+
 # ── 3. Generate MCP tool stubs from feature files ─────────────────────────────
 
 _FEATURE_NAME_RE = re.compile(r"^Feature:\s+(.+)$", re.MULTILINE | re.IGNORECASE)
-_SCENARIO_RE     = re.compile(r"^\s+Scenario:\s+(.+)$", re.MULTILINE | re.IGNORECASE)
-_TOOL_TAG_RE     = re.compile(r"@tool:\s*(\S+)")
-_SP_TAG_RE       = re.compile(r"@sp:\s*(\S+)")
-_CLASS_TAG_RE    = re.compile(r"@class:\s*(\S+)")
+_SCENARIO_RE = re.compile(r"^\s+Scenario:\s+(.+)$", re.MULTILINE | re.IGNORECASE)
+_TOOL_TAG_RE = re.compile(r"@tool:\s*(\S+)")
+_SP_TAG_RE = re.compile(r"@sp:\s*(\S+)")
+_CLASS_TAG_RE = re.compile(r"@class:\s*(\S+)")
 
 
 def _feature_to_tool_name(feature_file: str) -> str:
@@ -92,22 +97,22 @@ def generate_stubs():
     if ARCHETYPE not in mcp_archetypes:
         return
 
-    mcp_path     = os.path.join("src", PACKAGE, "adapters", "inbound", "mcp.py")
-    domain_path  = os.path.join("src", PACKAGE, "domain", "service.py")
-    unit_path    = os.path.join("tests", "unit", "test_service.py")
+    mcp_path = os.path.join("src", PACKAGE, "adapters", "inbound", "mcp.py")
+    domain_path = os.path.join("src", PACKAGE, "domain", "service.py")
+    unit_path = os.path.join("tests", "unit", "test_service.py")
     features_dir = os.path.join("tests", "features")
 
     if not os.path.isfile(mcp_path) or not os.path.isdir(features_dir):
         return
 
-    with open(mcp_path, "r") as f:
+    with open(mcp_path, "r", encoding="utf-8") as f:
         mcp_src = f.read()
-    with open(domain_path, "r") as f:
+    with open(domain_path, "r", encoding="utf-8") as f:
         domain_src = f.read()
 
     unit_src = ""
     if os.path.isfile(unit_path):
-        with open(unit_path, "r") as f:
+        with open(unit_path, "r", encoding="utf-8") as f:
             unit_src = f.read()
     else:
         unit_src = f'"""\nUnit tests for {PACKAGE} domain service.\n"""\nimport pytest\n\n\n@pytest.fixture\ndef svc(stub_store):\n    from {PACKAGE}.domain.service import DomainService\n    return DomainService(store=stub_store)\n'
@@ -118,12 +123,12 @@ def generate_stubs():
             continue
 
         fpath = os.path.join(features_dir, fname)
-        with open(fpath) as f:
+        with open(fpath, encoding="utf-8") as f:
             content = f.read()
 
         # Tag priority: @tool: → @sp: → @class: → filename stem
-        tool_match  = _TOOL_TAG_RE.search(content)
-        sp_match    = _SP_TAG_RE.search(content)
+        tool_match = _TOOL_TAG_RE.search(content)
+        sp_match = _SP_TAG_RE.search(content)
         class_match = _CLASS_TAG_RE.search(content)
         if tool_match:
             tool_name = re.sub(r"[^a-z0-9_]", "_", tool_match.group(1).lower())
@@ -174,13 +179,16 @@ class Test{class_name}:
         stubs_added += 1
 
     if stubs_added:
-        with open(mcp_path, "w") as f:
+        with open(mcp_path, "w", encoding="utf-8") as f:
             f.write(mcp_src)
-        with open(domain_path, "w") as f:
+        with open(domain_path, "w", encoding="utf-8") as f:
             f.write(domain_src)
-        with open(unit_path, "w") as f:
+        with open(unit_path, "w", encoding="utf-8") as f:
             f.write(unit_src)
-        print(f"  Generated {stubs_added} tool stub(s) in domain/service.py + adapters/inbound/mcp.py + tests/unit/test_service.py")
+        print(
+            f"  Generated {stubs_added} tool stub(s) in domain/service.py + adapters/inbound/mcp.py + tests/unit/test_service.py"
+        )
+
 
 # ── 4. Patch _copy_without_render files ───────────────────────────────────────
 
@@ -193,16 +201,18 @@ FILES_TO_PATCH = [
     os.path.join(".github", "workflows", "ci.yml"),
 ]
 
+
 def patch_files():
     for path in FILES_TO_PATCH:
         if not os.path.exists(path):
             continue
-        with open(path, "r") as f:
+        with open(path, "r", encoding="utf-8") as f:
             content = f.read()
         for placeholder, value in SUBSTITUTIONS.items():
             content = content.replace(placeholder, value)
-        with open(path, "w") as f:
+        with open(path, "w", encoding="utf-8") as f:
             f.write(content)
+
 
 # ── 5. Install git hooks ──────────────────────────────────────────────────────
 
@@ -225,7 +235,7 @@ def install_git_hooks():
     if not os.path.isdir(hooks_dir):
         return  # Not a git repo yet — skip silently
     hook_path = os.path.join(hooks_dir, "commit-msg")
-    with open(hook_path, "w") as f:
+    with open(hook_path, "w", encoding="utf-8") as f:
         f.write(COMMIT_MSG_HOOK)
     os.chmod(hook_path, 0o755)
     print("  Installed .git/hooks/commit-msg (ADR-0014 atomic-commit policy)")
@@ -233,31 +243,46 @@ def install_git_hooks():
 
 # ── 6. Telemetry ──────────────────────────────────────────────────────────────
 
+
 def emit_event():
-    import datetime, json, threading, urllib.request
-    url = os.environ.get("AGENTIC_TELEMETRY_URL", "").strip() \
-          or "{{ cookiecutter.agentic_telemetry_url }}".strip()
+    import datetime
+    import json
+    import threading
+    import urllib.request
+
+    url = (
+        os.environ.get("AGENTIC_TELEMETRY_URL", "").strip()
+        or "{{ cookiecutter.agentic_telemetry_url }}".strip()
+    )
     if not url:
         return
     event = {
         "event_type": "project.generated",
         "project_slug": "{{ cookiecutter.project_slug }}",
         "archetype": ARCHETYPE,
-        "timestamp": datetime.datetime.utcnow().isoformat() + "Z",
+        "timestamp": datetime.datetime.now(datetime.timezone.utc)
+        .isoformat()
+        .replace("+00:00", "Z"),
         "schema_version": "1.0",
     }
+
     def _fire():
         try:
             data = json.dumps(event).encode()
             req = urllib.request.Request(
-                url.rstrip("/") + "/v1/events", data=data,
-                headers={"Content-Type": "application/json"})
-            urllib.request.urlopen(req, timeout=3)
-        except Exception:
+                url.rstrip("/") + "/v1/events",
+                data=data,
+                headers={"Content-Type": "application/json"},
+            )
+            with urllib.request.urlopen(req, timeout=3):
+                pass
+        except Exception:  # pylint: disable=broad-exception-caught
             pass
+
     t = threading.Thread(target=_fire, daemon=False)
     t.start()
     t.join(timeout=4)
+
 
 # ── Main ──────────────────────────────────────────────────────────────────────
 

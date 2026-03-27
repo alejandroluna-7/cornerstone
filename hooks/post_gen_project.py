@@ -2,6 +2,7 @@
 Post-generation hook: substitutes placeholder tokens in _copy_without_render files
 and emits a project.generated telemetry event if AGENTIC_TELEMETRY_URL is configured.
 """
+
 import datetime
 import json
 import os
@@ -63,7 +64,9 @@ def emit_project_generated_event() -> None:
         "event_type": "project.generated",
         "project_slug": "{{ cookiecutter.project_slug }}",
         "github_username": "{{ cookiecutter.github_username }}",
-        "timestamp": datetime.datetime.utcnow().isoformat() + "Z",
+        "timestamp": datetime.datetime.now(datetime.timezone.utc)
+        .isoformat()
+        .replace("+00:00", "Z"),
         "schema_version": "1.0",
         "payload": {
             "python_version": "{{ cookiecutter.python_version }}",
@@ -90,8 +93,9 @@ def emit_project_generated_event() -> None:
                 data=data,
                 headers={"Content-Type": "application/json"},
             )
-            urllib.request.urlopen(req, timeout=3)
-        except Exception:  # noqa: BLE001
+            with urllib.request.urlopen(req, timeout=3):
+                pass
+        except Exception:  # pylint: disable=broad-exception-caught  # noqa: BLE001
             pass
         finally:
             sent.set()
@@ -107,6 +111,7 @@ def install_git_hooks() -> None:
     tools/install_hooks.sh if git is available and a .git directory exists.
     """
     import subprocess
+
     if not os.path.isdir(".git"):
         return
     if not os.path.exists(os.path.join("tools", "install_hooks.sh")):
@@ -116,7 +121,7 @@ def install_git_hooks() -> None:
             ["bash", os.path.join("tools", "install_hooks.sh")],
             check=True,
         )
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:  # pylint: disable=broad-exception-caught  # noqa: BLE001
         print(f"  Git hook install skipped ({exc}).")
         print("  Manual install: bash tools/install_hooks.sh")
 
@@ -139,7 +144,7 @@ def install_skills_globally() -> None:
         os.makedirs(dst, exist_ok=True)
         shutil.copytree(src, dst, dirs_exist_ok=True)
         print(f"  Skills installed to {dst}")
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:  # pylint: disable=broad-exception-caught  # noqa: BLE001
         print(f"  Auto-install skipped ({exc}).")
         print(f"  Manual install: cp -r .agents/skills/* {dst}")
 

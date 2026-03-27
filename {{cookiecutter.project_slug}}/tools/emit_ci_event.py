@@ -58,7 +58,7 @@ def main() -> None:
         "event_type": "ci.run",
         "project_slug": _PROJECT_SLUG,
         "github_username": _GITHUB_USERNAME,
-        "timestamp": datetime.datetime.utcnow().isoformat() + "Z",
+        "timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z"),
         "schema_version": "1.0",
         "payload": {
             "workflow": args.workflow,
