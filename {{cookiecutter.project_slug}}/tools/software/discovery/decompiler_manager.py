@@ -93,7 +93,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Decompile binary artifacts for static analysis.")
     parser.add_argument("file", help="Path to the binary file (DLL, JAR, PYC, etc.)")
     parser.add_argument("--out", default="output/decompiled", help="Base output directory")
-    
+
     args = parser.parse_args()
     manager = DecompilerManager(args.out)
     manager.route_file(args.file)

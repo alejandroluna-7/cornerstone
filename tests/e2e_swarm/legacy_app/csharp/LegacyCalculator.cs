@@ -9,13 +9,13 @@ namespace LegacyCalculator
         {
             // Hardcoded monolithic app without DI or testing
             Console.WriteLine("Starting Legacy Calculator v1.4");
-            
+
             double inputAmount = 5000.0;
             string region = "MX-NTE";
-            
+
             double tariff = FetchTariffRate(region);
             double total = ProcessTransaction(inputAmount, tariff);
-            
+
             Console.WriteLine("Transaction processed: " + total);
         }
 
