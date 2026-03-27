@@ -152,7 +152,7 @@ def _check_observability(base_dir: str = ".") -> bool:
     if not url:
         return False
     try:
-        with urllib.request.urlopen(
+        with urllib.request.urlopen(  # nosec B310  # URL sourced from config/env, not user input
             f"{url.rstrip('/')}/healthz", timeout=5
         ) as response:
             return response.status == 200

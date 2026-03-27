@@ -24,14 +24,16 @@ class KedroLineageBuilder:
         try:
             with open(proc_path, 'r', encoding='utf-8', errors='ignore') as f:
                 return summarize_sql(f.read())
-        except: return "Procedural Logic"
+        except:  # nosec B110  # best-effort: SQL summary optional
+            return "Procedural Logic"
 
     def _get_raw_sql(self, p_path):
         if p_path and os.path.exists(p_path):
             try:
                 with open(p_path, 'r', encoding='utf-8', errors='ignore') as sql_f:
                     return sql_f.read().replace("'''", "''''") # Escape triple quotes
-            except: pass
+            except:  # nosec B110  # best-effort: raw SQL read optional
+                pass
         return ""
 
     def _write_catalog(self, catalog, output_dir):
