@@ -18,6 +18,8 @@ repos:
           - id: trailing-whitespace
           - id: end-of-file-fixer
           - id: check-yaml
+            args: ["--unsafe"]
+            exclude: "^{{cookiecutter.project_slug}}/|^builder/{{cookiecutter.project_slug}}/"
           - id: check-json
           - id: check-added-large-files
           - id: check-case-conflict
