@@ -92,3 +92,26 @@ jobs:
             --run-id "${{ github.run_id }}" \
             --ref "${{ github.ref }}" \
             --commit-sha "${{ github.sha }}"
+
+  sonarqube:
+    name: SonarQube — Cognitive Complexity Gate
+    runs-on: ubuntu-latest
+    needs: test
+    if: ${{ secrets.SONAR_TOKEN != '' }}
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # full history required for blame and new-code detection
+
+      - name: SonarQube Scan
+        uses: SonarSource/sonarqube-scan-action@v5
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+
+      - name: SonarQube Quality Gate
+        uses: SonarSource/sonarqube-quality-gate-action@v1
+        timeout-minutes: 5
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
