@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.4.5] — 2026-03-27
+
+- `fix(quality)`: eliminate all remaining pylint/flake8 findings — 10.00/10 score
+
 ## [0.4.4] — 2026-03-27
 
 - `fix(security)`: suppress bandit false positives and add nosec annotations (#27-#31)

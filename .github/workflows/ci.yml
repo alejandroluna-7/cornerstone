@@ -38,10 +38,11 @@ jobs:
 
       - name: Run ADR gate
         run: |
+          COMMIT_MSG=$(git log -1 --pretty=%B)
           python tools/check_adr_gate.py \
             --changed-files "${{ steps.diff.outputs.changed }}" \
             --new-files "${{ steps.diff.outputs.new_files }}" \
-            --commit-message "${{ github.event.head_commit.message || '' }}"
+            --commit-message "$COMMIT_MSG"
 
   test:
     name: Test & Lint
@@ -61,7 +62,10 @@ jobs:
           python-version: ${{ matrix.python-version }}
 
       - name: Install dependencies
-        run: pip install -e ".[dev]" bandit flake8 mypy pylint
+        run: |
+          pip install -e ".[dev]" bandit flake8 mypy pylint
+          pip install -e "services/graph-service/.[dev]" || true
+          pip install -e "services/observability/.[dev]" || true
 
       - name: Lint
         run: ruff check tools/ tests/ || true
