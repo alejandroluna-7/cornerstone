@@ -44,7 +44,7 @@ class KedroLineageBuilder:
             for caller_path, dep_name, direction in self.cursor.fetchall():
                 # reverse lookup proc_name
                 p_name = next((name for name, path in proc_info.items() if path == caller_path), caller_path)
-                
+
                 if p_name not in pipeline_map:
                     pipeline_map[p_name] = {"inputs": set(), "outputs": set(), "summary": "Unknown"}
 
@@ -53,7 +53,7 @@ class KedroLineageBuilder:
                     pipeline_map[p_name]["inputs"].add(clean_dep)
                 else:
                     pipeline_map[p_name]["outputs"].add(clean_dep)
-                
+
                 catalog[clean_dep] = {
                     "type": "pandas.CSVDataset",
                     "filepath": f"data/01_raw/{clean_dep}.csv"
@@ -72,7 +72,7 @@ class KedroLineageBuilder:
                     inputs = list(data["inputs"])
                     outputs = list(data["outputs"])
                     if not outputs: outputs = [f"{proc}_output"]
-                    
+
                     # Extract raw SQL code for the node
                     raw_sql = ""
                     p_path = proc_info.get(proc)
@@ -99,6 +99,6 @@ if __name__ == "__main__":
     parser.add_argument("db", help="Path to logic database")
     parser.add_argument("--out", default="output/kedro_mapping", help="Output directory")
     args = parser.parse_args()
-    
+
     builder = KedroLineageBuilder(args.db)
     builder.build(args.out)

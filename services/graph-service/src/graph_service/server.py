@@ -2,6 +2,7 @@
 Graph Service — composition root.
 Wires the hexagonal stack and exposes the FastMCP app.
 """
+
 import os
 
 from graph_service.adapters.inbound.mcp import create_mcp_app

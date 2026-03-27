@@ -58,7 +58,7 @@ class DLLUnpacker:
             if hasattr(pe, 'DIRECTORY_ENTRY_EXPORT'):
                 for exp in pe.DIRECTORY_ENTRY_EXPORT.symbols:
                     f.write(f"{exp.name.decode() if exp.name else 'ordinal ' + str(exp.ordinal)}\n")
-            
+
             f.write("\n--- IMPORTS ---\n")
             if hasattr(pe, 'DIRECTORY_ENTRY_IMPORT'):
                 for entry in pe.DIRECTORY_ENTRY_IMPORT:
@@ -71,7 +71,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Unpack DLL resources and metadata.")
     parser.add_argument("dll", help="Path to the DLL file")
     parser.add_argument("--out", default="output/unpacked_dll", help="Output directory")
-    
+
     args = parser.parse_args()
     unpacker = DLLUnpacker(args.out)
     unpacker.unpack(args.dll)

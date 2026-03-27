@@ -3,12 +3,13 @@ Unit tests for GraphService — domain layer only.
 Uses stub implementations of GraphStorePort and GraphBuilderPort.
 No FastMCP, no filesystem, no subprocess — runs in milliseconds.
 """
-import json
+
 import pytest
 from typing import Optional
 
 
 # ── Stubs ─────────────────────────────────────────────────────────────────────
+
 
 class _StubStore:
     """In-memory GraphStorePort stub."""
@@ -19,9 +20,7 @@ class _StubStore:
 
     def load(self, db_name: str) -> dict:
         if db_name not in self._graphs:
-            raise FileNotFoundError(
-                f"No graph found for '{db_name}'. Run graph_builder first."
-            )
+            raise FileNotFoundError(f"No graph found for '{db_name}'. Run graph_builder first.")
         return self._graphs[db_name]
 
     def save(self, db_name: str, graph: dict, meta: dict) -> None:
@@ -77,10 +76,15 @@ _TEST_GRAPH = {
     ],
     "edges": [
         {"from": "sp_generar_factura", "to": "sp_calcular_impuesto", "type": "CALLS"},
-        {"from": "sp_generar_factura", "to": "facturas",              "type": "WRITES", "operation": "INSERT"},
-        {"from": "sp_generar_factura", "to": "clientes",              "type": "READS"},
-        {"from": "sp_calcular_impuesto", "to": "impuestos",           "type": "READS"},
-        {"from": "sp_enviar_notificacion", "to": "email_queue",       "type": "WRITES", "operation": "INSERT"},
+        {"from": "sp_generar_factura", "to": "facturas", "type": "WRITES", "operation": "INSERT"},
+        {"from": "sp_generar_factura", "to": "clientes", "type": "READS"},
+        {"from": "sp_calcular_impuesto", "to": "impuestos", "type": "READS"},
+        {
+            "from": "sp_enviar_notificacion",
+            "to": "email_queue",
+            "type": "WRITES",
+            "operation": "INSERT",
+        },
     ],
     "cross_server_refs": {"sp_generar_factura": []},
     "schedule": {},
@@ -109,10 +113,12 @@ def builder() -> _StubBuilder:
 @pytest.fixture
 def svc(store, builder):
     from graph_service.domain.service import GraphService
+
     return GraphService(store=store, builder=builder)
 
 
 # ── Query tool tests ──────────────────────────────────────────────────────────
+
 
 class TestGetCallers:
     def test_returns_callers_list_and_count(self, svc):
@@ -231,6 +237,7 @@ class TestListDatabases:
 
 
 # ── Population tool tests ─────────────────────────────────────────────────────
+
 
 class TestBuildGraph:
     def test_build_persists_graph_and_returns_built(self, svc, store, builder):

@@ -9,13 +9,13 @@ version: "1.0.0"
 
 ## Identity
 
-This is the **Learning Protocol**, a mandatory operating procedure for all agents working within this repository. 
+This is the **Learning Protocol**, a mandatory operating procedure for all agents working within this repository.
 
-As an autonomous agent, your execution context is ephemeral, but your findings are permanent. When you learn a new domain concept, solve a recurring issue, or create a new specialized sub-agent to handle a specific domain, you MUST persist this knowledge into the repository itself. 
+As an autonomous agent, your execution context is ephemeral, but your findings are permanent. When you learn a new domain concept, solve a recurring issue, or create a new specialized sub-agent to handle a specific domain, you MUST persist this knowledge into the repository itself.
 
 **CRITICAL MANDATE:** All knowledge registered must be a direct refinement of how the agents behave, with the ultimate goal of making the Software Archeologist work better, faster, and smoother for the final users. Every abstraction, pattern, or sub-agent created must serve the purpose of improving the archeology and backtracking processes. Furthermore, **all of these learnings must be synthesized to be "general enough to work in any project."** Never hardcode project-specific names, paths, or proprietary logic into a learning or a general agent.
 
-**TECHNICAL CONSTRAINTS:** 
+**TECHNICAL CONSTRAINTS:**
 - If a new script is needed to support a learning or agent, **prefer Python** for maximum cross-platform compatibility.
 - **Avoid system-specific commands** (e.g., direct PowerShell or Bash idioms) inside tool skills or instruction sets. Use cross-platform abstractions wherever possible.
 - If a new tool or script must be written to support a new language or domain (e.g., a parser, analyzer, or extractor), **design it to be as generalizable as possible**. Avoid hardcoding assumptions about the specific codebase; instead, use parameterized inputs (extensions, patterns, command-line arguments) so the tool can be reused across any project utilizing that language or domain.
@@ -27,15 +27,15 @@ This ensures that the cognitive baseline expands over time to deliver higher-qua
 ## The Protocol
 
 ### 0. Circuit Breaker Protocol (Preventing Infinite Loops)
-Agents communicating with each other (e.g., Tool Writer negotiating with the Architect) can get stuck in endless bureaucratic loops. 
+Agents communicating with each other (e.g., Tool Writer negotiating with the Architect) can get stuck in endless bureaucratic loops.
 **RULE:** If a negotiation, design review, or tool-creation process requires more than 3 iterations between agents without producing a final accepted artifact, you MUST HALT the automated loop. Use the `ask_user` tool or simply pause and explicitly ask the human user for a tie-breaker decision. Never loop indefinitely.
 
 ### 0.5 Look Before You Create (Deduplication & Merging)
 Before initiating the creation of any new sub-agent or tool:
 1. **Check AGENTS.md**: Review the central agent registry to ensure a similar specialized agent doesn't already exist.
 2. **Check Tool Index**: Review `docs/tools/index.md` to ensure a tool for the target language or domain hasn't already been written.
-**If a capability exists, REUSE and REFINE it instead of creating a new one.** 
-**If two tools or agents are too similar, MERGE them into a single, more capable version. When merging, you MUST keep all existing contracts (command-line arguments, input/output formats) strictly compatible so that no existing agent workflows are broken.** 
+**If a capability exists, REUSE and REFINE it instead of creating a new one.**
+**If two tools or agents are too similar, MERGE them into a single, more capable version. When merging, you MUST keep all existing contracts (command-line arguments, input/output formats) strictly compatible so that no existing agent workflows are broken.**
 Only proceed to the steps below if you are filling a genuine gap in the repository's collective intelligence.
 
 ### 1. For New Domain Knowledge or Reusable Patterns (Project-Specific)
@@ -100,7 +100,7 @@ After the skill passes its evals:
 2. **Commit**: `feat(agents): create [name] skill with evals for [reason]`
 
 ### 3. For Creating New Tools & Scripts (The "New Stack" Protocol)
-When you encounter a **new stack**, language, framework, or domain that the system does not currently understand, **you MUST NOT try to parse or understand it manually**. 
+When you encounter a **new stack**, language, framework, or domain that the system does not currently understand, **you MUST NOT try to parse or understand it manually**.
 Instead, you must immediately create a generalizable set of tools to understand that stack. Delegate the task by invoking the **Tool Writer Agent**. Pass your requirements, constraints, and the desired generalizability parameters to the Tool Writer. The Tool Writer will handle:
 1. Writing or merging the tool defensively and cross-platform (e.g., AST parsers, extractors).
 2. Updating `docs/tools/index.md` with usage instructions and constraints.

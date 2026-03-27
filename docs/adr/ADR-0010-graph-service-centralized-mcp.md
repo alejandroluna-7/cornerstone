@@ -1,7 +1,7 @@
 # ADR-0010: graph-service como MCP centralizado
 
-- **Status:** Proposed
-- **Date:** 2026-03-20
+- **Status:** Accepted
+- **Date:** 2026-03-26
 - **Deciders:** DeAcero Agentic Team
 
 ---

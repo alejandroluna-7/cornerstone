@@ -11,19 +11,19 @@ def print_leaves(db_path, limit=10, max_lines=None):
     cur = conn.cursor()
 
     query = """
-    SELECT path, complexity_score, line_count 
-    FROM sql_metrics 
+    SELECT path, complexity_score, line_count
+    FROM sql_metrics
     WHERE path NOT IN (
-        SELECT DISTINCT caller_path 
-        FROM sql_dependencies 
+        SELECT DISTINCT caller_path
+        FROM sql_dependencies
         WHERE dependency_type = 'PROCEDURE'
-    ) 
+    )
     AND path LIKE '%procedures%'
     """
-    
+
     if max_lines:
         query += f" AND line_count <= {max_lines}"
-        
+
     query += f" ORDER BY complexity_score DESC LIMIT {limit};"
 
     cur.execute(query)
@@ -49,10 +49,10 @@ def print_roots(db_path, limit=10):
 
     query = f"""
     SELECT caller_path, COUNT(DISTINCT dependency_name) as call_count
-    FROM sql_dependencies 
+    FROM sql_dependencies
     WHERE dependency_type = 'PROCEDURE'
     GROUP BY caller_path
-    ORDER BY call_count DESC 
+    ORDER BY call_count DESC
     LIMIT {limit};
     """
 
@@ -79,9 +79,9 @@ if __name__ == "__main__":
 
     if not args.leaves and not args.roots:
         print("Please specify --leaves or --roots. Use -h for help.")
-    
+
     if args.leaves:
         print_leaves(args.db, args.limit, args.max_lines)
-        
+
     if args.roots:
         print_roots(args.db, args.limit)
