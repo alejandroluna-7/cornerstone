@@ -79,16 +79,29 @@ The second case uses `[skip-adr]` in the commit message with the referenced ADR 
 - Typo / formatting fix in a skill file with no behavioural effect
 - Sync of a skill file already covered by an existing ADR (`[skip-adr] covered by ADR-0009`)
 
-### Scope uncertainty
+### Scope
 
-The user noted uncertainty about whether the gate applies equally across scaffold, builder, and generated project. This ADR resolves it:
+Cornerstone is a **framework**, not an application. The generation boundary is hard:
+
+```
+Cornerstone source (framework)         ← ADR gate governs this
+├── .agents/skills/
+├── {{cookiecutter.project_slug}}/     ← template scaffold only; source, not runtime
+└── builder/{{cookiecutter.project_slug}}/
+
+──────────── generation boundary ────────────
+
+Generated project (customer runtime)   ← outside Cornerstone's jurisdiction
+```
 
 | Context | Gate applies? | Rationale |
 |---|---|---|
-| Cornerstone root `.agents/skills/` | **Yes** | Primary authoring location |
-| `{{cookiecutter.project_slug}}/.agents/skills/` | **Yes** | Template copy; synced to all generated projects |
-| `builder/{{cookiecutter.project_slug}}/.agents/skills/` | **Yes** | Same — builder output inherits the contract |
-| Generated project at runtime (local edits) | **Yes** | Local skill edits are behavioural changes |
+| Cornerstone root `.agents/skills/` | **Yes** | Primary skill authoring location |
+| `{{cookiecutter.project_slug}}/.agents/skills/` | **Yes** | Template source — baked into the scaffold, governed by Cornerstone |
+| `builder/{{cookiecutter.project_slug}}/.agents/skills/` | **Yes** | Same — builder scaffold source |
+| Generated project at runtime | **No** | Customer territory; Cornerstone ships the gate as a tool but does not govern how customers use their own skill files |
+
+The gate ships into generated projects as a default tool. Whether the customer team enforces it on their own skill edits is their architectural decision, not Cornerstone's.
 
 ### Positive Consequences
 

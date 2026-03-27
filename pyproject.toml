@@ -1,6 +1,6 @@
 [project]
 name = "cornerstone-agentic-ci"
-version = "0.2.0"
+version = "0.3.0"
 description = "Agentic CI template infrastructure for DeAcero"
 requires-python = ">=3.11"
 
@@ -13,6 +13,17 @@ dev = [
     "mkdocs>=1.5",
     "mkdocs-material>=9.0"
 ]
+lint = [
+    "pylint",
+    "bandit",
+    "flake8",
+    "fastapi",
+    "sqlalchemy",
+    "alembic",
+    "pydantic",
+    "pydantic-settings",
+    "fastmcp",
+]
 
 [build-system]
 requires = ["setuptools>=68"]
@@ -23,3 +34,16 @@ include = ["tools*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.pylint.master]
+init-hook='import sys; sys.path.extend(["services/observability", "services/graph-service/src"])'
+
+[tool.pylint.messages_control]
+disable = ["W0621"]
+
+[tool.bandit]
+exclude_dirs = ["tests", "*/tests/*"]
+skips = ["B603", "B607", "B404", "B108"]
+
+[tool.bandit.assert_used]
+skips = ["*_test.py", "test_*.py"]
