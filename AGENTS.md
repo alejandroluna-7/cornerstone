@@ -10,7 +10,7 @@
 ## 1b. Collaborative Agentic Philosophy (The Golden Rule)
 All agents operating in this repository MUST act as a unified, evolving team. We strictly adhere to the following principles:
 - **Share the Knowledge:** Every time you learn a new domain quirk, solve a recurring issue, or figure out a workaround, you MUST update the `learning-protocol` o tu propio `SKILL.md`. Knowledge hoarding is an anti-pattern.
-- **Unknown Domains (Zero-Day Knowledge):** If an entirely new domain or operational problem appears, you MUST instantly trigger the `learning-protocol` to document it and propose the creation of a new specialized agent skill. 
+- **Unknown Domains (Zero-Day Knowledge):** If an entirely new domain or operational problem appears, you MUST instantly trigger the `learning-protocol` to document it and propose the creation of a new specialized agent skill.
 - **Architectural Gatekeeping:** BEFORE writing or rewriting structural code, components, or major logic, any agent MUST first analyze the approach alongside the `architect` to govern strict compliance with existing ADRs (like Hexagonal Architecture invariants).
 - **Domain Specialization:** Do not hallucinate skills outside your domain. If you are a database-expert, do not write React UI code — instead, delegate to the `stitch-design` agents.
 - **Use and Improve:** Always read the available `SKILL.md` pool to check if another agent has already solved part of your problem. If an existing agent's skill is flawed or lacking, **refactor and improve that agent's `SKILL.md`** rather than bypassing them.

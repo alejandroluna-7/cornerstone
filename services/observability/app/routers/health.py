@@ -8,6 +8,7 @@ router = APIRouter()
 
 
 @router.get("/health", response_model=HealthResponse, tags=["health"])
+@router.get("/healthz", response_model=HealthResponse, tags=["health"])
 async def health() -> HealthResponse:
     db_status = "ok"
     try:

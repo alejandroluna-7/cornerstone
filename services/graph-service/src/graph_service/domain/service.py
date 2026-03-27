@@ -3,13 +3,21 @@ GraphService — domain layer.
 Pure Python, zero framework imports.
 All edge keys use "from"/"to" (test fixture convention).
 """
+
 import datetime
 from typing import Any
 
 # External system keywords that flag an SP as having non-reversible side effects
 EXTERNAL_KEYWORDS = {
-    "email_queue", "smtp", "sap", "sap_integration", "linked_server",
-    "openquery", "external", "integration", "notification",
+    "email_queue",
+    "smtp",
+    "sap",
+    "sap_integration",
+    "linked_server",
+    "openquery",
+    "external",
+    "integration",
+    "notification",
 }
 
 _WRITE_TYPES = {"WRITES", "DELETE", "MERGE"}
@@ -28,14 +36,16 @@ class GraphService:
 
     def _edges_from(self, graph: dict, sp_name: str, edge_type: str) -> list[dict]:
         return [
-            e for e in graph.get("edges", [])
+            e
+            for e in graph.get("edges", [])
             if e.get("from", "").lower() == sp_name.lower()
             and e.get("type", "").upper() == edge_type.upper()
         ]
 
     def _edges_to(self, graph: dict, sp_name: str, edge_type: str) -> list[dict]:
         return [
-            e for e in graph.get("edges", [])
+            e
+            for e in graph.get("edges", [])
             if e.get("to", "").lower() == sp_name.lower()
             and e.get("type", "").upper() == edge_type.upper()
         ]
@@ -73,7 +83,8 @@ class GraphService:
     def get_side_effects(self, db_name: str, sp_name: str) -> dict:
         graph = self._store.load(db_name)
         write_edges = [
-            e for e in graph.get("edges", [])
+            e
+            for e in graph.get("edges", [])
             if e.get("from", "").lower() == sp_name.lower()
             and e.get("type", "").upper() in _WRITE_TYPES
         ]
@@ -104,10 +115,7 @@ class GraphService:
     def get_entry_points(self, db_name: str) -> dict:
         graph = self._store.load(db_name)
         all_nodes = {n["id"] for n in graph.get("nodes", []) if "id" in n}
-        called = {
-            e["to"] for e in graph.get("edges", [])
-            if e.get("type", "").upper() == "CALLS"
-        }
+        called = {e["to"] for e in graph.get("edges", []) if e.get("type", "").upper() == "CALLS"}
         entry_points = sorted(all_nodes - called)
         return {"db_name": db_name, "entry_points": entry_points, "count": len(entry_points)}
 
@@ -140,7 +148,7 @@ class GraphService:
     def build_graph(self, db_name: str, source_path: str) -> dict:
         graph = self._builder.build(source_path)
         meta = {
-            "built_at": datetime.datetime.utcnow().isoformat(),
+            "built_at": datetime.datetime.now(datetime.UTC).isoformat(),
             "node_count": len(graph.get("nodes", [])),
             "edge_count": len(graph.get("edges", [])),
             "source_path": source_path,
@@ -151,7 +159,7 @@ class GraphService:
     def rebuild_graph(self, db_name: str, source_path: str) -> dict:
         graph = self._builder.build(source_path)
         meta = {
-            "built_at": datetime.datetime.utcnow().isoformat(),
+            "built_at": datetime.datetime.now(datetime.UTC).isoformat(),
             "node_count": len(graph.get("nodes", [])),
             "edge_count": len(graph.get("edges", [])),
             "source_path": source_path,

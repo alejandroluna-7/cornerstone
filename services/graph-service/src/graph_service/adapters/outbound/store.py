@@ -2,6 +2,7 @@
 JsonFileGraphStore — outbound adapter implementing GraphStorePort.
 Reads/writes graph.json and build_meta.json under GRAPH_STORE_PATH/<db_name>/.
 """
+
 import json
 from pathlib import Path
 from typing import Optional
@@ -35,9 +36,9 @@ class JsonFileGraphStore:
         if not self._root.exists():
             return []
         dbs = [
-            d.name for d in self._root.iterdir()
-            if d.is_dir() and (d / "graph.json").exists()
-            and query.lower() in d.name.lower()
+            d.name
+            for d in self._root.iterdir()
+            if d.is_dir() and (d / "graph.json").exists() and query.lower() in d.name.lower()
         ]
         return sorted(dbs)
 

@@ -2,6 +2,7 @@
 MCP inbound adapter — thin @mcp.tool() wrappers around GraphService.
 create_mcp_app(service) is the only public API; used by server.py and test fixtures.
 """
+
 from fastmcp import FastMCP
 
 from graph_service.domain.service import GraphService
