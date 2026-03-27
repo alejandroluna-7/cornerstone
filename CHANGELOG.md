@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.8.0] — 2026-03-27
+
+- `feat(starters)`: Kedro-style starters system with base, mcp, and api archetypes (ADR-0024)
+
 ## [0.7.0] — 2026-03-27
 
 - `feat(starters)`: Kedro-style starters system — `cornerstone new --starter` CLI with base, mcp, api archetypes (ADR-0024)
