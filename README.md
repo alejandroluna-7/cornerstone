@@ -1,4 +1,4 @@
-# Cornerstone
+# CornerStone
 
 **Cornerstone** es la infraestructura de scaffolding de DeAcero para proyectos Python con Agentic CI/CD. Provee el ecosistema completo de agentes IA — instrucciones, skills, herramientas, observabilidad y mandato ADR-first — preconfigurado y listo para usar desde el día uno.
 
