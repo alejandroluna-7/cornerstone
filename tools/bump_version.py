@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-bump_version.py — Agentic Semantic Versioning (ADR-0021)
+bump_version.py — Agentic Semantic Versioning (ADR-0020)
 
 Reads the git commit-msg file, parses the Conventional Commit type,
 bumps the version in pyproject.toml, appends a CHANGELOG.md entry,
@@ -45,6 +45,7 @@ BUMP_MAP: dict[str, str] = {
     "test": "patch",
     "ci": "patch",
     "build": "patch",
+    "skill": "patch",  # ADR-0021: skill files are executable prompt logic
     # No bump:
     "docs": "none",
     "style": "none",

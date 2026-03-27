@@ -24,3 +24,4 @@ This index tracks all ADRs for the template itself (not for generated projects).
 | [ADR-0018](ADR-0018-mkdocs-and-technical-writer.md) | MkDocs Material and Technical Writer Agent | accepted |
 | [ADR-0019](ADR-0019-swarm-e2e-evaluations.md) | Swarm End-to-End Evaluations (Sandbox Benchmarking) | accepted |
 | [ADR-0020](ADR-0020-agentic-semantic-versioning.md) | Agentic Semantic Versioning via commit-msg Hook | accepted |
+| [ADR-0021](ADR-0021-skill-files-as-executable-prompt-logic.md) | Skill Files Are Executable Prompt Logic Subject to the ADR Gate | accepted |
