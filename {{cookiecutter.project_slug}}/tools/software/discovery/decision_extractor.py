@@ -198,6 +198,20 @@ def _scan_timeouts(lines: list[str], rel: str) -> list[Decision]:
     return decisions
 
 
+def _process_byte_array_line(line: str, i: int, array_bytes: list, array_start: int, rel: str, decisions: list) -> bool:
+    bytes_found = re.findall(r'0x[0-9A-Fa-f]{2}', line)
+    array_bytes.extend(bytes_found)
+    if ';' in line or '}' in line:
+        if len(array_bytes) >= 4:
+            decisions.append(Decision(
+                kind='protocol',
+                description=f'Byte array ({len(array_bytes)} bytes): {" ".join(array_bytes[:16])}{"..." if len(array_bytes) > 16 else ""}',
+                file=rel, line=array_start, snippet=f'Array starting line {array_start}'
+            ))
+        return False
+    return True
+
+
 def _scan_byte_sequences(lines: list[str], rel: str) -> list[Decision]:
     # Already handled in _scan_constants for most cases
     # Here we catch multi-line byte arrays
@@ -212,16 +226,7 @@ def _scan_byte_sequences(lines: list[str], rel: str) -> list[Decision]:
             array_start = i
             array_bytes = []
         if in_array:
-            bytes_found = re.findall(r'0x[0-9A-Fa-f]{2}', line)
-            array_bytes.extend(bytes_found)
-            if ';' in line or '}' in line:
-                in_array = False
-                if len(array_bytes) >= 4:
-                    decisions.append(Decision(
-                        kind='protocol',
-                        description=f'Byte array ({len(array_bytes)} bytes): {" ".join(array_bytes[:16])}{"..." if len(array_bytes) > 16 else ""}',
-                        file=rel, line=array_start, snippet=f'Array starting line {array_start}'
-                    ))
+            in_array = _process_byte_array_line(line, i, array_bytes, array_start, rel, decisions)
 
     return decisions
 
