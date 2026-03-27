@@ -5,13 +5,20 @@ theme:
     - navigation.tabs
     - navigation.indexes
     - search.suggest
+markdown_extensions:
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
 docs_dir: docs
 nav:
   - Home: index.md
   - Architecture: general_architecture.md
   - Roadmap: future.md
-  - Architecture Decision Records: 
+  - Architecture Decision Records:
     - Index: adr/index.md
   - Knowledge Base: knowledge/index.md
-  - Tools: 
+  - Tools:
     - Index: tools/index.md
