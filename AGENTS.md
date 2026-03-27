@@ -42,7 +42,7 @@ Not all skills apply equally to DeAcero's primary SQL Server modernization workf
 
 | Category | Skills | DeAcero primary? |
 |---|---|---|
-| **Core** | `learning-protocol`, `tool-writer`, `telemetry` | Yes — always active |
+| **Core** | `learning-protocol`, `tool-writer`, `telemetry`, `version-manager` | Yes — always active |
 | **Software** | `architect`, `adr-writer`, `decision-logger`, `software-archeologist`, `retro-engineer`, `bdd-writer`, `code-reviewer`, `cobol-analyst` | Yes — primary workflow |
 | **Infrastructure** | `database-expert`, `gitops-expert` | Yes — SQL modernization & GCP |
 | **Security** | `security-expert` | Yes — recommended on all projects |
@@ -50,6 +50,26 @@ Not all skills apply equally to DeAcero's primary SQL Server modernization workf
 | **Design** | `stitch-design` (+ stitch-skills pipeline: `enhance-prompt`, `design-md`, `stitch-loop`, `react-components`, `shadcn-ui`, `remotion`) | Optional — activate for any UI/frontend work |
 
 Hardware skills are included for completeness and future hardware-adjacent use cases. Do not route SQL modernization tasks to hardware skills.
+
+## 2b. Search & Analysis Exclusions (MANDATORY)
+
+When performing any codebase search, file traversal, or analysis — Glob, Grep, AST parsing, dependency mapping — you MUST **always exclude** the following paths:
+
+```
+.venv/
+venv/
+env/
+__pycache__/
+*.egg-info/
+.git/
+node_modules/
+dist/
+build/
+```
+
+These are generated artefacts, not source code. Traversing them wastes context tokens, produces false positives, and can cause runaway recursion in large dependency trees.
+
+**Rule:** Any Glob pattern must be scoped to source directories (e.g., `src/**/*.py`, `tools/**/*.py`) or must explicitly exclude the above paths. Never run `**/*.py` bare against the repo root.
 
 ## 3. DEDUPLICATION MANDATE
 Before writing any new tool, script, or proposing a new agent, you MUST consult this `AGENTS.md` and `docs/tools/index.md`. Reuse and refine existing capabilities. If merging two similar tools, keep the CLI contract compatible.
@@ -87,5 +107,6 @@ docs/adr/    <-  open ADR only when a decision is made
 9. **COBOL Analysis**: If asked to parse COBOL copybooks, you MUST read/activate `.agents/skills/software/discovery/cobol-analyst/SKILL.md`.
 10. **Frontend & UI Design**: If asked to generate UI screens, design a frontend, convert designs to React components, build a website, or iterate on a UI, you MUST read/activate `.agents/skills/design/stitch/stitch-design/SKILL.md`.
 11. **Characterization Testing**: If working with `.feature` files marked `# status: hypothesis`, or if asked to verify inferred SP behavior, build a regression suite from legacy SQL, or surface undocumented behavior, you MUST read/activate `.agents/skills/software/quality/characterization-tester/SKILL.md`.
-12. **Dependency Management Rule**: At the beginning of EVERY session, you MUST install the project's dependencies automatically locally (e.g. `pip install -e ".[dev]"`). Furthermore, if you require a new library, you MUST add it explicitly to the project's `pyproject.toml` (and not standalone `requirements.txt`).
+12. **Dependency Management Rule**: At the beginning of EVERY session, you MUST install the project's dependencies automatically locally (e.g. `pip install -e ".[dev,lint]"`). Furthermore, if you require a new library, you MUST add it explicitly to the project's `pyproject.toml` (and not standalone `requirements.txt`).
 13. **Technical Documentation**: If asked to build, structure, or update MkDocs sites, static documentation, or READMEs, you MUST read/activate `.agents/skills/software/quality/technical-writer/SKILL.md`.
+14. **Semantic Versioning**: If asked about the current version, the next version, how to cut a release, or how to configure the versioning hook, you MUST read/activate `.agents/skills/core/version-manager/SKILL.md`.

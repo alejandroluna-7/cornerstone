@@ -1,0 +1,924 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+
+
+
+
+
+
+
+
+
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+
+
+
+        <title>Hexagonal Architecture Stub Generator - Cornerstone Agentic CI</title>
+
+
+
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+
+
+
+
+
+
+
+
+
+
+
+
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+
+
+
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+
+
+
+
+
+  </head>
+
+
+    <body dir="ltr">
+
+
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+
+
+        <a href="#hexagonal-architecture-stub-generator" class="md-skip">
+          Skip to content
+        </a>
+
+    </div>
+    <div data-md-component="announce">
+
+    </div>
+
+
+
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Cornerstone Agentic CI" class="md-header__button md-logo" aria-label="Cornerstone Agentic CI" data-md-component="logo">
+
+
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Cornerstone Agentic CI
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+
+              Hexagonal Architecture Stub Generator
+
+          </span>
+        </div>
+      </div>
+    </div>
+
+
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+
+
+
+
+
+        <label class="md-header__button md-icon" for="__search">
+
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+  </nav>
+
+</header>
+
+    <div class="md-container" data-md-component="container">
+
+
+
+
+
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+
+
+
+
+
+
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+
+
+
+
+
+  Home
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+    <li class="md-tabs__item">
+      <a href="../../general_architecture/" class="md-tabs__link">
+
+
+
+
+
+  Architecture
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+    <li class="md-tabs__item">
+      <a href="../../future/" class="md-tabs__link">
+
+
+
+
+
+  Roadmap
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+      <li class="md-tabs__item">
+        <a href="../../adr/" class="md-tabs__link">
+
+
+
+
+
+  Architecture Decision Records
+
+        </a>
+      </li>
+
+
+
+
+
+
+
+
+
+    <li class="md-tabs__item">
+      <a href="../" class="md-tabs__link">
+
+
+
+
+
+  Knowledge Base
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+      <li class="md-tabs__item">
+        <a href="../../tools/" class="md-tabs__link">
+
+
+
+
+
+  Tools
+
+        </a>
+      </li>
+
+
+
+
+    </ul>
+  </div>
+</nav>
+
+
+
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+
+
+
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+
+
+
+
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Cornerstone Agentic CI" class="md-nav__button md-logo" aria-label="Cornerstone Agentic CI" data-md-component="logo">
+
+
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Cornerstone Agentic CI
+  </label>
+
+  <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Home
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../general_architecture/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Architecture
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../future/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Roadmap
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item md-nav__item--nested">
+
+
+
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+
+
+          <div class="md-nav__link md-nav__container">
+            <a href="../../adr/" class="md-nav__link ">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Architecture Decision Records
+
+
+
+  </span>
+
+
+
+            </a>
+
+          </div>
+
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+
+
+    Architecture Decision Records
+
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+          </ul>
+        </nav>
+
+    </li>
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Knowledge Base
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item md-nav__item--nested">
+
+
+
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+
+
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tools/" class="md-nav__link ">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Tools
+
+
+
+  </span>
+
+
+
+            </a>
+
+          </div>
+
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+
+
+    Tools
+
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+          </ul>
+        </nav>
+
+    </li>
+
+
+
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+
+
+
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+
+
+
+
+
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+
+        <li class="md-nav__item">
+  <a href="#purpose" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        Purpose
+
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#spec-first-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        Spec-First Workflow
+
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#generated-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        Generated Structure
+
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#layer-responsibilities" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        Layer Responsibilities
+
+    </span>
+  </a>
+
+    <nav class="md-nav" aria-label="Layer Responsibilities">
+      <ul class="md-nav__list">
+
+          <li class="md-nav__item">
+  <a href="#domain-domainname_servicepy" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        Domain (domain/&lt;name&gt;_service.py)
+
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#ports-portsname_portpy" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        Ports (ports/&lt;name&gt;_port.py)
+
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#inbound-adapter-adaptersinboundmcp_namepy" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        Inbound Adapter (adapters/inbound/mcp_&lt;name&gt;.py)
+
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#outbound-adapter-adaptersoutboundstore_namepy" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        Outbound Adapter (adapters/outbound/store_&lt;name&gt;.py)
+
+    </span>
+  </a>
+
+</li>
+
+      </ul>
+    </nav>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#idempotency" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        Idempotency
+
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#interface-name-derivation" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        Interface Name Derivation
+
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#exit-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        Exit Codes
+
+    </span>
+  </a>
+
+</li>
+
+    </ul>
+
+</nav>
+                  </div>
+                </div>
+              </div>
+
+
+
+            <div class="md-content" data-md-component="content">
+
+              <article class="md-content__inner md-typeset">
+
+
+
+
+
+<h1 id="hexagonal-architecture-stub-generator">Hexagonal Architecture Stub Generator</h1>
+<blockquote>
+<p><strong>Implements:</strong> ADR-0011, ADR-0013
+<strong>Source:</strong> <code>tools/generate_stubs.py</code></p>
+</blockquote>
+<h2 id="purpose">Purpose</h2>
+<p><code>generate_stubs.py</code> bridges the gap between a Gherkin feature file and
+working Python code.  Given a directory of <code>.feature</code> files, it scaffolds
+the four-layer Hexagonal Architecture skeleton so developers start with the
+<em>correct structure</em> rather than discovering the pattern through trial and error.</p>
+<hr />
+<h2 id="spec-first-workflow">Spec-First Workflow</h2>
+<p>The generator enforces a <strong>spec-first</strong> discipline:</p>
+<ol>
+<li>Write a <code>.feature</code> file that describes desired behaviour in Gherkin.</li>
+<li>Run <code>generate_stubs.py &lt;features_dir&gt; &lt;src_dir&gt;</code>.</li>
+<li>Implement the generated stubs.</li>
+<li>Run <code>pytest --bdd</code> to verify the feature scenarios pass.</li>
+</ol>
+<p>This order guarantees that every bounded context has both a human-readable
+behaviour specification <em>and</em> an implementation scaffold from its first commit.</p>
+<hr />
+<h2 id="generated-structure">Generated Structure</h2>
+<p>For each <code>*.feature</code> file with stem <code>&lt;name&gt;</code>, the following files are created:</p>
+<div class="highlight"><pre><span></span><code>&lt;src_dir&gt;/
+  domain/
+    __init__.py
+    &lt;name&gt;_service.py        ← pure business logic
+  ports/
+    __init__.py
+    &lt;name&gt;_port.py           ← typing.Protocol interface
+  adapters/
+    inbound/
+      __init__.py
+      mcp_&lt;name&gt;.py          ← FastMCP tool / FastAPI route
+    outbound/
+      __init__.py
+      store_&lt;name&gt;.py        ← concrete persistence adapter
+</code></pre></div>
+<hr />
+<h2 id="layer-responsibilities">Layer Responsibilities</h2>
+<h3 id="domain-domainname_servicepy">Domain (<code>domain/&lt;name&gt;_service.py</code>)</h3>
+<p>Contains pure Python business logic with <strong>no I/O, no framework imports</strong>.
+The generated stub raises <code>NotImplementedError</code>, which forces the developer
+to implement real logic before any test can pass — the error cannot be silently
+swallowed.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">process_</span><span class="o">&lt;</span><span class="n">name</span><span class="o">&gt;</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Generated from: &lt;name&gt;.feature</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">raise</span> <span class="ne">NotImplementedError</span>
+</code></pre></div>
+<h3 id="ports-portsname_portpy">Ports (<code>ports/&lt;name&gt;_port.py</code>)</h3>
+<p>A <code>typing.Protocol</code> class that defines the contract (interface) between the
+domain and its adapters.</p>
+<p><strong>Why <code>Protocol</code> over ABC?</strong>
+<code>Protocol</code> enables structural sub-typing (PEP 544): any class that implements
+the required methods satisfies the contract <em>without</em> inheriting from the base
+class.  This decouples adapters from the domain completely — the domain never
+imports from <code>adapters/</code>, so the dependency graph stays clean.</p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">I</span><span class="o">&lt;</span><span class="n">Name</span><span class="o">&gt;</span><span class="n">Port</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">execute</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span> <span class="o">...</span>
+</code></pre></div>
+<h3 id="inbound-adapter-adaptersinboundmcp_namepy">Inbound Adapter (<code>adapters/inbound/mcp_&lt;name&gt;.py</code>)</h3>
+<p>Translates external triggers (HTTP requests, MCP tool calls, CLI arguments)
+into domain calls.  The <code>mcp_</code> prefix signals that the primary integration
+surface is FastMCP, but a FastAPI route or CLI handler is equally valid here.</p>
+<h3 id="outbound-adapter-adaptersoutboundstore_namepy">Outbound Adapter (<code>adapters/outbound/store_&lt;name&gt;.py</code>)</h3>
+<p>Implements the port Protocol and translates domain calls into external
+side-effects (database writes, HTTP calls to third-party APIs, file I/O).
+The <code>store_</code> prefix is a convention, not a constraint.</p>
+<hr />
+<h2 id="idempotency">Idempotency</h2>
+<p>Every file write is guarded by an existence check:</p>
+<div class="highlight"><pre><span></span><code><span class="k">if</span> <span class="ow">not</span> <span class="n">domain_file</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+    <span class="n">domain_file</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
+</code></pre></div>
+<p>Re-running the generator on a partially implemented bounded context is safe —
+existing files (which may already contain real logic) are never overwritten.</p>
+<hr />
+<h2 id="interface-name-derivation">Interface Name Derivation</h2>
+<p>The Protocol class name is derived from <code>feature_name</code> using title-case
+transformation with <code>I</code> prefix and <code>Port</code> suffix:</p>
+<table>
+<thead>
+<tr>
+<th>Feature stem</th>
+<th>Interface name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>user_auth</code></td>
+<td><code>IUserAuthPort</code></td>
+</tr>
+<tr>
+<td><code>invoice_export</code></td>
+<td><code>IInvoiceExportPort</code></td>
+</tr>
+<tr>
+<td><code>product</code></td>
+<td><code>IProductPort</code></td>
+</tr>
+</tbody>
+</table>
+<p>The same derivation logic runs in both the port stub and the outbound adapter
+comment, so the two files stay consistent.</p>
+<hr />
+<h2 id="exit-codes">Exit Codes</h2>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>Stubs generated successfully</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td><code>features_dir</code> does not exist</td>
+</tr>
+<tr>
+<td><code>2</code></td>
+<td>Insufficient CLI arguments</td>
+</tr>
+</tbody>
+</table>
+<p>Exit codes allow CI pipeline steps to treat "no features directory" as a
+hard failure without parsing stdout.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+              </article>
+            </div>
+
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+
+      </main>
+
+        <footer class="md-footer">
+
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+
+
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+
+</div>
+
+    </div>
+  </div>
+</footer>
+
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+
+
+
+
+
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "search.suggest"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+
+
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+
+        <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+
+        <script src="../../javascripts/mermaid.js"></script>
+
+
+  </body>
+</html>

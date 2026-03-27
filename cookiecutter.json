@@ -12,6 +12,7 @@
   "agentic_telemetry_url": "",
   "enable_otel": false,
   "adr_gate_timeout": 60,
+  "cognitive_complexity_threshold": 15,
   "_copy_without_render": [
     "tools/check_adr_gate.py",
     ".github/workflows/ci.yml",

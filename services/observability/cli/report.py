@@ -42,7 +42,7 @@ def _get(url: str, params: dict[str, str]) -> dict[str, Any]:
         body = e.read().decode("utf-8", errors="replace")
         print(f"ERROR: HTTP {e.code} — {body}", file=sys.stderr)
         sys.exit(1)
-    except Exception as e:
+    except Exception as e:  # pylint: disable=broad-exception-caught
         print(f"ERROR: {e}", file=sys.stderr)
         sys.exit(1)
 
@@ -58,36 +58,20 @@ def _default_dates() -> tuple[str, str]:
 # ---------------------------------------------------------------------------
 
 
-def cmd_summary(args) -> None:
-    base = _base_url(args)
-    from_default, to_default = _default_dates()
-    params = {
-        "from": (getattr(args, "from_dt", None) or from_default) + "T00:00:00Z",
-        "to": (getattr(args, "to_dt", None) or to_default) + "T23:59:59Z",
-        "project_slug": getattr(args, "project", "") or "",
-    }
-    data = _get(f"{base}/v1/summary", params)
+def _print_summary_csv(data: dict) -> None:
+    writer = csv.writer(sys.stdout)
+    writer.writerow(["metric", "value"])
+    for k, v in data.items():
+        if isinstance(v, dict):
+            for sk, sv in v.items():
+                writer.writerow([f"{k}.{sk}", sv])
+        elif isinstance(v, list):
+            pass  # lists (top_skills, top_models) are omitted from CSV flat output
+        else:
+            writer.writerow([k, v])
 
-    fmt = getattr(args, "format", "table")
 
-    if fmt == "json":
-        print(json.dumps(data, indent=2))
-        return
-
-    if fmt == "csv":
-        writer = csv.writer(sys.stdout)
-        writer.writerow(["metric", "value"])
-        for k, v in data.items():
-            if isinstance(v, dict):
-                for sk, sv in v.items():
-                    writer.writerow([f"{k}.{sk}", sv])
-            elif isinstance(v, list):
-                pass
-            else:
-                writer.writerow([k, v])
-        return
-
-    # table
+def _print_summary_table(data: dict) -> None:
     ci = data.get("ci_runs", {})
     pass_rate = (
         f"{round(ci.get('passed', 0) / ci.get('total', 1) * 100)}%"
@@ -124,6 +108,29 @@ def cmd_summary(args) -> None:
                 f"    {m['model']:<45} {m['count']:>6} calls   ${m['total_cost_usd']:.6f}"
             )
     print()
+
+
+def cmd_summary(args) -> None:
+    base = _base_url(args)
+    from_default, to_default = _default_dates()
+    params = {
+        "from": (getattr(args, "from_dt", None) or from_default) + "T00:00:00Z",
+        "to": (getattr(args, "to_dt", None) or to_default) + "T23:59:59Z",
+        "project_slug": getattr(args, "project", "") or "",
+    }
+    data = _get(f"{base}/v1/summary", params)
+
+    fmt = getattr(args, "format", "table")
+
+    if fmt == "json":
+        print(json.dumps(data, indent=2))
+        return
+
+    if fmt == "csv":
+        _print_summary_csv(data)
+        return
+
+    _print_summary_table(data)
 
 
 # ---------------------------------------------------------------------------

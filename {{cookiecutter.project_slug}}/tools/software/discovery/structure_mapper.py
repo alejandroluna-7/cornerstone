@@ -12,6 +12,29 @@ from typing import Optional
 
 # ─── Language-specific parsers ────────────────────────────────────────────────
 
+def _parse_file_by_language(lang: str, f: Path, rel: str) -> Optional[dict]:
+    if lang == 'Python' and f.suffix == '.py':
+        return _parse_python(f, rel)
+    if lang in ('C', 'C++') and f.suffix in ('.c', '.cpp', '.cc', '.cxx', '.h', '.hpp'):
+        return _parse_c(f, rel)
+    if lang in ('JavaScript', 'TypeScript') and f.suffix in ('.js', '.ts', '.jsx', '.tsx'):
+        return _parse_js(f, rel)
+    if lang == 'C#' and f.suffix == '.cs':
+        return _parse_csharp(f, rel)
+    return _parse_generic(f, rel)
+
+
+def _collect_public_api(modules: list) -> list[dict]:
+    public_api = []
+    for mod in modules:
+        for cls in mod.get('classes', []):
+            public_api.append({'name': cls['name'], 'kind': 'class', 'location': mod['path']})
+        for fn in mod.get('functions', []):
+            if not fn['name'].startswith('_'):
+                public_api.append({'name': fn['name'], 'kind': 'function', 'location': mod['path']})
+    return public_api
+
+
 def map_structure(path: Path, tech_stack: dict) -> dict:
     """
     Build a structural map of the codebase.
@@ -33,33 +56,15 @@ def map_structure(path: Path, tech_stack: dict) -> dict:
         if not f.exists():
             continue
 
-        if lang == 'Python' and f.suffix == '.py':
-            mod = _parse_python(f, rel)
-        elif lang in ('C', 'C++') and f.suffix in ('.c', '.cpp', '.cc', '.cxx', '.h', '.hpp'):
-            mod = _parse_c(f, rel)
-        elif lang in ('JavaScript', 'TypeScript') and f.suffix in ('.js', '.ts', '.jsx', '.tsx'):
-            mod = _parse_js(f, rel)
-        elif lang == 'C#' and f.suffix == '.cs':
-            mod = _parse_csharp(f, rel)
-        else:
-            mod = _parse_generic(f, rel)
+        mod = _parse_file_by_language(lang, f, rel)
 
         if mod:
             modules.append(mod)
             if mod.get('is_entry_point'):
                 entry_points.append(rel)
 
-    # Build directory tree
     tree = _build_tree(path, tech_stack.get('source_files', []))
-
-    # Collect public API surface
-    public_api = []
-    for mod in modules:
-        for cls in mod.get('classes', []):
-            public_api.append({'name': cls['name'], 'kind': 'class', 'location': mod['path']})
-        for fn in mod.get('functions', []):
-            if not fn['name'].startswith('_'):
-                public_api.append({'name': fn['name'], 'kind': 'function', 'location': mod['path']})
+    public_api = _collect_public_api(modules)
 
     return {
         'tree': tree,

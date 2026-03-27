@@ -20,6 +20,20 @@ class KedroLineageBuilder:
         self.conn = sqlite3.connect(db_path)
         self.cursor = self.conn.cursor()
 
+    def _get_logic_summary(self, proc_path):
+        try:
+            with open(proc_path, 'r', encoding='utf-8', errors='ignore') as f:
+                return summarize_sql(f.read())
+        except: return "Procedural Logic"
+
+    def _get_raw_sql(self, p_path):
+        if p_path and os.path.exists(p_path):
+            try:
+                with open(p_path, 'r', encoding='utf-8', errors='ignore') as sql_f:
+                    return sql_f.read().replace("'''", "''''") # Escape triple quotes
+            except: pass
+        return ""
+
     def build(self, output_dir):
         try:
             os.makedirs(output_dir, exist_ok=True)
@@ -31,18 +45,11 @@ class KedroLineageBuilder:
             proc_info = {row[1]: row[0] for row in rows}
 
             for proc_name, proc_path in proc_info.items():
-                logic_summary = "Procedural Logic"
-                try:
-                    with open(proc_path, 'r', encoding='utf-8', errors='ignore') as f:
-                        logic_summary = summarize_sql(f.read())
-                except: pass
-
                 if proc_name not in pipeline_map:
-                    pipeline_map[proc_name] = {"inputs": set(), "outputs": set(), "summary": logic_summary}
+                    pipeline_map[proc_name] = {"inputs": set(), "outputs": set(), "summary": self._get_logic_summary(proc_path)}
 
             self.cursor.execute("SELECT caller_path, dependency_name, direction FROM sql_dependencies WHERE dependency_type = 'TABLE/VIEW'")
             for caller_path, dep_name, direction in self.cursor.fetchall():
-                # reverse lookup proc_name
                 p_name = next((name for name, path in proc_info.items() if path == caller_path), caller_path)
 
                 if p_name not in pipeline_map:
@@ -59,11 +66,9 @@ class KedroLineageBuilder:
                     "filepath": f"data/01_raw/{clean_dep}.csv"
                 }
 
-            # Generate catalog.yml
             with open(os.path.join(output_dir, "catalog.yml"), "w") as f:
                 yaml.dump(catalog, f, default_flow_style=False)
 
-            # Generate pipeline.py
             with open(os.path.join(output_dir, "pipeline_dag.py"), "w", encoding='utf-8') as f:
                 f.write("from kedro.pipeline import Pipeline, node, pipeline\n\n")
                 f.write("def create_pipeline(**kwargs) -> Pipeline:\n")
@@ -73,14 +78,7 @@ class KedroLineageBuilder:
                     outputs = list(data["outputs"])
                     if not outputs: outputs = [f"{proc}_output"]
 
-                    # Extract raw SQL code for the node
-                    raw_sql = ""
-                    p_path = proc_info.get(proc)
-                    if p_path and os.path.exists(p_path):
-                        try:
-                            with open(p_path, 'r', encoding='utf-8', errors='ignore') as sql_f:
-                                raw_sql = sql_f.read().replace("'''", "''''") # Escape triple quotes
-                        except: pass
+                    raw_sql = self._get_raw_sql(proc_info.get(proc))
 
                     f.write(f"        node(\n")
                     f.write(f"            func=lambda *x: None, # Transformation logic below\n")

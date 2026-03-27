@@ -21,7 +21,7 @@ from ..schemas import (
 router = APIRouter(prefix="/v1", tags=["query"])
 
 
-@router.get("/events", response_model=EventListResponse)
+@router.get("/events")
 async def list_events(
     event_type: Optional[str] = Query(None),
     project_slug: Optional[str] = Query(None),
@@ -57,7 +57,7 @@ async def list_events(
     return EventListResponse(items=items, total=total)
 
 
-@router.get("/summary", response_model=SummaryResponse)
+@router.get("/summary")
 async def summary(
     project_slug: Optional[str] = Query(None),
     from_dt: Optional[datetime] = Query(None, alias="from"),
