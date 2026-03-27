@@ -149,6 +149,15 @@ def install_skills_globally() -> None:
         print(f"  Manual install: cp -r .agents/skills/* {dst}")
 
 
+def rename_templates() -> None:
+    """
+    Rename pyproject.toml.template back to pyproject.toml to avoid Ruff parse
+    errors in the root repository.
+    """
+    if os.path.exists("pyproject.toml.template"):
+        os.rename("pyproject.toml.template", "pyproject.toml")
+
+
 if __name__ == "__main__":
     print("\nPatching template placeholders...")
     for file_path in FILES_TO_PATCH:
@@ -157,6 +166,7 @@ if __name__ == "__main__":
     emit_project_generated_event()
     install_git_hooks()
     install_skills_globally()
+    rename_templates()
 
     print("\nProject generated successfully!")
     print("  cd {{ cookiecutter.project_slug }}")

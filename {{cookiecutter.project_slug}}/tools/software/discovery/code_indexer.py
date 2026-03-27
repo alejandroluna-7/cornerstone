@@ -48,7 +48,7 @@ class CodeIndexer:
             with open(file_path, 'rb') as f:
                 content_bytes = f.read()
                 hasher.update(content_bytes)
-                
+
                 # Fingerprint
                 try:
                     text = content_bytes.decode('utf-8', errors='ignore')
@@ -57,43 +57,46 @@ class CodeIndexer:
                         m.update(token.encode('utf-8'))
                 except:
                     pass
-                    
+
             return hasher.hexdigest(), m.serialize()
         except Exception:
             return None, None
 
+    def _index_single_file(self, path: Path, file: str, project_name: str) -> bool:
+        file_hash, minhash_blob = self.get_file_data(path)
+        if not file_hash:
+            return False
+
+        try:
+            self.cursor.execute("""
+                INSERT OR REPLACE INTO files (path, filename, extension, size, hash, minhash, project_root)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+            """, (str(path), file, path.suffix, path.stat().st_size, file_hash, sqlite3.Binary(minhash_blob), project_name))
+            return True
+        except Exception as e:
+            print(f"Error indexing {path}: {e}")
+            return False
+
     def index_directory(self, root_dir, project_name):
         print(f"Indexing {project_name} at {root_dir}...")
         files_indexed = 0
-        
+
         for root, _, files in os.walk(root_dir):
             for file in files:
                 path = Path(root) / file
-                file_hash, minhash_blob = self.get_file_data(path)
-                if not file_hash:
-                    continue
-                
-                try:
-                    self.cursor.execute("""
-                        INSERT OR REPLACE INTO files (path, filename, extension, size, hash, minhash, project_root)
-                        VALUES (?, ?, ?, ?, ?, ?, ?)
-                    """, (str(path), file, path.suffix, path.stat().st_size, file_hash, sqlite3.Binary(minhash_blob), project_name))
+                if self._index_single_file(path, file, project_name):
                     files_indexed += 1
-                except Exception as e:
-                    print(f"Error indexing {path}: {e}")
-                
-                if files_indexed % 1000 == 0:
-                    self.conn.commit()
-                    print(f"Indexed {files_indexed} files...")
-        
+                    if files_indexed % 1000 == 0:
+                        self.conn.commit()
+                        print(f"Indexed {files_indexed} files...")
+
         self.conn.commit()
         print(f"Finished indexing {project_name}. Total files: {files_indexed}")
-
     def get_duplicate_stats(self):
         self.cursor.execute("""
-            SELECT hash, COUNT(*), GROUP_CONCAT(path, '|') 
-            FROM files 
-            GROUP BY hash 
+            SELECT hash, COUNT(*), GROUP_CONCAT(path, '|')
+            FROM files
+            GROUP BY hash
             HAVING COUNT(*) > 1
         """)
         return self.cursor.fetchall()
@@ -103,7 +106,7 @@ if __name__ == "__main__":
     parser.add_argument("path", help="Path to index")
     parser.add_argument("--project", default="default", help="Project label")
     parser.add_argument("--db", default=None, help="Database path (defaults to output/analysis_dbs/codebase_index.db)")
-    
+
     args = parser.parse_args()
     indexer = CodeIndexer(args.db)
     indexer.index_directory(args.path, args.project)

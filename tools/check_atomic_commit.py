@@ -57,8 +57,18 @@ from pathlib import Path
 # ---------------------------------------------------------------------------
 
 VALID_TYPES = {
-    "feat", "fix", "docs", "style", "refactor",
-    "perf", "test", "build", "ci", "chore", "revert", "sec",
+    "feat",
+    "fix",
+    "docs",
+    "style",
+    "refactor",
+    "perf",
+    "test",
+    "build",
+    "ci",
+    "chore",
+    "revert",
+    "sec",
 }
 
 # Matches: type[(scope)][!]: description
@@ -81,6 +91,7 @@ BYPASS_LOG = ".atomic-commit-bypasses.log"
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
+
 
 def _record_bypass(subject: str, reason: str) -> None:
     """
@@ -154,6 +165,7 @@ def _read_message(path: str) -> str:
 # Gate logic
 # ---------------------------------------------------------------------------
 
+
 def run_gate(message: str) -> int:
     """
     Apply all atomic-commit rules to *message* and return an exit code.
@@ -199,7 +211,8 @@ def run_gate(message: str) -> int:
     # ── Rule 1: Conventional commit format ────────────────────────────────
     m = _CC_RE.match(subject)
     if not m:
-        print(f"""
+        print(
+            f"""
 [FAIL] Subject line does not follow Conventional Commits format.
 
   Got:      {subject!r}
@@ -209,19 +222,24 @@ def run_gate(message: str) -> int:
 Valid types: {", ".join(sorted(VALID_TYPES))}
 
 Fix: rewrite your subject line, or add [{SKIP_TOKEN}] to bypass.
-""".strip())
+""".strip()
+        )
         return 1
 
     commit_type = m.group("type")
     if commit_type not in VALID_TYPES:
-        print(f"""
+        print(
+            f"""
 [FAIL] Unknown commit type {commit_type!r}.
 
 Valid types: {", ".join(sorted(VALID_TYPES))}
-""".strip())
+""".strip()
+        )
         return 1
 
-    print(f"\n[OK] Conventional commit format: type={commit_type!r}, scope={m.group('scope')!r}")
+    print(
+        f"\n[OK] Conventional commit format: type={commit_type!r}, scope={m.group('scope')!r}"
+    )
 
     # ── Rule 2: No bundled concerns in body ───────────────────────────────
     # A body line that starts with a conventional-commit prefix (e.g.,
@@ -229,7 +247,8 @@ Valid types: {", ".join(sorted(VALID_TYPES))}
     # mentally wrote two commit messages and concatenated them.
     body_matches = _BUNDLED_RE.findall(body)
     if body_matches:
-        print(f"""
+        print(
+            f"""
 [FAIL] Message body contains {len(body_matches)} additional conventional-commit prefix(es).
 This signals multiple independent commits bundled into one.
 
@@ -239,7 +258,8 @@ Found in body:
 Fix: split into separate commits, one per concern.
 To override for a deliberate multi-concern commit (e.g., initial scaffold),
 add '{SKIP_TOKEN}' to your commit message.
-""".strip())
+""".strip()
+        )
         return 1
 
     # ── Rule 3: "and" heuristic (warning only) ────────────────────────────
@@ -264,6 +284,7 @@ add '{SKIP_TOKEN}' to your commit message.
 # ---------------------------------------------------------------------------
 # CLI
 # ---------------------------------------------------------------------------
+
 
 def main() -> None:
     """
@@ -292,7 +313,8 @@ def main() -> None:
         help="Path to the commit message file (passed by git as $1 in commit-msg hook).",
     )
     parser.add_argument(
-        "--message", "-m",
+        "--message",
+        "-m",
         help="Commit message string (alternative to file, for testing).",
     )
     args = parser.parse_args()

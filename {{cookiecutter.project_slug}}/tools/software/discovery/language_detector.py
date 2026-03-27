@@ -75,6 +75,39 @@ IGNORE_DIRS = {
 }
 
 
+def _process_file_for_language(f: Path, rel: str, build_systems: list, ext_counter: Counter, source_files: list, hardware_hits: dict) -> int:
+    lines = 0
+    if f.name in BUILD_SYSTEM_FILES:
+        bs = BUILD_SYSTEM_FILES[f.name]
+        if bs not in build_systems:
+            build_systems.append(bs)
+    if f.suffix in BUILD_SYSTEM_EXTS:
+        bs = BUILD_SYSTEM_EXTS[f.suffix]
+        if bs not in build_systems:
+            build_systems.append(bs)
+
+    if f.suffix.lower() in EXTENSION_MAP:
+        ext_counter[EXTENSION_MAP[f.suffix.lower()]] += 1
+        source_files.append(rel)
+
+    try:
+        content = f.read_text(encoding='utf-8', errors='ignore')
+        lines = content.count('\n')
+        for pattern, (description, category) in HARDWARE_API_PATTERNS.items():
+            if pattern in content:
+                if pattern not in hardware_hits:
+                    hardware_hits[pattern] = {
+                        'pattern': pattern,
+                        'description': description,
+                        'category': category,
+                        'files': [],
+                    }
+                hardware_hits[pattern]['files'].append(rel)
+    except Exception:
+        pass
+    return lines
+
+
 def detect_language(path: Path) -> dict:
     """
     Analyze a codebase and return a technology stack descriptor.
@@ -99,38 +132,7 @@ def detect_language(path: Path) -> dict:
 
     for f in _walk(path):
         rel = str(f.relative_to(path))
-
-        # Build system detection
-        if f.name in BUILD_SYSTEM_FILES:
-            bs = BUILD_SYSTEM_FILES[f.name]
-            if bs not in build_systems:
-                build_systems.append(bs)
-        if f.suffix in BUILD_SYSTEM_EXTS:
-            bs = BUILD_SYSTEM_EXTS[f.suffix]
-            if bs not in build_systems:
-                build_systems.append(bs)
-
-        # Language counting
-        if f.suffix.lower() in EXTENSION_MAP:
-            ext_counter[EXTENSION_MAP[f.suffix.lower()]] += 1
-            source_files.append(rel)
-
-        # Hardware API scanning
-        try:
-            content = f.read_text(encoding='utf-8', errors='ignore')
-            total_lines += content.count('\n')
-            for pattern, (description, category) in HARDWARE_API_PATTERNS.items():
-                if pattern in content:
-                    if pattern not in hardware_hits:
-                        hardware_hits[pattern] = {
-                            'pattern': pattern,
-                            'description': description,
-                            'category': category,
-                            'files': [],
-                        }
-                    hardware_hits[pattern]['files'].append(rel)
-        except Exception:
-            pass
+        total_lines += _process_file_for_language(f, rel, build_systems, ext_counter, source_files, hardware_hits)
 
     languages = dict(ext_counter.most_common())
     primary = ext_counter.most_common(1)[0][0] if ext_counter else None

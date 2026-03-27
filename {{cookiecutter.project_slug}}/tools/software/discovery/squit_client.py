@@ -53,7 +53,7 @@ if __name__ == "__main__":
         print("[ERROR] SQUIT_API_KEY not set. Add it to your .env file or pass --key.", file=sys.stderr)
         sys.exit(1)
     client = SquitClient(args.key)
-    
+
     if args.action == "search":
         result = client.search(args.query)
         print(json.dumps(result, indent=2))

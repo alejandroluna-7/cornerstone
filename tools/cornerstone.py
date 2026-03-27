@@ -316,10 +316,41 @@ def main() -> None:
         "--json", action="store_true", help="Output machine-readable JSON"
     )
 
+    eval_parser = subparsers.add_parser(
+        "eval", help="Run the Polyglot E2E Swarm Evaluation Sandbox"
+    )
+    eval_parser.add_argument(
+        "--legacy-app-path",
+        type=str,
+        default="tests/e2e_swarm/legacy_app",
+        help="Path to the legacy app sandbox",
+    )
+    eval_parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Scaffold environment but do not invoke the LLM Swarm",
+    )
+    eval_parser.add_argument(
+        "--model",
+        type=str,
+        choices=["claude", "gemini"],
+        default="claude",
+        help="LLM model to evaluate",
+    )
+
     args = parser.parse_args()
 
     if args.command == "status":
         sys.exit(check_status(args.json))
+    elif args.command == "eval":
+        # Import dynamically so we don't slow down the `cornerstone status` command
+        base_dir = Path(__file__).resolve().parent
+        if str(base_dir) not in sys.path:
+            sys.path.insert(0, str(base_dir))
+        import run_swarm_eval
+
+        run_swarm_eval.run_evaluation(args.legacy_app_path, args.dry_run, args.model)
+        sys.exit(0)
     else:
         parser.print_help()
         sys.exit(1)

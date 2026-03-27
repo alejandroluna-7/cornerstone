@@ -2,6 +2,7 @@
 SubprocessGraphBuilder — outbound adapter implementing GraphBuilderPort.
 Runs graph_builder CLI as a subprocess and parses JSON output.
 """
+
 import json
 import subprocess
 

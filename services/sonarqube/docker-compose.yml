@@ -1,0 +1,69 @@
+version: "3.9"
+
+# SonarQube Community Edition — self-hosted quality gate
+# ADR-0020: https://github.com/deagentic/cornerstone/blob/main/docs/adr/ADR-0020-sonarqube-self-hosted-quality-gate.md
+#
+# BEFORE FIRST RUN — set on the VPS host (once, persisted across reboots):
+#   sudo sysctl -w vm.max_map_count=524288
+#   sudo sysctl -w fs.file-max=131072
+#   echo "vm.max_map_count=524288" | sudo tee /etc/sysctl.d/99-sonarqube.conf
+#   echo "fs.file-max=131072"      | sudo tee -a /etc/sysctl.d/99-sonarqube.conf
+#
+# START:  docker compose --env-file .env up -d
+# LOGS:   docker compose logs -f sonarqube
+# URL:    http://VPS-IP-REDACTED:9000  (default login: admin / admin — change immediately)
+
+services:
+  sonarqube-db:
+    image: postgres:16-alpine
+    container_name: sonarqube-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${SONAR_DB:-sonarqube}
+      POSTGRES_USER: ${SONAR_DB_USER:-sonar}
+      POSTGRES_PASSWORD: ${SONAR_DB_PASSWORD:?SONAR_DB_PASSWORD must be set in .env}
+    volumes:
+      - sonarqube_db:/var/lib/postgresql/data
+    networks:
+      - sonarqube-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${SONAR_DB_USER:-sonar} -d ${SONAR_DB:-sonarqube}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  sonarqube:
+    image: sonarqube:lts-community
+    container_name: sonarqube
+    restart: unless-stopped
+    depends_on:
+      sonarqube-db:
+        condition: service_healthy
+    environment:
+      SONAR_JDBC_URL: jdbc:postgresql://sonarqube-db:5432/${SONAR_DB:-sonarqube}
+      SONAR_JDBC_USERNAME: ${SONAR_DB_USER:-sonar}
+      SONAR_JDBC_PASSWORD: ${SONAR_DB_PASSWORD}
+      SONAR_WEB_HOST: 0.0.0.0
+      SONAR_WEB_PORT: 9000
+    ports:
+      - "9000:9000"
+    volumes:
+      - sonarqube_data:/opt/sonarqube/data
+      - sonarqube_logs:/opt/sonarqube/logs
+      - sonarqube_extensions:/opt/sonarqube/extensions
+    networks:
+      - sonarqube-net
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
+
+volumes:
+  sonarqube_db:
+  sonarqube_data:
+  sonarqube_logs:
+  sonarqube_extensions:
+
+networks:
+  sonarqube-net:
+    driver: bridge
