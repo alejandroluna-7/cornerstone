@@ -69,6 +69,7 @@ jobs:
         run: |
           pip install -e ".[dev]" bandit flake8 mypy pylint
           pip install -e "services/graph-service/.[dev]" || true
+          pip install -e "services/observability/.[dev]" || true
 
       - name: Lint
         run: ruff check tools/ tests/ || true

@@ -27,4 +27,3 @@ This index tracks all ADRs for the template itself (not for generated projects).
 | [ADR-0020](ADR-0020-agentic-semantic-versioning.md) | Agentic Semantic Versioning via commit-msg Hook | accepted |
 | [ADR-0021](ADR-0021-skill-files-as-executable-prompt-logic.md) | Skill Files Are Executable Prompt Logic Subject to the ADR Gate | accepted |
 | [ADR-0022](ADR-0022-cognitive-complexity-gate.md) | Cognitive Complexity Gate via Pre-commit and SonarQube | accepted |
-| [ADR-0023](ADR-0023-extract-observability-to-standalone-repo.md) | Extract Observability Service to Standalone Repository | accepted |

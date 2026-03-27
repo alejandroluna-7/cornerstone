@@ -1,6 +1,6 @@
 [project]
 name = "cornerstone-agentic-ci"
-version = "0.4.7"
+version = "0.4.6"
 description = "Agentic CI template infrastructure for DeAcero"
 requires-python = ">=3.11"
 
@@ -21,6 +21,11 @@ lint = [
     "bandit",
     "flake8",
     "flake8-cognitive-complexity",
+    "fastapi",
+    "sqlalchemy",
+    "alembic",
+    "pydantic",
+    "pydantic-settings",
     "fastmcp",
 ]
 
@@ -35,7 +40,8 @@ include = ["tools*"]
 testpaths = ["tests"]
 
 [tool.pylint.master]
-init-hook='import sys; sys.path.extend(["services/graph-service/src"])'
+init-hook='import sys; sys.path.extend(["services/observability", "services/graph-service/src"])'
+ignore-paths = ["services/observability/alembic/"]
 
 [tool.pylint.format]
 max-line-length = 200
