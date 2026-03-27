@@ -93,9 +93,9 @@ def emit_project_generated_event() -> None:
                 data=data,
                 headers={"Content-Type": "application/json"},
             )
-            with urllib.request.urlopen(req, timeout=3):
+            with urllib.request.urlopen(req, timeout=3):  # nosec B310  # URL sourced from config/env, not user input
                 pass
-        except Exception:  # pylint: disable=broad-exception-caught  # noqa: BLE001
+        except Exception:  # nosec B110  # best-effort telemetry  # pylint: disable=broad-exception-caught  # noqa: BLE001
             pass
         finally:
             sent.set()

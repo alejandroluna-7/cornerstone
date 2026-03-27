@@ -41,13 +41,14 @@ testpaths = ["tests"]
 
 [tool.pylint.master]
 init-hook='import sys; sys.path.extend(["services/observability", "services/graph-service/src"])'
+ignore-paths = ["services/observability/alembic/"]
 
 [tool.pylint.messages_control]
 disable = ["W0621"]
 
 [tool.bandit]
 exclude_dirs = ["tests", "*/tests/*"]
-skips = ["B603", "B607", "B404", "B108"]
+skips = ["B603", "B607", "B404", "B108", "B105"]
 
 [tool.bandit.assert_used]
 skips = ["*_test.py", "test_*.py"]

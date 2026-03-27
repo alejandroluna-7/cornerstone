@@ -55,11 +55,11 @@ class CodeIndexer:
                     tokens = tokenize(text)
                     for token in tokens:
                         m.update(token.encode('utf-8'))
-                except:
+                except:  # nosec B110  # best-effort: tokenization optional
                     pass
 
             return hasher.hexdigest(), m.serialize()
-        except Exception:
+        except Exception:  # nosec B110  # best-effort: file read optional
             return None, None
 
     def _index_single_file(self, path: Path, file: str, project_name: str) -> bool:

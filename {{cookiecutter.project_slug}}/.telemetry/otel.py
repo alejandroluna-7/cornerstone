@@ -70,5 +70,5 @@ def _try_instrument(module_path: str, class_name: str) -> None:
         module = importlib.import_module(module_path)
         instrumentor_cls = getattr(module, class_name)
         instrumentor_cls().instrument()
-    except Exception:  # noqa: BLE001
+    except Exception:  # nosec B110  # best-effort: instrumentation optional  # noqa: BLE001
         pass

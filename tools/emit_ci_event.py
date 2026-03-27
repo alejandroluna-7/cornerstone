@@ -81,7 +81,7 @@ def main() -> None:
                 data=data,
                 headers={"Content-Type": "application/json"},
             )
-            with urllib.request.urlopen(req, timeout=3):
+            with urllib.request.urlopen(req, timeout=3):  # nosec B310  # URL sourced from config/env, not user input
                 pass
         except Exception as exc:
             print(f"[agentic-telemetry] warning: {exc}", file=sys.stderr)

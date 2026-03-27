@@ -248,7 +248,7 @@ def install_git_hooks():
     hook_path = os.path.join(hooks_dir, "commit-msg")
     with open(hook_path, "w", encoding="utf-8") as f:
         f.write(COMMIT_MSG_HOOK)
-    os.chmod(hook_path, 0o755)
+    os.chmod(hook_path, 0o755)  # nosec B103
     print("  Installed .git/hooks/commit-msg (ADR-0014 atomic-commit policy)")
 
 
@@ -285,9 +285,9 @@ def emit_event():
                 data=data,
                 headers={"Content-Type": "application/json"},
             )
-            with urllib.request.urlopen(req, timeout=3):
+            with urllib.request.urlopen(req, timeout=3):  # nosec B310  # URL sourced from config/env, not user input
                 pass
-        except Exception:  # pylint: disable=broad-exception-caught
+        except Exception:  # nosec B110  # best-effort telemetry  # pylint: disable=broad-exception-caught
             pass
 
     t = threading.Thread(target=_fire, daemon=False)

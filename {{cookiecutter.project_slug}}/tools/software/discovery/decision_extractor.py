@@ -93,7 +93,7 @@ def extract_decisions(path: Path, tech_stack: dict) -> dict:
         try:
             source = f.read_text(encoding='utf-8', errors='ignore')
             lines = source.splitlines()
-        except Exception:
+        except Exception:  # nosec B112  # best-effort: file read optional
             continue
 
         all_decisions.extend(_scan_intent_comments(lines, rel))
