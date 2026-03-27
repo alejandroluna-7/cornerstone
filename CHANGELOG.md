@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.4.1] — 2026-03-27
+
+- `fix(docs)`: fix Mermaid diagram rendering and lint issues
+
 ## [0.4.0] — 2026-03-27
 
 - `feat(ci)`: add cognitive complexity gate via pre-commit and SonarQube (ADR-0022)
