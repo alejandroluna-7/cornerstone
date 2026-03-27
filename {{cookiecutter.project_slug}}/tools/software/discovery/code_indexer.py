@@ -6,6 +6,7 @@ import re
 from pathlib import Path
 from datasketch import MinHash
 
+
 def tokenize(text):
     text = text.lower()
     text = re.sub(r'#.*', '', text)
@@ -14,6 +15,7 @@ def tokenize(text):
     text = re.sub(r'\s+', '', text)
     n = 5
     return [text[i:i+n] for i in range(len(text)-n+1)] if len(text) > n else [text]
+
 
 class CodeIndexer:
     def __init__(self, db_path=None, num_perm=128):
@@ -55,7 +57,7 @@ class CodeIndexer:
                     tokens = tokenize(text)
                     for token in tokens:
                         m.update(token.encode('utf-8'))
-                except:  # nosec B110  # best-effort: tokenization optional
+                except Exception:  # nosec B110  # best-effort: tokenization optional
                     pass
 
             return hasher.hexdigest(), m.serialize()
@@ -92,6 +94,7 @@ class CodeIndexer:
 
         self.conn.commit()
         print(f"Finished indexing {project_name}. Total files: {files_indexed}")
+
     def get_duplicate_stats(self):
         self.cursor.execute("""
             SELECT hash, COUNT(*), GROUP_CONCAT(path, '|')
@@ -100,6 +103,7 @@ class CodeIndexer:
             HAVING COUNT(*) > 1
         """)
         return self.cursor.fetchall()
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Index codebase into SQLite for high-speed analysis.")

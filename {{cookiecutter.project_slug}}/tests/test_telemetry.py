@@ -7,9 +7,8 @@ No network calls are made — urllib.request.urlopen is mocked.
 
 from __future__ import annotations
 
-import importlib
 import sys
-from unittest.mock import MagicMock, call, patch
+from unittest.mock import MagicMock, patch
 
 
 # ---------------------------------------------------------------------------
@@ -19,7 +18,6 @@ from unittest.mock import MagicMock, call, patch
 def _reload_client(env: dict) -> object:
     """Reload .telemetry.client with a specific environment."""
     with patch.dict("os.environ", env, clear=True):
-        import importlib
         if ".telemetry.client" in sys.modules:
             del sys.modules[".telemetry.client"]
         if ".telemetry" in sys.modules:
@@ -45,7 +43,8 @@ def test_no_op_when_env_var_absent():
         with patch("urllib.request.urlopen") as mock_open:
             send_event({"event_type": "skill.invoked", "project_slug": "test"})
             # Give the background thread a moment (it shouldn't start at all)
-            import time; time.sleep(0.05)
+            import time
+            time.sleep(0.05)
             mock_open.assert_not_called()
 
 
@@ -144,7 +143,6 @@ def test_cost_estimation_unknown_model():
 
 def test_skill_span_decorator():
     import os
-    import time
 
     os.environ["AGENTIC_TELEMETRY_URL"] = "http://localhost:9999"
     try:

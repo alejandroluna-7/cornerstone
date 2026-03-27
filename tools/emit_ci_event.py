@@ -83,7 +83,7 @@ def main() -> None:
             )
             with urllib.request.urlopen(req, timeout=3):  # nosec B310  # URL sourced from config/env, not user input
                 pass
-        except Exception as exc:
+        except Exception as exc:  # pylint: disable=broad-exception-caught
             print(f"[agentic-telemetry] warning: {exc}", file=sys.stderr)
         finally:
             sent.set()

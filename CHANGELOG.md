@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.4.4] — 2026-03-27
+
+- `fix(security)`: suppress bandit false positives and add nosec annotations (#27-#31)
+
 ## [0.4.3] — 2026-03-27
 
 - `fix(lint)`: enforce cognitive complexity < 12 across all python files

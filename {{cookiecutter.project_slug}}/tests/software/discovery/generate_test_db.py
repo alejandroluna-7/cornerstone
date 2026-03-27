@@ -1,6 +1,7 @@
 import sqlite3
 import os
 
+
 def generate_mock_db(db_path="tests/software/discovery/mock_lineage.db"):
     if os.path.exists(db_path):
         os.remove(db_path)
@@ -48,6 +49,7 @@ def generate_mock_db(db_path="tests/software/discovery/mock_lineage.db"):
     conn.commit()
     conn.close()
     print(f"Mock database generated at {db_path}")
+
 
 if __name__ == "__main__":
     generate_mock_db()

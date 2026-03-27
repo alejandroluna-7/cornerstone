@@ -6,7 +6,6 @@ build systems, hardware APIs, platform targets, and frameworks.
 
 from pathlib import Path
 from collections import Counter
-import re
 
 EXTENSION_MAP = {
     '.py': 'Python', '.js': 'JavaScript', '.ts': 'TypeScript',

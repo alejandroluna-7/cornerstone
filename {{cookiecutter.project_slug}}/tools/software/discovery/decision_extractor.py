@@ -11,7 +11,7 @@ Scans source code for implicit and explicit software decisions:
 
 from pathlib import Path
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Optional
 
 
@@ -110,7 +110,7 @@ def extract_decisions(path: Path, tech_stack: dict) -> dict:
     critical = [
         _to_dict(d) for d in all_decisions
         if d.kind in ('protocol', 'constant') or
-           (d.kind == 'comment' and d.description.startswith(('HACK', 'WORKAROUND', 'BUG', 'FIXME')))
+        (d.kind == 'comment' and d.description.startswith(('HACK', 'WORKAROUND', 'BUG', 'FIXME')))
     ]
 
     return {
@@ -154,7 +154,7 @@ def _process_constant_line(line: str, stripped: str, rel: str, i: int, decisions
 
     for m in MAGIC_NUMBER_RE.finditer(line):
         val = m.group(1)
-        if val in ('0', '1', '2', '0x00', '0xFF', '0x01') :
+        if val in ('0', '1', '2', '0x00', '0xFF', '0x01'):
             continue
         if val.startswith('0x') and len(val) >= 6:
             decisions.append(Decision(
@@ -162,6 +162,7 @@ def _process_constant_line(line: str, stripped: str, rel: str, i: int, decisions
                 description=f'Hardcoded hex constant: {val}',
                 file=rel, line=i, snippet=stripped[:120]
             ))
+
 
 def _scan_constants(lines: list[str], rel: str, tech_stack: dict) -> list[Decision]:
     """Find magic numbers and hardcoded device/protocol constants."""
@@ -272,6 +273,7 @@ def _process_winscard_line(line: str, rel: str, i: int, decisions: list[Decision
                 file=rel, line=i, snippet=line.strip()[:120]
             ))
             break  # one per line
+
 
 def _scan_winscard_choices(lines: list[str], rel: str) -> list[Decision]:
     """Flag PC/SC-specific choices that affect behavior significantly."""

@@ -1,6 +1,6 @@
 [project]
 name = "cornerstone-agentic-ci"
-version = "0.4.3"
+version = "0.4.4"
 description = "Agentic CI template infrastructure for DeAcero"
 requires-python = ">=3.11"
 
@@ -43,8 +43,22 @@ testpaths = ["tests"]
 init-hook='import sys; sys.path.extend(["services/observability", "services/graph-service/src"])'
 ignore-paths = ["services/observability/alembic/"]
 
+[tool.pylint.format]
+max-line-length = 200
+
 [tool.pylint.messages_control]
-disable = ["W0621"]
+disable = [
+    "W0621",    # redefined-outer-name (pytest fixtures)
+    "C0114",    # missing-module-docstring
+    "C0115",    # missing-class-docstring
+    "C0116",    # missing-function-docstring
+    "C0301",    # line-too-long (handled by flake8 max-line-length=200)
+    "C0411",    # wrong-import-order (handled by ruff/isort)
+    "C0415",    # import-outside-toplevel (used in pytest fixtures and lazy imports by design)
+    "R0801",    # duplicate-code (template files share boilerplate intentionally)
+    "R0903",    # too-few-public-methods (port interfaces are small by design)
+    "E1102",    # not-callable (SQLAlchemy func.* false positives)
+]
 
 [tool.bandit]
 exclude_dirs = ["tests", "*/tests/*"]

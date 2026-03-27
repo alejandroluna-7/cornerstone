@@ -2,18 +2,19 @@ import os
 import re
 import json
 import argparse
-from collections import defaultdict
 from datasketch import MinHash, MinHashLSH
+
 
 def tokenize(text):
     text = text.lower()
-    text = re.sub(r'#.*', '', text) # python comments
-    text = re.sub(r'//.*', '', text) # js/ts/c/cpp comments
-    text = re.sub(r'/\*.*?\*/', '', text, flags=re.DOTALL) # block comments
-    text = re.sub(r'\s+', '', text) # remove all whitespace
+    text = re.sub(r'#.*', '', text)  # python comments
+    text = re.sub(r'//.*', '', text)  # js/ts/c/cpp comments
+    text = re.sub(r'/\*.*?\*/', '', text, flags=re.DOTALL)  # block comments
+    text = re.sub(r'\s+', '', text)  # remove all whitespace
     # N-gram tokenization
     n = 5
     return [text[i:i+n] for i in range(len(text)-n+1)] if len(text) > n else [text]
+
 
 def _process_file_for_dedup(path, lsh, hashes, num_perm):
     try:
@@ -23,7 +24,8 @@ def _process_file_for_dedup(path, lsh, hashes, num_perm):
         return
 
     tokens = tokenize(content)
-    if not tokens: return
+    if not tokens:
+        return
 
     m = MinHash(num_perm=num_perm)
     for token in tokens:
@@ -31,6 +33,7 @@ def _process_file_for_dedup(path, lsh, hashes, num_perm):
 
     lsh.insert(path, m)
     hashes[path] = m
+
 
 def run_dedup(target_dir, threshold=0.9, num_perm=128):
     lsh = MinHashLSH(threshold=threshold, num_perm=num_perm)
@@ -50,13 +53,15 @@ def run_dedup(target_dir, threshold=0.9, num_perm=128):
     clusters = []
     seen = set()
     for path, m in hashes.items():
-        if path in seen: continue
+        if path in seen:
+            continue
         result = lsh.query(m)
         if len(result) > 1:
             clusters.append(result)
             seen.update(result)
 
     return clusters
+
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='Deduplicate code files using MinHash/LSH.')

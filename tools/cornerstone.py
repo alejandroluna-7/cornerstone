@@ -347,7 +347,7 @@ def main() -> None:
         base_dir = Path(__file__).resolve().parent
         if str(base_dir) not in sys.path:
             sys.path.insert(0, str(base_dir))
-        import run_swarm_eval
+        import run_swarm_eval  # pylint: disable=import-error
 
         run_swarm_eval.run_evaluation(args.legacy_app_path, args.dry_run, args.model)
         sys.exit(0)
