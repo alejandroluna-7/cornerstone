@@ -15,8 +15,6 @@
   "cognitive_complexity_threshold": 15,
   "_copy_without_render": [
     "tools/check_adr_gate.py",
-    "tools/emit_ci_event.py",
-    "tools/sync_agents.sh",
     ".github/workflows/ci.yml",
     ".agents"
   ]

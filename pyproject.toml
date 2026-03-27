@@ -11,7 +11,10 @@ dev = [
     "PyYAML>=6.0",
     "pre-commit>=3.7",
     "mkdocs>=1.5",
-    "mkdocs-material>=9.0"
+    "mkdocs-material>=9.0",
+    "fastmcp>=2.0",
+    "cookiecutter>=2.1",
+    "ruff>=0.4.0"
 ]
 lint = [
     "pylint",
@@ -47,3 +50,10 @@ skips = ["B603", "B607", "B404", "B108"]
 
 [tool.bandit.assert_used]
 skips = ["*_test.py", "test_*.py"]
+
+[tool.ruff]
+exclude = [
+    "*cookiecutter.project_slug*",
+    "builder"
+]
+force-exclude = true

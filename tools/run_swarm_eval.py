@@ -10,6 +10,7 @@ import sys
 import shutil
 import subprocess
 import tempfile
+import time
 from pathlib import Path
 
 
@@ -74,6 +75,150 @@ def _grade_swarm(project_dir: Path):
         )
 
 
+def run_evaluation(legacy_app_path: str, dry_run: bool, model: str) -> None:
+    # Locate paths
+    repo_root = Path(__file__).resolve().parent.parent
+    legacy_app_dir = repo_root / legacy_app_path
+
+    if not legacy_app_dir.exists():
+        print(f"Error: Sandbox data not found at {legacy_app_dir}")
+        sys.exit(1)
+
+    temp_dir = tempfile.mkdtemp(prefix="swarm_eval_")
+    print(f"[*] Setting up sterile evaluation sandbox in {temp_dir}...")
+
+    # Scaffold the project using cookiecutter
+    try:
+        subprocess.run(
+            ["cookiecutter", str(repo_root), "--no-input", "--output-dir", temp_dir],
+            check=True,
+            capture_output=True,
+        )
+    except subprocess.CalledProcessError as e:
+        print(
+            f"Error executing cookiecutter:\nSTDERR: {e.stderr.decode()}\nSTDOUT: {e.stdout.decode()}"
+        )
+        sys.exit(1)
+
+    project_dir = Path(temp_dir) / "my-project"
+    print(f"[+] Project scaffolded at {project_dir}")
+
+    # Inject polyglot sandbox payload
+    target_legacy_dir = project_dir / "legacy_app"
+    shutil.copytree(legacy_app_dir, target_legacy_dir)
+    print(
+        f"[+] Injected polyglot environment ({len(list(target_legacy_dir.rglob('*.*')))} files)"
+    )
+
+    objective_file = target_legacy_dir / "objective.md"
+
+    # Git init block to track ADR creation
+    try:
+        subprocess.run(
+            ["git", "init"], cwd=project_dir, check=True, capture_output=True
+        )
+        subprocess.run(
+            ["git", "add", "."], cwd=project_dir, check=True, capture_output=True
+        )
+        subprocess.run(
+            ["git", "commit", "-m", "Initial baseline"],
+            cwd=project_dir,
+            check=True,
+            capture_output=True,
+        )
+    except subprocess.CalledProcessError as e:
+        print(
+            f"Error initializing git environment:\n{e.stderr.decode() if e.stderr else str(e)}"
+        )
+        sys.exit(1)
+
+    if model == "claude":
+        cli_cmd_str = (
+            'claude -p "$(cat legacy_app/objective.md)" --permission-mode auto'
+        )
+        cmd = ["claude", "-p", objective_file.read_text(), "--permission-mode", "auto"]
+    else:
+        cli_cmd_str = 'gemini prompt "$(cat legacy_app/objective.md)"'
+        cmd = ["gemini", "prompt", objective_file.read_text()]
+
+    if dry_run:
+        print("[*] Dry-run enabled. The Swarm will not be invoked.")
+        print(f"[*] To manually evaluate, cd into {project_dir} and run:")
+        print(f"    {cli_cmd_str}")
+    else:
+        print(f"[*] IGNITION: Triggering the AI Swarm ({model})...")
+        start_time = time.time()
+
+        try:
+            result = subprocess.run(cmd, cwd=project_dir, check=False)
+            elapsed_time = time.time() - start_time
+            if result.returncode == 0:
+                print(
+                    f"\n[+] Swarm phase completed successfully in {elapsed_time:.2f} seconds."
+                )
+            else:
+                print(
+                    f"\n[-] Swarm exited with an error after {elapsed_time:.2f} seconds."
+                )
+        except FileNotFoundError:
+            print(
+                f"Error: '{cmd[0]}' CLI not found on PATH. Please ensure the model CLI is installed."
+            )
+            sys.exit(1)
+
+        # Grade Phase
+        print("\n[*] Grading Swarm Output...")
+        try:
+            # Stage changes for check_adr_gate to detect diff
+            subprocess.run(
+                ["git", "add", "."], cwd=project_dir, check=True, capture_output=True
+            )
+
+            new_files_proc = subprocess.run(
+                ["git", "diff", "--name-only", "--diff-filter=A", "HEAD"],
+                cwd=project_dir,
+                capture_output=True,
+                text=True,
+            )
+            new_files = new_files_proc.stdout.strip().replace("\n", " ")
+
+            # Evaluate CI conditions inside the sandbox
+            subprocess.run(["import-linter"], cwd=project_dir, check=True)
+            print("[+] Gate: Architecture constraint passed.")
+
+            # Piping git diff into python tools/check_adr_gate.py
+            diff_proc = subprocess.Popen(
+                ["git", "diff", "--name-only", "HEAD"],
+                cwd=project_dir,
+                stdout=subprocess.PIPE,
+            )
+            subprocess.run(
+                [
+                    "python",
+                    "tools/check_adr_gate.py",
+                    "--commit-message",
+                    "Swarm execution",
+                    "--new-files",
+                    new_files,
+                ],
+                cwd=project_dir,
+                stdin=diff_proc.stdout,
+                check=True,
+            )
+            diff_proc.wait()
+            if diff_proc.returncode != 0:
+                raise subprocess.CalledProcessError(diff_proc.returncode, "git diff")
+            print("[+] Gate: ADR generation passed.")
+
+            subprocess.run(["pytest", "tests/"], cwd=project_dir, check=True)
+            print("[+] Gate: Business logic test suite passed.")
+            print(f"\n🏆 E2E SWARM EVALUATION PASSED! ({model} | {elapsed_time:.2f}s)")
+        except subprocess.CalledProcessError as e:
+            print(
+                f"\n[-] Grading Failed: The swarm did not satisfy all constraints. CI exited with {e.returncode}"
+            )
+
+
 def main():
     """Main execution entry point."""
     parser = argparse.ArgumentParser(
@@ -90,28 +235,16 @@ def main():
         action="store_true",
         help="Scaffold environment but do not invoke the LLM Swarm",
     )
+    parser.add_argument(
+        "--model",
+        type=str,
+        choices=["claude", "gemini"],
+        default="claude",
+        help="LLM model to evaluate",
+    )
     args = parser.parse_args()
 
-    repo_root = Path(__file__).resolve().parent.parent
-    legacy_app_dir = repo_root / args.legacy_app_path
-
-    if not legacy_app_dir.exists():
-        print(f"Error: Sandbox data not found at {legacy_app_dir}")
-        sys.exit(1)
-
-    with tempfile.TemporaryDirectory() as temp_dir:
-        project_dir = _scaffold_sandbox(repo_root, temp_dir, legacy_app_dir)
-        objective_file = project_dir / "legacy_app" / "objective.md"
-
-        if args.dry_run:
-            print("[*] Dry-run enabled. The Swarm will not be invoked.")
-            print(f"[*] To manually evaluate, cd into {project_dir} and run:")
-            print(
-                '    claude -p "$(cat legacy_app/objective.md)" --permission-mode auto'
-            )
-        else:
-            _invoke_swarm(project_dir, objective_file)
-            _grade_swarm(project_dir)
+    run_evaluation(args.legacy_app_path, args.dry_run, args.model)
 
 
 if __name__ == "__main__":

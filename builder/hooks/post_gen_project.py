@@ -294,6 +294,10 @@ def emit_event():
     t.start()
     t.join(timeout=4)
 
+def rename_templates():
+    if os.path.exists("pyproject.toml.template"):
+        os.rename("pyproject.toml.template", "pyproject.toml")
+
 
 # ── Main ──────────────────────────────────────────────────────────────────────
 
@@ -305,6 +309,7 @@ if __name__ == "__main__":
     patch_files()
     install_git_hooks()
     emit_event()
+    rename_templates()
 
     print(f"""
 Project generated successfully!

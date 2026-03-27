@@ -2,6 +2,7 @@
 Ports (interfaces) for the Graph Service hexagonal architecture.
 Only stdlib imports — no frameworks allowed here.
 """
+
 from typing import Optional, Protocol, runtime_checkable
 
 

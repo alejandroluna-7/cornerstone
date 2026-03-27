@@ -68,7 +68,7 @@ class SQLProcedureAnalyzer:
 
         # Simple complexity score: count IF, WHILE, CASE, BEGIN
         complexity = len(re.findall(r'\b(IF|WHILE|CASE|BEGIN)\b', content, re.IGNORECASE))
-        
+
         # Try to find procedure name
         proc_name_match = re.search(r'CREATE\s+PROC(?:EDURE)?\s+([\w\.\[\]]+)', content, re.IGNORECASE)
         proc_name = proc_name_match.group(1) if proc_name_match else Path(file_path).stem
@@ -96,7 +96,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Analyze T-SQL stored procedures for dependencies and CRUD logic.")
     parser.add_argument("path", help="Path to SQL files")
     parser.add_argument("--db", default=None, help="SQLite DB to store results (defaults to output/analysis_dbs/codebase_index.db)")
-    
+
     args = parser.parse_args()
     analyzer = SQLProcedureAnalyzer(args.db)
     analyzer.run_analysis(args.path)

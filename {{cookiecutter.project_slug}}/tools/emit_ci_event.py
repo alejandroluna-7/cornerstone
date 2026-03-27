@@ -5,7 +5,7 @@ Standalone script to emit a ci.run telemetry event from GitHub Actions.
 No imports from the project library — uses only stdlib so it works even
 before `pip install -e .` has run.
 
-Usage (from ci.yml):
+{% raw %}Usage (from ci.yml):
     python tools/emit_ci_event.py \\
         --adr-gate-passed true \\
         --tests-passed true \\
@@ -14,7 +14,7 @@ Usage (from ci.yml):
         --ref "${{ github.ref }}" \\
         --commit-sha "${{ github.sha }}" \\
         --duration-ms 12000
-"""
+{% endraw %}"""
 
 from __future__ import annotations
 

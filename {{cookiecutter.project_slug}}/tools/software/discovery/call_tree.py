@@ -11,6 +11,30 @@ import re
 from collections import defaultdict
 
 
+def _process_file_edges(f: Path, rel: str, lang: str) -> list[dict]:
+    if lang == 'Python' and f.suffix == '.py':
+        return _extract_calls_python(f, rel)
+    if lang in ('C', 'C++') and f.suffix in ('.c', '.cpp', '.cc', '.cxx', '.h', '.hpp'):
+        return _extract_calls_c(f, rel)
+    if lang in ('JavaScript', 'TypeScript') and f.suffix in ('.js', '.ts', '.jsx', '.tsx'):
+        return _extract_calls_js(f, rel)
+    if lang == 'C#' and f.suffix == '.cs':
+        return _extract_calls_csharp(f, rel)
+    return _extract_calls_generic(f, rel)
+
+
+def _trace_entry_flows(entry_points: list, structure: dict, graph: dict) -> list[dict]:
+    entry_flows = []
+    for ep in entry_points[:5]:
+        for mod in structure.get('modules', []):
+            if mod['path'] == ep:
+                for fn in mod.get('functions', []):
+                    flow = _trace_flow(fn['name'], graph, depth=0, max_depth=6, visited=set())
+                    if flow:
+                        entry_flows.append({'entry': fn['name'], 'file': ep, 'flow': flow})
+    return entry_flows
+
+
 def build_call_tree(path: Path, tech_stack: dict, structure: dict) -> dict:
     """
     Build a call tree for the codebase.
@@ -29,21 +53,8 @@ def build_call_tree(path: Path, tech_stack: dict, structure: dict) -> dict:
 
     for rel in tech_stack.get('source_files', []):
         f = path / rel
-        if not f.exists():
-            continue
-
-        if lang == 'Python' and f.suffix == '.py':
-            file_edges = _extract_calls_python(f, rel)
-        elif lang in ('C', 'C++') and f.suffix in ('.c', '.cpp', '.cc', '.cxx', '.h', '.hpp'):
-            file_edges = _extract_calls_c(f, rel)
-        elif lang in ('JavaScript', 'TypeScript') and f.suffix in ('.js', '.ts', '.jsx', '.tsx'):
-            file_edges = _extract_calls_js(f, rel)
-        elif lang == 'C#' and f.suffix == '.cs':
-            file_edges = _extract_calls_csharp(f, rel)
-        else:
-            file_edges = _extract_calls_generic(f, rel)
-
-        edges.extend(file_edges)
+        if f.exists():
+            edges.extend(_process_file_edges(f, rel, lang))
 
     # Build adjacency graph
     graph: dict[str, list[str]] = defaultdict(list)
@@ -55,16 +66,7 @@ def build_call_tree(path: Path, tech_stack: dict, structure: dict) -> dict:
     hw_patterns = {h['pattern'] for h in tech_stack.get('hardware_apis', [])}
     external_calls = [e for e in edges if e['callee'] in hw_patterns or _is_external(e['callee'])]
 
-    # Trace flows from entry points
-    entry_points = structure.get('entry_points', [])
-    entry_flows = []
-    for ep in entry_points[:5]:  # limit to first 5 entry points
-        for mod in structure.get('modules', []):
-            if mod['path'] == ep:
-                for fn in mod.get('functions', []):
-                    flow = _trace_flow(fn['name'], graph, depth=0, max_depth=6, visited=set())
-                    if flow:
-                        entry_flows.append({'entry': fn['name'], 'file': ep, 'flow': flow})
+    entry_flows = _trace_entry_flows(structure.get('entry_points', []), structure, graph)
 
     return {
         'edges': edges,
@@ -130,6 +132,15 @@ _C_KEYWORDS = {
 }
 
 
+def _process_c_function(source: str, rel: str, fname: str, start: int, end: int, edges: list) -> None:
+    body = source[start:end]
+    for cm in _C_CALL_RE.finditer(body):
+        callee = cm.group(1)
+        if callee not in _C_KEYWORDS and callee != fname:
+            line = source[:start + cm.start()].count('\n') + 1
+            edges.append({'caller': fname, 'callee': callee, 'line': line, 'location': rel})
+
+
 def _extract_calls_c(f: Path, rel: str) -> list[dict]:
     try:
         source = f.read_text(encoding='utf-8', errors='ignore')
@@ -137,19 +148,12 @@ def _extract_calls_c(f: Path, rel: str) -> list[dict]:
         return []
 
     # Find function definition spans
-    func_spans = []
-    for m in _C_FUNC_DEF_RE.finditer(source):
-        func_spans.append((m.group(1), m.end()))
+    func_spans = [(m.group(1), m.end()) for m in _C_FUNC_DEF_RE.finditer(source)]
 
     edges = []
     for i, (fname, start) in enumerate(func_spans):
         end = func_spans[i + 1][1] if i + 1 < len(func_spans) else len(source)
-        body = source[start:end]
-        for cm in _C_CALL_RE.finditer(body):
-            callee = cm.group(1)
-            if callee not in _C_KEYWORDS and callee != fname:
-                line = source[:start + cm.start()].count('\n') + 1
-                edges.append({'caller': fname, 'callee': callee, 'line': line, 'location': rel})
+        _process_c_function(source, rel, fname, start, end, edges)
 
     return edges
 
@@ -166,6 +170,14 @@ _JS_KEYWORDS = {
 }
 
 
+def _process_js_line(line: str, i: int, rel: str, current_func: str, edges: list) -> None:
+    if current_func:
+        for cm in _JS_CALL_RE.finditer(line):
+            callee = cm.group(1)
+            if callee not in _JS_KEYWORDS and callee != current_func:
+                edges.append({'caller': current_func, 'callee': callee, 'line': i, 'location': rel})
+
+
 def _extract_calls_js(f: Path, rel: str) -> list[dict]:
     try:
         source = f.read_text(encoding='utf-8', errors='ignore')
@@ -180,11 +192,7 @@ def _extract_calls_js(f: Path, rel: str) -> list[dict]:
         m = _JS_FUNC_DEF_RE.search(line)
         if m:
             current_func = m.group(1) or m.group(2)
-        if current_func:
-            for cm in _JS_CALL_RE.finditer(line):
-                callee = cm.group(1)
-                if callee not in _JS_KEYWORDS and callee != current_func:
-                    edges.append({'caller': current_func, 'callee': callee, 'line': i, 'location': rel})
+        _process_js_line(line, i, rel, current_func, edges)
 
     return edges
 
@@ -201,6 +209,14 @@ _CS_KEYWORDS = {
 }
 
 
+def _process_cs_line(line: str, i: int, rel: str, current_method: str, edges: list) -> None:
+    if current_method:
+        for cm in _CS_CALL_RE.finditer(line):
+            callee = cm.group(1)
+            if callee not in _CS_KEYWORDS and callee != current_method:
+                edges.append({'caller': current_method, 'callee': callee, 'line': i, 'location': rel})
+
+
 def _extract_calls_csharp(f: Path, rel: str) -> list[dict]:
     try:
         source = f.read_text(encoding='utf-8', errors='ignore')
@@ -215,11 +231,7 @@ def _extract_calls_csharp(f: Path, rel: str) -> list[dict]:
         m = _CS_METHOD_DEF_RE.search(line)
         if m:
             current_method = m.group(1)
-        if current_method:
-            for cm in _CS_CALL_RE.finditer(line):
-                callee = cm.group(1)
-                if callee not in _CS_KEYWORDS and callee != current_method:
-                    edges.append({'caller': current_method, 'callee': callee, 'line': i, 'location': rel})
+        _process_cs_line(line, i, rel, current_method, edges)
 
     return edges
 
@@ -232,6 +244,14 @@ _GEN_KEYWORDS = {
     'if', 'while', 'for', 'switch', 'return', 'new', 'throw',
     'import', 'from', 'class', 'def', 'function',
 }
+
+
+def _process_generic_line(line: str, i: int, rel: str, current: str, edges: list) -> None:
+    if current:
+        for cm in _GEN_CALL_RE.finditer(line):
+            callee = cm.group(1)
+            if callee not in _GEN_KEYWORDS and callee != current:
+                edges.append({'caller': current, 'callee': callee, 'line': i, 'location': rel})
 
 
 def _extract_calls_generic(f: Path, rel: str) -> list[dict]:
@@ -248,11 +268,7 @@ def _extract_calls_generic(f: Path, rel: str) -> list[dict]:
         m = _GEN_FUNC_DEF_RE.search(line)
         if m:
             current = m.group(1)
-        if current:
-            for cm in _GEN_CALL_RE.finditer(line):
-                callee = cm.group(1)
-                if callee not in _GEN_KEYWORDS and callee != current:
-                    edges.append({'caller': current, 'callee': callee, 'line': i, 'location': rel})
+        _process_generic_line(line, i, rel, current, edges)
 
     return edges
 
