@@ -805,7 +805,7 @@ o lo infiere del tipo de artefacto presente (<code>output/decompiled/</code>).</
 </ul>
 <hr />
 <h2 id="flujo-en-el-pipeline">Flujo en el pipeline</h2>
-<pre><code>software-archeologist
+<div class="highlight"><pre><span></span><code>software-archeologist
         ↓
 bdd-writer → features/ (status: hypothesis)
         ↓
@@ -813,7 +813,7 @@ characterization-tester
         ├── VERIFIED   → features listas para cornerstone-builder
         ├── CONFLICT   → features que requieren revisión de experto de negocio
         └── UNTESTABLE → features que requieren validación manual
-</code></pre>
+</code></pre></div>
 <p>Los <code>CONFLICT</code> son el output más valioso del skill: revelan discrepancias entre
 el código y el comportamiento real — bugs conocidos, workarounds implícitos, o
 lógica de negocio que nunca fue documentada.</p>

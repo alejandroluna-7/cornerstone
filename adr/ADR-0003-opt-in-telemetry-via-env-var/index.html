@@ -704,11 +704,11 @@
 <p><strong>Chosen option: Option 1</strong> — Environment variable gate.</p>
 <p><strong>Rationale:</strong> Option 3 (hardcoded URL) would force every project to have a live observability server reachable from CI, breaking projects that haven't onboarded yet. Option 2 (explicit opt-in) requires every team to take an action, which reduces adoption. Option 1 is the best of both: the org configures <code>AGENTIC_TELEMETRY_URL</code> as a GitHub organization secret or CI environment variable, and all projects automatically start reporting the moment the secret is provisioned — without any project-level code change. Teams that haven't been onboarded simply don't have the variable and see zero impact.</p>
 <h3 id="behavior-contract">Behavior Contract</h3>
-<pre><code>AGENTIC_TELEMETRY_URL not set → send_event() is a complete no-op (no network call, no log)
+<div class="highlight"><pre><span></span><code>AGENTIC_TELEMETRY_URL not set → send_event() is a complete no-op (no network call, no log)
 AGENTIC_TELEMETRY_URL = &quot;&quot;    → treated as not set (empty string = disabled)
 AGENTIC_TELEMETRY_URL = URL   → events are posted to URL/v1/events in a background thread
 Network error or timeout      → swallowed silently; never raises; never blocks CI
-</code></pre>
+</code></pre></div>
 <h3 id="positive-consequences">Positive Consequences</h3>
 <ul>
 <li>Zero impact on existing projects until the org secret is provisioned</li>

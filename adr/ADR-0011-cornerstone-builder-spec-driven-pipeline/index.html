@@ -850,22 +850,22 @@ que <strong>deberían poder usarse directamente como input del scaffold</strong>
 conecte ese output con la generación del nuevo proyecto.</p>
 <h3 id="la-oportunidad">La oportunidad</h3>
 <p>Cerrar el pipeline completo:</p>
-<pre><code>[Legacy system]
+<div class="highlight"><pre><span></span><code>[Legacy system]
       ↓
 software-archeologist → bdd-writer → characterization-tester → [cornerstone-builder]
                                                                         ↑
 [Nueva necesidad]
       ↓
 problem-intake → bdd-writer (features nuevas) ─────────────────────────┘
-</code></pre>
+</code></pre></div>
 <p>El <code>cornerstone-builder</code> es el eslabón que falta: toma features verificadas y un arquetipo,
 y produce un proyecto completamente scaffoldeado y BDD-first desde el primer commit.</p>
 <hr />
 <h2 id="decision">Decision</h2>
 <p>Crear el directorio <code>builder/</code> en el repositorio Cornerstone como un segundo template
 Cookiecutter dentro del mismo monorepo, accesible vía:</p>
-<pre><code class="language-bash">cookiecutter gh:deagentic/cornerstone --directory builder
-</code></pre>
+<div class="highlight"><pre><span></span><code>cookiecutter<span class="w"> </span>gh:deagentic/cornerstone<span class="w"> </span>--directory<span class="w"> </span>builder
+</code></pre></div>
 <h3 id="arquetipos-disponibles">Arquetipos disponibles</h3>
 <h4 id="grupo-servidor-api">Grupo: Servidor / API</h4>
 <table>
@@ -987,31 +987,31 @@ Cookiecutter dentro del mismo monorepo, accesible vía:</p>
 </table>
 <h3 id="input-del-builder">Input del builder</h3>
 <p>El <code>cornerstone-builder</code> acepta dos tipos de input:</p>
-<p><strong>Path de features verificadas</strong> (del pipeline de arqueología o greenfield):</p>
-<pre><code>builder/
+<p><strong>Path de features verificadas</strong> (del pipeline de arqueología o greenfield):
+<div class="highlight"><pre><span></span><code>builder/
 └── input/
     └── features/
         ├── sp_generar_factura.feature   # status: verified
         ├── sp_aplicar_descuento.feature # status: verified
         └── ...
-</code></pre>
-<p><strong>cookiecutter.json ampliado:</strong></p>
-<pre><code class="language-json">{
-  &quot;project_name&quot;: &quot;facturacion-service&quot;,
-  &quot;archetype&quot;: [&quot;mcp-api&quot;, &quot;mcp-only&quot;, &quot;mcp-ui&quot;, &quot;mcp-ui-api&quot;, &quot;api-only&quot;,
-                &quot;sql-procedures&quot;, &quot;etl-pipeline&quot;, &quot;cobol-bridge&quot;,
-                &quot;scheduled-job&quot;, &quot;worker&quot;, &quot;mcp-worker&quot;,
-                &quot;library&quot;, &quot;cli-tool&quot;, &quot;report&quot;],
-  &quot;features_path&quot;: &quot;input/features/&quot;,
-  &quot;database&quot;: [&quot;sqlserver&quot;, &quot;postgresql&quot;, &quot;none&quot;],
-  &quot;python_version&quot;: &quot;3.11&quot;,
-  &quot;include_ui&quot;: false
-}
-</code></pre>
+</code></pre></div></p>
+<p><strong>cookiecutter.json ampliado:</strong>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;project_name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;facturacion-service&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;archetype&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;mcp-api&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;mcp-only&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;mcp-ui&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;mcp-ui-api&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;api-only&quot;</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">&quot;sql-procedures&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;etl-pipeline&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;cobol-bridge&quot;</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">&quot;scheduled-job&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;worker&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;mcp-worker&quot;</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">&quot;library&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;cli-tool&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;report&quot;</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">&quot;features_path&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;input/features/&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;database&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;sqlserver&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;postgresql&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;none&quot;</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">&quot;python_version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;3.11&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;include_ui&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="p">}</span>
+</code></pre></div></p>
 <p>El primer valor de cada lista es el default. Cookiecutter presenta un menú de selección interactivo.</p>
 <h3 id="output-del-builder">Output del builder</h3>
 <p>Para el arquetipo <code>mcp-api</code>, el proyecto generado incluye:</p>
-<pre><code>facturacion-service/
+<div class="highlight"><pre><span></span><code>facturacion-service/
 ├── AGENTS.md                    ← routing directives del proyecto
 ├── CLAUDE.md                    ← entry point para Claude Code
 ├── .agents/skills/              ← skills heredados de Cornerstone
@@ -1037,46 +1037,48 @@ Cookiecutter dentro del mismo monorepo, accesible vía:</p>
 │       └── ci.yml               ← pipeline CI con ADR gate + BDD tests
 └── setup/
     └── install.sh
-</code></pre>
+</code></pre></div>
 <h3 id="generacion-de-stubs-desde-features">Generación de stubs desde features</h3>
 <p>Para cada <code>.feature</code> verificada, el builder genera automáticamente:</p>
 <ol>
-<li><strong>MCP tool stub</strong> (para arquetipos con MCP):</li>
-</ol>
-<pre><code class="language-python">@mcp.tool()
-def generar_factura(pedido_id: int, cliente_id: str) -&gt; dict:
-    &quot;&quot;&quot;
-    Generada desde: sp_generar_factura.feature (status: verified)
-    Comportamiento verificado: retorna monto total con impuesto incluido
-    TODO: implementar lógica migrada desde sp_generar_factura
-    &quot;&quot;&quot;
-    raise NotImplementedError
-</code></pre>
-<ol>
-<li><strong>API endpoint stub</strong> (para arquetipos con API):</li>
-</ol>
-<pre><code class="language-python">@router.post(&quot;/facturas&quot;)
-async def create_factura(pedido_id: int, cliente_id: str):
-    &quot;&quot;&quot;Generada desde sp_generar_factura.feature&quot;&quot;&quot;
-    raise NotImplementedError
-</code></pre>
-<ol>
-<li><strong>Step definition stub</strong> (para todos los arquetipos):</li>
-</ol>
-<pre><code class="language-python">@given(&quot;un pedido con id {pedido_id} del cliente {cliente_id}&quot;)
-def step_pedido(context, pedido_id, cliente_id):
-    # TODO: setup test data
-    pass
+<li>
+<p><strong>MCP tool stub</strong> (para arquetipos con MCP):
+<div class="highlight"><pre><span></span><code><span class="nd">@mcp</span><span class="o">.</span><span class="n">tool</span><span class="p">()</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">generar_factura</span><span class="p">(</span><span class="n">pedido_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">cliente_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Generada desde: sp_generar_factura.feature (status: verified)</span>
+<span class="sd">    Comportamiento verificado: retorna monto total con impuesto incluido</span>
+<span class="sd">    TODO: implementar lógica migrada desde sp_generar_factura</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">raise</span> <span class="ne">NotImplementedError</span>
+</code></pre></div></p>
+</li>
+<li>
+<p><strong>API endpoint stub</strong> (para arquetipos con API):
+<div class="highlight"><pre><span></span><code><span class="nd">@router</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="s2">&quot;/facturas&quot;</span><span class="p">)</span>
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">create_factura</span><span class="p">(</span><span class="n">pedido_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">cliente_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Generada desde sp_generar_factura.feature&quot;&quot;&quot;</span>
+    <span class="k">raise</span> <span class="ne">NotImplementedError</span>
+</code></pre></div></p>
+</li>
+<li>
+<p><strong>Step definition stub</strong> (para todos los arquetipos):
+<div class="highlight"><pre><span></span><code><span class="nd">@given</span><span class="p">(</span><span class="s2">&quot;un pedido con id </span><span class="si">{pedido_id}</span><span class="s2"> del cliente </span><span class="si">{cliente_id}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">step_pedido</span><span class="p">(</span><span class="n">context</span><span class="p">,</span> <span class="n">pedido_id</span><span class="p">,</span> <span class="n">cliente_id</span><span class="p">):</span>
+    <span class="c1"># TODO: setup test data</span>
+    <span class="k">pass</span>
 
-@when(&quot;se ejecuta generar_factura&quot;)
-def step_execute(context):
-    # TODO: call MCP tool or API endpoint
-    pass
+<span class="nd">@when</span><span class="p">(</span><span class="s2">&quot;se ejecuta generar_factura&quot;</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">step_execute</span><span class="p">(</span><span class="n">context</span><span class="p">):</span>
+    <span class="c1"># TODO: call MCP tool or API endpoint</span>
+    <span class="k">pass</span>
 
-@then(&quot;el monto total es {expected_monto}&quot;)
-def step_assert(context, expected_monto):
-    assert context.result[&quot;monto&quot;] == float(expected_monto)
-</code></pre>
+<span class="nd">@then</span><span class="p">(</span><span class="s2">&quot;el monto total es </span><span class="si">{expected_monto}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">step_assert</span><span class="p">(</span><span class="n">context</span><span class="p">,</span> <span class="n">expected_monto</span><span class="p">):</span>
+    <span class="k">assert</span> <span class="n">context</span><span class="o">.</span><span class="n">result</span><span class="p">[</span><span class="s2">&quot;monto&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="nb">float</span><span class="p">(</span><span class="n">expected_monto</span><span class="p">)</span>
+</code></pre></div></p>
+</li>
+</ol>
 <p>Los stubs garantizan que el proyecto arranca con tests que <strong>fallan de forma significativa</strong>
 (NotImplementedError / pending steps) — no con tests vacíos. El primer sprint consiste
 en hacer que esos tests pasen.</p>
@@ -1088,7 +1090,7 @@ en hacer que esos tests pasen.</p>
 - Post-procesa los stubs generados con las firmas correctas inferidas de las features</p>
 <hr />
 <h2 id="flujo-completo">Flujo completo</h2>
-<pre><code>═══════════════════════ ARQUEOLOGÍA ════════════════════════════
+<div class="highlight"><pre><span></span><code>═══════════════════════ ARQUEOLOGÍA ════════════════════════════
 legacy SQL / DLL / JAR
         ↓
 software-archeologist   (mapea el sistema, genera graph)
@@ -1113,7 +1115,7 @@ proyecto scaffoldeado con:
 - BDD test harness listo
 - CI/CD con ADR gate
 - regression suite del legacy (si aplica)
-</code></pre>
+</code></pre></div>
 <hr />
 <h2 id="consecuencias">Consecuencias</h2>
 <h3 id="positivo">Positivo</h3>

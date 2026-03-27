@@ -916,20 +916,19 @@ Para el estado actual ver <a href="../general_architecture/">general_architectur
 <hr />
 <h2 id="el-contexto-f3-agents-operate">El contexto: F3 "Agents operate"</h2>
 <p>El roadmap de la Plataforma de Datos y Analítica de DeAcero está estructurado en 4 fases. Cornerstone es la infraestructura que habilita la fase final:</p>
-<pre><code class="language-mermaid">gantt
+<pre class="mermaid"><code>gantt
     title Roadmap Plataforma D&amp;A — DeAcero 2026
     dateFormat YYYY-MM
     section Plataforma de Datos
-    F0 &quot;Stop the bleeding&quot;    :done, 2026-01, 3M
-    F1 &quot;Replace the engines&quot;  :active, 2026-03, 3M
-    F2 &quot;Make it fast&quot;         :2026-07, 3M
-    F3 &quot;Agents operate&quot;       :2026-10, 3M
+    F0 "Stop the bleeding"    :done, 2026-01, 3M
+    F1 "Replace the engines"  :active, 2026-03, 3M
+    F2 "Make it fast"         :2026-07, 3M
+    F3 "Agents operate"       :2026-10, 3M
     section Cornerstone
     ARE + primeros agentes    :done, 2026-01, 3M
     MCP Replication Monitor   :active, 2026-03, 3M
     Agentes governance+calidad :2026-07, 3M
-    11 MCP agents producción  :crit, 2026-10, 3M
-</code></pre>
+    11 MCP agents producción  :crit, 2026-10, 3M</code></pre>
 <p><strong>F3 "Agents operate"</strong> (Oct-Dic 2026) — el objetivo declarado: <strong>11 agentes MCP en producción</strong>, menos de 40 horas/mes de firefighting, 50+ usuarios en autoservicio. Cornerstone es la plataforma desde la que se construyen y operan esos agentes.</p>
 <hr />
 <h2 id="los-11-agentes-mcp-target-f3">Los 11 agentes MCP target (F3)</h2>
@@ -1015,7 +1014,7 @@ Para el estado actual ver <a href="../general_architecture/">general_architectur
 <hr />
 <h2 id="el-gap-central-distribucion-de-conocimiento">El gap central: distribución de conocimiento</h2>
 <p>El problema que Cornerstone resuelve hoy de forma parcial:</p>
-<pre><code>HOY — distribución estática
+<div class="highlight"><pre><span></span><code>HOY — distribución estática
 ────────────────────────────────────────────────────────
 deagentic/cornerstone
 └── {{project_slug}}/
@@ -1041,24 +1040,24 @@ Knowledge Database
 └── aprendizajes acumulados por sesión
 
 sync_agents.sh → cornerstone sync --from-kdb (mismo contrato, backend KDB)
-</code></pre>
+</code></pre></div>
 <hr />
 <h2 id="componentes-planificados">Componentes planificados</h2>
 <h3 id="1-cli-cornerstone-completo-corto-plazo">1. CLI <code>cornerstone</code> completo (corto plazo)</h3>
 <p>El CLI es la capa de orquestación del ecosistema. Hoy existe <code>cornerstone report</code>. Los subcomandos planificados:</p>
-<pre><code class="language-bash">cornerstone sync     # sync skills/tools desde deagentic/cornerstone (o KDB)
-cornerstone status   # diagnóstico: ADR gate, telemetry, MCPs, última sync, gh auth
-cornerstone deploy   # levanta services/observability/ en VPS-IP-REDACTED
-cornerstone graph    # genera diagrama Mermaid dinámico del proyecto actual
-cornerstone report   # reportes del Observability Service (ya existe)
-</code></pre>
+<div class="highlight"><pre><span></span><code>cornerstone<span class="w"> </span>sync<span class="w">     </span><span class="c1"># sync skills/tools desde deagentic/cornerstone (o KDB)</span>
+cornerstone<span class="w"> </span>status<span class="w">   </span><span class="c1"># diagnóstico: ADR gate, telemetry, MCPs, última sync, gh auth</span>
+cornerstone<span class="w"> </span>deploy<span class="w">   </span><span class="c1"># levanta services/observability/ en VPS-IP-REDACTED</span>
+cornerstone<span class="w"> </span>graph<span class="w">    </span><span class="c1"># genera diagrama Mermaid dinámico del proyecto actual</span>
+cornerstone<span class="w"> </span>report<span class="w">   </span><span class="c1"># reportes del Observability Service (ya existe)</span>
+</code></pre></div>
 <p><strong><code>cornerstone graph</code></strong> — en lugar de diagramas de arquitectura hardcodeados (que se vuelven obsoletos), escanea <code>.agents/skills/</code> y <code>tools/</code> en tiempo real y genera el Mermaid:</p>
-<pre><code class="language-bash">cornerstone graph &gt; docs/general_architecture.md
-# El diagrama siempre refleja el estado real del proyecto
-</code></pre>
+<div class="highlight"><pre><span></span><code>cornerstone<span class="w"> </span>graph<span class="w"> </span>&gt;<span class="w"> </span>docs/general_architecture.md
+<span class="c1"># El diagrama siempre refleja el estado real del proyecto</span>
+</code></pre></div>
 <h3 id="2-observability-service-deployment-corto-plazo">2. Observability Service — Deployment (corto plazo)</h3>
 <p><code>services/observability/</code> está completo. El deployment planificado usa el servidor existente:</p>
-<pre><code>Servidor:  VPS-IP-REDACTED
+<div class="highlight"><pre><span></span><code>Servidor:  VPS-IP-REDACTED
 Stack:     Docker Compose (ya instalado, nginx-proxy activo)
 Servicios: postgres:16-alpine + FastAPI + uvicorn
 URL:       http://VPS-IP-REDACTED:8000
@@ -1067,7 +1066,7 @@ Activación org-wide:
   Configurar AGENTIC_TELEMETRY_URL como GitHub org secret
   → todos los proyectos empiezan a reportar automáticamente
   → sin cambios de código en los proyectos existentes
-</code></pre>
+</code></pre></div>
 <p><strong>Una instancia central, identificación por <code>project_slug</code>.</strong></p>
 <p>El Observability Service responde directamente a la necesidad de Track C (SRE) del roadmap de plataforma: dashboards E2E, alertas, y métricas de health de los agentes IA — complementando Datadog para la capa de agentes.</p>
 <h3 id="3-metricas-de-adopcion-alineacion-con-kpis-de-plataforma">3. Métricas de adopción — alineación con KPIs de plataforma</h3>
@@ -1176,58 +1175,56 @@ Activación org-wide:
 <p>Cada MCP activo se refleja en el <code>.env</code> del proyecto y en <code>cornerstone status</code>.</p>
 <h3 id="6-knowledge-database-kdb-largo-plazo">6. Knowledge Database — KDB (largo plazo)</h3>
 <p>La KDB es el componente que eventualmente reemplaza la distribución estática del template:</p>
-<pre><code class="language-mermaid">graph TB
-    subgraph kdb[&quot;KDB Central&quot;]
-        SEM[&quot;Búsqueda semántica\nsobre todo el conocimiento acumulado&quot;]
-        MCP_KDB[&quot;MCP propio\ncontexto en cualquier proyecto&quot;]
-        AUTO[&quot;Auto-creación de tools\nvia service account GitHub&quot;]
+<pre class="mermaid"><code>graph TB
+    subgraph kdb["KDB Central"]
+        SEM["Búsqueda semántica\nsobre todo el conocimiento acumulado"]
+        MCP_KDB["MCP propio\ncontexto en cualquier proyecto"]
+        AUTO["Auto-creación de tools\nvia service account GitHub"]
     end
 
-    subgraph sources[&quot;Fuentes de conocimiento&quot;]
-        ADR_SRC[&quot;ADRs de todos los proyectos&quot;]
-        CONF[&quot;Confluence — 117 espacios\nPDYA2 · MDE · ARQ · DYG...&quot;]
-        SK[&quot;Skills del ecosistema&quot;]
-        LEARN[&quot;Aprendizajes de sesión\nlearning-protocol&quot;]
+    subgraph sources["Fuentes de conocimiento"]
+        ADR_SRC["ADRs de todos los proyectos"]
+        CONF["Confluence — 117 espacios\nPDYA2 · MDE · ARQ · DYG..."]
+        SK["Skills del ecosistema"]
+        LEARN["Aprendizajes de sesión\nlearning-protocol"]
     end
 
-    subgraph consumers[&quot;Proyectos Cornerstone&quot;]
-        ARE[&quot;Proyecto ARE&quot;]
-        MCP_AGT[&quot;11 agentes MCP&quot;]
-        OTROS[&quot;Proyectos futuros&quot;]
+    subgraph consumers["Proyectos Cornerstone"]
+        ARE["Proyecto ARE"]
+        MCP_AGT["11 agentes MCP"]
+        OTROS["Proyectos futuros"]
     end
 
     sources --&gt; kdb
-    MCP_KDB --&gt; consumers
-</code></pre>
+    MCP_KDB --&gt; consumers</code></pre>
 <p>La KDB unifica el conocimiento distribuido en 117 espacios de Confluence, 645 repos de Bitbucket, y los ADRs de todos los proyectos — haciéndolo consultable semánticamente desde cualquier sesión de agente.</p>
 <p><strong>Evolución del sync — mismo contrato, diferente backend:</strong></p>
-<pre><code>HOY                                    FUTURO
+<div class="highlight"><pre><span></span><code>HOY                                    FUTURO
 ─────────────────────────────          ─────────────────────────────
 cornerstone sync                       cornerstone sync
   gh repo clone cornerstone    →         MCP query → KDB
   rsync .agents/skills/                  skills + reglas de negocio
                                          + aprendizajes acumulados
-</code></pre>
+</code></pre></div>
 <hr />
 <h2 id="alineacion-con-el-plan-de-modernizacion-de-deacero">Alineación con el Plan de Modernización de DeAcero</h2>
 <p>Cornerstone es el vehículo técnico que conecta la <strong>misión deagentic</strong> ("comprimir tiempo y costo de modernización via Agentic Pipelines") con el <strong>plan estratégico de la Plataforma D&amp;A</strong> (Índice de Madurez 4.5, $884M MXN en pipeline de proyectos):</p>
-<pre><code class="language-mermaid">graph LR
-    subgraph vision[&quot;Visión estratégica DeAcero&quot;]
-        COE[&quot;CoE D&amp;A\nMaturity 4.5 — 2026&quot;]
-        ROI[&quot;$884M MXN\nen pipeline&quot;]
-        F3[&quot;F3: Agents operate\n11 MCP agents&quot;]
+<pre class="mermaid"><code>graph LR
+    subgraph vision["Visión estratégica DeAcero"]
+        COE["CoE D&amp;A\nMaturity 4.5 — 2026"]
+        ROI["$884M MXN\nen pipeline"]
+        F3["F3: Agents operate\n11 MCP agents"]
     end
 
-    subgraph cornerstone[&quot;Cornerstone habilita&quot;]
-        ARCH[&quot;Archaeology Pipeline\nEntender 250+ SQL Servers\n13M líneas de código&quot;]
-        INFRA[&quot;Infraestructura agentic\nADR-first · Skills · Telemetría&quot;]
-        OPS[&quot;Operación autónoma\n11 agentes MCP scaffoldeados&quot;]
+    subgraph cornerstone["Cornerstone habilita"]
+        ARCH["Archaeology Pipeline\nEntender 250+ SQL Servers\n13M líneas de código"]
+        INFRA["Infraestructura agentic\nADR-first · Skills · Telemetría"]
+        OPS["Operación autónoma\n11 agentes MCP scaffoldeados"]
     end
 
     ARCH --&gt; COE
     INFRA --&gt; F3
-    OPS --&gt; ROI
-</code></pre>
+    OPS --&gt; ROI</code></pre>
 <p><strong>Los principios que guían esta evolución:</strong></p>
 <ol>
 <li><strong>Opt-in, zero-impact</strong> — ningún componente nuevo rompe proyectos existentes. La ausencia de <code>AGENTIC_TELEMETRY_URL</code> siempre es un no-op silencioso.</li>

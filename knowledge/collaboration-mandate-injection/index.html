@@ -717,20 +717,20 @@ content.  If it does, the file is skipped without modification.</p>
 </ul>
 <hr />
 <h2 id="insertion-strategy">Insertion Strategy</h2>
-<pre><code>File content
+<div class="highlight"><pre><span></span><code>File content
 │
 ├── Existing content ...
 │
-│   [If ## When You Don't Know Something exists]
+│   [If ## When You Don&#39;t Know Something exists]
 │   ↓
 ├── ## Collaboration &amp; Learning Mandate   ← inserted here
 │   (mandate block)
 │
 ├── ---                                    ← visual delimiter
 │
-└── ## When You Don't Know Something      ← anchor heading
+└── ## When You Don&#39;t Know Something      ← anchor heading
     (existing fallback guidance)
-</code></pre>
+</code></pre></div>
 <p><strong>Why before <code>## When You Don't Know Something</code>?</strong>
 The mandate is a <em>proactive</em> norm (share knowledge, stay in domain).  The
 "don't know" section is a <em>reactive</em> fallback.  Placing proactive guidance
@@ -769,12 +769,12 @@ verify exhaustive handling by callers.</p>
 </table>
 <hr />
 <h2 id="output-format">Output Format</h2>
-<pre><code>  ✓  [inserted ]  .agents/skills/software/quality/technical-writer/SKILL.md
+<div class="highlight"><pre><span></span><code>  ✓  [inserted ]  .agents/skills/software/quality/technical-writer/SKILL.md
   –  [skipped  ]  .agents/skills/core/learning-protocol/SKILL.md
   +  [appended ]  .agents/skills/software/discovery/cobol-analyst/SKILL.md
 
 Done — 1 inserted, 1 appended, 29 skipped (out of 31 files).
-</code></pre>
+</code></pre></div>
 <p>The one-character markers (<code>✓</code>, <code>–</code>, <code>+</code>) allow the output to be scanned
 visually in seconds, while the bracketed labels make grep-based filtering
 possible in CI log aggregation tools.</p>

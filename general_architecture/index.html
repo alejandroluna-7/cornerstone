@@ -1047,59 +1047,58 @@
 </blockquote>
 <hr />
 <h2 id="posicion-en-el-ecosistema-deacero">Posición en el ecosistema DeAcero</h2>
-<pre><code class="language-mermaid">graph TB
-    subgraph deacero[&quot;Plataforma de Datos y Analítica — DeAcero&quot;]
+<pre class="mermaid"><code>graph TB
+    subgraph deacero["Plataforma de Datos y Analítica — DeAcero"]
         direction TB
-        subgraph legacy[&quot;Sistemas Legacy&quot;]
-            SQL[&quot;250+ instancias SQL Server\n2005-2019&quot;]
-            APPS[&quot;65 sistemas\n~13M líneas C#/VB.NET&quot;]
-            BB[&quot;645 repos Bitbucket\n47 proyectos&quot;]
+        subgraph legacy["Sistemas Legacy"]
+            SQL["250+ instancias SQL Server\n2005-2019"]
+            APPS["65 sistemas\n~13M líneas C#/VB.NET"]
+            BB["645 repos Bitbucket\n47 proyectos"]
         end
 
-        subgraph modern[&quot;Plataforma Moderna (GCP)&quot;]
-            BQ[&quot;BigQuery\nDWH central&quot;]
-            DBT[&quot;dbt\nSilver/Gold&quot;]
-            ALDB[&quot;AlloyDB ODS\n769 tablas&quot;]
-            COMP[&quot;Cloud Composer 2\nOrquestación&quot;]
+        subgraph modern["Plataforma Moderna (GCP)"]
+            BQ["BigQuery\nDWH central"]
+            DBT["dbt\nSilver/Gold"]
+            ALDB["AlloyDB ODS\n769 tablas"]
+            COMP["Cloud Composer 2\nOrquestación"]
         end
 
-        subgraph agents[&quot;Capa Agentic (F3 target)&quot;]
-            CS[&quot;⬡ Cornerstone\nScaffold + Skills + Telemetría&quot;]
-            SQUIT_SVC[&quot;SQUIT MCP\n5.7M objetos SQL&quot;]
-            OBS[&quot;Observability Service\nFastAPI + PostgreSQL&quot;]
+        subgraph agents["Capa Agentic (F3 target)"]
+            CS["⬡ Cornerstone\nScaffold + Skills + Telemetría"]
+            SQUIT_SVC["SQUIT MCP\n5.7M objetos SQL"]
+            OBS["Observability Service\nFastAPI + PostgreSQL"]
         end
     end
 
     legacy --&gt;|Archaeology Pipeline| CS
     CS --&gt;|modernización guiada| modern
     CS --&gt;|telemetría de agentes| OBS
-    CS --&gt;|búsqueda semántica| SQUIT_SVC
-</code></pre>
+    CS --&gt;|búsqueda semántica| SQUIT_SVC</code></pre>
 <hr />
 <h2 id="diagrama-de-componentes">Diagrama de componentes</h2>
-<pre><code class="language-mermaid">graph TB
-    subgraph template[&quot;deagentic/cornerstone&quot;]
-        CJ[&quot;cookiecutter.json\n11 variables&quot;]
-        HOOK[&quot;post_gen_project.py\nhook post-generación&quot;]
+<pre class="mermaid"><code>graph TB
+    subgraph template["deagentic/cornerstone"]
+        CJ["cookiecutter.json\n11 variables"]
+        HOOK["post_gen_project.py\nhook post-generación"]
     end
 
-    subgraph project[&quot;Proyecto generado (por equipo)&quot;]
-        INSTR[&quot;Instrucciones multi-plataforma\nAGENTS.md · CLAUDE.md · GEMINI.md · .cursorrules&quot;]
-        SKILLS[&quot;.agents/skills/\n21 skills · 7 dominios&quot;]
-        TOOLS[&quot;tools/\nADR gate · discovery · emit_ci&quot;]
-        TEL[&quot;.telemetry/\nSDK fire-and-forget&quot;]
-        CI[&quot;.github/workflows/ci.yml\nADR gate → tests → telemetría&quot;]
-        ENV[&quot;.env\nSQUIT_API_KEY · AGENTIC_TELEMETRY_URL&quot;]
+    subgraph project["Proyecto generado (por equipo)"]
+        INSTR["Instrucciones multi-plataforma\nAGENTS.md · CLAUDE.md · GEMINI.md · .cursorrules"]
+        SKILLS[".agents/skills/\n21 skills · 7 dominios"]
+        TOOLS["tools/\nADR gate · discovery · emit_ci"]
+        TEL[".telemetry/\nSDK fire-and-forget"]
+        CI[".github/workflows/ci.yml\nADR gate → tests → telemetría"]
+        ENV[".env\nSQUIT_API_KEY · AGENTIC_TELEMETRY_URL"]
     end
 
-    subgraph services[&quot;Servicios centrales&quot;]
-        OBS[&quot;Observability Service\nFastAPI + PostgreSQL\nVPS-IP-REDACTED:8000&quot;]
-        SQUIT[&quot;SQUIT MCP\nsquit-mcp.deacero.us\n5.7M objetos SQL legacy&quot;]
-        ATL[&quot;Atlassian MCP\nJira + Confluence\n117 espacios&quot;]
+    subgraph services["Servicios centrales"]
+        OBS["Observability Service\nFastAPI + PostgreSQL\nVPS-IP-REDACTED:8000"]
+        SQUIT["SQUIT MCP\nsquit-mcp.deacero.us\n5.7M objetos SQL legacy"]
+        ATL["Atlassian MCP\nJira + Confluence\n117 espacios"]
     end
 
-    subgraph sync[&quot;Sincronización automática&quot;]
-        SYNCH[&quot;sync_agents.sh\nUserPromptSubmit hook · 24h throttle\nRequiere: gh auth login&quot;]
+    subgraph sync["Sincronización automática"]
+        SYNCH["sync_agents.sh\nUserPromptSubmit hook · 24h throttle\nRequiere: gh auth login"]
     end
 
     CJ --&gt; HOOK
@@ -1111,20 +1110,18 @@
     CI  --&gt;|ci.run event| OBS
     TOOLS --&gt;|SQUIT_API_KEY| SQUIT
 
-    CLI[&quot;cornerstone CLI\nreport · status · deploy · sync · graph&quot;]
-    OBS --&gt;|GET /v1/summary| CLI
-</code></pre>
+    CLI["cornerstone CLI\nreport · status · deploy · sync · graph"]
+    OBS --&gt;|GET /v1/summary| CLI</code></pre>
 <hr />
 <h2 id="los-4-core-pipelines">Los 4 Core Pipelines</h2>
 <p>Cornerstone está estructurado alrededor de los 4 pipelines de agentic engineering de DeAcero:</p>
-<pre><code class="language-mermaid">graph LR
-    L[&quot;Sistema\nLegacy&quot;] --&gt; A
-    A[&quot;1. ARCHAEOLOGY\nEntender el sistema\nsoftware-archeologist\nretro-engineer\nSQUIT MCP&quot;] --&gt; D
-    D[&quot;2. DOCS\nDocumentar decisiones\nadr-writer\ndecision-logger\nlearning-protocol&quot;] --&gt; AR
-    AR[&quot;3. ARCHITECTURE\nDiseñar solución target\narchitect\nbdd-writer\ncode-reviewer&quot;] --&gt; R
-    R[&quot;4. RE-IMPLEMENTATION\nImplementar modernización\ntool-writer\ndatabase-expert\ngitops-expert&quot;] --&gt; M
-    M[&quot;Sistema\nModerno\n(GCP)&quot;]
-</code></pre>
+<pre class="mermaid"><code>graph LR
+    L["Sistema\nLegacy"] --&gt; A
+    A["1. ARCHAEOLOGY\nEntender el sistema\nsoftware-archeologist\nretro-engineer\nSQUIT MCP"] --&gt; D
+    D["2. DOCS\nDocumentar decisiones\nadr-writer\ndecision-logger\nlearning-protocol"] --&gt; AR
+    AR["3. ARCHITECTURE\nDiseñar solución target\narchitect\nbdd-writer\ncode-reviewer"] --&gt; R
+    R["4. RE-IMPLEMENTATION\nImplementar modernización\ntool-writer\ndatabase-expert\ngitops-expert"] --&gt; M
+    M["Sistema\nModerno\n(GCP)"]</code></pre>
 <table>
 <thead>
 <tr>
@@ -1203,7 +1200,7 @@
 </tbody>
 </table>
 <h3 id="skills-agentsskills-21-skills-en-7-dominios">Skills (<code>.agents/skills/</code>) — 21 skills en 7 dominios</h3>
-<pre><code>.agents/skills/
+<div class="highlight"><pre><span></span><code>.agents/skills/
 ├── core/               learning-protocol · tool-writer
 ├── software/
 │   ├── architecture/   architect · adr-writer · decision-logger
@@ -1215,13 +1212,13 @@
 │                       stitch-loop · react-components · shadcn-ui · remotion
 └── hardware/           embedded · hardware-analyst · smart-card
                         serial · usb-hid · bluetooth · nfc-rfid
-</code></pre>
+</code></pre></div>
 <p>Cada skill tiene:
 - <strong>Frontmatter YAML</strong> (<code>name</code>, <code>description</code>) — usado por el LLM para trigger automático
 - <strong>Protocolo de ejecución</strong> — pasos concretos, output format, circuit breakers
 - <strong>Evals</strong> (<code>evals/evals.json</code>) — casos de prueba para validar el skill</p>
 <h3 id="tools-tools">Tools (<code>tools/</code>)</h3>
-<pre><code>tools/
+<div class="highlight"><pre><span></span><code>tools/
 ├── check_adr_gate.py       ← ADR gate (CI enforcement)
 ├── emit_ci_event.py        ← emite ci.run al Observability Service
 ├── sync_agents.sh          ← sincroniza skills desde deagentic/cornerstone
@@ -1234,12 +1231,12 @@
     ├── api_mapper.py       ← inventario de llamadas a APIs externas
     ├── decompiler_manager.py ← gestiona ILSpy/CFR para .NET y Java
     └── ...
-</code></pre>
+</code></pre></div>
 <h3 id="sdk-de-telemetria-telemetry">SDK de Telemetría (<code>.telemetry/</code>)</h3>
-<pre><code class="language-python"># fire-and-forget — nunca bloquea, nunca lanza excepciones
-# no-op completo si AGENTIC_TELEMETRY_URL no está configurado
-from .telemetry import send_event, skill_span, tool_span, track_knowledge_created
-</code></pre>
+<div class="highlight"><pre><span></span><code><span class="c1"># fire-and-forget — nunca bloquea, nunca lanza excepciones</span>
+<span class="c1"># no-op completo si AGENTIC_TELEMETRY_URL no está configurado</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.telemetry</span><span class="w"> </span><span class="kn">import</span> <span class="n">send_event</span><span class="p">,</span> <span class="n">skill_span</span><span class="p">,</span> <span class="n">tool_span</span><span class="p">,</span> <span class="n">track_knowledge_created</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -1271,13 +1268,12 @@ from .telemetry import send_event, skill_span, tool_span, track_knowledge_create
 </tbody>
 </table>
 <h3 id="cicd-pipeline">CI/CD Pipeline</h3>
-<pre><code class="language-mermaid">graph LR
-    PR[&quot;Push / PR&quot;] --&gt; ADR{&quot;ADR gate\ncheck_adr_gate.py&quot;}
-    ADR --&gt;|&quot;library/*.py\nsin ADR nuevo&quot;| BLOCK[&quot;❌ merge\nbloqueado&quot;]
-    ADR --&gt;|&quot;pasa\no [skip-adr]&quot;| TEST[&quot;Tests + Lint\npytest · ruff · mypy&quot;]
-    TEST --&gt; EMIT[&quot;emit_ci_event.py\nci.run → Observability&quot;]
-    EMIT --&gt; DONE[&quot;✅&quot;]
-</code></pre>
+<pre class="mermaid"><code>graph LR
+    PR["Push / PR"] --&gt; ADR{"ADR gate\ncheck_adr_gate.py"}
+    ADR --&gt;|"library/*.py\nsin ADR nuevo"| BLOCK["❌ merge\nbloqueado"]
+    ADR --&gt;|"pasa\no [skip-adr]"| TEST["Tests + Lint\npytest · ruff · mypy"]
+    TEST --&gt; EMIT["emit_ci_event.py\nci.run → Observability"]
+    EMIT --&gt; DONE["✅"]</code></pre>
 <h3 id="observability-service">Observability Service</h3>
 <p>Microservicio central para visibilidad cross-team del uso de agentes IA en DeAcero.</p>
 <p><strong>Deployment:</strong> <code>VPS-IP-REDACTED:8000</code> (Docker Compose — mismo servidor que code-server)</p>
@@ -1325,11 +1321,11 @@ from .telemetry import send_event, skill_span, tool_span, track_knowledge_create
 </table>
 <p><strong>Schema:</strong> Tabla única <code>events</code> con payload <code>JSONB</code> (ADR-0002). Vista materializada <code>mv_summary</code> para dashboards.</p>
 <p><strong>Multi-tenant:</strong> Una instancia central. Cada proyecto se identifica por su <code>project_slug</code> único.</p>
-<p><strong>CLI:</strong></p>
-<pre><code class="language-bash">cornerstone report summary  --url $AGENTIC_TELEMETRY_URL
-cornerstone report cost     --url $AGENTIC_TELEMETRY_URL --group-by model
-cornerstone report events   --url $AGENTIC_TELEMETRY_URL --event-type skill.invoked
-</code></pre>
+<p><strong>CLI:</strong>
+<div class="highlight"><pre><span></span><code>cornerstone<span class="w"> </span>report<span class="w"> </span>summary<span class="w">  </span>--url<span class="w"> </span><span class="nv">$AGENTIC_TELEMETRY_URL</span>
+cornerstone<span class="w"> </span>report<span class="w"> </span>cost<span class="w">     </span>--url<span class="w"> </span><span class="nv">$AGENTIC_TELEMETRY_URL</span><span class="w"> </span>--group-by<span class="w"> </span>model
+cornerstone<span class="w"> </span>report<span class="w"> </span>events<span class="w">   </span>--url<span class="w"> </span><span class="nv">$AGENTIC_TELEMETRY_URL</span><span class="w"> </span>--event-type<span class="w"> </span>skill.invoked
+</code></pre></div></p>
 <h3 id="squit-mcp">SQUIT MCP</h3>
 <p>Búsqueda semántica sobre <strong>5.7 millones de objetos SQL legacy de DeAcero</strong> (stored procedures, vistas, funciones, tablas de 250+ instancias SQL Server).</p>
 <table>
@@ -1364,7 +1360,7 @@ cornerstone report events   --url $AGENTIC_TELEMETRY_URL --event-type skill.invo
 </table>
 <p>SQUIT es el habilitador del <strong>Archaeology Pipeline</strong>: permite encontrar stored procedures por significado de negocio ("cálculo de precio mínimo", "ajuste de inventario") sin conocer el nombre del objeto.</p>
 <h3 id="sync-de-skills">Sync de Skills</h3>
-<pre><code class="language-mermaid">sequenceDiagram
+<pre class="mermaid"><code>sequenceDiagram
     participant C as Claude Code
     participant H as UserPromptSubmit hook
     participant S as sync_agents.sh
@@ -1380,8 +1376,7 @@ cornerstone report events   --url $AGENTIC_TELEMETRY_URL --event-type skill.invo
         G--&gt;&gt;S: skills actualizados
         S-&gt;&gt;S: rsync → .agents/skills/
         S-&gt;&gt;S: escribir timestamp
-    end
-</code></pre>
+    end</code></pre>
 <p><strong>Prerequisito:</strong> <code>gh auth login</code> — acceso a repos privados de deagentic.
 <strong>Force sync:</strong> <code>bash tools/sync_agents.sh --force</code></p>
 <hr />
@@ -1420,18 +1415,17 @@ cornerstone report events   --url $AGENTIC_TELEMETRY_URL --event-type skill.invo
 </table>
 <hr />
 <h2 id="flujos-de-datos">Flujos de datos</h2>
-<pre><code class="language-mermaid">flowchart LR
-    DEV[&quot;Developer\n+ AI Agent&quot;] --&gt;|cookiecutter| GEN[&quot;Proyecto\ngenerado&quot;]
-    DEV --&gt;|activa skill| SK[&quot;skill.invoked&quot;]
-    DEV --&gt;|corre tool| TL[&quot;tool.executed&quot;]
-    DEV --&gt;|crea ADR| KN[&quot;knowledge.created&quot;]
-    DEV --&gt;|push/PR| CI[&quot;ci.run&quot;]
-    DEV --&gt;|busca SPs| SQ[&quot;SQUIT MCP\n5.7M objetos&quot;]
+<pre class="mermaid"><code>flowchart LR
+    DEV["Developer\n+ AI Agent"] --&gt;|cookiecutter| GEN["Proyecto\ngenerado"]
+    DEV --&gt;|activa skill| SK["skill.invoked"]
+    DEV --&gt;|corre tool| TL["tool.executed"]
+    DEV --&gt;|crea ADR| KN["knowledge.created"]
+    DEV --&gt;|push/PR| CI["ci.run"]
+    DEV --&gt;|busca SPs| SQ["SQUIT MCP\n5.7M objetos"]
 
-    SK &amp; TL &amp; KN &amp; CI --&gt;|fire-and-forget\nsi URL set| OBS[(&quot;Observability\nService\nVPS-IP-REDACTED&quot;)]
+    SK &amp; TL &amp; KN &amp; CI --&gt;|fire-and-forget\nsi URL set| OBS[("Observability\nService\nVPS-IP-REDACTED")]
 
-    OBS --&gt;|cornerstone report| DASH[&quot;CLI + Dashboard\ncosto por modelo\ntop skills\nCI pass rate&quot;]
-</code></pre>
+    OBS --&gt;|cornerstone report| DASH["CLI + Dashboard\ncosto por modelo\ntop skills\nCI pass rate"]</code></pre>
 <hr />
 <h2 id="soporte-multi-plataforma">Soporte multi-plataforma</h2>
 <table>

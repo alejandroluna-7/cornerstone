@@ -663,11 +663,11 @@
 <strong>Issue:</strong> <a href="https://github.com/deagentic/cookiecutter-agentic-ci/issues/5">#5 — Settings Error: invalid defaultMode</a></p>
 <h2 id="context">Context</h2>
 <p>When a user opens a generated project in Claude Code, the agent reads <code>AGENTS.md</code> section 4 ("Execution Directives &amp; Permissions"), which states <em>"The following actions are assumed granted. NEVER block progress waiting for confirmation on these."</em> This language caused agents to call the <code>update-config</code> skill to configure <code>~/.claude/settings.json</code> (the user's <strong>global</strong> Claude Code settings) with a <code>defaultMode</code> value. In some versions this value was invalid or deprecated, producing the following error on the next startup:</p>
-<pre><code>C:\Users\aluna\.claude\settings.json
+<div class="highlight"><pre><span></span><code>C:\Users\aluna\.claude\settings.json
   └ permissions
     └ defaultMode: Invalid value. Expected one of: &quot;acceptEdits&quot;, &quot;bypassPermissions&quot;,
       &quot;default&quot;, &quot;delegate&quot;, &quot;dontAsk&quot;, &quot;plan&quot;
-</code></pre>
+</code></pre></div>
 <p>A second contributing cause was <code>setup/install.bat</code> and <code>setup/install.sh</code> using <code>claude /plugin marketplace add anthropics/skills</code> — note the <code>/plugin</code> with a leading slash. <code>claude plugin marketplace add</code> IS a valid CLI command, but the <code>/plugin</code> variant is not: on Linux/macOS the shell interprets <code>/plugin</code> as a filesystem path; on Windows it may also be mishandled. This means the marketplace install step was silently failing for most users.</p>
 <h2 id="decision">Decision</h2>
 <ol>

@@ -770,13 +770,13 @@ long enough that daily developer sessions don't require a sync before every
 <p>All four checks always run — there is no short-circuit on the first failure.
 This is deliberate: <code>cornerstone status</code> should give operators a <em>complete</em>
 picture in a single invocation, not just the first problem.</p>
-<pre><code class="language-python">checks: dict[str, bool] = {
-    &quot;environment&quot;: _check_env(base_dir),
-    &quot;observability_service&quot;: _check_observability(base_dir),
-    &quot;github_auth&quot;: _check_github_auth(),
-    &quot;skills_sync&quot;: _check_skills_sync(base_dir),
-}
-</code></pre>
+<div class="highlight"><pre><span></span><code><span class="n">checks</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;environment&quot;</span><span class="p">:</span> <span class="n">_check_env</span><span class="p">(</span><span class="n">base_dir</span><span class="p">),</span>
+    <span class="s2">&quot;observability_service&quot;</span><span class="p">:</span> <span class="n">_check_observability</span><span class="p">(</span><span class="n">base_dir</span><span class="p">),</span>
+    <span class="s2">&quot;github_auth&quot;</span><span class="p">:</span> <span class="n">_check_github_auth</span><span class="p">(),</span>
+    <span class="s2">&quot;skills_sync&quot;</span><span class="p">:</span> <span class="n">_check_skills_sync</span><span class="p">(</span><span class="n">base_dir</span><span class="p">),</span>
+<span class="p">}</span>
+</code></pre></div>
 <hr />
 <h2 id="output-modes">Output Modes</h2>
 <table>

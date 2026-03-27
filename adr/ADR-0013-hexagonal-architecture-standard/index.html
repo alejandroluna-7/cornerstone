@@ -805,7 +805,7 @@ onto this protocol:
 <hr />
 <h2 id="decision">Decision</h2>
 <p>All archetypes produced by cornerstone-builder MUST follow the hexagonal directory layout:</p>
-<pre><code>src/&lt;package&gt;/
+<div class="highlight"><pre><span></span><code>src/&lt;package&gt;/
 ├── domain/
 │   ├── __init__.py
 │   └── service.py        ← pure Python business logic; zero framework imports
@@ -817,7 +817,7 @@ onto this protocol:
     │   └── mcp.py        ← FastMCP tools; thin wrappers — one line per tool body
     └── outbound/
         └── store.py      ← concrete I/O; implements outbound port protocols
-</code></pre>
+</code></pre></div>
 <h3 id="layer-invariants-enforced-by-toolscheck_hexagonal_structurepy-in-ci">Layer invariants (enforced by <code>tools/check_hexagonal_structure.py</code> in CI)</h3>
 <table>
 <thead>

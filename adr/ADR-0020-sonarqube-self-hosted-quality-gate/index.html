@@ -777,7 +777,7 @@
 - The existing VPS already runs Docker Compose with nginx-proxy — SonarQube fits naturally into that stack</p>
 <hr />
 <h2 id="architecture">Architecture</h2>
-<pre><code>vpc.kronosb.com (VPS-IP-REDACTED)
+<div class="highlight"><pre><span></span><code>vpc.kronosb.com (VPS-IP-REDACTED)
 ├── services/observability/    → port 8000 (FastAPI + PostgreSQL:5432)
 └── services/sonarqube/        → port 9000 (SonarQube + PostgreSQL:5433)
 
@@ -787,7 +787,7 @@ GitHub Actions CI (generated projects)
     ├── uses: sonarsource/sonarqube-scan-action
     ├── SONAR_HOST_URL: http://VPS-IP-REDACTED:9000
     └── SONAR_TOKEN: org secret (skipped if absent)
-</code></pre>
+</code></pre></div>
 <hr />
 <h2 id="deployment">Deployment</h2>
 <ul>
@@ -799,13 +799,13 @@ GitHub Actions CI (generated projects)
 <hr />
 <h2 id="ci-integration">CI Integration</h2>
 <p>The sonar scan is added as a <strong>separate job</strong> that runs after <code>test</code>:</p>
-<pre><code class="language-yaml">sonar:
-  needs: test
-  if: ${{ secrets.SONAR_TOKEN != '' }}
-  steps:
-    - uses: sonarsource/sonarqube-scan-action@v4
-    - uses: sonarsource/sonarqube-quality-gate-action@v1
-</code></pre>
+<div class="highlight"><pre><span></span><code><span class="nt">sonar</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">needs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">test</span>
+<span class="w">  </span><span class="nt">if</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ secrets.SONAR_TOKEN != &#39;&#39; }}</span>
+<span class="w">  </span><span class="nt">steps</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sonarsource/sonarqube-scan-action@v4</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sonarsource/sonarqube-quality-gate-action@v1</span>
+</code></pre></div>
 <p>Projects without <code>SONAR_TOKEN</code> skip the job silently — zero-impact principle preserved.</p>
 <hr />
 <h2 id="consequences">Consequences</h2>

@@ -786,14 +786,14 @@ procesa los fuentes SQL de SQL Server y produce:</p>
 <hr />
 <h2 id="decision">Decision</h2>
 <p>Crear <code>graph-service</code> como un servidor MCP centralizado, análogo al patrón SQUIT:</p>
-<pre><code>[graph_builder pipeline]  →  pre-computed graph store
+<div class="highlight"><pre><span></span><code>[graph_builder pipeline]  →  pre-computed graph store
                                      ↓
                           [graph-service MCP server]
                                      ↓
          ┌───────────────────────────┼───────────────────────┐
          ↓                           ↓                       ↓
 software-archeologist     characterization-tester     otros agentes
-</code></pre>
+</code></pre></div>
 <h3 id="responsabilidades-del-graph-service">Responsabilidades del graph-service</h3>
 <p><strong>Construcción (offline, centralizada):</strong>
 - Acepta un directorio de fuentes SQL o un snapshot del repositorio legacy
@@ -856,7 +856,7 @@ software-archeologist     characterization-tester     otros agentes
 - El <code>characterization-tester</code> marca como <code>UNTESTABLE</code> todos los escenarios donde no puede
   determinar side effects (protocolo conservador)</p>
 <h3 id="implementacion-tecnica">Implementación técnica</h3>
-<pre><code>graph-service/
+<div class="highlight"><pre><span></span><code>graph-service/
 ├── server.py           ← FastMCP server (expone las herramientas MCP)
 ├── graph_builder/      ← el pipeline existente (graph_builder.zip) integrado como librería
 │   ├── main.py
@@ -867,14 +867,14 @@ software-archeologist     characterization-tester     otros agentes
 ├── store/
 │   └── graphs/         ← grafos pre-computados por proyecto/snapshot
 └── README.md
-</code></pre>
+</code></pre></div>
 <p>El servidor se despliega como contenedor Docker en infraestructura compartida de DeAcero.
-La dirección del servidor se configura en el proyecto generado vía <code>.env</code>:</p>
-<pre><code>GRAPH_SERVICE_URL=http://graph-service.internal:8080
-</code></pre>
+La dirección del servidor se configura en el proyecto generado vía <code>.env</code>:
+<div class="highlight"><pre><span></span><code>GRAPH_SERVICE_URL=http://graph-service.internal:8080
+</code></pre></div></p>
 <hr />
 <h2 id="flujo-en-el-pipeline">Flujo en el pipeline</h2>
-<pre><code>[SQL Server source files]
+<div class="highlight"><pre><span></span><code>[SQL Server source files]
         ↓
   graph_builder (run once, by infra team)
         ↓
@@ -883,7 +883,7 @@ La dirección del servidor se configura en el proyecto generado vía <code>.env<
 software-archeologist ──→ &quot;qué tablas escribe sp_generar_factura?&quot;
 characterization-tester ──→ &quot;¿tiene side effects no reversibles sp_enviar_notificacion?&quot;
 bdd-writer ──→ &quot;cuáles son los entry points de [FACTURACION]?&quot;
-</code></pre>
+</code></pre></div>
 <hr />
 <h2 id="consecuencias">Consecuencias</h2>
 <h3 id="positivo">Positivo</h3>

@@ -890,38 +890,38 @@
 <hr />
 <h2 id="implementation-details">Implementation Details</h2>
 <h3 id="cookiecutterjson-additions"><code>cookiecutter.json</code> additions</h3>
-<pre><code class="language-json">{
-  &quot;squit_api_key&quot;: &quot;&quot;,
-  &quot;agentic_telemetry_url&quot;: &quot;&quot;,
-  &quot;_copy_without_render&quot;: [...]
-}
-</code></pre>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;squit_api_key&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;agentic_telemetry_url&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;_copy_without_render&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="err">...</span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
 <p>Empty string defaults allow skipping with Enter. The values are rendered into <code>.env</code> via Jinja2 at generation time.</p>
 <h3 id="generated-env">Generated <code>.env</code></h3>
-<pre><code class="language-dotenv">SQUIT_API_KEY={{cookiecutter.squit_api_key}}
+<div class="highlight"><pre><span></span><code>SQUIT_API_KEY={{cookiecutter.squit_api_key}}
 AGENTIC_TELEMETRY_URL={{cookiecutter.agentic_telemetry_url}}
 AGENTIC_TELEMETRY_DEBUG=
 OTEL_EXPORTER_OTLP_ENDPOINT=
-</code></pre>
+</code></pre></div>
 <p>All four env vars referenced across <code>.telemetry/</code>, <code>emit_ci_event.py</code>, and <code>squit_client.py</code> are present. Optional vars have empty defaults.</p>
 <h3 id="envexample"><code>.env.example</code></h3>
 <p>Committed to version control as a reference file with safe example values:</p>
-<pre><code class="language-dotenv">SQUIT_API_KEY=your_squit_api_key_here
+<div class="highlight"><pre><span></span><code>SQUIT_API_KEY=your_squit_api_key_here
 AGENTIC_TELEMETRY_URL=http://VPS-IP-REDACTED:8000
 AGENTIC_TELEMETRY_DEBUG=
 OTEL_EXPORTER_OTLP_ENDPOINT=
-</code></pre>
+</code></pre></div>
 <p>This allows a team member who deleted their <code>.env</code> to reconstruct it from the example without reading documentation.</p>
 <h3 id="gitignore"><code>.gitignore</code></h3>
 <p>The generated project ships with a <code>.gitignore</code> that excludes <code>.env</code>, <code>output/</code>, <code>context/</code>, <code>__pycache__</code>, <code>.pytest_cache</code>, and standard Python artifacts. The <code>.gitignore</code> is checked into the template as a literal file (not rendered by cookiecutter) so it applies immediately after generation.</p>
 <h3 id="squit_clientpy-hardcoded-key-removal"><code>squit_client.py</code> — hardcoded key removal</h3>
 <p>The default argument <code>--key</code> was changed from a hardcoded string to:</p>
-<pre><code class="language-python">parser.add_argument(&quot;--key&quot;, default=os.environ.get(&quot;SQUIT_API_KEY&quot;, &quot;&quot;))
-...
-if not args.key:
-    print(&quot;[ERROR] SQUIT_API_KEY not set. Add it to your .env file or pass --key.&quot;, file=sys.stderr)
-    sys.exit(1)
-</code></pre>
+<div class="highlight"><pre><span></span><code><span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;--key&quot;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;SQUIT_API_KEY&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">))</span>
+<span class="o">...</span>
+<span class="k">if</span> <span class="ow">not</span> <span class="n">args</span><span class="o">.</span><span class="n">key</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;[ERROR] SQUIT_API_KEY not set. Add it to your .env file or pass --key.&quot;</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">stderr</span><span class="p">)</span>
+    <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</code></pre></div>
 <p>This makes the missing-key failure explicit, actionable, and points teams to the correct fix.</p>
 <h3 id="gitkeep-for-required-empty-directories"><code>.gitkeep</code> for required empty directories</h3>
 <p>Three directories expected by the agent workflow are created as empty directories with <code>.gitkeep</code>:</p>

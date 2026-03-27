@@ -704,36 +704,36 @@
 <p><strong>Chosen option: Option 1</strong> — Single <code>events</code> table with <code>JSONB payload</code>.</p>
 <p><strong>Rationale:</strong> The 6 event types share a common envelope (<code>event_type</code>, <code>project_slug</code>, <code>github_username</code>, <code>timestamp</code>, <code>schema_version</code>) but have completely different payload structures. Six typed tables (Option 2) would require complex JOINs for cross-event queries and make adding new event types a migration per type. A single table with JSONB (Option 1) allows all cross-event queries to be simple <code>SELECT ... WHERE event_type = '...'</code>, while JSONB operators (<code>-&gt;</code>, <code>-&gt;&gt;</code>, <code>@&gt;</code>) provide efficient payload filtering. PostgreSQL's GIN index on the JSONB column can accelerate payload lookups when needed.</p>
 <h3 id="schema">Schema</h3>
-<pre><code class="language-sql">CREATE TABLE events (
-    id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    event_type      TEXT NOT NULL,
-    project_slug    TEXT NOT NULL,
-    github_username TEXT NOT NULL DEFAULT '',
-    schema_version  TEXT NOT NULL DEFAULT '1.0',
-    received_at     TIMESTAMPTZ NOT NULL DEFAULT now(),
-    event_ts        TIMESTAMPTZ NOT NULL,
-    payload         JSONB NOT NULL
-);
+<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">events</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">id</span><span class="w">              </span><span class="n">UUID</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="n">gen_random_uuid</span><span class="p">(),</span>
+<span class="w">    </span><span class="n">event_type</span><span class="w">      </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">project_slug</span><span class="w">    </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">github_username</span><span class="w"> </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">schema_version</span><span class="w">  </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="s1">&#39;1.0&#39;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">received_at</span><span class="w">     </span><span class="n">TIMESTAMPTZ</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="n">now</span><span class="p">(),</span>
+<span class="w">    </span><span class="n">event_ts</span><span class="w">        </span><span class="n">TIMESTAMPTZ</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">payload</span><span class="w">         </span><span class="n">JSONB</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span>
+<span class="p">);</span>
 
-CREATE INDEX idx_events_event_type   ON events (event_type);
-CREATE INDEX idx_events_project_slug ON events (project_slug);
-CREATE INDEX idx_events_received_at  ON events (received_at DESC);
-CREATE INDEX idx_events_type_project ON events (event_type, project_slug);
+<span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">idx_events_event_type</span><span class="w">   </span><span class="k">ON</span><span class="w"> </span><span class="n">events</span><span class="w"> </span><span class="p">(</span><span class="n">event_type</span><span class="p">);</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">idx_events_project_slug</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">events</span><span class="w"> </span><span class="p">(</span><span class="n">project_slug</span><span class="p">);</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">idx_events_received_at</span><span class="w">  </span><span class="k">ON</span><span class="w"> </span><span class="n">events</span><span class="w"> </span><span class="p">(</span><span class="n">received_at</span><span class="w"> </span><span class="k">DESC</span><span class="p">);</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">idx_events_type_project</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">events</span><span class="w"> </span><span class="p">(</span><span class="n">event_type</span><span class="p">,</span><span class="w"> </span><span class="n">project_slug</span><span class="p">);</span>
 
--- Materialized view for dashboard (refreshed on write)
-CREATE MATERIALIZED VIEW mv_summary AS
-SELECT
-    project_slug,
-    event_type,
-    date_trunc('day', event_ts) AS day,
-    count(*) AS event_count,
-    sum((payload-&gt;&gt;'estimated_cost_usd')::float)
-        FILTER (WHERE event_type = 'skill.invoked') AS daily_cost_usd
-FROM events
-GROUP BY project_slug, event_type, day;
+<span class="c1">-- Materialized view for dashboard (refreshed on write)</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="n">MATERIALIZED</span><span class="w"> </span><span class="k">VIEW</span><span class="w"> </span><span class="n">mv_summary</span><span class="w"> </span><span class="k">AS</span>
+<span class="k">SELECT</span>
+<span class="w">    </span><span class="n">project_slug</span><span class="p">,</span>
+<span class="w">    </span><span class="n">event_type</span><span class="p">,</span>
+<span class="w">    </span><span class="n">date_trunc</span><span class="p">(</span><span class="s1">&#39;day&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">event_ts</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">day</span><span class="p">,</span>
+<span class="w">    </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">event_count</span><span class="p">,</span>
+<span class="w">    </span><span class="k">sum</span><span class="p">((</span><span class="n">payload</span><span class="o">-&gt;&gt;</span><span class="s1">&#39;estimated_cost_usd&#39;</span><span class="p">)::</span><span class="nb">float</span><span class="p">)</span>
+<span class="w">        </span><span class="n">FILTER</span><span class="w"> </span><span class="p">(</span><span class="k">WHERE</span><span class="w"> </span><span class="n">event_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;skill.invoked&#39;</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">daily_cost_usd</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">events</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">project_slug</span><span class="p">,</span><span class="w"> </span><span class="n">event_type</span><span class="p">,</span><span class="w"> </span><span class="k">day</span><span class="p">;</span>
 
-CREATE UNIQUE INDEX ON mv_summary (project_slug, event_type, day);
-</code></pre>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">UNIQUE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">mv_summary</span><span class="w"> </span><span class="p">(</span><span class="n">project_slug</span><span class="p">,</span><span class="w"> </span><span class="n">event_type</span><span class="p">,</span><span class="w"> </span><span class="k">day</span><span class="p">);</span>
+</code></pre></div>
 <h3 id="positive-consequences">Positive Consequences</h3>
 <ul>
 <li>All 6 event types in one table — simple cross-event queries</li>

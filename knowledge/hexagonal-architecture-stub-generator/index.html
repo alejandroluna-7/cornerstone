@@ -752,7 +752,7 @@ behaviour specification <em>and</em> an implementation scaffold from its first c
 <hr />
 <h2 id="generated-structure">Generated Structure</h2>
 <p>For each <code>*.feature</code> file with stem <code>&lt;name&gt;</code>, the following files are created:</p>
-<pre><code>&lt;src_dir&gt;/
+<div class="highlight"><pre><span></span><code>&lt;src_dir&gt;/
   domain/
     __init__.py
     &lt;name&gt;_service.py        ← pure business logic
@@ -766,7 +766,7 @@ behaviour specification <em>and</em> an implementation scaffold from its first c
     outbound/
       __init__.py
       store_&lt;name&gt;.py        ← concrete persistence adapter
-</code></pre>
+</code></pre></div>
 <hr />
 <h2 id="layer-responsibilities">Layer Responsibilities</h2>
 <h3 id="domain-domainname_servicepy">Domain (<code>domain/&lt;name&gt;_service.py</code>)</h3>
@@ -774,12 +774,12 @@ behaviour specification <em>and</em> an implementation scaffold from its first c
 The generated stub raises <code>NotImplementedError</code>, which forces the developer
 to implement real logic before any test can pass — the error cannot be silently
 swallowed.</p>
-<pre><code class="language-python">def process_&lt;name&gt;():
-    &quot;&quot;&quot;
-    Generated from: &lt;name&gt;.feature
-    &quot;&quot;&quot;
-    raise NotImplementedError
-</code></pre>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">process_</span><span class="o">&lt;</span><span class="n">name</span><span class="o">&gt;</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Generated from: &lt;name&gt;.feature</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">raise</span> <span class="ne">NotImplementedError</span>
+</code></pre></div>
 <h3 id="ports-portsname_portpy">Ports (<code>ports/&lt;name&gt;_port.py</code>)</h3>
 <p>A <code>typing.Protocol</code> class that defines the contract (interface) between the
 domain and its adapters.</p>
@@ -788,9 +788,9 @@ domain and its adapters.</p>
 the required methods satisfies the contract <em>without</em> inheriting from the base
 class.  This decouples adapters from the domain completely — the domain never
 imports from <code>adapters/</code>, so the dependency graph stays clean.</p>
-<pre><code class="language-python">class I&lt;Name&gt;Port(Protocol):
-    def execute(self) -&gt; None: ...
-</code></pre>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">I</span><span class="o">&lt;</span><span class="n">Name</span><span class="o">&gt;</span><span class="n">Port</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">execute</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span> <span class="o">...</span>
+</code></pre></div>
 <h3 id="inbound-adapter-adaptersinboundmcp_namepy">Inbound Adapter (<code>adapters/inbound/mcp_&lt;name&gt;.py</code>)</h3>
 <p>Translates external triggers (HTTP requests, MCP tool calls, CLI arguments)
 into domain calls.  The <code>mcp_</code> prefix signals that the primary integration
@@ -802,9 +802,9 @@ The <code>store_</code> prefix is a convention, not a constraint.</p>
 <hr />
 <h2 id="idempotency">Idempotency</h2>
 <p>Every file write is guarded by an existence check:</p>
-<pre><code class="language-python">if not domain_file.exists():
-    domain_file.write_text(...)
-</code></pre>
+<div class="highlight"><pre><span></span><code><span class="k">if</span> <span class="ow">not</span> <span class="n">domain_file</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+    <span class="n">domain_file</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
+</code></pre></div>
 <p>Re-running the generator on a partially implemented bounded context is safe —
 existing files (which may already contain real logic) are never overwritten.</p>
 <hr />

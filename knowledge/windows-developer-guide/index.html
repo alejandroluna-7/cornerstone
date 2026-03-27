@@ -652,29 +652,29 @@
 <h2 id="1-powershell-execution-policy">1. PowerShell Execution Policy</h2>
 <p>By default, Windows restricts running unsigned PowerShell and <code>.bat</code> scripts to prevent malicious execution. This security feature will block <code>setup\install.bat</code> and any bash emulation attempted by Git hooks.</p>
 <p><strong>Solution:</strong>
-When triggering the template scaffolding or running the setup scripts for a newly generated project, dynamically bypass the policy for that single session:</p>
-<pre><code class="language-powershell"># In PowerShell:
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.\setup\install.bat
-</code></pre>
-<p><em>Note:</em> The Technical Committee explicitly decided not to hardcode registry-level ExecutionPolicy bypasses within the Cornerstone template (Tracked in Technical Decisions). Developers must authorize the execution manually per session.</p>
+When triggering the template scaffolding or running the setup scripts for a newly generated project, dynamically bypass the policy for that single session:
+<div class="highlight"><pre><span></span><code><span class="c"># In PowerShell:</span>
+<span class="nb">Set-ExecutionPolicy</span> <span class="n">-Scope</span> <span class="k">Process</span> <span class="n">-ExecutionPolicy</span> <span class="n">Bypass</span>
+<span class="p">.\</span><span class="n">setup</span><span class="p">\</span><span class="n">install</span><span class="p">.</span><span class="n">bat</span>
+</code></pre></div>
+<em>Note:</em> The Technical Committee explicitly decided not to hardcode registry-level ExecutionPolicy bypasses within the Cornerstone template (Tracked in Technical Decisions). Developers must authorize the execution manually per session.</p>
 <hr />
 <h2 id="2-git-line-endings-crlf-vs-lf">2. Git Line Endings (CRLF vs LF)</h2>
 <p>Cornerstone's Agentic CI and <code>pre-commit</code> framework expects <code>LF</code> line endings (Linux/Unix standard) to maintain consistency with the GitHub Actions Ubuntu runners.
 If <code>git clone</code> converts your checkout to <code>CRLF</code> (Windows standard), tools like <code>import-linter</code> or bash Git hooks will crash with obscure errors.</p>
 <p><strong>Solution:</strong>
-Ensure your global Git configuration strictly preserves <code>LF</code>:</p>
-<pre><code class="language-cmd">git config --global core.autocrlf false
-</code></pre>
+Ensure your global Git configuration strictly preserves <code>LF</code>:
+<div class="highlight"><pre><span></span><code>git config --global core.autocrlf false
+</code></pre></div></p>
 <hr />
 <h2 id="3-virtual-environments-anaconda-conda">3. Virtual Environments (Anaconda / Conda)</h2>
 <p>Following <strong>Rule #12 (AGENTS.md)</strong>, you must install dependencies in an isolated manner. If you utilize Anaconda (<code>conda</code>):
 1. Avoid installing <code>Cornerstone</code> into your <code>base</code> environment to prevent version smashes with data science libraries.
-2. Initialize an environment with Python 3.11+:</p>
-<pre><code class="language-cmd">conda create -n agentic-env python=3.13
+2. Initialize an environment with Python 3.11+:
+<div class="highlight"><pre><span></span><code>conda create -n agentic-env python=3.13
 conda activate agentic-env
 pip install -e &quot;.[dev]&quot;
-</code></pre>
+</code></pre></div></p>
 <hr />
 <h2 id="4-git-gui-context-vs-cli-context">4. Git GUI Context vs CLI Context</h2>
 <p>If <code>git commit</code> hangs or fails to execute the <code>pre-commit</code> hooks when using <strong>GitHub Desktop</strong> or <strong>VSCode Source Control</strong>, it is because the GUI does not inherit your Conda/Python paths.

@@ -740,8 +740,8 @@ the policy when patterns emerge.</p>
 <hr />
 <h3 id="rule-1-conventional-commits-format">Rule 1 — Conventional Commits Format</h3>
 <p>The subject line must match:</p>
-<pre><code>&lt;type&gt;[(&lt;scope&gt;)][!]: &lt;description&gt;
-</code></pre>
+<div class="highlight"><pre><span></span><code>&lt;type&gt;[(&lt;scope&gt;)][!]: &lt;description&gt;
+</code></pre></div>
 <p>Valid types: <code>feat</code>, <code>fix</code>, <code>docs</code>, <code>style</code>, <code>refactor</code>, <code>perf</code>, <code>test</code>,
 <code>build</code>, <code>ci</code>, <code>chore</code>, <code>revert</code>, <code>sec</code>.</p>
 <p><strong>Why Conventional Commits?</strong>
@@ -749,10 +749,10 @@ A structured subject makes the commit machine-readable.  CI tools, changelog
 generators, and the bundled-concern detector (Rule 2) all depend on this
 structure.  Without it, mechanical reasoning about commit intent is impossible.</p>
 <p><strong>Implementation — <code>_CC_RE</code>:</strong></p>
-<pre><code class="language-python">_CC_RE = re.compile(
-    r&quot;^(?P&lt;type&gt;[a-z]+)(?:\((?P&lt;scope&gt;[^)]+)\))?(?P&lt;breaking&gt;!)?\s*:\s*(?P&lt;desc&gt;.+)$&quot;
-)
-</code></pre>
+<div class="highlight"><pre><span></span><code><span class="n">_CC_RE</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span>
+    <span class="sa">r</span><span class="s2">&quot;^(?P&lt;type&gt;[a-z]+)(?:\((?P&lt;scope&gt;[^)]+)\))?(?P&lt;breaking&gt;!)?\s*:\s*(?P&lt;desc&gt;.+)$&quot;</span>
+<span class="p">)</span>
+</code></pre></div>
 <p>Named groups (<code>type</code>, <code>scope</code>, <code>breaking</code>, <code>desc</code>) are extracted for reuse in
 later rules without re-parsing the subject.</p>
 <hr />
@@ -765,11 +765,11 @@ result almost always has two conventional-commit-style headers — one in the
 subject, one somewhere in the body.  This pattern is unambiguous and
 mechanically detectable.</p>
 <p><strong>Implementation — <code>_BUNDLED_RE</code>:</strong></p>
-<pre><code class="language-python">_BUNDLED_RE = re.compile(
-    r&quot;^(?:feat|fix|docs|...|sec)(?:\([^)]+\))?!?\s*:&quot;,
-    re.MULTILINE,
-)
-</code></pre>
+<div class="highlight"><pre><span></span><code><span class="n">_BUNDLED_RE</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span>
+    <span class="sa">r</span><span class="s2">&quot;^(?:feat|fix|docs|...|sec)(?:\([^)]+\))?!?\s*:&quot;</span><span class="p">,</span>
+    <span class="n">re</span><span class="o">.</span><span class="n">MULTILINE</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
 <p><code>re.MULTILINE</code> makes <code>^</code> match at the start of every line, not just the start
 of the string, so the regex correctly detects the pattern anywhere in the body.</p>
 <hr />
@@ -816,8 +816,8 @@ standalone CLI tool without code duplication.</p>
 <hr />
 <h2 id="audit-log-format">Audit Log Format</h2>
 <p>Each bypass appends one line to <code>.atomic-commit-bypasses.log</code>:</p>
-<pre><code>2026-03-26T14:32:01+00:00 | reason=[skip-atomic] | subject='feat: scaffold [skip-atomic]'
-</code></pre>
+<div class="highlight"><pre><span></span><code>2026-03-26T14:32:01+00:00 | reason=[skip-atomic] | subject=&#39;feat: scaffold [skip-atomic]&#39;
+</code></pre></div>
 <p>Fields: ISO-8601 UTC timestamp, reason label, subject (truncated to 120 chars).
 The log is version-controlled so bypasses are visible in <code>git log</code>.</p>
 <hr />
