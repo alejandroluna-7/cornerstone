@@ -128,11 +128,8 @@ def _md_api_usage(ac: dict) -> list[str]:
         lines += ['']
     return lines
 
-def _md_decisions(dec: dict) -> list[str]:
-    lines = ['## 5. Software Decisions', '']
-    lines += [f'> {dec.get("summary", "")}', '']
-
-    critical = dec.get('critical', [])
+def _format_critical_decisions(critical: list) -> list[str]:
+    lines = []
     if critical:
         lines += [f'### Critical Decisions ({len(critical)})', '']
         for d in critical[:30]:
@@ -140,8 +137,11 @@ def _md_decisions(dec: dict) -> list[str]:
             if d.get('snippet'):
                 lines += [f'  ```', f'  {d["snippet"]}', f'  ```']
         lines += ['']
+    return lines
 
-    by_kind = dec.get('by_kind', {})
+
+def _format_kind_decisions(by_kind: dict) -> list[str]:
+    lines = []
     for kind, items in by_kind.items():
         if not items:
             continue
@@ -151,6 +151,16 @@ def _md_decisions(dec: dict) -> list[str]:
         if len(items) > 15:
             lines += [f'- *... and {len(items) - 15} more*']
         lines += ['']
+    return lines
+
+
+def _md_decisions(dec: dict) -> list[str]:
+    lines = ['## 5. Software Decisions', '']
+    lines += [f'> {dec.get("summary", "")}', '']
+
+    lines += _format_critical_decisions(dec.get('critical', []))
+    lines += _format_kind_decisions(dec.get('by_kind', {}))
+
     return lines
 
 def _to_markdown(target, ts, st, ct, ac, dec) -> str:

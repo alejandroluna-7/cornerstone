@@ -43,20 +43,23 @@ class DLLUnpacker:
         with open(res_dir / file_name, "wb") as f:
             f.write(data)
 
+    def _extract_resource_entry(self, pe, resource_type, res_dir):
+        type_name = pefile.RESOURCE_TYPE.get(resource_type.id, resource_type.id)
+        if not hasattr(resource_type, 'directory'):
+            return
+        for resource_id in resource_type.directory.entries:
+            if not hasattr(resource_id, 'directory'):
+                continue
+            for resource_lang in resource_id.directory.entries:
+                self._extract_resource_data(pe, resource_lang, type_name, resource_id, res_dir)
+
     def _extract_resources(self, pe, out_dir):
         res_dir = out_dir / "resources"
         res_dir.mkdir(exist_ok=True)
         if not hasattr(pe, 'DIRECTORY_ENTRY_RESOURCE'):
             return
         for resource_type in pe.DIRECTORY_ENTRY_RESOURCE.entries:
-            type_name = pefile.RESOURCE_TYPE.get(resource_type.id, resource_type.id)
-            if not hasattr(resource_type, 'directory'):
-                continue
-            for resource_id in resource_type.directory.entries:
-                if not hasattr(resource_id, 'directory'):
-                    continue
-                for resource_lang in resource_id.directory.entries:
-                    self._extract_resource_data(pe, resource_lang, type_name, resource_id, res_dir)
+            self._extract_resource_entry(pe, resource_type, res_dir)
 
     def _extract_exports(self, pe, f):
         f.write("--- EXPORTS ---\n")

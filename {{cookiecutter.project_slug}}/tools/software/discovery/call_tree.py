@@ -23,15 +23,21 @@ def _process_file_edges(f: Path, rel: str, lang: str) -> list[dict]:
     return _extract_calls_generic(f, rel)
 
 
+def _trace_module_flows(mod: dict, ep: str, graph: dict) -> list[dict]:
+    flows = []
+    for fn in mod.get('functions', []):
+        flow = _trace_flow(fn['name'], graph, depth=0, max_depth=6, visited=set())
+        if flow:
+            flows.append({'entry': fn['name'], 'file': ep, 'flow': flow})
+    return flows
+
+
 def _trace_entry_flows(entry_points: list, structure: dict, graph: dict) -> list[dict]:
     entry_flows = []
     for ep in entry_points[:5]:
         for mod in structure.get('modules', []):
             if mod['path'] == ep:
-                for fn in mod.get('functions', []):
-                    flow = _trace_flow(fn['name'], graph, depth=0, max_depth=6, visited=set())
-                    if flow:
-                        entry_flows.append({'entry': fn['name'], 'file': ep, 'flow': flow})
+                entry_flows.extend(_trace_module_flows(mod, ep, graph))
     return entry_flows
 
 
@@ -286,18 +292,22 @@ def _trace_flow(fn: str, graph: dict, depth: int, max_depth: int, visited: set) 
     return children
 
 
+def _add_dot_edges(caller: str, callees: list, highlight: set, seen_nodes: set, lines: list):
+    for callee in callees:
+        for name in (caller, callee):
+            if name not in seen_nodes:
+                color = ' style=filled fillcolor="#ffaaaa"' if name in highlight else ''
+                lines.append(f'  "{name}" [{color}];')
+                seen_nodes.add(name)
+        lines.append(f'  "{caller}" -> "{callee}";')
+
+
 def _to_dot(graph: dict, highlight: set) -> str:
     lines = ['digraph CallTree {', '  rankdir=LR;', '  node [shape=box fontname="monospace"];']
     seen_nodes = set()
 
     for caller, callees in graph.items():
-        for callee in callees:
-            for name in (caller, callee):
-                if name not in seen_nodes:
-                    color = ' style=filled fillcolor="#ffaaaa"' if name in highlight else ''
-                    lines.append(f'  "{name}" [{color}];')
-                    seen_nodes.add(name)
-            lines.append(f'  "{caller}" -> "{callee}";')
+        _add_dot_edges(caller, callees, highlight, seen_nodes, lines)
 
     lines.append('}')
     return '\n'.join(lines)

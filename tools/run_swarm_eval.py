@@ -75,19 +75,7 @@ def _grade_swarm(project_dir: Path):
         )
 
 
-def run_evaluation(legacy_app_path: str, dry_run: bool, model: str) -> None:
-    # Locate paths
-    repo_root = Path(__file__).resolve().parent.parent
-    legacy_app_dir = repo_root / legacy_app_path
-
-    if not legacy_app_dir.exists():
-        print(f"Error: Sandbox data not found at {legacy_app_dir}")
-        sys.exit(1)
-
-    temp_dir = tempfile.mkdtemp(prefix="swarm_eval_")
-    print(f"[*] Setting up sterile evaluation sandbox in {temp_dir}...")
-
-    # Scaffold the project using cookiecutter
+def _scaffold_project(repo_root: Path, temp_dir: str) -> None:
     try:
         subprocess.run(
             ["cookiecutter", str(repo_root), "--no-input", "--output-dir", temp_dir],
@@ -100,19 +88,8 @@ def run_evaluation(legacy_app_path: str, dry_run: bool, model: str) -> None:
         )
         sys.exit(1)
 
-    project_dir = Path(temp_dir) / "my-project"
-    print(f"[+] Project scaffolded at {project_dir}")
 
-    # Inject polyglot sandbox payload
-    target_legacy_dir = project_dir / "legacy_app"
-    shutil.copytree(legacy_app_dir, target_legacy_dir)
-    print(
-        f"[+] Injected polyglot environment ({len(list(target_legacy_dir.rglob('*.*')))} files)"
-    )
-
-    objective_file = target_legacy_dir / "objective.md"
-
-    # Git init block to track ADR creation
+def _init_git_repo(project_dir: Path) -> None:
     try:
         subprocess.run(
             ["git", "init"], cwd=project_dir, check=True, capture_output=True
@@ -132,6 +109,8 @@ def run_evaluation(legacy_app_path: str, dry_run: bool, model: str) -> None:
         )
         sys.exit(1)
 
+
+def _get_swarm_command(model: str, objective_file: Path) -> tuple[str, list[str]]:
     if model == "claude":
         cli_cmd_str = (
             'claude -p "$(cat legacy_app/objective.md)" --permission-mode auto'
@@ -140,83 +119,120 @@ def run_evaluation(legacy_app_path: str, dry_run: bool, model: str) -> None:
     else:
         cli_cmd_str = 'gemini prompt "$(cat legacy_app/objective.md)"'
         cmd = ["gemini", "prompt", objective_file.read_text()]
+    return cli_cmd_str, cmd
+
+
+def _grade_swarm_output(project_dir: Path, model: str, elapsed_time: float) -> None:
+    print("\n[*] Grading Swarm Output...")
+    try:
+        # Stage changes for check_adr_gate to detect diff
+        subprocess.run(
+            ["git", "add", "."], cwd=project_dir, check=True, capture_output=True
+        )
+
+        new_files_proc = subprocess.run(
+            ["git", "diff", "--name-only", "--diff-filter=A", "HEAD"],
+            cwd=project_dir,
+            capture_output=True,
+            text=True,
+        )
+        new_files = new_files_proc.stdout.strip().replace("\n", " ")
+
+        # Evaluate CI conditions inside the sandbox
+        subprocess.run(["import-linter"], cwd=project_dir, check=True)
+        print("[+] Gate: Architecture constraint passed.")
+
+        # Piping git diff into python tools/check_adr_gate.py
+        diff_proc = subprocess.Popen(
+            ["git", "diff", "--name-only", "HEAD"],
+            cwd=project_dir,
+            stdout=subprocess.PIPE,
+        )
+        subprocess.run(
+            [
+                "python",
+                "tools/check_adr_gate.py",
+                "--commit-message",
+                "Swarm execution",
+                "--new-files",
+                new_files,
+            ],
+            cwd=project_dir,
+            stdin=diff_proc.stdout,
+            check=True,
+        )
+        diff_proc.wait()
+        if diff_proc.returncode != 0:
+            raise subprocess.CalledProcessError(diff_proc.returncode, "git diff")
+        print("[+] Gate: ADR generation passed.")
+
+        subprocess.run(["pytest", "tests/"], cwd=project_dir, check=True)
+        print("[+] Gate: Business logic test suite passed.")
+        print(f"\n🏆 E2E SWARM EVALUATION PASSED! ({model} | {elapsed_time:.2f}s)")
+    except subprocess.CalledProcessError as e:
+        print(
+            f"\n[-] Grading Failed: The swarm did not satisfy all constraints. CI exited with {e.returncode}"
+        )
+
+
+def run_evaluation(legacy_app_path: str, dry_run: bool, model: str) -> None:
+    # Locate paths
+    repo_root = Path(__file__).resolve().parent.parent
+    legacy_app_dir = repo_root / legacy_app_path
+
+    if not legacy_app_dir.exists():
+        print(f"Error: Sandbox data not found at {legacy_app_dir}")
+        sys.exit(1)
+
+    temp_dir = tempfile.mkdtemp(prefix="swarm_eval_")
+    print(f"[*] Setting up sterile evaluation sandbox in {temp_dir}...")
+
+    # Scaffold the project using cookiecutter
+    _scaffold_project(repo_root, temp_dir)
+
+    project_dir = Path(temp_dir) / "my-project"
+    print(f"[+] Project scaffolded at {project_dir}")
+
+    # Inject polyglot sandbox payload
+    target_legacy_dir = project_dir / "legacy_app"
+    shutil.copytree(legacy_app_dir, target_legacy_dir)
+    print(
+        f"[+] Injected polyglot environment ({len(list(target_legacy_dir.rglob('*.*')))} files)"
+    )
+
+    objective_file = target_legacy_dir / "objective.md"
+
+    # Git init block to track ADR creation
+    _init_git_repo(project_dir)
+
+    cli_cmd_str, cmd = _get_swarm_command(model, objective_file)
 
     if dry_run:
         print("[*] Dry-run enabled. The Swarm will not be invoked.")
         print(f"[*] To manually evaluate, cd into {project_dir} and run:")
         print(f"    {cli_cmd_str}")
-    else:
-        print(f"[*] IGNITION: Triggering the AI Swarm ({model})...")
-        start_time = time.time()
+        return
 
-        try:
-            result = subprocess.run(cmd, cwd=project_dir, check=False)
-            elapsed_time = time.time() - start_time
-            if result.returncode == 0:
-                print(
-                    f"\n[+] Swarm phase completed successfully in {elapsed_time:.2f} seconds."
-                )
-            else:
-                print(
-                    f"\n[-] Swarm exited with an error after {elapsed_time:.2f} seconds."
-                )
-        except FileNotFoundError:
+    print(f"[*] IGNITION: Triggering the AI Swarm ({model})...")
+    start_time = time.time()
+
+    try:
+        result = subprocess.run(cmd, cwd=project_dir, check=False)
+        elapsed_time = time.time() - start_time
+        if result.returncode == 0:
             print(
-                f"Error: '{cmd[0]}' CLI not found on PATH. Please ensure the model CLI is installed."
+                f"\n[+] Swarm phase completed successfully in {elapsed_time:.2f} seconds."
             )
-            sys.exit(1)
+        else:
+            print(f"\n[-] Swarm exited with an error after {elapsed_time:.2f} seconds.")
+    except FileNotFoundError:
+        print(
+            f"Error: '{cmd[0]}' CLI not found on PATH. Please ensure the model CLI is installed."
+        )
+        sys.exit(1)
 
-        # Grade Phase
-        print("\n[*] Grading Swarm Output...")
-        try:
-            # Stage changes for check_adr_gate to detect diff
-            subprocess.run(
-                ["git", "add", "."], cwd=project_dir, check=True, capture_output=True
-            )
-
-            new_files_proc = subprocess.run(
-                ["git", "diff", "--name-only", "--diff-filter=A", "HEAD"],
-                cwd=project_dir,
-                capture_output=True,
-                text=True,
-            )
-            new_files = new_files_proc.stdout.strip().replace("\n", " ")
-
-            # Evaluate CI conditions inside the sandbox
-            subprocess.run(["import-linter"], cwd=project_dir, check=True)
-            print("[+] Gate: Architecture constraint passed.")
-
-            # Piping git diff into python tools/check_adr_gate.py
-            diff_proc = subprocess.Popen(
-                ["git", "diff", "--name-only", "HEAD"],
-                cwd=project_dir,
-                stdout=subprocess.PIPE,
-            )
-            subprocess.run(
-                [
-                    "python",
-                    "tools/check_adr_gate.py",
-                    "--commit-message",
-                    "Swarm execution",
-                    "--new-files",
-                    new_files,
-                ],
-                cwd=project_dir,
-                stdin=diff_proc.stdout,
-                check=True,
-            )
-            diff_proc.wait()
-            if diff_proc.returncode != 0:
-                raise subprocess.CalledProcessError(diff_proc.returncode, "git diff")
-            print("[+] Gate: ADR generation passed.")
-
-            subprocess.run(["pytest", "tests/"], cwd=project_dir, check=True)
-            print("[+] Gate: Business logic test suite passed.")
-            print(f"\n🏆 E2E SWARM EVALUATION PASSED! ({model} | {elapsed_time:.2f}s)")
-        except subprocess.CalledProcessError as e:
-            print(
-                f"\n[-] Grading Failed: The swarm did not satisfy all constraints. CI exited with {e.returncode}"
-            )
+    # Grade Phase
+    _grade_swarm_output(project_dir, model, elapsed_time)
 
 
 def main():
