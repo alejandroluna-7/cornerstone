@@ -1,0 +1,45 @@
+{
+  "expectations": [
+    {
+      "text": "The scenario is classified as CONFLICT (not VERIFIED or UNTESTABLE)",
+      "passed": false,
+      "evidence": "Without skill: the response does not use a formal classification. It describes the discrepancy informally but does not label it 'CONFLICT' or use any standard status vocabulary."
+    },
+    {
+      "text": "The conflict_detail clearly states the numeric discrepancy: hypothesis 1500.00 vs reality 1200.00",
+      "passed": true,
+      "evidence": "Response states 'The values are different. The discount is 12% instead of 15%' and lists both sets of values. The discrepancy is identified, though without the structured # conflict_detail format."
+    },
+    {
+      "text": "The conflict explains that the discount percentage differs: hypothesis assumed 15% (VIP_15PCT) but system uses 12% (VIP_12PCT)",
+      "passed": true,
+      "evidence": "Response explains 'actual rate for this client is 12%' and attributes it to categorias_cliente table."
+    },
+    {
+      "text": "The feature file header is updated with # status: conflict and # conflict_detail fields",
+      "passed": false,
+      "evidence": "Without skill: no feature file update is produced. The response only describes what changes could be made — no actual updated feature file is output."
+    },
+    {
+      "text": "The feature file is updated to reflect reality: descuento = 1200.00, monto_final = 8800.00, tipo_descuento = 'VIP_12PCT'",
+      "passed": false,
+      "evidence": "Response mentions 'Updated scenario values' as a bullet list but does not produce an actual updated feature file with proper Gherkin formatting."
+    },
+    {
+      "text": "The skill provides a business-level explanation of why the conflict matters (the discount table data drives behavior, not the SP code itself)",
+      "passed": false,
+      "evidence": "The response does not explain the business impact (silent overcharge of VIP clients, data-driven vs code-driven discount rates). It only notes the technical discrepancy."
+    }
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 4,
+    "total": 6,
+    "pass_rate": 0.33
+  },
+  "execution_metrics": {
+    "total_tool_calls": 1,
+    "total_steps": 1,
+    "errors_encountered": 0
+  }
+}

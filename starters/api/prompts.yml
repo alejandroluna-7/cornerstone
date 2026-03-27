@@ -1,0 +1,32 @@
+project_name:
+  title: "Project Name"
+  text: |
+    Human-readable name for your API service.
+    Spaces, hyphens, and underscores are allowed.
+  regex_validator: "^[\\w \\-]{2,}$"
+  error_message: "Must be at least 2 characters (letters, digits, spaces, hyphens, underscores)."
+
+description:
+  title: "Description"
+  text: "One-line description of what this API exposes."
+
+github_username:
+  title: "GitHub Username / Org"
+  text: "The GitHub user or organization that will own this repository."
+
+dashboard_title:
+  title: "Dashboard Title"
+  text: "Title shown in the HTML dashboard header."
+
+enable_dashboard_auth:
+  title: "Enable HTTP Basic Auth on Dashboard?"
+  text: |
+    Protect the dashboard and API with HTTP Basic Auth.
+    Credentials are set via DASHBOARD_USERNAME and DASHBOARD_PASSWORD env vars.
+    Select 'no' for open access (internal networks only).
+
+agentic_telemetry_url:
+  title: "Agentic Telemetry URL (optional)"
+  text: |
+    URL of your Cornerstone Observability deployment (e.g. https://obs.kronosb.com).
+    Leave blank to disable telemetry.
