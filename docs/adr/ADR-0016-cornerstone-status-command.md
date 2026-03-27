@@ -6,7 +6,7 @@
 - **Supersedes:** None
 
 ## Context
-The architecture diagram in `docs/general_architecture.md` declares a `cornerstone` CLI with a `status` command, but it currently lacks implementation. 
+The architecture diagram in `docs/general_architecture.md` declares a `cornerstone` CLI with a `status` command, but it currently lacks implementation.
 This creates a discoverability gap where users and agents cannot easily verify the health of the agentic infrastructure. A `status` command is required to check observability reachability, telemetry freshness, skill sync status, GitHub authentication, and `.env` completeness.
 
 ## Decision

@@ -37,7 +37,7 @@ Before writing any code for a new tool, OR making any changes to an existing too
 4. Once approved, you MUST create a new Architecture Decision Record (ADR) detailing the design decisions or changes. **For every single change made to a tool, a new ADR must be written.** Store it strictly in `tools/[domain]/[subdomain]/[tool name]/ADR/[adrnumber]_[name]_adr.md`.
 
 ### Phase 2 — Write, Update, or Merge the Tool
-1. **Develop/Refine**: Write or update the script in its dedicated domain directory: `tools/[domain]/[subdomain]/[tool name]/`. Ensure it takes parameterized arguments and uses cross-platform libraries. 
+1. **Develop/Refine**: Write or update the script in its dedicated domain directory: `tools/[domain]/[subdomain]/[tool name]/`. Ensure it takes parameterized arguments and uses cross-platform libraries.
 2. **Testing (MANDATORY)**: Every tool MUST have its own suite of tests located within its directory (e.g., `tools/[domain]/[subdomain]/[tool name]/tests/`). You must write tests that cover the happy path, edge cases, and ensure the CLI contract is upheld before committing.
 3. **Merge if Necessary**: If a similar tool exists in the domain, update it rather than creating a new file. Ensure the CLI contract remains backward compatible. Remember: even merges require a new ADR in Phase 1 and updated tests.
 

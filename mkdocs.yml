@@ -10,8 +10,8 @@ nav:
   - Home: index.md
   - Architecture: general_architecture.md
   - Roadmap: future.md
-  - Architecture Decision Records: 
+  - Architecture Decision Records:
     - Index: adr/index.md
   - Knowledge Base: knowledge/index.md
-  - Tools: 
+  - Tools:
     - Index: tools/index.md

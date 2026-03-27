@@ -27,10 +27,18 @@ def upgrade() -> None:
         )
     """)
 
-    op.execute("CREATE INDEX IF NOT EXISTS idx_events_event_type   ON events (event_type)")
-    op.execute("CREATE INDEX IF NOT EXISTS idx_events_project_slug ON events (project_slug)")
-    op.execute("CREATE INDEX IF NOT EXISTS idx_events_received_at  ON events (received_at DESC)")
-    op.execute("CREATE INDEX IF NOT EXISTS idx_events_type_project ON events (event_type, project_slug)")
+    op.execute(
+        "CREATE INDEX IF NOT EXISTS idx_events_event_type   ON events (event_type)"
+    )
+    op.execute(
+        "CREATE INDEX IF NOT EXISTS idx_events_project_slug ON events (project_slug)"
+    )
+    op.execute(
+        "CREATE INDEX IF NOT EXISTS idx_events_received_at  ON events (received_at DESC)"
+    )
+    op.execute(
+        "CREATE INDEX IF NOT EXISTS idx_events_type_project ON events (event_type, project_slug)"
+    )
 
     op.execute("""
         CREATE MATERIALIZED VIEW IF NOT EXISTS mv_summary AS

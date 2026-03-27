@@ -44,14 +44,14 @@ class SQLLogicParser:
 
         # 4. Complex Transformations (CASE, Math)
         logic["complex_logic"] = [c.strip() for c in self.patterns["case_logic"].findall(sql_content)]
-        
+
         return logic
 
     def generate_spec(self, proc_name, logic):
         spec = f"# Logic Specification: {proc_name}\n\n"
         spec += f"## 1. Objective\n"
         spec += f"Ingest and transform data into `{logic['target'] or 'Result Set'}`.\n\n"
-        
+
         if logic["joins"]:
             spec += "## 2. Data Sources & Joins\n"
             for j in logic["joins"]:
@@ -69,14 +69,14 @@ class SQLLogicParser:
             for c in logic["complex_logic"]:
                 spec += "### Transformation Rule\n"
                 spec += f"```sql\n{c}\n```\n"
-        
+
         return spec
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("file")
     args = parser.parse_args()
-    
+
     with open(args.file, 'r', encoding='utf-8', errors='ignore') as f:
         content = f.read()
         p = SQLLogicParser()

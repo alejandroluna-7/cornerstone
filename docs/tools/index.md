@@ -196,10 +196,10 @@ bash tools/sync_agents.sh --force
 - Template placeholder `{{cookiecutter.project_slug}}` is used to locate skills within the cloned upstream repo.
 - Overwrites `.agents/skills/` content from upstream; local-only additions may be lost on next sync.
 
-### `run_swarm_eval`
+### `cornerstone eval`
 
 ```yaml
-path:         "tools/run_swarm_eval.py"
+path:         "tools/cornerstone.py"  # orchestrates tools/run_swarm_eval.py
 domain:       ci
 status:       experimental
 output:       text-stdout   # CLI progress and final Swarm report
@@ -211,10 +211,10 @@ invoked_by:   [manual, technical committee]
 
 ```bash
 # Safely verify sandbox scaffolding
-python tools/run_swarm_eval.py --dry-run
+python tools/cornerstone.py eval --dry-run --model gemini
 
-# Execute full token-intensive Swarm evaluation 
-python tools/run_swarm_eval.py
+# Execute full Swarm evaluation
+python tools/cornerstone.py eval --model gemini
 ```
 
 **When to Use**

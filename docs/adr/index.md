@@ -13,8 +13,8 @@ This index tracks all ADRs for the template itself (not for generated projects).
 | [ADR-0007](ADR-0007-owasp-cicd-security-posture.md) | OWASP CI/CD Security Posture for Cornerstone | accepted |
 | [ADR-0008](ADR-0008-stitch-skills-replace-ux-expert.md) | Replace ux-expert with stitch-skills pipeline | accepted |
 | [ADR-0009](ADR-0009-problem-intake-skill.md) | Add problem-intake skill for archaeology brief generation | accepted |
-| [ADR-0010](ADR-0010-graph-service-centralized-mcp.md) | graph-service como MCP centralizado | proposed |
-| [ADR-0011](ADR-0011-cornerstone-builder-spec-driven-pipeline.md) | cornerstone-builder — pipeline spec-driven con arquetipos | proposed |
+| [ADR-0010](ADR-0010-graph-service-centralized-mcp.md) | graph-service como MCP centralizado | accepted |
+| [ADR-0011](ADR-0011-cornerstone-builder-spec-driven-pipeline.md) | cornerstone-builder — pipeline spec-driven con arquetipos | accepted |
 | [ADR-0012](ADR-0012-characterization-tester-skill.md) | characterization-tester skill — Verificación de comportamiento legacy | accepted |
 | [ADR-0013](ADR-0013-hexagonal-architecture-standard.md) | Hexagonal Architecture as Standard for cornerstone-builder Archetypes | accepted |
 | [ADR-0014](ADR-0014-atomic-commit-policy.md) | One-Feature-per-Commit Policy Enforced via commit-msg Hook | accepted |
@@ -23,3 +23,4 @@ This index tracks all ADRs for the template itself (not for generated projects).
 | [ADR-0017](ADR-0017-root-pyproject-toml-dependency-management.md) | Root pyproject.toml for Dependency Management | accepted |
 | [ADR-0018](ADR-0018-mkdocs-and-technical-writer.md) | MkDocs Material and Technical Writer Agent | accepted |
 | [ADR-0019](ADR-0019-swarm-e2e-evaluations.md) | Swarm End-to-End Evaluations (Sandbox Benchmarking) | accepted |
+| [ADR-0020](ADR-0020-sonarqube-self-hosted-quality-gate.md) | SonarQube Self-Hosted Quality Gate for Cornerstone CI/CD | accepted |
