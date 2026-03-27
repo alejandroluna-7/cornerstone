@@ -22,6 +22,15 @@ repos:
           - id: check-merge-conflict
           - id: debug-statements
 
+    - repo: https://github.com/PyCQA/flake8
+      rev: 7.1.0
+      hooks:
+        - id: flake8
+          name: "Cognitive Complexity (flake8-cognitive-complexity)"
+          additional_dependencies: ["flake8-cognitive-complexity"]
+          args: ["--max-cognitive-complexity={{cookiecutter.cognitive_complexity_threshold}}", "--select=CCR001"]
+          exclude: "^(.venv|venv|__pycache__|dist|build)/"
+
     - repo: local
       hooks:
           - id: imports
@@ -29,7 +38,7 @@ repos:
             language: system
             pass_filenames: false
             entry: lint-imports
-            
+
           - id: mypy
             name: "mypy"
             language: system
