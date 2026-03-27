@@ -48,14 +48,14 @@ def extract_deps_csproj(path):
 
 def cluster_projects(target_dir):
     clusters = defaultdict(list)
-    
+
     for root, dirs, files in os.walk(target_dir):
         dirs[:] = [d for d in dirs if d not in {'.git', 'node_modules', 'venv', '__pycache__', 'dist', 'build'}]
-            
+
         if 'package.json' in files:
             deps = extract_deps_package_json(os.path.join(root, 'package.json'))
             if deps: clusters['npm:' + ','.join(deps)].append(root)
-                
+
         if 'requirements.txt' in files:
             deps = extract_deps_requirements(os.path.join(root, 'requirements.txt'))
             if deps: clusters['pip:' + ','.join(deps)].append(root)
@@ -68,7 +68,7 @@ def cluster_projects(target_dir):
             if f.endswith('.csproj'):
                 deps = extract_deps_csproj(os.path.join(root, f))
                 if deps: clusters['nuget:' + ','.join(deps)].append(root)
-                
+
     return {sig: paths for sig, paths in clusters.items() if len(paths) > 1}
 
 if __name__ == '__main__':
@@ -76,12 +76,12 @@ if __name__ == '__main__':
     parser.add_argument('path', help='Path to scan')
     parser.add_argument('--out', default='deps_clusters.json', help='Output JSON file')
     args = parser.parse_args()
-    
+
     print(f"Scanning {args.path} for duplicate project signatures...")
     clusters = cluster_projects(args.path)
-    
+
     with open(args.out, 'w', encoding='utf-8') as f:
         json.dump({'clusters': clusters}, f, indent=2)
-        
+
     print(f"Found {len(clusters)} clusters of projects with identical dependencies.")
     print(f"Report saved to {args.out}")

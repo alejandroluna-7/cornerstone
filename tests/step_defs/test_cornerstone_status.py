@@ -1,10 +1,10 @@
 """
 BDD step definitions for tests/features/cornerstone_status.feature
 """
+
 import io
 import json
 import os
-import time
 import urllib.error
 from contextlib import redirect_stdout
 from datetime import datetime, timedelta
@@ -34,7 +34,7 @@ def run_context(tmp_path):
     """
     return {
         "base_dir": str(tmp_path),
-        "obs_status": 200,   # HTTP status the mock observability server returns
+        "obs_status": 200,  # HTTP status the mock observability server returns
         "gh_auth_ok": True,  # whether `gh auth status` exits 0
     }
 
@@ -69,7 +69,9 @@ def last_sync_fresh(run_context):
     (agents_dir / ".last_sync").touch()
 
 
-@given("the observability service at `$AGENTIC_TELEMETRY_URL` is unreachable or returns 500")
+@given(
+    "the observability service at `$AGENTIC_TELEMETRY_URL` is unreachable or returns 500"
+)
 def obs_service_down(run_context):
     run_context["obs_status"] = 500
 
@@ -210,7 +212,9 @@ def output_json_healthy(run_context):
     try:
         data = json.loads(run_context["output"])
     except json.JSONDecodeError as exc:
-        pytest.fail(f"Output is not valid JSON: {exc}\nOutput:\n{run_context['output']}")
-    assert data.get("status") == "healthy", (
-        f"Expected status 'healthy', got {data.get('status')!r}"
-    )
+        pytest.fail(
+            f"Output is not valid JSON: {exc}\nOutput:\n{run_context['output']}"
+        )
+    assert (
+        data.get("status") == "healthy"
+    ), f"Expected status 'healthy', got {data.get('status')!r}"

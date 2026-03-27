@@ -11,7 +11,10 @@ dev = [
     "PyYAML>=6.0",
     "pre-commit>=3.7",
     "mkdocs>=1.5",
-    "mkdocs-material>=9.0"
+    "mkdocs-material>=9.0",
+    "fastmcp>=2.0",
+    "cookiecutter>=2.1",
+    "ruff>=0.4.0"
 ]
 
 [build-system]
@@ -23,3 +26,10 @@ include = ["tools*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.ruff]
+exclude = [
+    "*cookiecutter.project_slug*",
+    "builder"
+]
+force-exclude = true

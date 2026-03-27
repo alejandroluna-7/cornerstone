@@ -8,6 +8,7 @@ Development order: Features → ADRs → Tests (this file) → Code
 Imports from graph_service.domain/adapters/ which are created in the
 implementation phase (graph-service ADR-0002).
 """
+
 import asyncio
 import json
 import pytest
@@ -16,6 +17,7 @@ from pytest_bdd import given, when, then, parsers
 
 
 # ── Internal helpers ──────────────────────────────────────────────────────────
+
 
 def _write_test_graph(store_path: Path, db_name: str) -> None:
     """Write a minimal but complete test graph + build metadata to store_path/db_name/."""
@@ -31,12 +33,22 @@ def _write_test_graph(store_path: Path, db_name: str) -> None:
             # call chain: sp_calcular_impuesto is a CALLEE — must not be an entry point
             {"from": "sp_generar_factura", "to": "sp_calcular_impuesto", "type": "CALLS"},
             # reads / writes for sp_generar_factura (internal tables → TESTABLE)
-            {"from": "sp_generar_factura", "to": "facturas", "type": "WRITES", "operation": "INSERT"},
+            {
+                "from": "sp_generar_factura",
+                "to": "facturas",
+                "type": "WRITES",
+                "operation": "INSERT",
+            },
             {"from": "sp_generar_factura", "to": "clientes", "type": "READS"},
             # sp_calcular_impuesto — internal reads only → TESTABLE
             {"from": "sp_calcular_impuesto", "to": "impuestos", "type": "READS"},
             # sp_enviar_notificacion — external write (email_queue) → UNTESTABLE
-            {"from": "sp_enviar_notificacion", "to": "email_queue", "type": "WRITES", "operation": "INSERT"},
+            {
+                "from": "sp_enviar_notificacion",
+                "to": "email_queue",
+                "type": "WRITES",
+                "operation": "INSERT",
+            },
         ],
         "cross_server_refs": {"sp_generar_factura": []},
         "schedule": {},
@@ -98,6 +110,7 @@ def _call_safe(app, tool_name: str, context: dict, **kwargs) -> None:
 
 # ── Fixtures ──────────────────────────────────────────────────────────────────
 
+
 @pytest.fixture
 def tmp_store(tmp_path, monkeypatch):
     """Isolated graph store; sets GRAPH_STORE_PATH so the service uses it."""
@@ -127,6 +140,7 @@ def mcp_app(tmp_store):
 
 
 # ── Given: Background / pre-conditions ───────────────────────────────────────
+
 
 @given(parsers.parse('the graph store contains a built graph for "{db_name}"'))
 def step_store_has_graph(tmp_store, db_name):
@@ -164,6 +178,7 @@ def step_source_files_exist(tmp_path, context, db_name):
 
 
 # ── When: query tools ─────────────────────────────────────────────────────────
+
 
 @when(parsers.parse('I call get_callers for sp "{sp_name}" in "{db_name}"'))
 def step_call_get_callers(mcp_app, context, sp_name, db_name):
@@ -207,6 +222,7 @@ def step_call_list_databases(mcp_app, context):
 
 # ── When: population tools ────────────────────────────────────────────────────
 
+
 @when(parsers.parse('I call build_graph for "{db_name}" with that source path'))
 def step_call_build_graph(mcp_app, context, db_name):
     source_path = context.get("source_path", "/tmp/placeholder_src")
@@ -227,6 +243,7 @@ def step_call_get_build_status(mcp_app, context, db_name):
 
 
 # ── Then: query result assertions ─────────────────────────────────────────────
+
 
 @then("the result contains a callers list")
 def step_assert_callers_list(context):
@@ -279,9 +296,9 @@ def step_assert_entries_have_table_and_operation(context):
 @then(parsers.parse('the classification is "{expected}"'))
 def step_assert_classification(context, expected):
     assert context["error"] is None
-    assert context["result"]["classification"] == expected, (
-        f"Expected classification={expected!r}, got {context['result']['classification']!r}"
-    )
+    assert (
+        context["result"]["classification"] == expected
+    ), f"Expected classification={expected!r}, got {context['result']['classification']!r}"
 
 
 @then(parsers.parse('the recommendation mentions "{keyword}"'))
@@ -308,9 +325,9 @@ def step_assert_entry_points_not_callees(context):
     # In the test graph sp_calcular_impuesto is called by sp_generar_factura — it is a callee.
     # Entry points must exclude it.
     entry_points = context["result"]["entry_points"]
-    assert "sp_calcular_impuesto" not in entry_points, (
-        "sp_calcular_impuesto is a callee in the test graph and must not appear in entry_points"
-    )
+    assert (
+        "sp_calcular_impuesto" not in entry_points
+    ), "sp_calcular_impuesto is a callee in the test graph and must not appear in entry_points"
 
 
 @then("the result contains a cross_server_refs list")
@@ -329,9 +346,9 @@ def step_assert_databases_list(context):
 
 @then(parsers.parse('"{db_name}" is in the databases list'))
 def step_assert_db_in_list(context, db_name):
-    assert db_name in context["result"]["databases"], (
-        f"{db_name!r} not found in databases: {context['result']['databases']}"
-    )
+    assert (
+        db_name in context["result"]["databases"]
+    ), f"{db_name!r} not found in databases: {context['result']['databases']}"
 
 
 @then("a FileNotFoundError is raised")
@@ -342,19 +359,20 @@ def step_assert_file_not_found_error(context):
 @then('the error message mentions "graph_builder"')
 def step_assert_error_mentions_graph_builder(context):
     error_msg = str(context["error"])
-    assert "graph_builder" in error_msg, (
-        f"Expected 'graph_builder' in error message, got: {error_msg!r}"
-    )
+    assert (
+        "graph_builder" in error_msg
+    ), f"Expected 'graph_builder' in error message, got: {error_msg!r}"
 
 
 # ── Then: population result assertions ───────────────────────────────────────
 
+
 @then(parsers.parse('the result contains status "{expected_status}"'))
 def step_assert_status(context, expected_status):
     assert context["error"] is None, f"Unexpected error: {context['error']}"
-    assert context["result"]["status"] == expected_status, (
-        f"Expected status={expected_status!r}, got {context['result']['status']!r}"
-    )
+    assert (
+        context["result"]["status"] == expected_status
+    ), f"Expected status={expected_status!r}, got {context['result']['status']!r}"
 
 
 @then("the result contains a node_count greater than 0")
@@ -365,9 +383,9 @@ def step_assert_node_count_positive(context):
 
 @then(parsers.parse('the graph is persisted to the store under "{db_name}"'))
 def step_assert_graph_persisted(tmp_store, db_name):
-    assert (tmp_store / db_name / "graph.json").exists(), (
-        f"graph.json not found for {db_name!r} in {tmp_store}"
-    )
+    assert (
+        tmp_store / db_name / "graph.json"
+    ).exists(), f"graph.json not found for {db_name!r} in {tmp_store}"
 
 
 @then("the previous graph is replaced")
@@ -390,6 +408,6 @@ def step_assert_node_count_present(context):
 @then("the result does not contain a built_at timestamp")
 def step_assert_no_built_at(context):
     result = context["result"]
-    assert "built_at" not in result or result["built_at"] is None, (
-        f"Expected no 'built_at' but got: {result.get('built_at')!r}"
-    )
+    assert (
+        "built_at" not in result or result["built_at"] is None
+    ), f"Expected no 'built_at' but got: {result.get('built_at')!r}"
