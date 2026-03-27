@@ -1,0 +1,876 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+
+
+
+
+
+
+
+
+
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+
+
+
+        <title>Cornerstone CLI — status Command Internals - Cornerstone Agentic CI</title>
+
+
+
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+
+
+
+
+
+
+
+
+
+
+
+
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+
+
+
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+
+
+
+
+
+  </head>
+
+
+    <body dir="ltr">
+
+
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+
+
+        <a href="#cornerstone-cli-status-command-internals" class="md-skip">
+          Skip to content
+        </a>
+
+    </div>
+    <div data-md-component="announce">
+
+    </div>
+
+
+
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Cornerstone Agentic CI" class="md-header__button md-logo" aria-label="Cornerstone Agentic CI" data-md-component="logo">
+
+
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Cornerstone Agentic CI
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+
+              Cornerstone CLI — status Command Internals
+
+          </span>
+        </div>
+      </div>
+    </div>
+
+
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+
+
+
+
+
+        <label class="md-header__button md-icon" for="__search">
+
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+  </nav>
+
+</header>
+
+    <div class="md-container" data-md-component="container">
+
+
+
+
+
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+
+
+
+
+
+
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+
+
+
+
+
+  Home
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+    <li class="md-tabs__item">
+      <a href="../../general_architecture/" class="md-tabs__link">
+
+
+
+
+
+  Architecture
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+    <li class="md-tabs__item">
+      <a href="../../future/" class="md-tabs__link">
+
+
+
+
+
+  Roadmap
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+      <li class="md-tabs__item">
+        <a href="../../adr/" class="md-tabs__link">
+
+
+
+
+
+  Architecture Decision Records
+
+        </a>
+      </li>
+
+
+
+
+
+
+
+
+
+    <li class="md-tabs__item">
+      <a href="../" class="md-tabs__link">
+
+
+
+
+
+  Knowledge Base
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+      <li class="md-tabs__item">
+        <a href="../../tools/" class="md-tabs__link">
+
+
+
+
+
+  Tools
+
+        </a>
+      </li>
+
+
+
+
+    </ul>
+  </div>
+</nav>
+
+
+
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+
+
+
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+
+
+
+
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Cornerstone Agentic CI" class="md-nav__button md-logo" aria-label="Cornerstone Agentic CI" data-md-component="logo">
+
+
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Cornerstone Agentic CI
+  </label>
+
+  <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Home
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../general_architecture/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Architecture
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../future/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Roadmap
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item md-nav__item--nested">
+
+
+
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+
+
+          <div class="md-nav__link md-nav__container">
+            <a href="../../adr/" class="md-nav__link ">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Architecture Decision Records
+
+
+
+  </span>
+
+
+
+            </a>
+
+          </div>
+
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+
+
+    Architecture Decision Records
+
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+          </ul>
+        </nav>
+
+    </li>
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Knowledge Base
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item md-nav__item--nested">
+
+
+
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+
+
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tools/" class="md-nav__link ">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Tools
+
+
+
+  </span>
+
+
+
+            </a>
+
+          </div>
+
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+
+
+    Tools
+
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+          </ul>
+        </nav>
+
+    </li>
+
+
+
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+
+
+
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+
+
+
+
+
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+
+        <li class="md-nav__item">
+  <a href="#purpose" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        Purpose
+
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#the-four-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        The Four Checks
+
+    </span>
+  </a>
+
+    <nav class="md-nav" aria-label="The Four Checks">
+      <ul class="md-nav__list">
+
+          <li class="md-nav__item">
+  <a href="#1-environment-_check_env" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        1. Environment (_check_env)
+
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#2-observability-service-_check_observability" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        2. Observability Service (_check_observability)
+
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#3-github-auth-_check_github_auth" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        3. GitHub Auth (_check_github_auth)
+
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#4-agent-skills-sync-_check_skills_sync" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        4. Agent Skills Sync (_check_skills_sync)
+
+    </span>
+  </a>
+
+</li>
+
+      </ul>
+    </nav>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#orchestration-strategy" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        Orchestration Strategy
+
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#output-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        Output Modes
+
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#adding-a-new-check" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        Adding a New Check
+
+    </span>
+  </a>
+
+</li>
+
+    </ul>
+
+</nav>
+                  </div>
+                </div>
+              </div>
+
+
+
+            <div class="md-content" data-md-component="content">
+
+              <article class="md-content__inner md-typeset">
+
+
+
+
+
+<h1 id="cornerstone-cli-status-command-internals">Cornerstone CLI — <code>status</code> Command Internals</h1>
+<blockquote>
+<p><strong>Implements:</strong> ADR-0016 — Cornerstone Status Command
+<strong>Source:</strong> <code>tools/cornerstone.py</code></p>
+</blockquote>
+<h2 id="purpose">Purpose</h2>
+<p>The <code>cornerstone status</code> command answers one question before an agentic session begins:</p>
+<blockquote>
+<p><em>"Is this project's infrastructure fully configured and reachable?"</em></p>
+</blockquote>
+<p>It aggregates four orthogonal readiness checks into a single pass/fail verdict.
+A failing check surfaces the gap <em>before</em> an agent starts, preventing cryptic
+mid-session failures.</p>
+<hr />
+<h2 id="the-four-checks">The Four Checks</h2>
+<h3 id="1-environment-_check_env">1. Environment (<code>_check_env</code>)</h3>
+<p>Reads the project-root <code>.env</code> file and verifies that every key listed in
+<code>REQUIRED_ENV_KEYS</code> (<code>AGENTIC_TELEMETRY_URL</code>, <code>SQUIT_API_KEY</code>) is present.</p>
+<p><strong>Why presence-only validation?</strong>
+Value validation (e.g., "is this URL reachable?") is the job of the service
+that consumes the variable — not a general-purpose CLI.  Validating format here
+would add coupling without adding safety.</p>
+<p><strong>Why not <code>python-dotenv</code>?</strong>
+The tool must run before any <code>pip install</code>.  A bespoke six-line parser covers
+the 99 % case (<code>KEY=value</code> lines, <code>#</code> comments) without adding a dependency.</p>
+<hr />
+<h3 id="2-observability-service-_check_observability">2. Observability Service (<code>_check_observability</code>)</h3>
+<p>Issues an HTTP GET to <code>{AGENTIC_TELEMETRY_URL}/healthz</code> with a 5-second timeout
+and expects HTTP 200.</p>
+<p><strong>Why <code>/healthz</code> and not a TCP ping?</strong>
+A TCP connection proves the host is reachable; it says nothing about whether
+the application is running.  <code>/healthz</code> is a standardised, lightweight endpoint
+that exercises the application layer and confirms the service can accept
+requests from the agent's network context.</p>
+<p><strong>URL resolution order:</strong>
+1. <code>.env</code> file (preferred — repo-local configuration)
+2. Process environment variable (fallback — allows CI pipelines to inject the
+   URL as a secret without a committed <code>.env</code>)</p>
+<hr />
+<h3 id="3-github-auth-_check_github_auth">3. GitHub Auth (<code>_check_github_auth</code>)</h3>
+<p>Runs <code>gh auth status</code> and checks for exit code 0.</p>
+<p><strong>Why <code>gh</code> CLI and not the REST API?</strong>
+Agents issue <code>gh pr create</code>, <code>gh issue comment</code>, etc. — they use the <code>gh</code>
+binary's credential store, not a raw <code>GITHUB_TOKEN</code> env var.  We need to
+validate the binary's own authenticated state, not merely that a token exists
+somewhere in the environment.</p>
+<hr />
+<h3 id="4-agent-skills-sync-_check_skills_sync">4. Agent Skills Sync (<code>_check_skills_sync</code>)</h3>
+<p>Checks that <code>.agents/.last_sync</code> exists and its <code>mtime</code> is within the last 24
+hours (<code>SYNC_MAX_AGE_HOURS</code>).</p>
+<p><strong>Why <code>mtime</code> as a freshness signal?</strong>
+The sync process touches <code>.last_sync</code> as its final step.  The file acts as a
+cheap, reliable sentinel — no structured log parsing required.  Any sync
+implementation (rsync, git subtree, custom CI step) can honour the contract by
+touching this file.</p>
+<p><strong>Why 24 hours?</strong>
+Short enough to ensure agents run with skills that include recent policy fixes;
+long enough that daily developer sessions don't require a sync before every
+<code>git commit</code>.</p>
+<hr />
+<h2 id="orchestration-strategy">Orchestration Strategy</h2>
+<p>All four checks always run — there is no short-circuit on the first failure.
+This is deliberate: <code>cornerstone status</code> should give operators a <em>complete</em>
+picture in a single invocation, not just the first problem.</p>
+<div class="highlight"><pre><span></span><code><span class="n">checks</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;environment&quot;</span><span class="p">:</span> <span class="n">_check_env</span><span class="p">(</span><span class="n">base_dir</span><span class="p">),</span>
+    <span class="s2">&quot;observability_service&quot;</span><span class="p">:</span> <span class="n">_check_observability</span><span class="p">(</span><span class="n">base_dir</span><span class="p">),</span>
+    <span class="s2">&quot;github_auth&quot;</span><span class="p">:</span> <span class="n">_check_github_auth</span><span class="p">(),</span>
+    <span class="s2">&quot;skills_sync&quot;</span><span class="p">:</span> <span class="n">_check_skills_sync</span><span class="p">(</span><span class="n">base_dir</span><span class="p">),</span>
+<span class="p">}</span>
+</code></pre></div>
+<hr />
+<h2 id="output-modes">Output Modes</h2>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Flag</th>
+<th>Format</th>
+<th>Use case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Human</td>
+<td><em>(default)</em></td>
+<td><code>✓ / ✗</code> per check</td>
+<td>Interactive terminal</td>
+</tr>
+<tr>
+<td>Machine</td>
+<td><code>--json</code></td>
+<td><code>{"status": "healthy"\|"unhealthy", "checks": {...}}</code></td>
+<td>CI step consuming the result</td>
+</tr>
+</tbody>
+</table>
+<p>The JSON contract is stable — new checks are added to the <code>checks</code> dict without
+changing the top-level <code>status</code> field semantics.</p>
+<hr />
+<h2 id="adding-a-new-check">Adding a New Check</h2>
+<ol>
+<li>Write a <code>_check_&lt;name&gt;(base_dir: str = ".") -&gt; bool</code> function.</li>
+<li>Add an entry to the <code>checks</code> dict in <code>check_status</code>.</li>
+<li>Add a print line in the human-output block.</li>
+<li>Update ADR-0016 to document the new check's contract.</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+
+              </article>
+            </div>
+
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+
+      </main>
+
+        <footer class="md-footer">
+
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+
+
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+
+</div>
+
+    </div>
+  </div>
+</footer>
+
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+
+
+
+
+
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "search.suggest"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+
+
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+
+        <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+
+        <script src="../../javascripts/mermaid.js"></script>
+
+
+  </body>
+</html>

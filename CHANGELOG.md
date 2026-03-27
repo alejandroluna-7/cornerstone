@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.4.0] — 2026-03-27
+
+- `feat(ci)`: add cognitive complexity gate via pre-commit and SonarQube (ADR-0022)
+
 ## [0.3.0] — 2026-03-27
 
 - `feat(agents)`: gate skill files under ADR mandate and add skill commit type

@@ -2,14 +2,15 @@ from __future__ import annotations
 
 import uuid
 from datetime import datetime
-from typing import Any, Optional
+from typing import Any
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 
 
 # ---------------------------------------------------------------------------
 # Ingest
 # ---------------------------------------------------------------------------
+
 
 class IngestEventRequest(BaseModel):
     event_type: str
@@ -27,6 +28,7 @@ class IngestEventResponse(BaseModel):
 # ---------------------------------------------------------------------------
 # Query
 # ---------------------------------------------------------------------------
+
 
 class EventOut(BaseModel):
     id: uuid.UUID
@@ -49,6 +51,7 @@ class EventListResponse(BaseModel):
 # ---------------------------------------------------------------------------
 # Summary
 # ---------------------------------------------------------------------------
+
 
 class SkillCount(BaseModel):
     skill_name: str
@@ -82,6 +85,7 @@ class SummaryResponse(BaseModel):
 # ---------------------------------------------------------------------------
 # Health
 # ---------------------------------------------------------------------------
+
 
 class HealthResponse(BaseModel):
     status: str
