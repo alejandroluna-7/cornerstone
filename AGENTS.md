@@ -110,3 +110,17 @@ docs/adr/    <-  open ADR only when a decision is made
 12. **Dependency Management Rule**: At the beginning of EVERY session, you MUST install the project's dependencies automatically locally (e.g. `pip install -e ".[dev,lint]"`). Furthermore, if you require a new library, you MUST add it explicitly to the project's `pyproject.toml` (and not standalone `requirements.txt`).
 13. **Technical Documentation**: If asked to build, structure, or update MkDocs sites, static documentation, or READMEs, you MUST read/activate `.agents/skills/software/quality/technical-writer/SKILL.md`.
 14. **Semantic Versioning**: If asked about the current version, the next version, how to cut a release, or how to configure the versioning hook, you MUST read/activate `.agents/skills/core/version-manager/SKILL.md`.
+
+## 7. Archetype Reference Implementations (`services/`)
+
+`services/` contains **live, working examples** of each Cornerstone archetype.
+They are simultaneously real deployed services AND the canonical examples agents
+use when generating a new project of that type. See ADR-0023.
+
+| Service | Archetype | Stack | Deployed at |
+|---------|-----------|-------|-------------|
+| `services/graph-service/` | `mcp-only` | FastMCP + hexagonal architecture | internal |
+| `services/observability/` | `api` | FastAPI + PostgreSQL + Alembic + dashboard | kronosb.com (pending) |
+
+When adding a new archetype, add its reference implementation to `services/` and its
+stack dependencies to the `[lint]` extras in `pyproject.toml`.
