@@ -7,6 +7,14 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.5.0] — 2026-03-27
+
+- `feat(architecture)`: extract observability service to standalone repo (ADR-0023)
+
+## [0.4.7] — 2026-03-27
+
+- `fix(ci)`: scan all PR commits for [skip-adr] token, not just HEAD
+
 ## [0.4.6] — 2026-03-27
 
 - `fix(ci)`: use git log for commit message in ADR gate, install service packages

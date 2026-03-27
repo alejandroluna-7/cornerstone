@@ -1,6 +1,6 @@
 [project]
 name = "cornerstone-agentic-ci"
-version = "0.4.6"
+version = "0.5.0"
 description = "Agentic CI template infrastructure for DeAcero"
 requires-python = ">=3.11"
 
@@ -21,12 +21,12 @@ lint = [
     "bandit",
     "flake8",
     "flake8-cognitive-complexity",
-    "fastapi",
-    "sqlalchemy",
-    "alembic",
-    "pydantic",
-    "pydantic-settings",
-    "fastmcp",
+    "fastmcp",              # graph-service (mcp-only archetype)
+    "fastapi",              # observability (api archetype)
+    "sqlalchemy",           # observability (api archetype)
+    "alembic",              # observability (api archetype)
+    "pydantic",             # observability (api archetype)
+    "pydantic-settings",    # observability (api archetype)
 ]
 
 [build-system]
