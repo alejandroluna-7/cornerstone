@@ -53,7 +53,7 @@ def copy_features():
     if not src or not os.path.isdir(src):
         print(f"  [INFO] No features path provided or directory not found: {src!r}")
         print(f"         Add verified .feature files to {dst}/ manually.")
-        return
+        return 0
 
     copied = 0
     for fname in os.listdir(src):
@@ -110,7 +110,7 @@ def _read_or_create_unit_src(unit_path: str) -> str:
     )
 
 
-def generate_stubs():
+def generate_stubs():  # pylint: disable=too-many-locals
     """
     Scan tests/features/*.feature and generate stubs in 3 targets per tool:
       1. adapters/inbound/mcp.py    — thin @mcp.tool() wrapper
@@ -293,6 +293,7 @@ def emit_event():
     t = threading.Thread(target=_fire, daemon=False)
     t.start()
     t.join(timeout=4)
+
 
 def rename_templates():
     if os.path.exists("pyproject.toml.template"):

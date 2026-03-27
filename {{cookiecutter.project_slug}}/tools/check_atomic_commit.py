@@ -73,7 +73,7 @@ def _record_bypass(subject: str, reason: str) -> None:
 def _read_message(path: str) -> str:
     """Read commit message from file, stripping comment lines."""
     raw = Path(path).read_text(encoding="utf-8", errors="replace")
-    lines = [l for l in raw.splitlines() if not l.startswith("#")]
+    lines = [ln for ln in raw.splitlines() if not ln.startswith("#")]
     return "\n".join(lines).strip()
 
 

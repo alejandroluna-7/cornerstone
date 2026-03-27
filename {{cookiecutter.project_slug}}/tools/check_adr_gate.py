@@ -23,7 +23,7 @@ import argparse
 import fnmatch
 import sys
 from datetime import datetime, timezone
-from pathlib import Path, PurePosixPath
+from pathlib import Path
 
 
 # ---------------------------------------------------------------------------

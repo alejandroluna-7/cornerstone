@@ -2,8 +2,7 @@ import sqlite3
 import yaml
 import argparse
 import os
-import re
-from pathlib import Path
+
 
 def summarize_sql(content):
     content_upper = content.upper()
@@ -15,6 +14,7 @@ def summarize_sql(content):
         return "Data Transfer: Transformation and ingestion into target table."
     return "Data Retrieval: Pure query or view definition."
 
+
 class KedroLineageBuilder:
     def __init__(self, db_path):
         self.conn = sqlite3.connect(db_path)
@@ -24,15 +24,15 @@ class KedroLineageBuilder:
         try:
             with open(proc_path, 'r', encoding='utf-8', errors='ignore') as f:
                 return summarize_sql(f.read())
-        except:  # nosec B110  # best-effort: SQL summary optional
+        except Exception:  # nosec B110  # best-effort: SQL summary optional
             return "Procedural Logic"
 
     def _get_raw_sql(self, p_path):
         if p_path and os.path.exists(p_path):
             try:
                 with open(p_path, 'r', encoding='utf-8', errors='ignore') as sql_f:
-                    return sql_f.read().replace("'''", "''''") # Escape triple quotes
-            except:  # nosec B110  # best-effort: raw SQL read optional
+                    return sql_f.read().replace("'''", "''''")  # Escape triple quotes
+            except Exception:  # nosec B110  # best-effort: raw SQL read optional
                 pass
         return ""
 
@@ -48,17 +48,18 @@ class KedroLineageBuilder:
             for proc, data in pipeline_map.items():
                 inputs = list(data["inputs"])
                 outputs = list(data["outputs"])
-                if not outputs: outputs = [f"{proc}_output"]
+                if not outputs:
+                    outputs = [f"{proc}_output"]
 
                 raw_sql = self._get_raw_sql(proc_info.get(proc))
 
-                f.write(f"        node(\n")
-                f.write(f"            func=lambda *x: None, # Transformation logic below\n")
+                f.write("        node(\n")
+                f.write("            func=lambda *x: None, # Transformation logic below\n")
                 f.write(f"            inputs={inputs},\n")
                 f.write(f"            outputs={outputs},\n")
                 f.write(f"            name='{proc}',\n")
                 f.write(f"            doc='''\nLOGIC SUMMARY: {data['summary']}\n\nSOURCE SQL:\n{raw_sql}\n'''\n")
-                f.write(f"        ),\n")
+                f.write("        ),\n")
             f.write("    ])\n")
 
     def build(self, output_dir):
@@ -98,6 +99,7 @@ class KedroLineageBuilder:
             print(f"Kedro lineage with summaries generated in {output_dir}")
         finally:
             self.conn.close()
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()

@@ -2,6 +2,7 @@ import sqlite3
 import argparse
 import os
 
+
 def print_leaves(db_path, limit=10, max_lines=None):
     if not os.path.exists(db_path):
         print(f"Database not found at {db_path}")
@@ -39,6 +40,7 @@ def print_leaves(db_path, limit=10, max_lines=None):
 
     conn.close()
 
+
 def print_roots(db_path, limit=10):
     if not os.path.exists(db_path):
         print(f"Database not found at {db_path}")
@@ -66,6 +68,7 @@ def print_roots(db_path, limit=10):
         print(f"{row[1]:<5} | {row[0]}")
 
     conn.close()
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Query SQL topology from the codebase index DB.")

@@ -21,7 +21,7 @@ from typing import Any, Callable, TypeVar
 
 from .client import send_event
 from .cost_rates import estimate_cost, get_provider
-from .schema import KnowledgeUsedPayload, SkillInvokedPayload, ToolExecutedPayload, make_event
+from .schema import SkillInvokedPayload, ToolExecutedPayload, make_event
 
 F = TypeVar("F", bound=Callable[..., Any])
 
@@ -42,12 +42,10 @@ def skill_span(skill_name: str, skill_path: str = "") -> Callable[[F], F]:
         @functools.wraps(func)
         def wrapper(*args: Any, **kwargs: Any) -> Any:
             start = time.monotonic()
-            exc_raised = False
             try:
                 result = func(*args, **kwargs)
                 return result
             except Exception:
-                exc_raised = True
                 raise
             finally:
                 duration_ms = int((time.monotonic() - start) * 1000)

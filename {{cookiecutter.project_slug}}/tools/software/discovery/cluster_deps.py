@@ -4,14 +4,16 @@ import re
 import argparse
 from collections import defaultdict
 
+
 def extract_deps_package_json(path):
     try:
         with open(path, 'r', encoding='utf-8') as f:
             data = json.load(f)
             deps = list(data.get('dependencies', {}).keys()) + list(data.get('devDependencies', {}).keys())
             return sorted(deps)
-    except:
+    except Exception:
         return []
+
 
 def extract_deps_requirements(path):
     try:
@@ -23,8 +25,9 @@ def extract_deps_requirements(path):
                     pkg = re.split(r'[=><~]', line)[0]
                     deps.append(pkg)
         return sorted(deps)
-    except:
+    except Exception:
         return []
+
 
 def extract_deps_pom_xml(path):
     try:
@@ -33,8 +36,9 @@ def extract_deps_pom_xml(path):
             # Simple regex for artifactIds to avoid heavy XML parsing
             deps = re.findall(r'<artifactId>(.*?)</artifactId>', content)
             return sorted(list(set(deps)))
-    except:
+    except Exception:
         return []
+
 
 def extract_deps_csproj(path):
     try:
@@ -43,13 +47,15 @@ def extract_deps_csproj(path):
             # Look for PackageReference Include="..."
             deps = re.findall(r'PackageReference\s+Include="(.*?)"', content)
             return sorted(list(set(deps)))
-    except:
+    except Exception:
         return []
+
 
 def _process_deps_file(root, filename, extractor, prefix, clusters):
     deps = extractor(os.path.join(root, filename))
     if deps:
         clusters[f"{prefix}:" + ",".join(deps)].append(root)
+
 
 def _process_dir_files(root: str, files: list[str], clusters: dict):
     if 'package.json' in files:
@@ -74,6 +80,7 @@ def cluster_projects(target_dir):
         _process_dir_files(root, files, clusters)
 
     return {sig: paths for sig, paths in clusters.items() if len(paths) > 1}
+
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='Cluster projects by identical dependencies.')
