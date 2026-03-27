@@ -75,6 +75,19 @@ IGNORE_DIRS = {
 }
 
 
+def _check_hardware_apis(content: str, rel: str, hardware_hits: dict):
+    for pattern, (description, category) in HARDWARE_API_PATTERNS.items():
+        if pattern in content:
+            if pattern not in hardware_hits:
+                hardware_hits[pattern] = {
+                    'pattern': pattern,
+                    'description': description,
+                    'category': category,
+                    'files': [],
+                }
+            hardware_hits[pattern]['files'].append(rel)
+
+
 def _process_file_for_language(f: Path, rel: str, build_systems: list, ext_counter: Counter, source_files: list, hardware_hits: dict) -> int:
     lines = 0
     if f.name in BUILD_SYSTEM_FILES:
@@ -93,16 +106,7 @@ def _process_file_for_language(f: Path, rel: str, build_systems: list, ext_count
     try:
         content = f.read_text(encoding='utf-8', errors='ignore')
         lines = content.count('\n')
-        for pattern, (description, category) in HARDWARE_API_PATTERNS.items():
-            if pattern in content:
-                if pattern not in hardware_hits:
-                    hardware_hits[pattern] = {
-                        'pattern': pattern,
-                        'description': description,
-                        'category': category,
-                        'files': [],
-                    }
-                hardware_hits[pattern]['files'].append(rel)
+        _check_hardware_apis(content, rel, hardware_hits)
     except Exception:
         pass
     return lines

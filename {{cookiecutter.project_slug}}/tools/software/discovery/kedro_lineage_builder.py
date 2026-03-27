@@ -34,6 +34,31 @@ class KedroLineageBuilder:
             except: pass
         return ""
 
+    def _write_catalog(self, catalog, output_dir):
+        with open(os.path.join(output_dir, "catalog.yml"), "w") as f:
+            yaml.dump(catalog, f, default_flow_style=False)
+
+    def _write_pipeline(self, pipeline_map, proc_info, output_dir):
+        with open(os.path.join(output_dir, "pipeline_dag.py"), "w", encoding='utf-8') as f:
+            f.write("from kedro.pipeline import Pipeline, node, pipeline\n\n")
+            f.write("def create_pipeline(**kwargs) -> Pipeline:\n")
+            f.write("    return pipeline([\n")
+            for proc, data in pipeline_map.items():
+                inputs = list(data["inputs"])
+                outputs = list(data["outputs"])
+                if not outputs: outputs = [f"{proc}_output"]
+
+                raw_sql = self._get_raw_sql(proc_info.get(proc))
+
+                f.write(f"        node(\n")
+                f.write(f"            func=lambda *x: None, # Transformation logic below\n")
+                f.write(f"            inputs={inputs},\n")
+                f.write(f"            outputs={outputs},\n")
+                f.write(f"            name='{proc}',\n")
+                f.write(f"            doc='''\nLOGIC SUMMARY: {data['summary']}\n\nSOURCE SQL:\n{raw_sql}\n'''\n")
+                f.write(f"        ),\n")
+            f.write("    ])\n")
+
     def build(self, output_dir):
         try:
             os.makedirs(output_dir, exist_ok=True)
@@ -66,28 +91,8 @@ class KedroLineageBuilder:
                     "filepath": f"data/01_raw/{clean_dep}.csv"
                 }
 
-            with open(os.path.join(output_dir, "catalog.yml"), "w") as f:
-                yaml.dump(catalog, f, default_flow_style=False)
-
-            with open(os.path.join(output_dir, "pipeline_dag.py"), "w", encoding='utf-8') as f:
-                f.write("from kedro.pipeline import Pipeline, node, pipeline\n\n")
-                f.write("def create_pipeline(**kwargs) -> Pipeline:\n")
-                f.write("    return pipeline([\n")
-                for proc, data in pipeline_map.items():
-                    inputs = list(data["inputs"])
-                    outputs = list(data["outputs"])
-                    if not outputs: outputs = [f"{proc}_output"]
-
-                    raw_sql = self._get_raw_sql(proc_info.get(proc))
-
-                    f.write(f"        node(\n")
-                    f.write(f"            func=lambda *x: None, # Transformation logic below\n")
-                    f.write(f"            inputs={inputs},\n")
-                    f.write(f"            outputs={outputs},\n")
-                    f.write(f"            name='{proc}',\n")
-                    f.write(f"            doc='''\nLOGIC SUMMARY: {data['summary']}\n\nSOURCE SQL:\n{raw_sql}\n'''\n")
-                    f.write(f"        ),\n")
-                f.write("    ])\n")
+            self._write_catalog(catalog, output_dir)
+            self._write_pipeline(pipeline_map, proc_info, output_dir)
             print(f"Kedro lineage with summaries generated in {output_dir}")
         finally:
             self.conn.close()

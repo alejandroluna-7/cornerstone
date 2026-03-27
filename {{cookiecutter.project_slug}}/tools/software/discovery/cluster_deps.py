@@ -51,24 +51,27 @@ def _process_deps_file(root, filename, extractor, prefix, clusters):
     if deps:
         clusters[f"{prefix}:" + ",".join(deps)].append(root)
 
+def _process_dir_files(root: str, files: list[str], clusters: dict):
+    if 'package.json' in files:
+        _process_deps_file(root, 'package.json', extract_deps_package_json, 'npm', clusters)
+
+    if 'requirements.txt' in files:
+        _process_deps_file(root, 'requirements.txt', extract_deps_requirements, 'pip', clusters)
+
+    if 'pom.xml' in files:
+        _process_deps_file(root, 'pom.xml', extract_deps_pom_xml, 'maven', clusters)
+
+    for f in files:
+        if f.endswith('.csproj'):
+            _process_deps_file(root, f, extract_deps_csproj, 'nuget', clusters)
+
+
 def cluster_projects(target_dir):
     clusters = defaultdict(list)
 
     for root, dirs, files in os.walk(target_dir):
         dirs[:] = [d for d in dirs if d not in {'.git', 'node_modules', 'venv', '__pycache__', 'dist', 'build'}]
-
-        if 'package.json' in files:
-            _process_deps_file(root, 'package.json', extract_deps_package_json, 'npm', clusters)
-
-        if 'requirements.txt' in files:
-            _process_deps_file(root, 'requirements.txt', extract_deps_requirements, 'pip', clusters)
-
-        if 'pom.xml' in files:
-            _process_deps_file(root, 'pom.xml', extract_deps_pom_xml, 'maven', clusters)
-
-        for f in files:
-            if f.endswith('.csproj'):
-                _process_deps_file(root, f, extract_deps_csproj, 'nuget', clusters)
+        _process_dir_files(root, files, clusters)
 
     return {sig: paths for sig, paths in clusters.items() if len(paths) > 1}
 
