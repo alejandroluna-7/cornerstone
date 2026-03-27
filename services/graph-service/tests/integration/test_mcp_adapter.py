@@ -3,6 +3,7 @@ Integration tests for the MCP inbound adapter.
 Wires the full hexagonal stack (real JsonFileGraphStore, stub builder)
 and exercises every tool via the FastMCP in-process Client.
 """
+
 import asyncio
 import json
 import pytest
@@ -10,6 +11,7 @@ from pathlib import Path
 
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
+
 
 def _run(coro):
     """Run an async coroutine synchronously."""
@@ -59,6 +61,7 @@ class _StubBuilder:
 
 # ── Fixtures ──────────────────────────────────────────────────────────────────
 
+
 @pytest.fixture
 def graph_store(tmp_path, monkeypatch) -> Path:
     store = tmp_path / "graph_store"
@@ -84,11 +87,15 @@ def app(graph_store):
 
 # ── Tests ─────────────────────────────────────────────────────────────────────
 
+
 def test_get_callers_returns_list(app):
     async def _test():
         from fastmcp import Client
+
         async with Client(app) as client:
-            raw = await client.call_tool("get_callers", {"db_name": "FACTURACION", "sp_name": "sp_calcular_impuesto"})
+            raw = await client.call_tool(
+                "get_callers", {"db_name": "FACTURACION", "sp_name": "sp_calcular_impuesto"}
+            )
             result = _parse_result(raw)
             assert "callers" in result
             assert isinstance(result["callers"], list)
@@ -100,8 +107,11 @@ def test_get_callers_returns_list(app):
 def test_get_callees_returns_list(app):
     async def _test():
         from fastmcp import Client
+
         async with Client(app) as client:
-            raw = await client.call_tool("get_callees", {"db_name": "FACTURACION", "sp_name": "sp_generar_factura"})
+            raw = await client.call_tool(
+                "get_callees", {"db_name": "FACTURACION", "sp_name": "sp_generar_factura"}
+            )
             result = _parse_result(raw)
             assert "callees" in result
             assert "sp_calcular_impuesto" in result["callees"]
@@ -112,8 +122,11 @@ def test_get_callees_returns_list(app):
 def test_get_reads_returns_list(app):
     async def _test():
         from fastmcp import Client
+
         async with Client(app) as client:
-            raw = await client.call_tool("get_reads", {"db_name": "FACTURACION", "sp_name": "sp_generar_factura"})
+            raw = await client.call_tool(
+                "get_reads", {"db_name": "FACTURACION", "sp_name": "sp_generar_factura"}
+            )
             result = _parse_result(raw)
             assert "reads" in result
             tables = [r["table"] for r in result["reads"]]
@@ -125,8 +138,11 @@ def test_get_reads_returns_list(app):
 def test_get_writes_returns_list(app):
     async def _test():
         from fastmcp import Client
+
         async with Client(app) as client:
-            raw = await client.call_tool("get_writes", {"db_name": "FACTURACION", "sp_name": "sp_generar_factura"})
+            raw = await client.call_tool(
+                "get_writes", {"db_name": "FACTURACION", "sp_name": "sp_generar_factura"}
+            )
             result = _parse_result(raw)
             assert "writes" in result
             for entry in result["writes"]:
@@ -139,6 +155,7 @@ def test_get_writes_returns_list(app):
 def test_list_databases(app):
     async def _test():
         from fastmcp import Client
+
         async with Client(app) as client:
             raw = await client.call_tool("list_databases", {"query": ""})
             result = _parse_result(raw)
@@ -150,6 +167,7 @@ def test_list_databases(app):
 def test_get_build_status_ready(app):
     async def _test():
         from fastmcp import Client
+
         async with Client(app) as client:
             raw = await client.call_tool("get_build_status", {"db_name": "FACTURACION"})
             result = _parse_result(raw)
@@ -162,6 +180,7 @@ def test_get_build_status_ready(app):
 def test_get_build_status_not_built(app):
     async def _test():
         from fastmcp import Client
+
         async with Client(app) as client:
             raw = await client.call_tool("get_build_status", {"db_name": "UNBUILT_DB"})
             result = _parse_result(raw)
@@ -173,9 +192,12 @@ def test_get_build_status_not_built(app):
 def test_missing_db_raises_error(app):
     async def _test():
         from fastmcp import Client
+
         async with Client(app) as client:
             try:
-                await client.call_tool("get_callers", {"db_name": "NONEXISTENT_DB", "sp_name": "sp_any"})
+                await client.call_tool(
+                    "get_callers", {"db_name": "NONEXISTENT_DB", "sp_name": "sp_any"}
+                )
                 pytest.fail("Expected an error for missing database")
             except Exception as exc:
                 assert "graph_builder" in str(exc).lower() or "NONEXISTENT_DB" in str(exc)

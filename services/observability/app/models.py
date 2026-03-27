@@ -1,7 +1,7 @@
 import uuid
 from datetime import datetime
 
-from sqlalchemy import DateTime, Index, String, Text
+from sqlalchemy import DateTime, Index, String
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column
 from sqlalchemy.sql import func
@@ -17,8 +17,12 @@ class Event(Base):
     )
     event_type: Mapped[str] = mapped_column(String(64), nullable=False)
     project_slug: Mapped[str] = mapped_column(String(128), nullable=False)
-    github_username: Mapped[str] = mapped_column(String(128), nullable=False, default="")
-    schema_version: Mapped[str] = mapped_column(String(16), nullable=False, default="1.0")
+    github_username: Mapped[str] = mapped_column(
+        String(128), nullable=False, default=""
+    )
+    schema_version: Mapped[str] = mapped_column(
+        String(16), nullable=False, default="1.0"
+    )
     received_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=func.now()
     )

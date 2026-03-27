@@ -142,9 +142,7 @@ def main() -> None:
         port_file = ports_dir / f"{feature_name}_port.py"
         if not port_file.exists():
             interface_name = (
-                "I"
-                + feature_name.replace("_", " ").title().replace(" ", "")
-                + "Port"
+                "I" + feature_name.replace("_", " ").title().replace(" ", "") + "Port"
             )
             port_file.write_text(
                 f'"""Ports for {feature_name}"""\n'
@@ -168,9 +166,7 @@ def main() -> None:
         # Outbound adapters implement the port Protocol and translate domain
         # calls into external side-effects (database writes, HTTP calls, etc.)
         interface_name = (
-            "I"
-            + feature_name.replace("_", " ").title().replace(" ", "")
-            + "Port"
+            "I" + feature_name.replace("_", " ").title().replace(" ", "") + "Port"
         )
         adapter_out_file = adapters_outbound_dir / f"store_{feature_name}.py"
         if not adapter_out_file.exists():

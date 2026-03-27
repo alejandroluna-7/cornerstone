@@ -36,17 +36,21 @@ def _require_dashboard_auth(
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Authentication required",
-            headers={"WWW-Authenticate": "Basic realm=\"Agentic CI Dashboard\""},
+            headers={"WWW-Authenticate": 'Basic realm="Agentic CI Dashboard"'},
         )
 
-    user_ok = secrets.compare_digest(credentials.username.encode(), expected_user.encode())
-    pass_ok = secrets.compare_digest(credentials.password.encode(), expected_pass.encode())
+    user_ok = secrets.compare_digest(
+        credentials.username.encode(), expected_user.encode()
+    )
+    pass_ok = secrets.compare_digest(
+        credentials.password.encode(), expected_pass.encode()
+    )
 
     if not (user_ok and pass_ok):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid credentials",
-            headers={"WWW-Authenticate": "Basic realm=\"Agentic CI Dashboard\""},
+            headers={"WWW-Authenticate": 'Basic realm="Agentic CI Dashboard"'},
         )
 
 
@@ -79,9 +83,10 @@ async def dashboard_auth_middleware(request, call_next):
     auth_header = request.headers.get("Authorization", "")
     if not auth_header.startswith("Basic "):
         from starlette.responses import Response
+
         return Response(
             status_code=401,
-            headers={"WWW-Authenticate": "Basic realm=\"Agentic CI Dashboard\""},
+            headers={"WWW-Authenticate": 'Basic realm="Agentic CI Dashboard"'},
         )
 
     try:
@@ -89,6 +94,7 @@ async def dashboard_auth_middleware(request, call_next):
         username, _, password = decoded.partition(":")
     except Exception:
         from starlette.responses import Response
+
         return Response(status_code=401, headers={"WWW-Authenticate": "Basic"})
 
     user_ok = secrets.compare_digest(username.encode(), expected_user.encode())
@@ -96,9 +102,10 @@ async def dashboard_auth_middleware(request, call_next):
 
     if not (user_ok and pass_ok):
         from starlette.responses import Response
+
         return Response(
             status_code=401,
-            headers={"WWW-Authenticate": "Basic realm=\"Agentic CI Dashboard\""},
+            headers={"WWW-Authenticate": 'Basic realm="Agentic CI Dashboard"'},
         )
 
     return await call_next(request)

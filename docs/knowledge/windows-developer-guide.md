@@ -1,6 +1,6 @@
 # Windows Developer Guide for Cornerstone
 
-Cornerstone is fully compatible with Windows, which is critical given DeAcero's dominant SQL Server legacy ecosystem. However, Windows development environments possess specific quirks regarding execution policies, line endings, and terminal contexts. 
+Cornerstone is fully compatible with Windows, which is critical given DeAcero's dominant SQL Server legacy ecosystem. However, Windows development environments possess specific quirks regarding execution policies, line endings, and terminal contexts.
 
 This guide outlines the standard operating procedures for developing on Windows.
 
@@ -9,7 +9,7 @@ This guide outlines the standard operating procedures for developing on Windows.
 ## 1. PowerShell Execution Policy
 By default, Windows restricts running unsigned PowerShell and `.bat` scripts to prevent malicious execution. This security feature will block `setup\install.bat` and any bash emulation attempted by Git hooks.
 
-**Solution:** 
+**Solution:**
 When triggering the template scaffolding or running the setup scripts for a newly generated project, dynamically bypass the policy for that single session:
 ```powershell
 # In PowerShell:

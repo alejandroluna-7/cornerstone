@@ -2,6 +2,7 @@
 Post-generation hook: substitutes placeholder tokens in _copy_without_render files
 and emits a project.generated telemetry event if AGENTIC_TELEMETRY_URL is configured.
 """
+
 import datetime
 import json
 import os
@@ -107,6 +108,7 @@ def install_git_hooks() -> None:
     tools/install_hooks.sh if git is available and a .git directory exists.
     """
     import subprocess
+
     if not os.path.isdir(".git"):
         return
     if not os.path.exists(os.path.join("tools", "install_hooks.sh")):
@@ -144,6 +146,15 @@ def install_skills_globally() -> None:
         print(f"  Manual install: cp -r .agents/skills/* {dst}")
 
 
+def rename_templates() -> None:
+    """
+    Rename pyproject.toml.template back to pyproject.toml to avoid Ruff parse
+    errors in the root repository.
+    """
+    if os.path.exists("pyproject.toml.template"):
+        os.rename("pyproject.toml.template", "pyproject.toml")
+
+
 if __name__ == "__main__":
     print("\nPatching template placeholders...")
     for file_path in FILES_TO_PATCH:
@@ -152,6 +163,7 @@ if __name__ == "__main__":
     emit_project_generated_event()
     install_git_hooks()
     install_skills_globally()
+    rename_templates()
 
     print("\nProject generated successfully!")
     print("  cd {{ cookiecutter.project_slug }}")
