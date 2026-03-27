@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.4.2] — 2026-03-27
+
+- `fix(quality)`: suppress W0611 unused-import in alembic env.py (S23 follow-up)
+
 ## [0.4.1] — 2026-03-27
 
 - `fix(docs)`: fix Mermaid diagram rendering and lint issues
