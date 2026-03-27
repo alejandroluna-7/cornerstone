@@ -1,0 +1,28 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
+Entries are generated automatically by `tools/bump_version.py`.
+
+---
+
+## [0.4.2] — 2026-03-27
+
+- `fix(quality)`: suppress W0611 unused-import in alembic env.py (S23 follow-up)
+
+## [0.4.1] — 2026-03-27
+
+- `fix(docs)`: fix Mermaid diagram rendering and lint issues
+
+## [0.4.0] — 2026-03-27
+
+- `feat(ci)`: add cognitive complexity gate via pre-commit and SonarQube (ADR-0022)
+
+## [0.3.0] — 2026-03-27
+
+- `feat(agents)`: gate skill files under ADR mandate and add skill commit type
+
+## [0.2.0] — 2026-03-27
+
+- `feat(versioning)`: add agentic semantic versioning via commit-msg hook

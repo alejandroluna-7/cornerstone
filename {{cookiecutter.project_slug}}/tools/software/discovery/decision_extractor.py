@@ -136,10 +136,36 @@ def _scan_intent_comments(lines: list[str], rel: str) -> list[Decision]:
     return decisions
 
 
+def _process_constant_line(line: str, stripped: str, rel: str, i: int, decisions: list[Decision]) -> None:
+    if BYTE_SEQUENCE_RE.search(line):
+        decisions.append(Decision(
+            kind='protocol',
+            description='Hardcoded byte sequence (possible APDU or device command)',
+            file=rel, line=i, snippet=stripped[:120]
+        ))
+        return
+
+    if APDU_COMMAND_RE.search(line) and ('0xFF' in line or '0x00' in line or 'FF' in line.upper()):
+        decisions.append(Decision(
+            kind='protocol',
+            description='Possible APDU command bytes',
+            file=rel, line=i, snippet=stripped[:120]
+        ))
+
+    for m in MAGIC_NUMBER_RE.finditer(line):
+        val = m.group(1)
+        if val in ('0', '1', '2', '0x00', '0xFF', '0x01') :
+            continue
+        if val.startswith('0x') and len(val) >= 6:
+            decisions.append(Decision(
+                kind='constant',
+                description=f'Hardcoded hex constant: {val}',
+                file=rel, line=i, snippet=stripped[:120]
+            ))
+
 def _scan_constants(lines: list[str], rel: str, tech_stack: dict) -> list[Decision]:
     """Find magic numbers and hardcoded device/protocol constants."""
     decisions = []
-    lang = tech_stack.get('primary_language', '')
 
     for i, line in enumerate(lines, 1):
         # Skip comment lines and string assignments
@@ -147,36 +173,7 @@ def _scan_constants(lines: list[str], rel: str, tech_stack: dict) -> list[Decisi
         if stripped.startswith(('//', '#', '*', '/*')):
             continue
 
-        # Byte sequences (likely protocol commands)
-        if BYTE_SEQUENCE_RE.search(line):
-            decisions.append(Decision(
-                kind='protocol',
-                description='Hardcoded byte sequence (possible APDU or device command)',
-                file=rel, line=i, snippet=stripped[:120]
-            ))
-            continue
-
-        # APDU-style 4-byte commands
-        if APDU_COMMAND_RE.search(line) and ('0xFF' in line or '0x00' in line or 'FF' in line.upper()):
-            decisions.append(Decision(
-                kind='protocol',
-                description='Possible APDU command bytes',
-                file=rel, line=i, snippet=stripped[:120]
-            ))
-
-        # Magic numbers (not in obvious index/size contexts)
-        for m in MAGIC_NUMBER_RE.finditer(line):
-            val = m.group(1)
-            # Skip common non-interesting values
-            if val in ('0', '1', '2', '0x00', '0xFF', '0x01') :
-                continue
-            # Flag hardware-looking hex values
-            if val.startswith('0x') and len(val) >= 6:
-                decisions.append(Decision(
-                    kind='constant',
-                    description=f'Hardcoded hex constant: {val}',
-                    file=rel, line=i, snippet=stripped[:120]
-                ))
+        _process_constant_line(line, stripped, rel, i, decisions)
 
     return decisions
 
@@ -246,33 +243,36 @@ def _scan_threading(lines: list[str], rel: str) -> list[Decision]:
     return decisions
 
 
+def _process_winscard_line(line: str, rel: str, i: int, decisions: list[Decision]) -> None:
+    m = SHARE_MODE_RE.search(line)
+    if m:
+        decisions.append(Decision(
+            kind='protocol',
+            description=f'PC/SC share mode choice: {m.group(0)} — affects multi-app access',
+            file=rel, line=i, snippet=line.strip()[:120]
+        ))
+    m2 = DISPOSITION_RE.search(line)
+    if m2:
+        decisions.append(Decision(
+            kind='protocol',
+            description=f'PC/SC card disposition on disconnect: {m2.group(0)} — affects card state',
+            file=rel, line=i, snippet=line.strip()[:120]
+        ))
+    for m3 in SCARD_CONSTANT_RE.finditer(line):
+        val = m3.group(0)
+        if val not in {'SCARD_S_SUCCESS', 'SCARD_E_NO_SERVICE'}:
+            decisions.append(Decision(
+                kind='protocol',
+                description=f'PC/SC constant usage: {val}',
+                file=rel, line=i, snippet=line.strip()[:120]
+            ))
+            break  # one per line
+
 def _scan_winscard_choices(lines: list[str], rel: str) -> list[Decision]:
     """Flag PC/SC-specific choices that affect behavior significantly."""
     decisions = []
     for i, line in enumerate(lines, 1):
-        m = SHARE_MODE_RE.search(line)
-        if m:
-            decisions.append(Decision(
-                kind='protocol',
-                description=f'PC/SC share mode choice: {m.group(0)} — affects multi-app access',
-                file=rel, line=i, snippet=line.strip()[:120]
-            ))
-        m2 = DISPOSITION_RE.search(line)
-        if m2:
-            decisions.append(Decision(
-                kind='protocol',
-                description=f'PC/SC card disposition on disconnect: {m2.group(0)} — affects card state',
-                file=rel, line=i, snippet=line.strip()[:120]
-            ))
-        for m3 in SCARD_CONSTANT_RE.finditer(line):
-            val = m3.group(0)
-            if val not in {'SCARD_S_SUCCESS', 'SCARD_E_NO_SERVICE'}:
-                decisions.append(Decision(
-                    kind='protocol',
-                    description=f'PC/SC constant usage: {val}',
-                    file=rel, line=i, snippet=line.strip()[:120]
-                ))
-                break  # one per line
+        _process_winscard_line(line, rel, i, decisions)
 
     return decisions
 

@@ -46,6 +46,58 @@ import sys
 from pathlib import Path
 
 
+def _generate_feature_stubs(
+    feature_file: Path,
+    domain_dir: Path,
+    ports_dir: Path,
+    adapters_inbound_dir: Path,
+    adapters_outbound_dir: Path,
+) -> None:
+    feature_name = feature_file.stem
+
+    # ── Domain stub ───────────────────────────────────────────────────
+    domain_file = domain_dir / f"{feature_name}_service.py"
+    if not domain_file.exists():
+        domain_file.write_text(
+            f'"""Domain logic for {feature_name}"""\n\n'
+            f"def process_{feature_name}():\n"
+            f'    """\n'
+            f"    Generated from: {feature_file.name}\n"
+            f'    """\n'
+            f"    raise NotImplementedError\n"
+        )
+
+    # ── Port stub ─────────────────────────────────────────────────────
+    port_file = ports_dir / f"{feature_name}_port.py"
+    interface_name = (
+        "I" + feature_name.replace("_", " ").title().replace(" ", "") + "Port"
+    )
+    if not port_file.exists():
+        port_file.write_text(
+            f'"""Ports for {feature_name}"""\n'
+            f"from typing import Protocol\n\n"
+            f"class {interface_name}(Protocol):\n"
+            f"    def execute(self) -> None:\n"
+            f"        ...\n"
+        )
+
+    # ── Inbound adapter stub (MCP/API) ────────────────────────────────
+    adapter_in_file = adapters_inbound_dir / f"mcp_{feature_name}.py"
+    if not adapter_in_file.exists():
+        adapter_in_file.write_text(
+            f'"""Inbound adapter for {feature_name}"""\n\n'
+            f"# TODO: Implement FastMCP tool or FastAPI route mapped to domain\n"
+        )
+
+    # ── Outbound adapter stub (DB/Store) ──────────────────────────────
+    adapter_out_file = adapters_outbound_dir / f"store_{feature_name}.py"
+    if not adapter_out_file.exists():
+        adapter_out_file.write_text(
+            f'"""Outbound adapter for {feature_name}"""\n\n'
+            f"# TODO: Implement concrete ports matching {interface_name}\n"
+        )
+
+
 def main() -> None:
     """
     Entry point: parse CLI arguments and drive stub generation.
@@ -118,63 +170,13 @@ def main() -> None:
     # Generate stubs for each feature file discovered under features_dir.
     count = 0
     for feature_file in features_dir.rglob("*.feature"):
-        feature_name = feature_file.stem
-
-        # ── Domain stub ───────────────────────────────────────────────────
-        # The domain layer contains pure Python logic: no I/O, no framework
-        # imports.  The NotImplementedError is intentional — it forces
-        # developers to implement the real logic before tests can pass.
-        domain_file = domain_dir / f"{feature_name}_service.py"
-        if not domain_file.exists():
-            domain_file.write_text(
-                f'"""Domain logic for {feature_name}"""\n\n'
-                f"def process_{feature_name}():\n"
-                f'    """\n'
-                f"    Generated from: {feature_file.name}\n"
-                f'    """\n'
-                f"    raise NotImplementedError\n"
-            )
-
-        # ── Port stub ─────────────────────────────────────────────────────
-        # A Protocol class defines the contract that inbound and outbound
-        # adapters must satisfy.  Using ``Protocol`` (PEP 544) avoids
-        # coupling adapters to a concrete base class.
-        port_file = ports_dir / f"{feature_name}_port.py"
-        if not port_file.exists():
-            interface_name = (
-                "I" + feature_name.replace("_", " ").title().replace(" ", "") + "Port"
-            )
-            port_file.write_text(
-                f'"""Ports for {feature_name}"""\n'
-                f"from typing import Protocol\n\n"
-                f"class {interface_name}(Protocol):\n"
-                f"    def execute(self) -> None:\n"
-                f"        ...\n"
-            )
-
-        # ── Inbound adapter stub (MCP/API) ────────────────────────────────
-        # Inbound adapters translate external triggers (HTTP requests, MCP
-        # tool calls, CLI invocations) into domain calls.
-        adapter_in_file = adapters_inbound_dir / f"mcp_{feature_name}.py"
-        if not adapter_in_file.exists():
-            adapter_in_file.write_text(
-                f'"""Inbound adapter for {feature_name}"""\n\n'
-                f"# TODO: Implement FastMCP tool or FastAPI route mapped to domain\n"
-            )
-
-        # ── Outbound adapter stub (DB/Store) ──────────────────────────────
-        # Outbound adapters implement the port Protocol and translate domain
-        # calls into external side-effects (database writes, HTTP calls, etc.)
-        interface_name = (
-            "I" + feature_name.replace("_", " ").title().replace(" ", "") + "Port"
+        _generate_feature_stubs(
+            feature_file,
+            domain_dir,
+            ports_dir,
+            adapters_inbound_dir,
+            adapters_outbound_dir,
         )
-        adapter_out_file = adapters_outbound_dir / f"store_{feature_name}.py"
-        if not adapter_out_file.exists():
-            adapter_out_file.write_text(
-                f'"""Outbound adapter for {feature_name}"""\n\n'
-                f"# TODO: Implement concrete ports matching {interface_name}\n"
-            )
-
         count += 1
 
     print(f"OK — Stubs generation completed for {count} features in {src_dir}")

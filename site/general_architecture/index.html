@@ -2,90 +2,90 @@
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
-    
+
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
-      
-      
-      
-      
+
+
+
+
         <link rel="prev" href="..">
-      
-      
+
+
         <link rel="next" href="../future/">
-      
-      
-        
-      
-      
+
+
+
+
+
       <link rel="icon" href="../assets/images/favicon.png">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
-    
-    
-      
+
+
+
         <title>Architecture - Cornerstone Agentic CI</title>
-      
-    
-    
+
+
+
       <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
-      
-      
 
 
-    
-    
-      
-    
-    
-      
-        
-        
+
+
+
+
+
+
+
+
+
+
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
         <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
-      
-    
-    
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
-    
-      
 
-    
-    
+
+
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+
+
+
+
+
   </head>
-  
-  
+
+
     <body dir="ltr">
-  
-    
+
+
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
     <label class="md-overlay" for="__drawer"></label>
     <div data-md-component="skip">
-      
-        
+
+
         <a href="#arquitectura-general-cornerstone" class="md-skip">
           Skip to content
         </a>
-      
+
     </div>
     <div data-md-component="announce">
-      
+
     </div>
-    
-    
-      
+
+
+
 
 <header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href=".." title="Cornerstone Agentic CI" class="md-header__button md-logo" aria-label="Cornerstone Agentic CI" data-md-component="logo">
-      
-  
+
+
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
-      
+
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
     </label>
     <div class="md-header__title" data-md-component="header-title">
@@ -97,23 +97,23 @@
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
-            
+
               Architecture
-            
+
           </span>
         </div>
       </div>
     </div>
-    
-    
+
+
       <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
-    
-    
-    
-      
-      
+
+
+
+
+
         <label class="md-header__button md-icon" for="__search">
-          
+
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
         </label>
         <div class="md-search" data-md-component="search" role="dialog">
@@ -122,21 +122,21 @@
     <form class="md-search__form" name="search">
       <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
       <label class="md-search__icon md-icon" for="__search">
-        
+
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        
+
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
       </label>
       <nav class="md-search__options" aria-label="Search">
-        
+
         <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
-          
+
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
       </nav>
-      
+
         <div class="md-search__suggest" data-md-component="search-suggest"></div>
-      
+
     </form>
     <div class="md-search__output">
       <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
@@ -150,847 +150,893 @@
     </div>
   </div>
 </div>
-      
-    
-    
+
+
+
   </nav>
-  
+
 </header>
-    
+
     <div class="md-container" data-md-component="container">
-      
-      
-        
-          
-            
+
+
+
+
+
 <nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
   <div class="md-grid">
     <ul class="md-tabs__list">
-      
-        
-  
-  
-  
-  
+
+
+
+
+
+
     <li class="md-tabs__item">
       <a href=".." class="md-tabs__link">
-        
-  
-  
-    
-  
+
+
+
+
+
   Home
 
       </a>
     </li>
-  
 
-      
-        
-  
-  
-  
-    
-  
-  
+
+
+
+
+
+
+
+
+
     <li class="md-tabs__item md-tabs__item--active">
       <a href="./" class="md-tabs__link">
-        
-  
-  
-    
-  
+
+
+
+
+
   Architecture
 
       </a>
     </li>
-  
 
-      
-        
-  
-  
-  
-  
+
+
+
+
+
+
+
     <li class="md-tabs__item">
       <a href="../future/" class="md-tabs__link">
-        
-  
-  
-    
-  
+
+
+
+
+
   Roadmap
 
       </a>
     </li>
-  
 
-      
-        
-  
-  
-  
-  
-    
-    
+
+
+
+
+
+
+
+
+
       <li class="md-tabs__item">
         <a href="../adr/" class="md-tabs__link">
-          
-  
-  
-    
-  
+
+
+
+
+
   Architecture Decision Records
 
         </a>
       </li>
-    
-  
 
-      
-        
-  
-  
-  
-  
-    
-    
+
+
+
+
+
+
+
+
+    <li class="md-tabs__item">
+      <a href="../knowledge/" class="md-tabs__link">
+
+
+
+
+
+  Knowledge Base
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
       <li class="md-tabs__item">
         <a href="../tools/" class="md-tabs__link">
-          
-  
-  
-    
-  
+
+
+
+
+
   Tools
 
         </a>
       </li>
-    
-  
 
-      
+
+
+
     </ul>
   </div>
 </nav>
-          
-        
-      
+
+
+
       <main class="md-main" data-md-component="main">
         <div class="md-main__inner md-grid">
-          
-            
-              
+
+
+
               <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
                 <div class="md-sidebar__scrollwrap">
                   <div class="md-sidebar__inner">
-                    
 
 
-  
+
+
 
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href=".." title="Cornerstone Agentic CI" class="md-nav__button md-logo" aria-label="Cornerstone Agentic CI" data-md-component="logo">
-      
-  
+
+
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
     Cornerstone Agentic CI
   </label>
-  
+
   <ul class="md-nav__list" data-md-scrollfix>
-    
-      
-      
-  
-  
-  
-  
+
+
+
+
+
+
+
     <li class="md-nav__item">
       <a href=".." class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Home
-  
 
-    
+
+
+  <span class="md-ellipsis">
+
+
+    Home
+
+
+
   </span>
-  
-  
+
+
 
       </a>
     </li>
-  
 
-    
-      
-      
-  
-  
-    
-  
-  
-  
+
+
+
+
+
+
+
+
+
+
     <li class="md-nav__item md-nav__item--active">
-      
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-      
-      
-        
-      
-      
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Architecture
-  
 
-    
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+
+
+
+
+
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Architecture
+
+
+
   </span>
-  
-  
+
+
 
           <span class="md-nav__icon md-icon"></span>
         </label>
-      
-      <a href="./" class="md-nav__link md-nav__link--active">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Architecture
-  
 
-    
+      <a href="./" class="md-nav__link md-nav__link--active">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Architecture
+
+
+
   </span>
-  
-  
+
+
 
       </a>
-      
-        
+
+
 
 <nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
+
+
+
+
+
+
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
+
         <li class="md-nav__item">
   <a href="#posicion-en-el-ecosistema-deacero" class="md-nav__link">
     <span class="md-ellipsis">
-      
+
         Posición en el ecosistema DeAcero
-      
+
     </span>
   </a>
-  
+
 </li>
-      
+
         <li class="md-nav__item">
   <a href="#diagrama-de-componentes" class="md-nav__link">
     <span class="md-ellipsis">
-      
+
         Diagrama de componentes
-      
+
     </span>
   </a>
-  
+
 </li>
-      
+
         <li class="md-nav__item">
   <a href="#los-4-core-pipelines" class="md-nav__link">
     <span class="md-ellipsis">
-      
+
         Los 4 Core Pipelines
-      
+
     </span>
   </a>
-  
+
 </li>
-      
+
         <li class="md-nav__item">
   <a href="#componentes-en-detalle" class="md-nav__link">
     <span class="md-ellipsis">
-      
+
         Componentes en detalle
-      
+
     </span>
   </a>
-  
+
     <nav class="md-nav" aria-label="Componentes en detalle">
       <ul class="md-nav__list">
-        
+
           <li class="md-nav__item">
   <a href="#template-deagenticcornerstone" class="md-nav__link">
     <span class="md-ellipsis">
-      
+
         Template (deagentic/cornerstone)
-      
+
     </span>
   </a>
-  
+
 </li>
-        
+
           <li class="md-nav__item">
   <a href="#instrucciones-de-agente-multi-plataforma" class="md-nav__link">
     <span class="md-ellipsis">
-      
+
         Instrucciones de agente (multi-plataforma)
-      
+
     </span>
   </a>
-  
+
 </li>
-        
+
           <li class="md-nav__item">
   <a href="#skills-agentsskills-21-skills-en-7-dominios" class="md-nav__link">
     <span class="md-ellipsis">
-      
+
         Skills (.agents/skills/) — 21 skills en 7 dominios
-      
+
     </span>
   </a>
-  
+
 </li>
-        
+
           <li class="md-nav__item">
   <a href="#tools-tools" class="md-nav__link">
     <span class="md-ellipsis">
-      
+
         Tools (tools/)
-      
+
     </span>
   </a>
-  
+
 </li>
-        
+
           <li class="md-nav__item">
   <a href="#sdk-de-telemetria-telemetry" class="md-nav__link">
     <span class="md-ellipsis">
-      
+
         SDK de Telemetría (.telemetry/)
-      
+
     </span>
   </a>
-  
+
 </li>
-        
+
           <li class="md-nav__item">
   <a href="#cicd-pipeline" class="md-nav__link">
     <span class="md-ellipsis">
-      
+
         CI/CD Pipeline
-      
+
     </span>
   </a>
-  
+
 </li>
-        
+
           <li class="md-nav__item">
   <a href="#observability-service" class="md-nav__link">
     <span class="md-ellipsis">
-      
+
         Observability Service
-      
+
     </span>
   </a>
-  
+
 </li>
-        
+
           <li class="md-nav__item">
   <a href="#squit-mcp" class="md-nav__link">
     <span class="md-ellipsis">
-      
+
         SQUIT MCP
-      
+
     </span>
   </a>
-  
+
 </li>
-        
+
           <li class="md-nav__item">
   <a href="#sync-de-skills" class="md-nav__link">
     <span class="md-ellipsis">
-      
+
         Sync de Skills
-      
+
     </span>
   </a>
-  
+
 </li>
-        
+
       </ul>
     </nav>
-  
+
 </li>
-      
+
         <li class="md-nav__item">
   <a href="#variables-de-entorno" class="md-nav__link">
     <span class="md-ellipsis">
-      
+
         Variables de entorno
-      
+
     </span>
   </a>
-  
+
 </li>
-      
+
         <li class="md-nav__item">
   <a href="#flujos-de-datos" class="md-nav__link">
     <span class="md-ellipsis">
-      
+
         Flujos de datos
-      
+
     </span>
   </a>
-  
+
 </li>
-      
+
         <li class="md-nav__item">
   <a href="#soporte-multi-plataforma" class="md-nav__link">
     <span class="md-ellipsis">
-      
+
         Soporte multi-plataforma
-      
+
     </span>
   </a>
-  
+
 </li>
-      
+
         <li class="md-nav__item">
   <a href="#mcps-disponibles-en-deacero" class="md-nav__link">
     <span class="md-ellipsis">
-      
+
         MCPs disponibles en DeAcero
-      
+
     </span>
   </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-      
-    </li>
-  
 
-    
-      
-      
-  
-  
-  
-  
+</li>
+
+    </ul>
+
+</nav>
+
+    </li>
+
+
+
+
+
+
+
+
+
     <li class="md-nav__item">
       <a href="../future/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Roadmap
-  
 
-    
+
+
+  <span class="md-ellipsis">
+
+
+    Roadmap
+
+
+
   </span>
-  
-  
+
+
 
       </a>
     </li>
-  
 
-    
-      
-      
-  
-  
-  
-  
-    
-    
-      
-        
-          
-        
-      
-    
-    
-    
-      
-      
-    
-    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
+
+
+
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
-        
-          
+
+
           <div class="md-nav__link md-nav__container">
             <a href="../adr/" class="md-nav__link ">
-              
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Architecture Decision Records
-  
 
-    
+
+
+  <span class="md-ellipsis">
+
+
+    Architecture Decision Records
+
+
+
   </span>
-  
-  
+
+
 
             </a>
-            
+
           </div>
-        
+
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_4">
             <span class="md-nav__icon md-icon"></span>
-            
-  
+
+
     Architecture Decision Records
-  
+
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-            
+
+
+
           </ul>
         </nav>
-      
-    </li>
-  
 
-    
-      
-      
-  
-  
-  
-  
-    
-    
-      
-        
-          
-        
-      
-    
-    
-    
-      
-      
-    
-    
+    </li>
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../knowledge/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Knowledge Base
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
-        
-          
+
+
+
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+
+
           <div class="md-nav__link md-nav__container">
             <a href="../tools/" class="md-nav__link ">
-              
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Tools
-  
 
-    
+
+
+  <span class="md-ellipsis">
+
+
+    Tools
+
+
+
   </span>
-  
-  
+
+
 
             </a>
-            
+
           </div>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
+
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
-            
-  
+
+
     Tools
-  
+
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-            
+
+
+
           </ul>
         </nav>
-      
-    </li>
-  
 
-    
+    </li>
+
+
+
   </ul>
 </nav>
                   </div>
                 </div>
               </div>
-            
-            
-              
+
+
+
               <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
                 <div class="md-sidebar__scrollwrap">
                   <div class="md-sidebar__inner">
-                    
+
 
 <nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
+
+
+
+
+
+
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
+
         <li class="md-nav__item">
   <a href="#posicion-en-el-ecosistema-deacero" class="md-nav__link">
     <span class="md-ellipsis">
-      
+
         Posición en el ecosistema DeAcero
-      
+
     </span>
   </a>
-  
+
 </li>
-      
+
         <li class="md-nav__item">
   <a href="#diagrama-de-componentes" class="md-nav__link">
     <span class="md-ellipsis">
-      
+
         Diagrama de componentes
-      
+
     </span>
   </a>
-  
+
 </li>
-      
+
         <li class="md-nav__item">
   <a href="#los-4-core-pipelines" class="md-nav__link">
     <span class="md-ellipsis">
-      
+
         Los 4 Core Pipelines
-      
+
     </span>
   </a>
-  
+
 </li>
-      
+
         <li class="md-nav__item">
   <a href="#componentes-en-detalle" class="md-nav__link">
     <span class="md-ellipsis">
-      
+
         Componentes en detalle
-      
+
     </span>
   </a>
-  
+
     <nav class="md-nav" aria-label="Componentes en detalle">
       <ul class="md-nav__list">
-        
+
           <li class="md-nav__item">
   <a href="#template-deagenticcornerstone" class="md-nav__link">
     <span class="md-ellipsis">
-      
+
         Template (deagentic/cornerstone)
-      
+
     </span>
   </a>
-  
+
 </li>
-        
+
           <li class="md-nav__item">
   <a href="#instrucciones-de-agente-multi-plataforma" class="md-nav__link">
     <span class="md-ellipsis">
-      
+
         Instrucciones de agente (multi-plataforma)
-      
+
     </span>
   </a>
-  
+
 </li>
-        
+
           <li class="md-nav__item">
   <a href="#skills-agentsskills-21-skills-en-7-dominios" class="md-nav__link">
     <span class="md-ellipsis">
-      
+
         Skills (.agents/skills/) — 21 skills en 7 dominios
-      
+
     </span>
   </a>
-  
+
 </li>
-        
+
           <li class="md-nav__item">
   <a href="#tools-tools" class="md-nav__link">
     <span class="md-ellipsis">
-      
+
         Tools (tools/)
-      
+
     </span>
   </a>
-  
+
 </li>
-        
+
           <li class="md-nav__item">
   <a href="#sdk-de-telemetria-telemetry" class="md-nav__link">
     <span class="md-ellipsis">
-      
+
         SDK de Telemetría (.telemetry/)
-      
+
     </span>
   </a>
-  
+
 </li>
-        
+
           <li class="md-nav__item">
   <a href="#cicd-pipeline" class="md-nav__link">
     <span class="md-ellipsis">
-      
+
         CI/CD Pipeline
-      
+
     </span>
   </a>
-  
+
 </li>
-        
+
           <li class="md-nav__item">
   <a href="#observability-service" class="md-nav__link">
     <span class="md-ellipsis">
-      
+
         Observability Service
-      
+
     </span>
   </a>
-  
+
 </li>
-        
+
           <li class="md-nav__item">
   <a href="#squit-mcp" class="md-nav__link">
     <span class="md-ellipsis">
-      
+
         SQUIT MCP
-      
+
     </span>
   </a>
-  
+
 </li>
-        
+
           <li class="md-nav__item">
   <a href="#sync-de-skills" class="md-nav__link">
     <span class="md-ellipsis">
-      
+
         Sync de Skills
-      
+
     </span>
   </a>
-  
+
 </li>
-        
+
       </ul>
     </nav>
-  
+
 </li>
-      
+
         <li class="md-nav__item">
   <a href="#variables-de-entorno" class="md-nav__link">
     <span class="md-ellipsis">
-      
+
         Variables de entorno
-      
+
     </span>
   </a>
-  
+
 </li>
-      
+
         <li class="md-nav__item">
   <a href="#flujos-de-datos" class="md-nav__link">
     <span class="md-ellipsis">
-      
+
         Flujos de datos
-      
+
     </span>
   </a>
-  
+
 </li>
-      
+
         <li class="md-nav__item">
   <a href="#soporte-multi-plataforma" class="md-nav__link">
     <span class="md-ellipsis">
-      
+
         Soporte multi-plataforma
-      
+
     </span>
   </a>
-  
+
 </li>
-      
+
         <li class="md-nav__item">
   <a href="#mcps-disponibles-en-deacero" class="md-nav__link">
     <span class="md-ellipsis">
-      
+
         MCPs disponibles en DeAcero
-      
+
     </span>
   </a>
-  
+
 </li>
-      
+
     </ul>
-  
+
 </nav>
                   </div>
                 </div>
               </div>
-            
-          
-          
+
+
+
             <div class="md-content" data-md-component="content">
-              
+
               <article class="md-content__inner md-typeset">
-                
-                  
+
+
 
 
 
@@ -1001,59 +1047,58 @@
 </blockquote>
 <hr />
 <h2 id="posicion-en-el-ecosistema-deacero">Posición en el ecosistema DeAcero</h2>
-<pre><code class="language-mermaid">graph TB
-    subgraph deacero[&quot;Plataforma de Datos y Analítica — DeAcero&quot;]
+<pre class="mermaid"><code>graph TB
+    subgraph deacero["Plataforma de Datos y Analítica — DeAcero"]
         direction TB
-        subgraph legacy[&quot;Sistemas Legacy&quot;]
-            SQL[&quot;250+ instancias SQL Server\n2005-2019&quot;]
-            APPS[&quot;65 sistemas\n~13M líneas C#/VB.NET&quot;]
-            BB[&quot;645 repos Bitbucket\n47 proyectos&quot;]
+        subgraph legacy["Sistemas Legacy"]
+            SQL["250+ instancias SQL Server\n2005-2019"]
+            APPS["65 sistemas\n~13M líneas C#/VB.NET"]
+            BB["645 repos Bitbucket\n47 proyectos"]
         end
 
-        subgraph modern[&quot;Plataforma Moderna (GCP)&quot;]
-            BQ[&quot;BigQuery\nDWH central&quot;]
-            DBT[&quot;dbt\nSilver/Gold&quot;]
-            ALDB[&quot;AlloyDB ODS\n769 tablas&quot;]
-            COMP[&quot;Cloud Composer 2\nOrquestación&quot;]
+        subgraph modern["Plataforma Moderna (GCP)"]
+            BQ["BigQuery\nDWH central"]
+            DBT["dbt\nSilver/Gold"]
+            ALDB["AlloyDB ODS\n769 tablas"]
+            COMP["Cloud Composer 2\nOrquestación"]
         end
 
-        subgraph agents[&quot;Capa Agentic (F3 target)&quot;]
-            CS[&quot;⬡ Cornerstone\nScaffold + Skills + Telemetría&quot;]
-            SQUIT_SVC[&quot;SQUIT MCP\n5.7M objetos SQL&quot;]
-            OBS[&quot;Observability Service\nFastAPI + PostgreSQL&quot;]
+        subgraph agents["Capa Agentic (F3 target)"]
+            CS["⬡ Cornerstone\nScaffold + Skills + Telemetría"]
+            SQUIT_SVC["SQUIT MCP\n5.7M objetos SQL"]
+            OBS["Observability Service\nFastAPI + PostgreSQL"]
         end
     end
 
     legacy --&gt;|Archaeology Pipeline| CS
     CS --&gt;|modernización guiada| modern
     CS --&gt;|telemetría de agentes| OBS
-    CS --&gt;|búsqueda semántica| SQUIT_SVC
-</code></pre>
+    CS --&gt;|búsqueda semántica| SQUIT_SVC</code></pre>
 <hr />
 <h2 id="diagrama-de-componentes">Diagrama de componentes</h2>
-<pre><code class="language-mermaid">graph TB
-    subgraph template[&quot;deagentic/cornerstone&quot;]
-        CJ[&quot;cookiecutter.json\n11 variables&quot;]
-        HOOK[&quot;post_gen_project.py\nhook post-generación&quot;]
+<pre class="mermaid"><code>graph TB
+    subgraph template["deagentic/cornerstone"]
+        CJ["cookiecutter.json\n11 variables"]
+        HOOK["post_gen_project.py\nhook post-generación"]
     end
 
-    subgraph project[&quot;Proyecto generado (por equipo)&quot;]
-        INSTR[&quot;Instrucciones multi-plataforma\nAGENTS.md · CLAUDE.md · GEMINI.md · .cursorrules&quot;]
-        SKILLS[&quot;.agents/skills/\n21 skills · 7 dominios&quot;]
-        TOOLS[&quot;tools/\nADR gate · discovery · emit_ci&quot;]
-        TEL[&quot;.telemetry/\nSDK fire-and-forget&quot;]
-        CI[&quot;.github/workflows/ci.yml\nADR gate → tests → telemetría&quot;]
-        ENV[&quot;.env\nSQUIT_API_KEY · AGENTIC_TELEMETRY_URL&quot;]
+    subgraph project["Proyecto generado (por equipo)"]
+        INSTR["Instrucciones multi-plataforma\nAGENTS.md · CLAUDE.md · GEMINI.md · .cursorrules"]
+        SKILLS[".agents/skills/\n21 skills · 7 dominios"]
+        TOOLS["tools/\nADR gate · discovery · emit_ci"]
+        TEL[".telemetry/\nSDK fire-and-forget"]
+        CI[".github/workflows/ci.yml\nADR gate → tests → telemetría"]
+        ENV[".env\nSQUIT_API_KEY · AGENTIC_TELEMETRY_URL"]
     end
 
-    subgraph services[&quot;Servicios centrales&quot;]
-        OBS[&quot;Observability Service\nFastAPI + PostgreSQL\nVPS-IP-REDACTED:8000&quot;]
-        SQUIT[&quot;SQUIT MCP\nsquit-mcp.deacero.us\n5.7M objetos SQL legacy&quot;]
-        ATL[&quot;Atlassian MCP\nJira + Confluence\n117 espacios&quot;]
+    subgraph services["Servicios centrales"]
+        OBS["Observability Service\nFastAPI + PostgreSQL\nVPS-IP-REDACTED:8000"]
+        SQUIT["SQUIT MCP\nsquit-mcp.deacero.us\n5.7M objetos SQL legacy"]
+        ATL["Atlassian MCP\nJira + Confluence\n117 espacios"]
     end
 
-    subgraph sync[&quot;Sincronización automática&quot;]
-        SYNCH[&quot;sync_agents.sh\nUserPromptSubmit hook · 24h throttle\nRequiere: gh auth login&quot;]
+    subgraph sync["Sincronización automática"]
+        SYNCH["sync_agents.sh\nUserPromptSubmit hook · 24h throttle\nRequiere: gh auth login"]
     end
 
     CJ --&gt; HOOK
@@ -1065,20 +1110,18 @@
     CI  --&gt;|ci.run event| OBS
     TOOLS --&gt;|SQUIT_API_KEY| SQUIT
 
-    CLI[&quot;cornerstone CLI\nreport · status · deploy · sync · graph&quot;]
-    OBS --&gt;|GET /v1/summary| CLI
-</code></pre>
+    CLI["cornerstone CLI\nreport · status · deploy · sync · graph"]
+    OBS --&gt;|GET /v1/summary| CLI</code></pre>
 <hr />
 <h2 id="los-4-core-pipelines">Los 4 Core Pipelines</h2>
 <p>Cornerstone está estructurado alrededor de los 4 pipelines de agentic engineering de DeAcero:</p>
-<pre><code class="language-mermaid">graph LR
-    L[&quot;Sistema\nLegacy&quot;] --&gt; A
-    A[&quot;1. ARCHAEOLOGY\nEntender el sistema\nsoftware-archeologist\nretro-engineer\nSQUIT MCP&quot;] --&gt; D
-    D[&quot;2. DOCS\nDocumentar decisiones\nadr-writer\ndecision-logger\nlearning-protocol&quot;] --&gt; AR
-    AR[&quot;3. ARCHITECTURE\nDiseñar solución target\narchitect\nbdd-writer\ncode-reviewer&quot;] --&gt; R
-    R[&quot;4. RE-IMPLEMENTATION\nImplementar modernización\ntool-writer\ndatabase-expert\ngitops-expert&quot;] --&gt; M
-    M[&quot;Sistema\nModerno\n(GCP)&quot;]
-</code></pre>
+<pre class="mermaid"><code>graph LR
+    L["Sistema\nLegacy"] --&gt; A
+    A["1. ARCHAEOLOGY\nEntender el sistema\nsoftware-archeologist\nretro-engineer\nSQUIT MCP"] --&gt; D
+    D["2. DOCS\nDocumentar decisiones\nadr-writer\ndecision-logger\nlearning-protocol"] --&gt; AR
+    AR["3. ARCHITECTURE\nDiseñar solución target\narchitect\nbdd-writer\ncode-reviewer"] --&gt; R
+    R["4. RE-IMPLEMENTATION\nImplementar modernización\ntool-writer\ndatabase-expert\ngitops-expert"] --&gt; M
+    M["Sistema\nModerno\n(GCP)"]</code></pre>
 <table>
 <thead>
 <tr>
@@ -1157,7 +1200,7 @@
 </tbody>
 </table>
 <h3 id="skills-agentsskills-21-skills-en-7-dominios">Skills (<code>.agents/skills/</code>) — 21 skills en 7 dominios</h3>
-<pre><code>.agents/skills/
+<div class="highlight"><pre><span></span><code>.agents/skills/
 ├── core/               learning-protocol · tool-writer
 ├── software/
 │   ├── architecture/   architect · adr-writer · decision-logger
@@ -1169,13 +1212,13 @@
 │                       stitch-loop · react-components · shadcn-ui · remotion
 └── hardware/           embedded · hardware-analyst · smart-card
                         serial · usb-hid · bluetooth · nfc-rfid
-</code></pre>
+</code></pre></div>
 <p>Cada skill tiene:
 - <strong>Frontmatter YAML</strong> (<code>name</code>, <code>description</code>) — usado por el LLM para trigger automático
 - <strong>Protocolo de ejecución</strong> — pasos concretos, output format, circuit breakers
 - <strong>Evals</strong> (<code>evals/evals.json</code>) — casos de prueba para validar el skill</p>
 <h3 id="tools-tools">Tools (<code>tools/</code>)</h3>
-<pre><code>tools/
+<div class="highlight"><pre><span></span><code>tools/
 ├── check_adr_gate.py       ← ADR gate (CI enforcement)
 ├── emit_ci_event.py        ← emite ci.run al Observability Service
 ├── sync_agents.sh          ← sincroniza skills desde deagentic/cornerstone
@@ -1188,12 +1231,12 @@
     ├── api_mapper.py       ← inventario de llamadas a APIs externas
     ├── decompiler_manager.py ← gestiona ILSpy/CFR para .NET y Java
     └── ...
-</code></pre>
+</code></pre></div>
 <h3 id="sdk-de-telemetria-telemetry">SDK de Telemetría (<code>.telemetry/</code>)</h3>
-<pre><code class="language-python"># fire-and-forget — nunca bloquea, nunca lanza excepciones
-# no-op completo si AGENTIC_TELEMETRY_URL no está configurado
-from .telemetry import send_event, skill_span, tool_span, track_knowledge_created
-</code></pre>
+<div class="highlight"><pre><span></span><code><span class="c1"># fire-and-forget — nunca bloquea, nunca lanza excepciones</span>
+<span class="c1"># no-op completo si AGENTIC_TELEMETRY_URL no está configurado</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.telemetry</span><span class="w"> </span><span class="kn">import</span> <span class="n">send_event</span><span class="p">,</span> <span class="n">skill_span</span><span class="p">,</span> <span class="n">tool_span</span><span class="p">,</span> <span class="n">track_knowledge_created</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -1225,13 +1268,12 @@ from .telemetry import send_event, skill_span, tool_span, track_knowledge_create
 </tbody>
 </table>
 <h3 id="cicd-pipeline">CI/CD Pipeline</h3>
-<pre><code class="language-mermaid">graph LR
-    PR[&quot;Push / PR&quot;] --&gt; ADR{&quot;ADR gate\ncheck_adr_gate.py&quot;}
-    ADR --&gt;|&quot;library/*.py\nsin ADR nuevo&quot;| BLOCK[&quot;❌ merge\nbloqueado&quot;]
-    ADR --&gt;|&quot;pasa\no [skip-adr]&quot;| TEST[&quot;Tests + Lint\npytest · ruff · mypy&quot;]
-    TEST --&gt; EMIT[&quot;emit_ci_event.py\nci.run → Observability&quot;]
-    EMIT --&gt; DONE[&quot;✅&quot;]
-</code></pre>
+<pre class="mermaid"><code>graph LR
+    PR["Push / PR"] --&gt; ADR{"ADR gate\ncheck_adr_gate.py"}
+    ADR --&gt;|"library/*.py\nsin ADR nuevo"| BLOCK["❌ merge\nbloqueado"]
+    ADR --&gt;|"pasa\no [skip-adr]"| TEST["Tests + Lint\npytest · ruff · mypy"]
+    TEST --&gt; EMIT["emit_ci_event.py\nci.run → Observability"]
+    EMIT --&gt; DONE["✅"]</code></pre>
 <h3 id="observability-service">Observability Service</h3>
 <p>Microservicio central para visibilidad cross-team del uso de agentes IA en DeAcero.</p>
 <p><strong>Deployment:</strong> <code>VPS-IP-REDACTED:8000</code> (Docker Compose — mismo servidor que code-server)</p>
@@ -1279,11 +1321,11 @@ from .telemetry import send_event, skill_span, tool_span, track_knowledge_create
 </table>
 <p><strong>Schema:</strong> Tabla única <code>events</code> con payload <code>JSONB</code> (ADR-0002). Vista materializada <code>mv_summary</code> para dashboards.</p>
 <p><strong>Multi-tenant:</strong> Una instancia central. Cada proyecto se identifica por su <code>project_slug</code> único.</p>
-<p><strong>CLI:</strong></p>
-<pre><code class="language-bash">cornerstone report summary  --url $AGENTIC_TELEMETRY_URL
-cornerstone report cost     --url $AGENTIC_TELEMETRY_URL --group-by model
-cornerstone report events   --url $AGENTIC_TELEMETRY_URL --event-type skill.invoked
-</code></pre>
+<p><strong>CLI:</strong>
+<div class="highlight"><pre><span></span><code>cornerstone<span class="w"> </span>report<span class="w"> </span>summary<span class="w">  </span>--url<span class="w"> </span><span class="nv">$AGENTIC_TELEMETRY_URL</span>
+cornerstone<span class="w"> </span>report<span class="w"> </span>cost<span class="w">     </span>--url<span class="w"> </span><span class="nv">$AGENTIC_TELEMETRY_URL</span><span class="w"> </span>--group-by<span class="w"> </span>model
+cornerstone<span class="w"> </span>report<span class="w"> </span>events<span class="w">   </span>--url<span class="w"> </span><span class="nv">$AGENTIC_TELEMETRY_URL</span><span class="w"> </span>--event-type<span class="w"> </span>skill.invoked
+</code></pre></div></p>
 <h3 id="squit-mcp">SQUIT MCP</h3>
 <p>Búsqueda semántica sobre <strong>5.7 millones de objetos SQL legacy de DeAcero</strong> (stored procedures, vistas, funciones, tablas de 250+ instancias SQL Server).</p>
 <table>
@@ -1318,7 +1360,7 @@ cornerstone report events   --url $AGENTIC_TELEMETRY_URL --event-type skill.invo
 </table>
 <p>SQUIT es el habilitador del <strong>Archaeology Pipeline</strong>: permite encontrar stored procedures por significado de negocio ("cálculo de precio mínimo", "ajuste de inventario") sin conocer el nombre del objeto.</p>
 <h3 id="sync-de-skills">Sync de Skills</h3>
-<pre><code class="language-mermaid">sequenceDiagram
+<pre class="mermaid"><code>sequenceDiagram
     participant C as Claude Code
     participant H as UserPromptSubmit hook
     participant S as sync_agents.sh
@@ -1334,8 +1376,7 @@ cornerstone report events   --url $AGENTIC_TELEMETRY_URL --event-type skill.invo
         G--&gt;&gt;S: skills actualizados
         S-&gt;&gt;S: rsync → .agents/skills/
         S-&gt;&gt;S: escribir timestamp
-    end
-</code></pre>
+    end</code></pre>
 <p><strong>Prerequisito:</strong> <code>gh auth login</code> — acceso a repos privados de deagentic.
 <strong>Force sync:</strong> <code>bash tools/sync_agents.sh --force</code></p>
 <hr />
@@ -1374,18 +1415,17 @@ cornerstone report events   --url $AGENTIC_TELEMETRY_URL --event-type skill.invo
 </table>
 <hr />
 <h2 id="flujos-de-datos">Flujos de datos</h2>
-<pre><code class="language-mermaid">flowchart LR
-    DEV[&quot;Developer\n+ AI Agent&quot;] --&gt;|cookiecutter| GEN[&quot;Proyecto\ngenerado&quot;]
-    DEV --&gt;|activa skill| SK[&quot;skill.invoked&quot;]
-    DEV --&gt;|corre tool| TL[&quot;tool.executed&quot;]
-    DEV --&gt;|crea ADR| KN[&quot;knowledge.created&quot;]
-    DEV --&gt;|push/PR| CI[&quot;ci.run&quot;]
-    DEV --&gt;|busca SPs| SQ[&quot;SQUIT MCP\n5.7M objetos&quot;]
+<pre class="mermaid"><code>flowchart LR
+    DEV["Developer\n+ AI Agent"] --&gt;|cookiecutter| GEN["Proyecto\ngenerado"]
+    DEV --&gt;|activa skill| SK["skill.invoked"]
+    DEV --&gt;|corre tool| TL["tool.executed"]
+    DEV --&gt;|crea ADR| KN["knowledge.created"]
+    DEV --&gt;|push/PR| CI["ci.run"]
+    DEV --&gt;|busca SPs| SQ["SQUIT MCP\n5.7M objetos"]
 
-    SK &amp; TL &amp; KN &amp; CI --&gt;|fire-and-forget\nsi URL set| OBS[(&quot;Observability\nService\nVPS-IP-REDACTED&quot;)]
+    SK &amp; TL &amp; KN &amp; CI --&gt;|fire-and-forget\nsi URL set| OBS[("Observability\nService\nVPS-IP-REDACTED")]
 
-    OBS --&gt;|cornerstone report| DASH[&quot;CLI + Dashboard\ncosto por modelo\ntop skills\nCI pass rate&quot;]
-</code></pre>
+    OBS --&gt;|cornerstone report| DASH["CLI + Dashboard\ncosto por modelo\ntop skills\nCI pass rate"]</code></pre>
 <hr />
 <h2 id="soporte-multi-plataforma">Soporte multi-plataforma</h2>
 <table>
@@ -1489,48 +1529,52 @@ cornerstone report events   --url $AGENTIC_TELEMETRY_URL --event-type skill.invo
 
 
 
-                
+
               </article>
             </div>
-          
-          
+
+
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
-        
+
       </main>
-      
+
         <footer class="md-footer">
-  
+
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
       <div class="md-copyright">
-  
-  
+
+
     Made with
     <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
       Material for MkDocs
     </a>
-  
+
 </div>
-      
+
     </div>
   </div>
 </footer>
-      
+
     </div>
     <div class="md-dialog" data-md-component="dialog">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
-    
-    
-    
-      
-      
+
+
+
+
+
       <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.indexes", "search.suggest"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
-    
-    
+
+
       <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
-      
-    
+
+        <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+
+        <script src="../javascripts/mermaid.js"></script>
+
+
   </body>
 </html>

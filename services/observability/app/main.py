@@ -7,6 +7,8 @@ from fastapi.staticfiles import StaticFiles
 from .config import settings
 from .routers import health, ingest, query
 
+_AUTH_REALM = 'Basic realm="Agentic CI Dashboard"'
+
 app = FastAPI(
     title=settings.app_title,
     version=settings.app_version,
@@ -36,7 +38,7 @@ def _require_dashboard_auth(
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Authentication required",
-            headers={"WWW-Authenticate": 'Basic realm="Agentic CI Dashboard"'},
+            headers={"WWW-Authenticate": _AUTH_REALM},
         )
 
     user_ok = secrets.compare_digest(
@@ -50,7 +52,7 @@ def _require_dashboard_auth(
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid credentials",
-            headers={"WWW-Authenticate": 'Basic realm="Agentic CI Dashboard"'},
+            headers={"WWW-Authenticate": _AUTH_REALM},
         )
 
 
@@ -86,13 +88,13 @@ async def dashboard_auth_middleware(request, call_next):
 
         return Response(
             status_code=401,
-            headers={"WWW-Authenticate": 'Basic realm="Agentic CI Dashboard"'},
+            headers={"WWW-Authenticate": _AUTH_REALM},
         )
 
     try:
         decoded = base64.b64decode(auth_header[6:]).decode()
         username, _, password = decoded.partition(":")
-    except Exception:
+    except Exception:  # pylint: disable=broad-exception-caught
         from starlette.responses import Response
 
         return Response(status_code=401, headers={"WWW-Authenticate": "Basic"})
@@ -105,7 +107,7 @@ async def dashboard_auth_middleware(request, call_next):
 
         return Response(
             status_code=401,
-            headers={"WWW-Authenticate": 'Basic realm="Agentic CI Dashboard"'},
+            headers={"WWW-Authenticate": _AUTH_REALM},
         )
 
     return await call_next(request)

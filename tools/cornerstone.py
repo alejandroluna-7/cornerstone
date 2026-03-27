@@ -156,7 +156,7 @@ def _check_observability(base_dir: str = ".") -> bool:
             f"{url.rstrip('/')}/healthz", timeout=5
         ) as response:
             return response.status == 200
-    except Exception:
+    except Exception:  # pylint: disable=broad-exception-caught
         return False
 
 
@@ -185,6 +185,7 @@ def _check_github_auth() -> bool:
             ["gh", "auth", "status"],
             capture_output=True,
             timeout=10,
+            check=False,
         )
         return result.returncode == 0
     except (subprocess.TimeoutExpired, FileNotFoundError):

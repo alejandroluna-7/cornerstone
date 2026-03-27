@@ -50,7 +50,7 @@ _FACTURACION_META = {
 
 
 class _StubBuilder:
-    def build(self, source_path: str) -> dict:
+    def build(self, source_path: str) -> dict:  # pylint: disable=unused-argument
         return {
             "nodes": [{"id": "sp_stub"}],
             "edges": [],
@@ -199,7 +199,7 @@ def test_missing_db_raises_error(app):
                     "get_callers", {"db_name": "NONEXISTENT_DB", "sp_name": "sp_any"}
                 )
                 pytest.fail("Expected an error for missing database")
-            except Exception as exc:
+            except Exception as exc:  # pylint: disable=broad-exception-caught
                 assert "graph_builder" in str(exc).lower() or "NONEXISTENT_DB" in str(exc)
 
     _run(_test())

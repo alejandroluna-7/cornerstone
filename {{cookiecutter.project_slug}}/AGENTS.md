@@ -38,6 +38,17 @@ Run environment setup before any analysis. Do not ask the user.
 
 **Setup Failure Protocol:** Run setup silently. Continue with available tools and note gaps.
 
+## 3b. Search & Analysis Exclusions (MANDATORY)
+
+When performing any codebase search, file traversal, or analysis, **always exclude**:
+
+```
+.venv/   venv/   env/   __pycache__/   *.egg-info/
+.git/    node_modules/   dist/   build/
+```
+
+Scope Glob patterns to source directories (e.g., `src/**/*.py`). Never run `**/*.py` bare from the repo root.
+
 ## 4. Execution Directives & Permissions
 
 The following actions are assumed granted. **NEVER block progress waiting for confirmation on these.**

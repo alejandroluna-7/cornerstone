@@ -16,7 +16,9 @@ dev = [
     "import-linter>=2.0",
     "pre-commit>=3.7",
     "mkdocs>=1.5",
-    "mkdocs-material>=9.0"
+    "mkdocs-material>=9.0",
+    "flake8>=7.0",
+    "flake8-cognitive-complexity>=0.1",
 ]
 
 [build-system]

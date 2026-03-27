@@ -57,6 +57,13 @@ Use tools like Glob and Grep to identify languages, build systems, and key frame
 - Build files: `CMakeLists.txt`, `package.json`, `Cargo.toml`, etc.
 - Domain APIs: OS-level calls, networking libraries, hardware interfaces.
 
+**MANDATORY EXCLUSIONS** — never traverse these paths during any search or analysis:
+```
+.venv/   venv/   env/   __pycache__/   *.egg-info/
+.git/    node_modules/   dist/   build/
+```
+Always scope Glob patterns to source directories (e.g., `src/**/*.py`) rather than bare `**/*.py` from the repo root.
+
 **Step 1b — Binary artifact detection (decompile before analyzing)**
 
 Before source analysis, scan for compiled binary artifacts:

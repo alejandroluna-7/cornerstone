@@ -31,8 +31,12 @@ from pathlib import Path, PurePosixPath
 # ---------------------------------------------------------------------------
 
 GUARDED_PATTERNS = [
+    # Library source code (original gate)
     "__LIBRARY_PATH__/__PACKAGE_NAME__/*.py",
     "__LIBRARY_PATH__/__PACKAGE_NAME__/**/*.py",
+    # Agent skill files — executable prompt logic (ADR-0021)
+    ".agents/skills/*.md",
+    ".agents/skills/**/*.md",
 ]
 
 EXCLUSION_PATTERNS = [
@@ -124,7 +128,7 @@ def run_gate(
     Returns 0 for pass, 1 for fail.
     """
     print("=" * 60)
-    print("ADR GATE — checking library source changes")
+    print("ADR GATE — checking library source and skill file changes")
     print("=" * 60)
 
     guarded_changed = [f for f in changed_files if _is_guarded(f)]
@@ -133,7 +137,7 @@ def run_gate(
     print(f"Guarded files changed : {len(guarded_changed)}")
 
     if not guarded_changed:
-        print("\n[PASS] No library source files were changed. Gate open.")
+        print("\n[PASS] No guarded files (library source or skill files) were changed. Gate open.")
         return 0
 
     print("\nGuarded files that changed:")
@@ -163,18 +167,22 @@ def run_gate(
     changed_list = "\n".join(f"  - {f}" for f in guarded_changed)
 
     message = f"""
-ADR-GATE FAILED: library source code was changed without a new ADR.
+ADR-GATE FAILED: guarded files were changed without a new ADR.
 
-Changed library files:
+Changed guarded files:
 {changed_list}
+
+Guarded file types:
+  - Library source code (__LIBRARY_PATH__/__PACKAGE_NAME__/)
+  - Agent skill files (.agents/skills/**/*.md) — these are executable prompt logic (ADR-0021)
 
 Required action:
   1. Write an ADR in __ADR_PATH__/ADR-NNNN-<decision-title>.md
   2. Document the design decision, alternatives considered, and rationale
-  3. Include 'Implementation: __LIBRARY_PATH__/...' link in the ADR
-  4. Then commit the code change together with the ADR
+  3. Commit the change together with the ADR
 
 To bypass (trivial fixes only): add [skip-adr] to your commit message.
+  For skill edits covered by an existing ADR: [skip-adr] covered by ADR-NNNN
 See __ADR_PATH__/index.md for ADR writing guidance.
 """.strip()
 

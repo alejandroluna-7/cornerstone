@@ -20,7 +20,6 @@ VALID_EVENT_TYPES = {
 
 @router.post(
     "/events",
-    response_model=IngestEventResponse,
     status_code=status.HTTP_202_ACCEPTED,
 )
 async def ingest_event(
@@ -49,7 +48,7 @@ async def ingest_event(
     try:
         await db.execute(text("REFRESH MATERIALIZED VIEW CONCURRENTLY mv_summary"))
         await db.commit()
-    except Exception:
+    except Exception:  # pylint: disable=broad-exception-caught
         pass
 
     return IngestEventResponse(id=event.id)

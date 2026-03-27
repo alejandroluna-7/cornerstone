@@ -15,6 +15,23 @@ def tokenize(text):
     n = 5
     return [text[i:i+n] for i in range(len(text)-n+1)] if len(text) > n else [text]
 
+def _process_file_for_dedup(path, lsh, hashes, num_perm):
+    try:
+        with open(path, 'r', encoding='utf-8') as f:
+            content = f.read()
+    except Exception:
+        return
+
+    tokens = tokenize(content)
+    if not tokens: return
+
+    m = MinHash(num_perm=num_perm)
+    for token in tokens:
+        m.update(token.encode('utf-8'))
+
+    lsh.insert(path, m)
+    hashes[path] = m
+
 def run_dedup(target_dir, threshold=0.9, num_perm=128):
     lsh = MinHashLSH(threshold=threshold, num_perm=num_perm)
     hashes = {}
@@ -28,21 +45,7 @@ def run_dedup(target_dir, threshold=0.9, num_perm=128):
             ext = os.path.splitext(file)[1]
             if ext in extensions:
                 path = os.path.join(root, file)
-                try:
-                    with open(path, 'r', encoding='utf-8') as f:
-                        content = f.read()
-                except Exception:
-                    continue
-
-                tokens = tokenize(content)
-                if not tokens: continue
-
-                m = MinHash(num_perm=num_perm)
-                for token in tokens:
-                    m.update(token.encode('utf-8'))
-
-                lsh.insert(path, m)
-                hashes[path] = m
+                _process_file_for_dedup(path, lsh, hashes, num_perm)
 
     clusters = []
     seen = set()
