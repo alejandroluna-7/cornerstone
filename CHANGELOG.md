@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.4.3] — 2026-03-27
+
+- `fix(lint)`: enforce cognitive complexity < 12 across all python files
+
 ## [0.4.2] — 2026-03-27
 
 - `fix(quality)`: suppress W0611 unused-import in alembic env.py (S23 follow-up)
