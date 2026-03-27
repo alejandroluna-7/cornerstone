@@ -51,6 +51,26 @@ Not all skills apply equally to DeAcero's primary SQL Server modernization workf
 
 Hardware skills are included for completeness and future hardware-adjacent use cases. Do not route SQL modernization tasks to hardware skills.
 
+## 2b. Search & Analysis Exclusions (MANDATORY)
+
+When performing any codebase search, file traversal, or analysis — Glob, Grep, AST parsing, dependency mapping — you MUST **always exclude** the following paths:
+
+```
+.venv/
+venv/
+env/
+__pycache__/
+*.egg-info/
+.git/
+node_modules/
+dist/
+build/
+```
+
+These are generated artefacts, not source code. Traversing them wastes context tokens, produces false positives, and can cause runaway recursion in large dependency trees.
+
+**Rule:** Any Glob pattern must be scoped to source directories (e.g., `src/**/*.py`, `tools/**/*.py`) or must explicitly exclude the above paths. Never run `**/*.py` bare against the repo root.
+
 ## 3. DEDUPLICATION MANDATE
 Before writing any new tool, script, or proposing a new agent, you MUST consult this `AGENTS.md` and `docs/tools/index.md`. Reuse and refine existing capabilities. If merging two similar tools, keep the CLI contract compatible.
 
