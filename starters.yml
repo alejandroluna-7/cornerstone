@@ -1,0 +1,24 @@
+starters:
+  base:
+    description: "General-purpose discovery and modernization project (ADR-first, agent skills, telemetry)"
+    directory: starters/base
+    reference: null
+    stack: []
+
+  mcp:
+    description: "MCP-only server — hexagonal architecture (ports / adapters / domain)"
+    directory: starters/mcp
+    reference: services/graph-service
+    stack:
+      - fastmcp
+
+  api:
+    description: "FastAPI + PostgreSQL microservice with Alembic migrations and HTML dashboard"
+    directory: starters/api
+    reference: services/observability
+    stack:
+      - fastapi
+      - sqlalchemy
+      - alembic
+      - pydantic
+      - pydantic-settings

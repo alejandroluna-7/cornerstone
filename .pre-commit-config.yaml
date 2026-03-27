@@ -7,10 +7,10 @@ repos:
         - id: ruff
           name: "ruff"
           args: ["--fix", "--exit-non-zero-on-fix"]
-          exclude: "^{{cookiecutter.project_slug}}/|^builder/{{cookiecutter.project_slug}}/"
+          exclude: "^{{cookiecutter.project_slug}}/|^builder/{{cookiecutter.project_slug}}/|^starters/"
         - id: ruff-format
           name: "ruff format"
-          exclude: "^{{cookiecutter.project_slug}}/|^builder/{{cookiecutter.project_slug}}/"
+          exclude: "^{{cookiecutter.project_slug}}/|^builder/{{cookiecutter.project_slug}}/|^starters/"
 
     - repo: https://github.com/pre-commit/pre-commit-hooks
       rev: v4.6.0
@@ -19,13 +19,13 @@ repos:
           - id: end-of-file-fixer
           - id: check-yaml
             args: ["--unsafe"]
-            exclude: "^{{cookiecutter.project_slug}}/|^builder/{{cookiecutter.project_slug}}/"
+            exclude: "^{{cookiecutter.project_slug}}/|^builder/{{cookiecutter.project_slug}}/|^starters/"
           - id: check-json
           - id: check-added-large-files
           - id: check-case-conflict
           - id: check-merge-conflict
           - id: debug-statements
-            exclude: "^{{cookiecutter.project_slug}}/|^builder/{{cookiecutter.project_slug}}/"
+            exclude: "^{{cookiecutter.project_slug}}/|^builder/{{cookiecutter.project_slug}}/|^starters/"
 
     - repo: https://github.com/PyCQA/flake8
       rev: 7.1.0
@@ -34,4 +34,4 @@ repos:
           name: "Cognitive Complexity (flake8-cognitive-complexity)"
           additional_dependencies: ["flake8-cognitive-complexity"]
           args: ["--max-cognitive-complexity=11", "--select=CCR001"]
-          exclude: "^{{cookiecutter.project_slug}}/|^builder/{{cookiecutter.project_slug}}/"
+          exclude: "^{{cookiecutter.project_slug}}/|^builder/{{cookiecutter.project_slug}}/|^starters/"
