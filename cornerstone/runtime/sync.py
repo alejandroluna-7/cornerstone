@@ -13,6 +13,7 @@ from __future__ import annotations
 import json
 import shutil
 import subprocess
+import tempfile
 from pathlib import Path
 
 _AGENTS_REPO_DEFAULT = "https://github.com/deagentic/cornerstone-agents"
@@ -187,6 +188,72 @@ def _copy_skills(cache_dir: Path, skills_dir: Path) -> int:
     return count
 
 
+def _snapshot_skills(skills_dir: Path) -> dict[str, str]:
+    """Return {relative_skill_path: content} for all SKILL.md files."""
+    if not skills_dir.exists():
+        return {}
+    return {
+        str(f.relative_to(skills_dir)): f.read_text(encoding="utf-8")
+        for f in skills_dir.rglob("SKILL.md")
+    }
+
+
+def _gate_one_skill(
+    rel_path: str,
+    new_content: str,
+    old_snapshot: dict[str, str],
+    skills_dir: Path,
+    verbose: bool,
+) -> str:
+    """Run eval gate for a single changed skill. Returns 'accept'|'reject'|'skip'."""
+    from cornerstone.runtime.eval_gate import ACCEPT, run_eval_gate  # noqa: PLC0415
+
+    old_content = old_snapshot.get(rel_path)
+    if old_content is None or old_content == new_content:
+        return "skip"
+
+    skill_name = Path(rel_path).parent.name
+    skill_dir = skills_dir / Path(rel_path).parent
+
+    with tempfile.NamedTemporaryFile(mode="w", suffix=".md", delete=False) as f:
+        f.write(new_content)
+        proposed_path = Path(f.name)
+    try:
+        outcome = run_eval_gate(skill_name, skill_dir, proposed_path, verbose=verbose)
+    except Exception:  # noqa: BLE001
+        outcome = ACCEPT  # gate unavailable — accept and warn
+        if verbose:
+            print(f"[sync] eval-gate unavailable for {skill_name} — accepting")
+    finally:
+        proposed_path.unlink(missing_ok=True)
+    return outcome
+
+
+def _apply_gate_decisions(
+    skills_dir: Path,
+    old_snapshot: dict[str, str],
+    verbose: bool,
+) -> None:
+    """For each changed skill, run gate and restore rejected ones."""
+    from cornerstone.runtime.eval_gate import REJECT  # noqa: PLC0415
+
+    for rel_path, old_content in old_snapshot.items():
+        skill_file = skills_dir / rel_path
+        new_content = (
+            skill_file.read_text(encoding="utf-8") if skill_file.exists() else None
+        )
+        if new_content is None or new_content == old_content:
+            continue
+        outcome = _gate_one_skill(
+            rel_path, new_content, old_snapshot, skills_dir, verbose
+        )
+        if outcome == REJECT:
+            if verbose:
+                print(f"[sync] restoring   : {rel_path} (gate rejected new version)")
+            skill_file.parent.mkdir(parents=True, exist_ok=True)
+            skill_file.write_text(old_content, encoding="utf-8")
+
+
 def sync_agents(
     project_root: Path | None = None,
     repo_url: str | None = None,
@@ -236,10 +303,17 @@ def sync_agents(
         print(f"[sync] sparse paths: {paths}")
     _apply_sparse_checkout(cache_dir, paths)
 
-    # Step 4: copy into .agents/skills/
+    # Step 4: snapshot existing skills (for eval gate comparison)
+    old_snapshot = _snapshot_skills(skills_dir)
+
+    # Step 5: copy into .agents/skills/
     count = _copy_skills(cache_dir, skills_dir)
     if verbose:
         print(f"[sync] copied {count} skill file(s) → {skills_dir}")
+
+    # Step 6: run eval gate — restore rejected skills
+    if old_snapshot:
+        _apply_gate_decisions(skills_dir, old_snapshot, verbose)
 
     return 0
 

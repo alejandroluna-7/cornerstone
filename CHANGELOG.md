@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.15.0] — 2026-03-28
+
+- `feat(agents)`: ADR-0030 agentic skill evolution — soul.md, speciation model, cornerstone new agent
+
 ## [0.14.0] — 2026-03-28
 
 - `feat(sync)`: wire cornerstone sync with session-start auto-sync and cache-check fast path

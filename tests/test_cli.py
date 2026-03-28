@@ -14,11 +14,16 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 
 
 def _run(*args, cwd=None):
+    import os
+
+    env = os.environ.copy()
+    env["PYTHONPATH"] = str(REPO_ROOT)
     return subprocess.run(
         [sys.executable, "-m", "cornerstone.cli", *args],
         capture_output=True,
         text=True,
         cwd=cwd,
+        env=env,
     )
 
 
