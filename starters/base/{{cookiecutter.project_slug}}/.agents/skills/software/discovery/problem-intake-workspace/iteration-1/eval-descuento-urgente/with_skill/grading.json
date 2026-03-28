@@ -1,0 +1,39 @@
+{
+  "eval_id": 3,
+  "eval_name": "descuento-urgente",
+  "run": "with_skill",
+  "expectations": [
+    {
+      "text": "Tiene estructura de Archaeology Brief",
+      "passed": true,
+      "evidence": "Line 1: '# Archaeology Brief: Descuentos VIP no se aplican correctamente en pedidos'"
+    },
+    {
+      "text": "Intent identificado como bug",
+      "passed": true,
+      "evidence": "Line 4: '**Intent:** bug'"
+    },
+    {
+      "text": "Scope sugiere quick scan dado que es urgente",
+      "passed": true,
+      "evidence": "Line 50: '**Depth:** Quick scan — identificar el punto de falla y la causa raíz sin trazar la cadena completa'"
+    },
+    {
+      "text": "Menciona descuentos o VIP",
+      "passed": true,
+      "evidence": "Extensive: 'descuentos de clientes VIP', 'flag VIP', 'categoría VIP', 'descuento VIP'"
+    },
+    {
+      "text": "Incluye sección Entry Points con candidatos o TBD",
+      "passed": true,
+      "evidence": "5 TBD entry points with business-inferred type/schema/relevance + 3 ready SQUIT queries for future use"
+    },
+    {
+      "text": "Incluye Handoff Prompt listo para el archeologist",
+      "passed": true,
+      "evidence": "Full handoff prompt in Spanish matching user's language. Starts with 'Tarea urgente — bug en producción' to convey urgency."
+    }
+  ],
+  "pass_rate": 1.0,
+  "notes": "Excellent: brief written in Spanish (matching user's language and domain). Quick scan depth correctly inferred from urgency without being asked. SQUIT queries embedded in both the entry points section AND the handoff prompt."
+}

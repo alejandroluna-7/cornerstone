@@ -2,6 +2,7 @@ import sqlite3
 import argparse
 import os
 
+
 def print_leaves(db_path, limit=10, max_lines=None):
     if not os.path.exists(db_path):
         print(f"Database not found at {db_path}")
@@ -39,6 +40,7 @@ def print_leaves(db_path, limit=10, max_lines=None):
 
     conn.close()
 
+
 def print_roots(db_path, limit=10):
     if not os.path.exists(db_path):
         print(f"Database not found at {db_path}")
@@ -47,14 +49,14 @@ def print_roots(db_path, limit=10):
     conn = sqlite3.connect(db_path)
     cur = conn.cursor()
 
-    query = f"""
-    SELECT caller_path, COUNT(DISTINCT dependency_name) as call_count
-    FROM sql_dependencies
-    WHERE dependency_type = 'PROCEDURE'
-    GROUP BY caller_path
-    ORDER BY call_count DESC
-    LIMIT {limit};
-    """
+    query = (
+        f"SELECT caller_path, COUNT(DISTINCT dependency_name) as call_count"  # nosec B608  # query uses internal identifiers only
+        f" FROM sql_dependencies"
+        f" WHERE dependency_type = 'PROCEDURE'"
+        f" GROUP BY caller_path"
+        f" ORDER BY call_count DESC"
+        f" LIMIT {limit};"
+    )
 
     cur.execute(query)
     rows = cur.fetchall()
@@ -66,6 +68,7 @@ def print_roots(db_path, limit=10):
         print(f"{row[1]:<5} | {row[0]}")
 
     conn.close()
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Query SQL topology from the codebase index DB.")

@@ -4,6 +4,7 @@ import argparse
 import sys
 import os
 
+
 class SquitClient:
     def __init__(self, api_key, base_url="https://squit-mcp.deacero.us/mcp"):
         self.api_key = api_key
@@ -31,8 +32,10 @@ class SquitClient:
 
     def search(self, query, domains=None, types=None, limit=10):
         args = {"query": query, "limit": limit}
-        if domains: args["business_domains"] = domains
-        if types: args["object_types"] = types
+        if domains:
+            args["business_domains"] = domains
+        if types:
+            args["object_types"] = types
         return self._call_tool("squit_search", args)
 
     def get_code(self, object_id):
@@ -40,6 +43,7 @@ class SquitClient:
 
     def dependencies(self, object_name, limit=20):
         return self._call_tool("squit_dependencies", {"object_name": object_name, "limit": limit})
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="SQUIT Semantic SQL Client")

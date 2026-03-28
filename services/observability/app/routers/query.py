@@ -22,7 +22,7 @@ router = APIRouter(prefix="/v1", tags=["query"])
 
 
 @router.get("/events")
-async def list_events(
+async def list_events(  # pylint: disable=too-many-arguments,too-many-positional-arguments,too-many-locals
     event_type: Optional[str] = Query(None),
     project_slug: Optional[str] = Query(None),
     from_dt: Optional[datetime] = Query(None, alias="from"),
@@ -58,7 +58,7 @@ async def list_events(
 
 
 @router.get("/summary")
-async def summary(
+async def summary(  # pylint: disable=too-many-locals
     project_slug: Optional[str] = Query(None),
     from_dt: Optional[datetime] = Query(None, alias="from"),
     to_dt: Optional[datetime] = Query(None, alias="to"),

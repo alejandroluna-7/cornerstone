@@ -1,0 +1,13 @@
+{
+  "eval_id": 2,
+  "eval_name": "inventario-migration",
+  "prompt": "quiero documentar el proceso de generación de reportes de inventario para migrarlo a dbt. tenemos varios stored procedures que calculan el stock disponible y las mermas pero no sé cuáles son los principales.",
+  "assertions": [
+    {"id": "has-brief-structure", "description": "Tiene estructura de Archaeology Brief con secciones principales"},
+    {"id": "identifies-migration-or-doc-intent", "description": "Intent identificado como migration o documentation"},
+    {"id": "mentions-dbt-deliverable", "description": "Deliverables o contexto menciona dbt"},
+    {"id": "has-scope-section", "description": "Incluye sección Scope con depth definido"},
+    {"id": "has-handoff-prompt", "description": "Incluye Handoff Prompt listo para usar"},
+    {"id": "mentions-inventory-domain", "description": "Menciona inventario, stock o mermas"}
+  ]
+}

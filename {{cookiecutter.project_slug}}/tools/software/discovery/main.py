@@ -27,12 +27,12 @@ from pathlib import Path
 # Allow running from any directory
 sys.path.insert(0, str(Path(__file__).parent))
 
-from language_detector import detect_language
-from structure_mapper import map_structure
-from call_tree import build_call_tree
-from api_mapper import map_api_calls
-from decision_extractor import extract_decisions
-from reporter import generate_report
+from language_detector import detect_language  # noqa: E402
+from structure_mapper import map_structure  # noqa: E402
+from call_tree import build_call_tree  # noqa: E402
+from api_mapper import map_api_calls  # noqa: E402
+from decision_extractor import extract_decisions  # noqa: E402
+from reporter import generate_report  # noqa: E402
 
 
 def main():

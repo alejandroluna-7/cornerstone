@@ -27,7 +27,7 @@ COST_RATES: dict[str, dict[str, float]] = {
     "gemini-2.0-flash-lite":        {"input":  0.075, "output": 0.30},
     "gemini-2.0-pro":               {"input":  1.25,  "output": 5.00},
     "gemini-1.5-flash":             {"input":  0.075, "output": 0.30},
-    "gemini-1.5-flash-8b":          {"input":  0.0375,"output": 0.15},
+    "gemini-1.5-flash-8b":          {"input":  0.0375, "output": 0.15},
     "gemini-1.5-pro":               {"input":  1.25,  "output": 5.00},
     # --- OpenAI (for teams using GPT via openai SDK) ---
     "gpt-4o":                       {"input":  2.50,  "output": 10.00},

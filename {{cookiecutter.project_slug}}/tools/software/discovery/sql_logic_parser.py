@@ -1,7 +1,7 @@
 import re
-import os
 import argparse
 from pathlib import Path
+
 
 class SQLLogicParser:
     def __init__(self):
@@ -49,7 +49,7 @@ class SQLLogicParser:
 
     def generate_spec(self, proc_name, logic):
         spec = f"# Logic Specification: {proc_name}\n\n"
-        spec += f"## 1. Objective\n"
+        spec += "## 1. Objective\n"
         spec += f"Ingest and transform data into `{logic['target'] or 'Result Set'}`.\n\n"
 
         if logic["joins"]:
@@ -71,6 +71,7 @@ class SQLLogicParser:
                 spec += f"```sql\n{c}\n```\n"
 
         return spec
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()

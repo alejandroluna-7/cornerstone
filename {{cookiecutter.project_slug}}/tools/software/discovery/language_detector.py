@@ -6,7 +6,6 @@ build systems, hardware APIs, platform targets, and frameworks.
 
 from pathlib import Path
 from collections import Counter
-import re
 
 EXTENSION_MAP = {
     '.py': 'Python', '.js': 'JavaScript', '.ts': 'TypeScript',
@@ -107,7 +106,7 @@ def _process_file_for_language(f: Path, rel: str, build_systems: list, ext_count
         content = f.read_text(encoding='utf-8', errors='ignore')
         lines = content.count('\n')
         _check_hardware_apis(content, rel, hardware_hits)
-    except Exception:
+    except Exception:  # nosec B110  # best-effort: file read optional
         pass
     return lines
 

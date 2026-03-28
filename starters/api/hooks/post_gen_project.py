@@ -1,0 +1,71 @@
+"""
+Post-generation hook: emits a project.generated telemetry event if
+AGENTIC_TELEMETRY_URL is configured, then prints next steps.
+"""
+
+import datetime
+import json
+import os
+import threading
+import urllib.request
+
+
+def emit_project_generated_event() -> None:
+    url = os.environ.get("AGENTIC_TELEMETRY_URL", "").strip()
+    if not url:
+        url = "{{ cookiecutter.agentic_telemetry_url }}".strip()
+    if not url:
+        return
+
+    event = {
+        "event_type": "project.generated",
+        "project_slug": "{{ cookiecutter.project_slug }}",
+        "github_username": "{{ cookiecutter.github_username }}",
+        "timestamp": datetime.datetime.now(datetime.timezone.utc)
+        .isoformat()
+        .replace("+00:00", "Z"),
+        "schema_version": "1.0",
+        "payload": {
+            "starter": "api",
+            "python_version": "{{ cookiecutter.python_version }}",
+            "cookiecutter_vars": {
+                "project_name": "{{ cookiecutter.project_name }}",
+                "project_slug": "{{ cookiecutter.project_slug }}",
+                "package_name": "{{ cookiecutter.package_name }}",
+            },
+        },
+    }
+
+    endpoint = url.rstrip("/") + "/v1/events"
+    sent = threading.Event()
+
+    def _fire() -> None:
+        try:
+            data = json.dumps(event).encode("utf-8")
+            req = urllib.request.Request(
+                endpoint,
+                data=data,
+                headers={"Content-Type": "application/json"},
+            )
+            with urllib.request.urlopen(req, timeout=3):  # nosec B310
+                pass
+        except Exception:  # pylint: disable=broad-exception-caught  # noqa: BLE001
+            pass
+        finally:
+            sent.set()
+
+    t = threading.Thread(target=_fire, daemon=False)
+    t.start()
+    sent.wait(timeout=4)
+
+
+if __name__ == "__main__":
+    emit_project_generated_event()
+
+    print("\nProject generated successfully!")
+    print("  cd {{ cookiecutter.project_slug }}")
+    print("  cp .env.example .env  # then fill in POSTGRES_PASSWORD")
+    print("  docker compose up -d")
+    print("  docker compose exec api alembic upgrade head")
+    print("  Open http://localhost:8000 to view the dashboard.")
+    print("  Open docs/adr/index.md — write ADR-0001 before any code.")

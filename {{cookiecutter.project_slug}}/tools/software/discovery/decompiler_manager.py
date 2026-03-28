@@ -1,8 +1,8 @@
-import os
 import subprocess
 import shutil
 import argparse
 from pathlib import Path
+
 
 class DecompilerManager:
     def __init__(self, output_base="output/decompiled"):
@@ -88,6 +88,7 @@ class DecompilerManager:
         else:
             print(f"[SKIP] No decompiler for {ext} files.")
             return False
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Decompile binary artifacts for static analysis.")

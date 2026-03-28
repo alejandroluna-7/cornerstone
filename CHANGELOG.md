@@ -7,6 +7,38 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.8.0] — 2026-03-27
+
+- `feat(starters)`: Kedro-style starters system with base, mcp, and api archetypes (ADR-0024)
+
+## [0.7.0] — 2026-03-27
+
+- `feat(starters)`: Kedro-style starters system — `cornerstone new --starter` CLI with base, mcp, api archetypes (ADR-0024)
+
+## [0.6.0] — 2026-03-27
+
+- `feat(architecture)`: formalize services/ as archetype reference implementations (ADR-0023)
+
+## [0.5.0] — 2026-03-27
+
+- `feat(architecture)`: extract observability service to standalone repo (ADR-0023)
+
+## [0.4.7] — 2026-03-27
+
+- `fix(ci)`: scan all PR commits for [skip-adr] token, not just HEAD
+
+## [0.4.6] — 2026-03-27
+
+- `fix(ci)`: use git log for commit message in ADR gate, install service packages
+
+## [0.4.5] — 2026-03-27
+
+- `fix(quality)`: eliminate all remaining pylint/flake8 findings — 10.00/10 score
+
+## [0.4.4] — 2026-03-27
+
+- `fix(security)`: suppress bandit false positives and add nosec annotations (#27-#31)
+
 ## [0.4.3] — 2026-03-27
 
 - `fix(lint)`: enforce cognitive complexity < 12 across all python files

@@ -32,6 +32,170 @@ import urllib.request
 from datetime import datetime, timedelta
 from pathlib import Path
 
+try:
+    import yaml as _yaml
+
+    _HAS_YAML = True
+except ImportError:
+    _HAS_YAML = False
+
+# ---------------------------------------------------------------------------
+# Starters registry
+# ---------------------------------------------------------------------------
+
+_REPO_ROOT = Path(__file__).resolve().parent.parent
+_STARTERS_FILE = _REPO_ROOT / "starters.yml"
+
+
+def _parse_starters_yaml(path: Path) -> dict:
+    """Minimal YAML parser for starters.yml when PyYAML is unavailable."""
+    starters: dict = {}
+    current_name: str | None = None
+    current: dict = {}
+    in_stack = False
+    with open(path, encoding="utf-8") as f:
+        for raw in f:
+            line = raw.rstrip()
+            if not line or line.lstrip().startswith("#"):
+                continue
+            in_stack = _parse_starters_line(
+                line, starters, current_name, current, in_stack
+            )
+            if line.startswith("  ") and not line.startswith("    "):
+                current_name = line.strip().rstrip(":")
+                current = {}
+                in_stack = False
+    if current_name:
+        starters[current_name] = current
+    return starters
+
+
+def _apply_field(stripped: str, current: dict) -> bool:
+    """Parse a 4-space-indented field line into current. Returns new in_stack."""
+    if stripped == "stack:":
+        current["stack"] = []
+        return True
+    if ":" in stripped:
+        k, _, v = stripped.partition(":")
+        current[k.strip()] = v.strip() or None
+    return False
+
+
+def _parse_starters_line(
+    line: str, starters: dict, current_name, current: dict, in_stack: bool
+) -> bool:
+    """Process one line of starters.yml, mutating starters/current in-place. Returns new in_stack."""
+    if line.startswith("  ") and not line.startswith("    "):
+        if current_name:
+            starters[current_name] = current
+        return False
+    if line.startswith("    ") and not line.startswith("      ") and current_name:
+        return _apply_field(line.strip(), current)
+    if line.startswith("      - ") and in_stack and current_name:
+        current.setdefault("stack", []).append(line.strip().lstrip("- "))
+    return in_stack
+
+
+def _load_starters() -> dict:
+    """Load the starters registry from starters.yml."""
+    if not _STARTERS_FILE.exists():
+        return {}
+    if _HAS_YAML:
+        with open(_STARTERS_FILE, encoding="utf-8") as f:
+            data = _yaml.safe_load(f)
+        return data.get("starters", {})
+    return _parse_starters_yaml(_STARTERS_FILE)
+
+
+def list_starters() -> int:
+    """Print available starters from starters.yml."""
+    starters = _load_starters()
+    if not starters:
+        print("[!] No starters found. Expected starters.yml at repo root.")
+        return 1
+    print("\nAvailable Cornerstone starters:\n")
+    for name, spec in starters.items():
+        desc = spec.get("description", "")
+        ref = spec.get("reference") or ""
+        ref_str = f"  (reference: {ref})" if ref else ""
+        print(f"  {name:<15} {desc}")
+        if ref_str:
+            print(f"  {'':<15} {ref_str}")
+    print()
+    print("Usage:  cornerstone new --starter <name>")
+    return 0
+
+
+def _pick_starter_interactively(starters: dict) -> str | None:
+    """Prompt the user to pick a starter by number or name. Returns name or None on abort."""
+    print("\nSelect a Cornerstone starter:\n")
+    names = list(starters.keys())
+    for i, n in enumerate(names, 1):
+        desc = starters[n].get("description", "")
+        print(f"  [{i}] {n:<15} {desc}")
+    print()
+    try:
+        choice = input("Enter number or name: ").strip()
+    except (EOFError, KeyboardInterrupt):
+        print("\nAborted.")
+        return None
+    if choice.isdigit() and 1 <= int(choice) <= len(names):
+        return names[int(choice) - 1]
+    if choice in starters:
+        return choice
+    print(f"[!] Unknown starter: {choice!r}")
+    return None
+
+
+def create_project(starter: str | None, name: str | None) -> int:
+    """Scaffold a new project using the specified starter (or interactive picker)."""
+    starters = _load_starters()
+    if not starters:
+        print(
+            "[!] starters.yml not found or empty. Run from the Cornerstone repo root."
+        )
+        return 1
+
+    if not starter:
+        starter = _pick_starter_interactively(starters)
+        if not starter:
+            return 1
+
+    if starter not in starters:
+        print(f"[!] Unknown starter: {starter!r}")
+        print(f"    Available: {', '.join(starters)}")
+        return 1
+
+    spec = starters[starter]
+    template_path = _REPO_ROOT / spec.get("directory", f"starters/{starter}")
+
+    if not template_path.exists():
+        print(f"[!] Starter template not found: {template_path}")
+        print(f"    The '{starter}' starter has not been implemented yet.")
+        return 1
+
+    try:
+        from cookiecutter.main import cookiecutter  # pylint: disable=import-outside-toplevel
+    except ImportError:
+        print("[!] cookiecutter is not installed. Run: pip install cookiecutter")
+        return 1
+
+    extra_context: dict = {"project_name": name} if name else {}
+
+    print(f"\n[cornerstone new] Using starter: {starter}")
+    print(f"  Template: {template_path.relative_to(_REPO_ROOT)}")
+    if spec.get("reference"):
+        print(f"  Reference implementation: {spec['reference']}")
+    print()
+
+    cookiecutter(
+        str(template_path),
+        extra_context=extra_context or None,
+        no_input=bool(extra_context),
+    )
+    return 0
+
+
 REQUIRED_ENV_KEYS = ["AGENTIC_TELEMETRY_URL", "SQUIT_API_KEY"]
 SYNC_MAX_AGE_HOURS = 24
 
@@ -152,7 +316,7 @@ def _check_observability(base_dir: str = ".") -> bool:
     if not url:
         return False
     try:
-        with urllib.request.urlopen(
+        with urllib.request.urlopen(  # nosec B310  # URL sourced from config/env, not user input
             f"{url.rstrip('/')}/healthz", timeout=5
         ) as response:
             return response.status == 200
@@ -306,9 +470,39 @@ def main() -> None:
     return code is propagated correctly when the script is invoked from a
     shell or CI step.
     """
-    parser = argparse.ArgumentParser(description="Cornerstone CLI")
+    parser = argparse.ArgumentParser(
+        description="Cornerstone CLI — Agentic CI platform for DeAcero"
+    )
     subparsers = parser.add_subparsers(dest="command", required=True)
 
+    # cornerstone new
+    new_parser = subparsers.add_parser(
+        "new", help="Scaffold a new project from a Cornerstone starter"
+    )
+    new_parser.add_argument(
+        "--starter",
+        "-s",
+        metavar="NAME",
+        help="Starter name (base, mcp, api, …). Interactive picker if omitted.",
+    )
+    new_parser.add_argument(
+        "--name",
+        "-n",
+        metavar="NAME",
+        help="Project name (skips that prompt).",
+    )
+    new_parser.add_argument(
+        "--list",
+        "-l",
+        action="store_true",
+        dest="list_starters",
+        help="List available starters and exit.",
+    )
+
+    # cornerstone starters
+    subparsers.add_parser("starters", help="List available Cornerstone starters")
+
+    # cornerstone status
     status_parser = subparsers.add_parser(
         "status", help="Check the health of the agentic infrastructure"
     )
@@ -340,14 +534,20 @@ def main() -> None:
 
     args = parser.parse_args()
 
-    if args.command == "status":
+    if args.command == "new":
+        if args.list_starters:
+            sys.exit(list_starters())
+        sys.exit(create_project(args.starter, args.name))
+    elif args.command == "starters":
+        sys.exit(list_starters())
+    elif args.command == "status":
         sys.exit(check_status(args.json))
     elif args.command == "eval":
         # Import dynamically so we don't slow down the `cornerstone status` command
         base_dir = Path(__file__).resolve().parent
         if str(base_dir) not in sys.path:
             sys.path.insert(0, str(base_dir))
-        import run_swarm_eval
+        import run_swarm_eval  # pylint: disable=import-error
 
         run_swarm_eval.run_evaluation(args.legacy_app_path, args.dry_run, args.model)
         sys.exit(0)

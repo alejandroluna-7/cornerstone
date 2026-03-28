@@ -1,5 +1,10 @@
 # CornerStone
 
+[![CI](https://github.com/deagentic/cornerstone/actions/workflows/ci.yml/badge.svg)](https://github.com/deagentic/cornerstone/actions/workflows/ci.yml)
+[![Docs](https://github.com/deagentic/cornerstone/actions/workflows/docs.yml/badge.svg)](https://github.com/deagentic/cornerstone/actions/workflows/docs.yml)
+[![Code style: ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
+[![Quality Gate Status](https://snr.kronosb.com/api/project_badges/measure?project=DAGENTIC-CornerStone&metric=alert_status)](https://snr.kronosb.com/dashboard?id=DAGENTIC-CornerStone)
+
 **Cornerstone** es la infraestructura de scaffolding de DeAcero para proyectos Python con Agentic CI/CD. Provee el ecosistema completo de agentes IA — instrucciones, skills, herramientas, observabilidad y mandato ADR-first — preconfigurado y listo para usar desde el día uno.
 
 > **Misión deagentic:** Comprimir el tiempo y costo de modernización de sistemas legacy via Agentic Pipelines — de forma horizontal, entre todos los equipos del grupo.
@@ -27,11 +32,11 @@ El camino de modernización está estructurado en **4 fases** (F0-F3). Cornersto
 
 ```bash
 # Prerequisitos
-pip install cookiecutter
+pip install git+https://github.com/deagentic/cornerstone
 gh auth login          # requerido para sync automático de skills
 
 # Generar proyecto
-cookiecutter gh:deagentic/cornerstone
+cornerstone new
 ```
 
 ---
@@ -134,7 +139,7 @@ Bypass para fixes triviales: `[skip-adr]` en el commit message.
 ## Prerequisitos
 
 - Python 3.11+
-- `pip install cookiecutter`
+- `pip install git+https://github.com/deagentic/cornerstone`
 - [GitHub CLI](https://cli.github.com/) instalado y autenticado (`gh auth login`)
 - Docker (opcional — para Observability Service)
 
