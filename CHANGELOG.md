@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.8.2] — 2026-03-27
+
+- `fix(phase-0)`: pre-migration defect remediation before CLI restructure
+
 ## [0.8.1] — 2026-03-27
 
 - `fix(starters)`: align .mcp.json with ADR-0026 Runtime MCP contract

@@ -1,6 +1,5 @@
 # status: pending_implementation
 # generated_by: cornerstone-builder
-# archetype: {{cookiecutter.archetype}}
 # Replace this file with your verified .feature files from the characterization-tester.
 # Or if this is a greenfield project, write features from the problem-intake brief.
 

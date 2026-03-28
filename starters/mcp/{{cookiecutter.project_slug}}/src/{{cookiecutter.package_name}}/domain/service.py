@@ -1,6 +1,5 @@
 """
 {{cookiecutter.project_name}} — Domain Service
-Archetype: {{cookiecutter.archetype}}
 
 Pure Python, zero framework imports.
 Implement domain methods here; adapters/inbound/mcp.py calls these.
