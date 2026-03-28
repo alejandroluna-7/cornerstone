@@ -32,11 +32,11 @@ El camino de modernización está estructurado en **4 fases** (F0-F3). Cornersto
 
 ```bash
 # Prerequisitos
-pip install cookiecutter
+pip install git+https://github.com/deagentic/cornerstone
 gh auth login          # requerido para sync automático de skills
 
 # Generar proyecto
-cookiecutter gh:deagentic/cornerstone
+cornerstone new
 ```
 
 ---
@@ -139,7 +139,7 @@ Bypass para fixes triviales: `[skip-adr]` en el commit message.
 ## Prerequisitos
 
 - Python 3.11+
-- `pip install cookiecutter`
+- `pip install git+https://github.com/deagentic/cornerstone`
 - [GitHub CLI](https://cli.github.com/) instalado y autenticado (`gh auth login`)
 - Docker (opcional — para Observability Service)
 
