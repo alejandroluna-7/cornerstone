@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.10.1] — 2026-03-27
+
+- `test(coverage)`: complete test coverage for runtime MCP, factory, and CLI
+
 ## [0.10.0] — 2026-03-27
 
 - `feat(phase-3-4-5-6)`: Runtime MCP, Factory MCP, CLI routing, deprecations, import isolation
