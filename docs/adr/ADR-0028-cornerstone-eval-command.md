@@ -1,4 +1,4 @@
-# ADR-0021: Cornerstone Evaluator Integration
+# ADR-0028: Cornerstone Evaluator Integration
 
 - **Status:** Accepted
 - **Date:** 2026-03-26

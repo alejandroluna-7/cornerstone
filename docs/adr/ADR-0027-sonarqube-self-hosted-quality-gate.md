@@ -1,4 +1,4 @@
-# ADR-0020: SonarQube Self-Hosted Quality Gate for Cornerstone CI/CD
+# ADR-0027: SonarQube Self-Hosted Quality Gate for Cornerstone CI/CD
 
 **Status:** accepted
 **Deciders:** DeAcero Platform Team

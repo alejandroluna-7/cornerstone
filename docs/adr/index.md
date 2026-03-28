@@ -23,7 +23,6 @@ This index tracks all ADRs for the template itself (not for generated projects).
 | [ADR-0017](ADR-0017-root-pyproject-toml-dependency-management.md) | Root pyproject.toml for Dependency Management | accepted |
 | [ADR-0018](ADR-0018-mkdocs-and-technical-writer.md) | MkDocs Material and Technical Writer Agent | accepted |
 | [ADR-0019](ADR-0019-swarm-e2e-evaluations.md) | Swarm End-to-End Evaluations (Sandbox Benchmarking) | accepted |
-| [ADR-0020](ADR-0020-sonarqube-self-hosted-quality-gate.md) | SonarQube Self-Hosted Quality Gate for Cornerstone CI/CD | accepted |
 | [ADR-0020](ADR-0020-agentic-semantic-versioning.md) | Agentic Semantic Versioning via commit-msg Hook | accepted |
 | [ADR-0021](ADR-0021-skill-files-as-executable-prompt-logic.md) | Skill Files Are Executable Prompt Logic Subject to the ADR Gate | accepted |
 | [ADR-0022](ADR-0022-cognitive-complexity-gate.md) | Cognitive Complexity Gate via Pre-commit and SonarQube | accepted |
@@ -31,3 +30,5 @@ This index tracks all ADRs for the template itself (not for generated projects).
 | [ADR-0024](ADR-0024-cornerstone-starters-system.md) | Cornerstone Starters System — `cornerstone new --starter` | accepted |
 | [ADR-0025](ADR-0025-cornerstone-pip-first-dual-mode-cli.md) | Cornerstone pip-first CLI — Dual-Mode Context-Aware Architecture | accepted |
 | [ADR-0026](ADR-0026-cornerstone-cli-implementation-plan.md) | Cornerstone CLI — Implementation Plan and Contract Specifications | accepted |
+| [ADR-0027](ADR-0027-sonarqube-self-hosted-quality-gate.md) | SonarQube Self-Hosted Quality Gate for Cornerstone CI/CD | accepted |
+| [ADR-0028](ADR-0028-cornerstone-eval-command.md) | Cornerstone Evaluator Integration | accepted |
