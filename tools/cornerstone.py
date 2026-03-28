@@ -32,12 +32,7 @@ import urllib.request
 from datetime import datetime, timedelta
 from pathlib import Path
 
-try:
-    import yaml as _yaml
-
-    _HAS_YAML = True
-except ImportError:
-    _HAS_YAML = False
+import yaml
 
 # ---------------------------------------------------------------------------
 # Starters registry
@@ -47,64 +42,13 @@ _REPO_ROOT = Path(__file__).resolve().parent.parent
 _STARTERS_FILE = _REPO_ROOT / "starters.yml"
 
 
-def _parse_starters_yaml(path: Path) -> dict:
-    """Minimal YAML parser for starters.yml when PyYAML is unavailable."""
-    starters: dict = {}
-    current_name: str | None = None
-    current: dict = {}
-    in_stack = False
-    with open(path, encoding="utf-8") as f:
-        for raw in f:
-            line = raw.rstrip()
-            if not line or line.lstrip().startswith("#"):
-                continue
-            in_stack = _parse_starters_line(
-                line, starters, current_name, current, in_stack
-            )
-            if line.startswith("  ") and not line.startswith("    "):
-                current_name = line.strip().rstrip(":")
-                current = {}
-                in_stack = False
-    if current_name:
-        starters[current_name] = current
-    return starters
-
-
-def _apply_field(stripped: str, current: dict) -> bool:
-    """Parse a 4-space-indented field line into current. Returns new in_stack."""
-    if stripped == "stack:":
-        current["stack"] = []
-        return True
-    if ":" in stripped:
-        k, _, v = stripped.partition(":")
-        current[k.strip()] = v.strip() or None
-    return False
-
-
-def _parse_starters_line(
-    line: str, starters: dict, current_name, current: dict, in_stack: bool
-) -> bool:
-    """Process one line of starters.yml, mutating starters/current in-place. Returns new in_stack."""
-    if line.startswith("  ") and not line.startswith("    "):
-        if current_name:
-            starters[current_name] = current
-        return False
-    if line.startswith("    ") and not line.startswith("      ") and current_name:
-        return _apply_field(line.strip(), current)
-    if line.startswith("      - ") and in_stack and current_name:
-        current.setdefault("stack", []).append(line.strip().lstrip("- "))
-    return in_stack
-
-
 def _load_starters() -> dict:
     """Load the starters registry from starters.yml."""
     if not _STARTERS_FILE.exists():
         return {}
-    if _HAS_YAML:
-        with open(_STARTERS_FILE, encoding="utf-8") as f:
-            data = _yaml.safe_load(f)
-        return data.get("starters", {})
-    return _parse_starters_yaml(_STARTERS_FILE)
+    with open(_STARTERS_FILE, encoding="utf-8") as f:
+        data = yaml.safe_load(f)
+    return data.get("starters", {})
 
 
 def list_starters() -> int:

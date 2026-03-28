@@ -10,6 +10,19 @@ import threading
 import urllib.request
 
 
+def write_cornerstone_marker(starter: str) -> None:
+    import datetime, json
+    marker = {
+        "starter": starter,
+        "cornerstone_version": "0.8.0",
+        "generated_at": datetime.datetime.now(datetime.timezone.utc)
+            .isoformat().replace("+00:00", "Z"),
+    }
+    with open(".cornerstone", "w", encoding="utf-8") as f:
+        json.dump(marker, f, indent=2)
+    print("  wrote: .cornerstone")
+
+
 def emit_project_generated_event() -> None:
     url = os.environ.get("AGENTIC_TELEMETRY_URL", "").strip()
     if not url:
@@ -60,6 +73,7 @@ def emit_project_generated_event() -> None:
 
 
 if __name__ == "__main__":
+    write_cornerstone_marker("api")
     emit_project_generated_event()
 
     print("\nProject generated successfully!")

@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.8.1] — 2026-03-27
+
+- `fix(starters)`: align .mcp.json with ADR-0026 Runtime MCP contract
+
 ## [0.8.0] — 2026-03-27
 
 - `feat(starters)`: Kedro-style starters system with base, mcp, and api archetypes (ADR-0024)

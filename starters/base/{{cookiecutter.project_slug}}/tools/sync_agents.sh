@@ -17,7 +17,7 @@
 set -euo pipefail
 
 SKILLS_DIR="$(cd "$(dirname "$0")/.." && pwd)/.agents/skills"
-LAST_SYNC_FILE="$SKILLS_DIR/.last_sync"
+LAST_SYNC_FILE="$(cd "$(dirname "$0")/.." && pwd)/.agents/.last_sync"
 TEMPLATE_REPO="deagentic/cornerstone"  # source of truth for shared skills/tools
 PROJECT_SLUG="{{cookiecutter.project_slug}}"
 FORCE=false

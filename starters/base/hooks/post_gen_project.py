@@ -11,6 +11,19 @@ import threading
 import urllib.request
 
 
+def write_cornerstone_marker(starter: str) -> None:
+    import datetime, json
+    marker = {
+        "starter": starter,
+        "cornerstone_version": "0.8.0",
+        "generated_at": datetime.datetime.now(datetime.timezone.utc)
+            .isoformat().replace("+00:00", "Z"),
+    }
+    with open(".cornerstone", "w", encoding="utf-8") as f:
+        json.dump(marker, f, indent=2)
+    print("  wrote: .cornerstone")
+
+
 SUBSTITUTIONS = {
     "__LIBRARY_PATH__": "{{ cookiecutter.library_path }}",
     "__PACKAGE_NAME__": "{{ cookiecutter.package_name }}",
@@ -163,6 +176,7 @@ if __name__ == "__main__":
     for file_path in FILES_TO_PATCH:
         patch_file(file_path)
 
+    write_cornerstone_marker("base")
     emit_project_generated_event()
     install_git_hooks()
     install_skills_globally()

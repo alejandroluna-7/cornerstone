@@ -1,53 +1,41 @@
 """
-cornerstone-builder post-generation hook.
-
-Responsibilities:
-  1. Remove directories not needed by the selected archetype
-  2. Copy verified .feature files from input/ into tests/features/
-  3. Generate MCP tool stubs from feature file names (best-effort)
-  4. Patch _copy_without_render files (CI workflow)
-  5. Emit telemetry event
+Post-generation hook: writes the .cornerstone marker, copies feature files,
+generates MCP tool stubs, patches CI files, installs git hooks, and emits
+a project.generated telemetry event if AGENTIC_TELEMETRY_URL is configured.
 """
 
+import datetime
+import json
 import os
 import re
 import shutil
+import threading
+import urllib.request
 
-ARCHETYPE = "{{ cookiecutter.archetype }}"
+
 PACKAGE = "{{ cookiecutter.package_name }}"
 PROJECT = "{{ cookiecutter.project_name }}"
 FEATURES_PATH = "{{ cookiecutter.features_path }}"
 PYTHON_VERSION = "{{ cookiecutter.python_version }}"
 
-# ── 1. Archetype cleanup ───────────────────────────────────────────────────────
 
-# Directories that only exist for specific archetype groups.
-# Any dir listed here is removed if the archetype is not in the allowed set.
-ARCHETYPE_DIRS = {
-    os.path.join("src", PACKAGE, "api"): {"mcp-api", "mcp-ui-api", "api-only"},
-    os.path.join("src", PACKAGE, "worker"): {"worker", "mcp-worker"},
-    os.path.join("src", PACKAGE, "scheduler"): {"scheduled-job", "mcp-worker"},
-    os.path.join("src", PACKAGE, "etl"): {"etl-pipeline"},
-    os.path.join("src", PACKAGE, "cli"): {"cli-tool"},
-    os.path.join("src", PACKAGE, "reports"): {"report"},
-    "frontend": {"mcp-ui", "mcp-ui-api"},
-    # docker-compose.yml is always present (ADR-0013)
-}
+def write_cornerstone_marker(starter: str) -> None:
+    import datetime, json
+    marker = {
+        "starter": starter,
+        "cornerstone_version": "0.8.0",
+        "generated_at": datetime.datetime.now(datetime.timezone.utc)
+            .isoformat().replace("+00:00", "Z"),
+    }
+    with open(".cornerstone", "w", encoding="utf-8") as f:
+        json.dump(marker, f, indent=2)
+    print("  wrote: .cornerstone")
 
 
-def cleanup_archetype():
-    for path, allowed_archetypes in ARCHETYPE_DIRS.items():
-        if ARCHETYPE not in allowed_archetypes:
-            if os.path.isdir(path):
-                shutil.rmtree(path)
-            elif os.path.isfile(path):
-                os.remove(path)
+# ── 1. Copy verified feature files ────────────────────────────────────────────
 
 
-# ── 2. Copy verified feature files ────────────────────────────────────────────
-
-
-def copy_features():
+def copy_features() -> int:
     src = FEATURES_PATH
     dst = os.path.join("tests", "features")
     if not src or not os.path.isdir(src):
@@ -64,17 +52,15 @@ def copy_features():
     return copied
 
 
-# ── 3. Generate MCP tool stubs from feature files ─────────────────────────────
+# ── 2. Generate MCP tool stubs from feature files ─────────────────────────────
 
 _FEATURE_NAME_RE = re.compile(r"^Feature:\s+(.+)$", re.MULTILINE | re.IGNORECASE)
-_SCENARIO_RE = re.compile(r"^\s+Scenario:\s+(.+)$", re.MULTILINE | re.IGNORECASE)
 _TOOL_TAG_RE = re.compile(r"@tool:\s*(\S+)")
 _SP_TAG_RE = re.compile(r"@sp:\s*(\S+)")
 _CLASS_TAG_RE = re.compile(r"@class:\s*(\S+)")
 
 
 def _feature_to_tool_name(feature_file: str) -> str:
-    """Derive a snake_case tool name from the feature file name."""
     stem = os.path.splitext(os.path.basename(feature_file))[0]
     return re.sub(r"[^a-z0-9_]", "_", stem.lower()).strip("_")
 
@@ -110,20 +96,7 @@ def _read_or_create_unit_src(unit_path: str) -> str:
     )
 
 
-def generate_stubs():  # pylint: disable=too-many-locals
-    """
-    Scan tests/features/*.feature and generate stubs in 3 targets per tool:
-      1. adapters/inbound/mcp.py    — thin @mcp.tool() wrapper
-      2. domain/service.py          — domain method stub
-      3. tests/unit/test_service.py — unit test class stub (created if missing)
-
-    Tag priority for tool name: @tool: → @sp: → @class: → filename stem.
-    Only applies to MCP archetypes.
-    """
-    mcp_archetypes = {"mcp-only", "mcp-api", "mcp-ui", "mcp-ui-api", "mcp-worker"}
-    if ARCHETYPE not in mcp_archetypes:
-        return
-
+def generate_stubs() -> None:  # pylint: disable=too-many-locals
     mcp_path = os.path.join("src", PACKAGE, "adapters", "inbound", "mcp.py")
     domain_path = os.path.join("src", PACKAGE, "domain", "service.py")
     unit_path = os.path.join("tests", "unit", "test_service.py")
@@ -151,13 +124,12 @@ def generate_stubs():  # pylint: disable=too-many-locals
         tool_name = _get_tool_name(content, fname)
 
         if f"def {tool_name}" in mcp_src:
-            continue  # already present
+            continue
 
         title_match = _FEATURE_NAME_RE.search(content)
         title = title_match.group(1).strip() if title_match else fname
         class_name = _tool_class_name(tool_name)
 
-        # 1. adapters/inbound/mcp.py — thin wrapper
         mcp_stub = f"""
     @mcp.tool()
     def {tool_name}(**kwargs) -> dict:
@@ -167,17 +139,14 @@ def generate_stubs():  # pylint: disable=too-many-locals
         \"\"\"
         return service.{tool_name}(**kwargs)
 """
-        # Insert before the closing `return mcp`
         mcp_src = mcp_src.replace("    return mcp\n", mcp_stub + "    return mcp\n", 1)
 
-        # 2. domain/service.py — domain method stub
         domain_stub = f"""
     def {tool_name}(self, **kwargs) -> dict:
         raise NotImplementedError("{tool_name} not yet implemented")
 """
         domain_src += domain_stub
 
-        # 3. tests/unit/test_service.py — unit test class stub
         unit_stub = f"""
 
 class Test{class_name}:
@@ -201,7 +170,7 @@ class Test{class_name}:
         )
 
 
-# ── 4. Patch _copy_without_render files ───────────────────────────────────────
+# ── 3. Patch _copy_without_render files ───────────────────────────────────────
 
 SUBSTITUTIONS = {
     "__PYTHON_VERSION__": PYTHON_VERSION,
@@ -213,7 +182,7 @@ FILES_TO_PATCH = [
 ]
 
 
-def patch_files():
+def patch_files() -> None:
     for path in FILES_TO_PATCH:
         if not os.path.exists(path):
             continue
@@ -225,7 +194,7 @@ def patch_files():
             f.write(content)
 
 
-# ── 5. Install git hooks ──────────────────────────────────────────────────────
+# ── 4. Install git hooks ──────────────────────────────────────────────────────
 
 COMMIT_MSG_HOOK = """\
 #!/usr/bin/env bash
@@ -241,10 +210,10 @@ python "$CHECKER" "$1"
 """
 
 
-def install_git_hooks():
+def install_git_hooks() -> None:
     hooks_dir = os.path.join(".git", "hooks")
     if not os.path.isdir(hooks_dir):
-        return  # Not a git repo yet — skip silently
+        return
     hook_path = os.path.join(hooks_dir, "commit-msg")
     with open(hook_path, "w", encoding="utf-8") as f:
         f.write(COMMIT_MSG_HOOK)
@@ -252,50 +221,59 @@ def install_git_hooks():
     print("  Installed .git/hooks/commit-msg (ADR-0014 atomic-commit policy)")
 
 
-# ── 6. Telemetry ──────────────────────────────────────────────────────────────
+# ── 5. Telemetry ──────────────────────────────────────────────────────────────
 
 
-def emit_event():
-    import datetime
-    import json
-    import threading
-    import urllib.request
-
-    url = (
-        os.environ.get("AGENTIC_TELEMETRY_URL", "").strip()
-        or "{{ cookiecutter.agentic_telemetry_url }}".strip()
-    )
+def emit_event() -> None:
+    url = os.environ.get("AGENTIC_TELEMETRY_URL", "").strip()
+    if not url:
+        url = "{{ cookiecutter.agentic_telemetry_url }}".strip()
     if not url:
         return
+
     event = {
         "event_type": "project.generated",
         "project_slug": "{{ cookiecutter.project_slug }}",
-        "archetype": ARCHETYPE,
+        "github_username": "{{ cookiecutter.github_username }}",
         "timestamp": datetime.datetime.now(datetime.timezone.utc)
         .isoformat()
         .replace("+00:00", "Z"),
         "schema_version": "1.0",
+        "payload": {
+            "starter": "mcp",
+            "python_version": "{{ cookiecutter.python_version }}",
+            "cookiecutter_vars": {
+                "project_name": "{{ cookiecutter.project_name }}",
+                "project_slug": "{{ cookiecutter.project_slug }}",
+                "package_name": "{{ cookiecutter.package_name }}",
+            },
+        },
     }
 
-    def _fire():
+    endpoint = url.rstrip("/") + "/v1/events"
+    sent = threading.Event()
+
+    def _fire() -> None:
         try:
-            data = json.dumps(event).encode()
+            data = json.dumps(event).encode("utf-8")
             req = urllib.request.Request(
-                url.rstrip("/") + "/v1/events",
+                endpoint,
                 data=data,
                 headers={"Content-Type": "application/json"},
             )
             with urllib.request.urlopen(req, timeout=3):  # nosec B310  # URL sourced from config/env, not user input
                 pass
-        except Exception:  # nosec B110  # best-effort telemetry  # pylint: disable=broad-exception-caught
+        except Exception:  # nosec B110  # best-effort telemetry  # pylint: disable=broad-exception-caught  # noqa: BLE001
             pass
+        finally:
+            sent.set()
 
     t = threading.Thread(target=_fire, daemon=False)
     t.start()
-    t.join(timeout=4)
+    sent.wait(timeout=4)
 
 
-def rename_templates():
+def rename_templates() -> None:
     if os.path.exists("pyproject.toml.template"):
         os.rename("pyproject.toml.template", "pyproject.toml")
 
@@ -303,8 +281,8 @@ def rename_templates():
 # ── Main ──────────────────────────────────────────────────────────────────────
 
 if __name__ == "__main__":
-    print(f"\n=== cornerstone-builder post-gen (archetype: {ARCHETYPE}) ===")
-    cleanup_archetype()
+    print("\n=== cornerstone-builder post-gen (starter: mcp) ===")
+    write_cornerstone_marker("mcp")
     copy_features()
     generate_stubs()
     patch_files()
@@ -323,5 +301,5 @@ First sprint: make pytest go green by implementing domain methods in src/{PACKAG
 Each failing test corresponds to a .feature file — the failure IS the contract.
 
 Write ADR-0002 before your first code change.
-  docs/adr/ADR-0001-project-architecture.md already exists (archetype decision).
+  docs/adr/ADR-0001-project-architecture.md already exists.
 """)
