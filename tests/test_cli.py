@@ -105,7 +105,14 @@ def test_cli_runtime_version_from_project(generated_base_project):
 # ---------------------------------------------------------------------------
 
 
-def test_cli_exits_with_error_when_no_context(tmp_path):
+def test_starters_works_without_context(tmp_path):
+    """starters and new are bootstrap commands — they work from any directory."""
     result = _run("starters", cwd=str(tmp_path))
+    assert result.returncode == 0
+    assert "base" in result.stdout
+
+
+def test_runtime_command_errors_without_context(tmp_path):
+    """Runtime-only commands (status) still require a .cornerstone marker."""
+    result = _run("status", cwd=str(tmp_path))
     assert result.returncode != 0
-    assert "cornerstone" in result.stderr.lower()
