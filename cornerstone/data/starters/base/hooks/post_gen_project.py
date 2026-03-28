@@ -15,7 +15,10 @@ def write_cornerstone_marker(starter: str) -> None:
     import datetime, json
     marker = {
         "starter": starter,
-        "cornerstone_version": "0.8.0",
+        "capabilities": [],
+        "agents_repo": "https://github.com/deagentic/cornerstone-agents",
+        "agents_ref": "master",
+        "cornerstone_version": "0.13.0",
         "generated_at": datetime.datetime.now(datetime.timezone.utc)
             .isoformat().replace("+00:00", "Z"),
     }
