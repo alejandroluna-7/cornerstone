@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.17.0] — 2026-03-28
+
+- `feat`: implement ADR-0029 composable capability taxonomy
+
 ## [0.16.1] — 2026-03-28
 
 - `test(agents)`: unit + BDD tests for eval gate (ADR-0030 §2)
