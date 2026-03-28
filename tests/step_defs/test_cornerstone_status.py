@@ -14,7 +14,7 @@ from unittest.mock import MagicMock, patch
 import pytest
 from pytest_bdd import given, scenarios, then, when
 
-from tools.cornerstone import check_status
+from cornerstone.runtime.status import check_status
 
 # Load all scenarios from the feature file.
 scenarios("../features/cornerstone_status.feature")
