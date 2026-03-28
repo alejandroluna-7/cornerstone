@@ -2,6 +2,7 @@ import sqlite3
 import argparse
 import os
 
+
 def query_trace(db_path, proc_name):
     if not os.path.exists(db_path):
         print(f"Error: Database {db_path} not found.")
@@ -41,6 +42,7 @@ def query_trace(db_path, proc_name):
             for c in clones:
                 print(f"      -> {c[0]}")
     print("\n")
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Trace stored procedures to their source files.")

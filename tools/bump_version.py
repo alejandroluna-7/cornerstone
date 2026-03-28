@@ -152,7 +152,7 @@ def append_changelog(
 # ---------------------------------------------------------------------------
 
 
-def main() -> int:
+def main() -> int:  # pylint: disable=too-many-locals
     if len(sys.argv) < 2:
         print("[semver] ERROR: commit-msg file path required.", file=sys.stderr)
         return 1

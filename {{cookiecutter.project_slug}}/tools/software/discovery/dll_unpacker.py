@@ -1,7 +1,7 @@
-import os
 import pefile
 import argparse
 from pathlib import Path
+
 
 class DLLUnpacker:
     def __init__(self, output_base="output/unpacked_dll"):
@@ -80,6 +80,8 @@ class DLLUnpacker:
         with open(out_dir / "api_surface.txt", "w") as f:
             self._extract_exports(pe, f)
             self._extract_imports(pe, f)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Unpack DLL resources and metadata.")
     parser.add_argument("dll", help="Path to the DLL file")

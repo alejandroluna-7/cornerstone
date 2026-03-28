@@ -27,3 +27,7 @@ This index tracks all ADRs for the template itself (not for generated projects).
 | [ADR-0020](ADR-0020-agentic-semantic-versioning.md) | Agentic Semantic Versioning via commit-msg Hook | accepted |
 | [ADR-0021](ADR-0021-skill-files-as-executable-prompt-logic.md) | Skill Files Are Executable Prompt Logic Subject to the ADR Gate | accepted |
 | [ADR-0022](ADR-0022-cognitive-complexity-gate.md) | Cognitive Complexity Gate via Pre-commit and SonarQube | accepted |
+| [ADR-0023](ADR-0023-services-as-reference-implementations.md) | `services/` as Cornerstone Archetype Reference Implementations | accepted |
+| [ADR-0024](ADR-0024-cornerstone-starters-system.md) | Cornerstone Starters System — `cornerstone new --starter` | accepted |
+| [ADR-0025](ADR-0025-cornerstone-pip-first-dual-mode-cli.md) | Cornerstone pip-first CLI — Dual-Mode Context-Aware Architecture | accepted |
+| [ADR-0026](ADR-0026-cornerstone-cli-implementation-plan.md) | Cornerstone CLI — Implementation Plan and Contract Specifications | accepted |

@@ -15,7 +15,7 @@ class JsonFileStore:
         path = self._root / key / "data.json"
         if not path.exists():
             raise FileNotFoundError(f"No data found for {key!r}. Expected: {path}")
-        with open(path) as f:
+        with open(path, encoding="utf-8") as f:
             return json.load(f)
 
     def save(self, key: str, data: dict) -> None:
@@ -40,5 +40,5 @@ class JsonFileStore:
         path = self._root / key / "meta.json"
         if not path.exists():
             return None
-        with open(path) as f:
+        with open(path, encoding="utf-8") as f:
             return json.load(f)

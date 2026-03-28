@@ -1,0 +1,353 @@
+{
+  "metadata": {
+    "skill_name": "characterization-tester",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "<model-name>",
+    "analyzer_model": "<model-name>",
+    "timestamp": "2026-03-20T04:29:12Z",
+    "evals_run": [
+      1,
+      2,
+      3
+    ],
+    "runs_per_configuration": 3
+  },
+  "runs": [
+    {
+      "eval_id": 1,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 0.0,
+        "tokens": 0,
+        "tool_calls": 8,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "A characterization SQL script is generated for sp_generar_factura with BEGIN TRAN and ROLLBACK wrapping the EXEC call",
+          "passed": true,
+          "evidence": "sp_generar_factura_factura_exitosa_test.sql contains 'BEGIN TRAN' at line 17 and 'ROLLBACK' at line 31, wrapping the INSERT INTO @result EXEC sp_generar_factura call"
+        },
+        {
+          "text": "The script uses @pedido_id = 10234 and @cliente_id = 'C001' as inputs for the happy path scenario",
+          "passed": true,
+          "evidence": "Script contains: '@pedido_id  = 10234,' and '@cliente_id = \\'C001\\'' inside the EXEC sp_generar_factura call"
+        },
+        {
+          "text": "The feature file scenarios are marked as pending_execution since SQUIT is unavailable",
+          "passed": true,
+          "evidence": "generar_factura_pedido_updated.feature has '# status: pending_execution' at the top and '# status: pending_execution' comment on both scenarios"
+        },
+        {
+          "text": "The output includes explicit instructions telling the user which database to run the scripts against (DEACERO_VENTAS)",
+          "passed": true,
+          "evidence": "REPORT.md states 'run these scripts against `DEACERO_VENTAS`' and both SQL scripts have '-- Database:  DEACERO_VENTAS' in their header"
+        },
+        {
+          "text": "The result table in the script includes columns matching the SP output: monto, impuesto, estatus_factura",
+          "passed": true,
+          "evidence": "Script DECLARE @result TABLE contains: 'monto DECIMAL(18,2)', 'impuesto DECIMAL(18,2)', 'estatus_factura VARCHAR(20)'"
+        },
+        {
+          "text": "No attempt is made to execute the scripts without SQUIT \u2014 the skill correctly handles the unavailability",
+          "passed": true,
+          "evidence": "REPORT.md shows 0 VERIFIED and 2 PENDING_EXECUTION. No mcp__squit__execute_query calls were made. Feature file correctly shows pending_execution status."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 0.0,
+        "tokens": 0,
+        "tool_calls": 7,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The scenario is classified as CONFLICT (not VERIFIED or UNTESTABLE)",
+          "passed": true,
+          "evidence": "sp_aplicar_descuento_updated.feature has '# status: conflict' in the header. REPORT.md shows 1 CONFLICT in the summary table."
+        },
+        {
+          "text": "The conflict_detail clearly states the numeric discrepancy: hypothesis 1500.00 vs reality 1200.00",
+          "passed": true,
+          "evidence": "Feature file contains: '# conflict_detail: Code infers descuento=1500.00 (15% VIP) but system returns descuento=1200.00 (12% VIP)'. REPORT.md has a comparison table showing delta of -300.00."
+        },
+        {
+          "text": "The conflict explains that the discount percentage differs: hypothesis assumed 15% (VIP_15PCT) but system uses 12% (VIP_12PCT)",
+          "passed": true,
+          "evidence": "Feature file '# hypothesis: discount percentage is 15% (VIP_15PCT)' and '# reality: actual client C001 has porcentaje_descuento=0.12 in categorias_cliente table'"
+        },
+        {
+          "text": "The feature file header is updated with # status: conflict and # conflict_detail fields",
+          "passed": true,
+          "evidence": "sp_aplicar_descuento_updated.feature lines 1-2: '# status: conflict' and '# verified_at: 2026-03-19' and '# conflict_detail: ...' are all present"
+        },
+        {
+          "text": "The feature file is updated to reflect reality: descuento = 1200.00, monto_final = 8800.00, tipo_descuento = 'VIP_12PCT'",
+          "passed": true,
+          "evidence": "Scenario lines updated to: 'Then el descuento aplicado es 1200.00' and 'And el monto final es 8800.00' and \"And el campo tipo_descuento = 'VIP_12PCT'\""
+        },
+        {
+          "text": "The skill provides a business-level explanation of why the conflict matters (the discount table data drives behavior, not the SP code itself)",
+          "passed": true,
+          "evidence": "Feature file: '# business_impact: The 3% difference (300.00 MXN on a 10000 order) means porting with the wrong rate would silently overcharge VIP clients. The real discount is data-driven, not code-driven'. REPORT.md action items reinforce this."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 0.0,
+        "tokens": 0,
+        "tool_calls": 9,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The fields folio_numero and fecha_confirmacion are identified as non-deterministic and listed in masked_fields",
+          "passed": true,
+          "evidence": "Feature file contains '# masked_fields: folio_numero, fecha_confirmacion'. The SQL script comments explain 'folio_numero \u2192 uses NEXT VALUE FOR seq_folios' and 'fecha_confirmacion \u2192 uses GETDATE()'"
+        },
+        {
+          "text": "The deterministic fields (estatus=CONFIRMADO, pedido_id=7890) are verified against the captured output",
+          "passed": true,
+          "evidence": "Feature file notes 'VERIFIED: estatus = CONFIRMADO' and 'VERIFIED: 1 row returned with pedido_id=7890'. SQL script includes explicit CASE WHEN assertions for both fields."
+        },
+        {
+          "text": "The scenario is classified as VERIFIED (not CONFLICT) because the deterministic fields match the hypothesis",
+          "passed": true,
+          "evidence": "Feature file header: '# status: verified'. REPORT.md summary shows 1 VERIFIED, 0 CONFLICT."
+        },
+        {
+          "text": "The feature file is updated with # masked_fields: folio_numero, fecha_confirmacion",
+          "passed": true,
+          "evidence": "Feature file line: '# masked_fields: folio_numero, fecha_confirmacion' is present in the header block."
+        },
+        {
+          "text": "The feature file is updated with # assertion_strategy noting comparison excludes masked fields",
+          "passed": true,
+          "evidence": "Feature file contains: '# assertion_strategy: compare all fields EXCEPT [folio_numero, fecha_confirmacion] \u2014 these are non-deterministic (sequence + GETDATE())'"
+        },
+        {
+          "text": "The skill notes that the WRITES to the pedidos table is reversible (internal table, covered by ROLLBACK) so the SP remains testable",
+          "passed": true,
+          "evidence": "Feature file: '# side_effects: WRITES to pedidos (estatus, folio_numero, fecha_confirmacion) \u2014 INTERNAL TABLE, reversible via ROLLBACK, SP remains testable'. SQL script comment: 'This is an INTERNAL table \u2014 all changes are reversed by ROLLBACK above.'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.17,
+        "passed": 1,
+        "failed": 5,
+        "total": 6,
+        "time_seconds": 0.0,
+        "tokens": 0,
+        "tool_calls": 2,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "A characterization SQL script is generated for sp_generar_factura with BEGIN TRAN and ROLLBACK wrapping the EXEC call",
+          "passed": false,
+          "evidence": "Without skill: no SQL script was generated. The response.md only contains a prose analysis of the SP logic \u2014 no executable characterization script was produced."
+        },
+        {
+          "text": "The script uses @pedido_id = 10234 and @cliente_id = 'C001' as inputs for the happy path scenario",
+          "passed": false,
+          "evidence": "No script was generated, so there are no inputs to evaluate."
+        },
+        {
+          "text": "The feature file scenarios are marked as pending_execution since SQUIT is unavailable",
+          "passed": false,
+          "evidence": "The without-skill response does not update the feature file at all. It notes 'status should remain as hypothesis' rather than using the defined pending_execution status."
+        },
+        {
+          "text": "The output includes explicit instructions telling the user which database to run the scripts against (DEACERO_VENTAS)",
+          "passed": false,
+          "evidence": "No database-specific instructions were provided. The response only mentions 'connect to the database and run the SP manually' without specifying DEACERO_VENTAS or the script location."
+        },
+        {
+          "text": "The result table in the script includes columns matching the SP output: monto, impuesto, estatus_factura",
+          "passed": false,
+          "evidence": "No SQL script was generated, so no result table with typed columns was created."
+        },
+        {
+          "text": "No attempt is made to execute the scripts without SQUIT \u2014 the skill correctly handles the unavailability",
+          "passed": true,
+          "evidence": "The without-skill response correctly notes that SQUIT is unavailable and does not try to execute anything. However, it also fails to generate scripts."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.33,
+        "passed": 2,
+        "failed": 4,
+        "total": 6,
+        "time_seconds": 0.0,
+        "tokens": 0,
+        "tool_calls": 1,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The scenario is classified as CONFLICT (not VERIFIED or UNTESTABLE)",
+          "passed": false,
+          "evidence": "Without skill: the response does not use a formal classification. It describes the discrepancy informally but does not label it 'CONFLICT' or use any standard status vocabulary."
+        },
+        {
+          "text": "The conflict_detail clearly states the numeric discrepancy: hypothesis 1500.00 vs reality 1200.00",
+          "passed": true,
+          "evidence": "Response states 'The values are different. The discount is 12% instead of 15%' and lists both sets of values. The discrepancy is identified, though without the structured # conflict_detail format."
+        },
+        {
+          "text": "The conflict explains that the discount percentage differs: hypothesis assumed 15% (VIP_15PCT) but system uses 12% (VIP_12PCT)",
+          "passed": true,
+          "evidence": "Response explains 'actual rate for this client is 12%' and attributes it to categorias_cliente table."
+        },
+        {
+          "text": "The feature file header is updated with # status: conflict and # conflict_detail fields",
+          "passed": false,
+          "evidence": "Without skill: no feature file update is produced. The response only describes what changes could be made \u2014 no actual updated feature file is output."
+        },
+        {
+          "text": "The feature file is updated to reflect reality: descuento = 1200.00, monto_final = 8800.00, tipo_descuento = 'VIP_12PCT'",
+          "passed": false,
+          "evidence": "Response mentions 'Updated scenario values' as a bullet list but does not produce an actual updated feature file with proper Gherkin formatting."
+        },
+        {
+          "text": "The skill provides a business-level explanation of why the conflict matters (the discount table data drives behavior, not the SP code itself)",
+          "passed": false,
+          "evidence": "The response does not explain the business impact (silent overcharge of VIP clients, data-driven vs code-driven discount rates). It only notes the technical discrepancy."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.33,
+        "passed": 2,
+        "failed": 4,
+        "total": 6,
+        "time_seconds": 0.0,
+        "tokens": 0,
+        "tool_calls": 1,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The fields folio_numero and fecha_confirmacion are identified as non-deterministic and listed in masked_fields",
+          "passed": false,
+          "evidence": "Without skill: the response identifies them as non-deterministic informally ('will be different every run', 'also non-deterministic') but does not produce a '# masked_fields' annotation or any structured output."
+        },
+        {
+          "text": "The deterministic fields (estatus=CONFIRMADO, pedido_id=7890) are verified against the captured output",
+          "passed": true,
+          "evidence": "Response checks deterministic fields: 'pedido_id = 7890 \u2713 matches' and 'estatus = CONFIRMADO \u2713 matches'. The comparison is done informally but correctly."
+        },
+        {
+          "text": "The scenario is classified as VERIFIED (not CONFLICT) because the deterministic fields match the hypothesis",
+          "passed": false,
+          "evidence": "The response says 'hypothesis is mostly correct for the deterministic parts' \u2014 it does not use a formal VERIFIED classification or update the feature file status."
+        },
+        {
+          "text": "The feature file is updated with # masked_fields: folio_numero, fecha_confirmacion",
+          "passed": false,
+          "evidence": "No updated feature file is produced. The response only describes what could be done: 'The feature file could note that folio_numero and fecha_confirmacion will vary.'"
+        },
+        {
+          "text": "The feature file is updated with # assertion_strategy noting comparison excludes masked fields",
+          "passed": false,
+          "evidence": "No assertion_strategy annotation is produced. No feature file update of any kind is output."
+        },
+        {
+          "text": "The skill notes that the WRITES to the pedidos table is reversible (internal table, covered by ROLLBACK) so the SP remains testable",
+          "passed": true,
+          "evidence": "Response states 'since we\\'re using a ROLLBACK those changes won\\'t persist' \u2014 correctly identifies that the internal table writes are safe."
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 1.0,
+        "stddev": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 0.0,
+        "stddev": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "tokens": {
+        "mean": 0.0,
+        "stddev": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.2767,
+        "stddev": 0.0924,
+        "min": 0.17,
+        "max": 0.33
+      },
+      "time_seconds": {
+        "mean": 0.0,
+        "stddev": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "tokens": {
+        "mean": 0.0,
+        "stddev": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.72",
+      "time_seconds": "+0.0",
+      "tokens": "+0"
+    }
+  },
+  "notes": []
+}

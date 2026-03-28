@@ -4,6 +4,7 @@ import sqlite3
 import argparse
 from pathlib import Path
 
+
 class SQLProcedureAnalyzer:
     def __init__(self, db_path=None):
         if db_path is None:
@@ -49,22 +50,28 @@ class SQLProcedureAnalyzer:
         # Regex for EXEC [Schema].[Proc] or EXEC Proc
         exec_matches = re.findall(r'EXEC(?:UTE)?\s+([\w\.\[\]]+)', content, re.IGNORECASE)
         for match in exec_matches:
-            self.cursor.execute("INSERT INTO sql_dependencies (caller_path, dependency_name, dependency_type, raw_line) VALUES (?, ?, ?, ?)",
-                               (str(file_path), match, 'PROCEDURE', f"EXEC {match}"))
+            self.cursor.execute(
+                "INSERT INTO sql_dependencies (caller_path, dependency_name, dependency_type, raw_line) VALUES (?, ?, ?, ?)",
+                (str(file_path), match, 'PROCEDURE', f"EXEC {match}"))
 
         # Regex for Tables (FROM [Schema].[Table], JOIN [Table], etc)
         table_matches = re.findall(r'(?:FROM|JOIN|UPDATE|INTO)\s+([\w\.\[\]]+)', content, re.IGNORECASE)
         for match in table_matches:
             if match.upper() not in ['SELECT', 'INSERT', 'UPDATE', 'DELETE', 'VALUES']:
-                self.cursor.execute("INSERT INTO sql_dependencies (caller_path, dependency_name, dependency_type, raw_line) VALUES (?, ?, ?, ?)",
-                                   (str(file_path), match, 'TABLE/VIEW', f"REF {match}"))
+                self.cursor.execute(
+                    "INSERT INTO sql_dependencies (caller_path, dependency_name, dependency_type, raw_line) VALUES (?, ?, ?, ?)",
+                    (str(file_path), match, 'TABLE/VIEW', f"REF {match}"))
 
         # 2. Extract Metrics & CRUD
         crud = []
-        if re.search(r'INSERT\s+INTO', content, re.IGNORECASE): crud.append('C')
-        if re.search(r'SELECT\s+', content, re.IGNORECASE): crud.append('R')
-        if re.search(r'UPDATE\s+', content, re.IGNORECASE): crud.append('U')
-        if re.search(r'DELETE\s+', content, re.IGNORECASE): crud.append('D')
+        if re.search(r'INSERT\s+INTO', content, re.IGNORECASE):
+            crud.append('C')
+        if re.search(r'SELECT\s+', content, re.IGNORECASE):
+            crud.append('R')
+        if re.search(r'UPDATE\s+', content, re.IGNORECASE):
+            crud.append('U')
+        if re.search(r'DELETE\s+', content, re.IGNORECASE):
+            crud.append('D')
 
         # Simple complexity score: count IF, WHILE, CASE, BEGIN
         complexity = len(re.findall(r'\b(IF|WHILE|CASE|BEGIN)\b', content, re.IGNORECASE))
@@ -91,6 +98,7 @@ class SQLProcedureAnalyzer:
                         print(f"Processed {files_processed} procedures...")
         self.conn.commit()
         print(f"Finished analysis. Total procedures: {files_processed}")
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Analyze T-SQL stored procedures for dependencies and CRUD logic.")

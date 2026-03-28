@@ -130,7 +130,7 @@ def _grade_swarm_output(project_dir: Path, model: str, elapsed_time: float) -> N
             ["git", "add", "."], cwd=project_dir, check=True, capture_output=True
         )
 
-        new_files_proc = subprocess.run(
+        new_files_proc = subprocess.run(  # pylint: disable=subprocess-run-check
             ["git", "diff", "--name-only", "--diff-filter=A", "HEAD"],
             cwd=project_dir,
             capture_output=True,
@@ -143,27 +143,27 @@ def _grade_swarm_output(project_dir: Path, model: str, elapsed_time: float) -> N
         print("[+] Gate: Architecture constraint passed.")
 
         # Piping git diff into python tools/check_adr_gate.py
-        diff_proc = subprocess.Popen(
+        with subprocess.Popen(
             ["git", "diff", "--name-only", "HEAD"],
             cwd=project_dir,
             stdout=subprocess.PIPE,
-        )
-        subprocess.run(
-            [
-                "python",
-                "tools/check_adr_gate.py",
-                "--commit-message",
-                "Swarm execution",
-                "--new-files",
-                new_files,
-            ],
-            cwd=project_dir,
-            stdin=diff_proc.stdout,
-            check=True,
-        )
-        diff_proc.wait()
-        if diff_proc.returncode != 0:
-            raise subprocess.CalledProcessError(diff_proc.returncode, "git diff")
+        ) as diff_proc:
+            subprocess.run(
+                [
+                    "python",
+                    "tools/check_adr_gate.py",
+                    "--commit-message",
+                    "Swarm execution",
+                    "--new-files",
+                    new_files,
+                ],
+                cwd=project_dir,
+                stdin=diff_proc.stdout,
+                check=True,
+            )
+            diff_proc.wait()
+            if diff_proc.returncode != 0:
+                raise subprocess.CalledProcessError(diff_proc.returncode, "git diff")
         print("[+] Gate: ADR generation passed.")
 
         subprocess.run(["pytest", "tests/"], cwd=project_dir, check=True)
@@ -175,7 +175,7 @@ def _grade_swarm_output(project_dir: Path, model: str, elapsed_time: float) -> N
         )
 
 
-def run_evaluation(legacy_app_path: str, dry_run: bool, model: str) -> None:
+def run_evaluation(legacy_app_path: str, dry_run: bool, model: str) -> None:  # pylint: disable=too-many-locals
     # Locate paths
     repo_root = Path(__file__).resolve().parent.parent
     legacy_app_dir = repo_root / legacy_app_path

@@ -1,0 +1,39 @@
+{
+  "eval_id": 1,
+  "eval_name": "facturacion-bug",
+  "run": "without_skill",
+  "expectations": [
+    {
+      "text": "El output contiene '# Archaeology Brief:' con título descriptivo",
+      "passed": false,
+      "evidence": "No brief structure. Response is generic hypothesis list and diagnostic questions."
+    },
+    {
+      "text": "El intent se identifica como 'bug'",
+      "passed": false,
+      "evidence": "Intent is not classified. Response treats it as discovery + asks for more context."
+    },
+    {
+      "text": "Incluye sección Entry Points con TBD + tip SQUIT",
+      "passed": false,
+      "evidence": "No Entry Points section. No mention of SQUIT. No concrete objects identified."
+    },
+    {
+      "text": "Incluye sección Handoff Prompt lista para usar",
+      "passed": false,
+      "evidence": "No Handoff Prompt. Response ends with a request for more information from the user."
+    },
+    {
+      "text": "Incluye sección Business Question clara",
+      "passed": false,
+      "evidence": "No Business Question section. Root question is implicit and not formalized."
+    },
+    {
+      "text": "Menciona el dominio de facturación/billing",
+      "passed": true,
+      "evidence": "Mentions 'facturas', 'factura', 'módulo de facturación' — domain is referenced."
+    }
+  ],
+  "pass_rate": 0.167,
+  "notes": "Generic response with useful hypotheses (race condition, rounding, discounts) but no structure, no entry points, no handoff. Ends by asking the user for more information instead of structuring what's known."
+}

@@ -40,13 +40,26 @@ graph TB
 
 ---
 
+## Los 6 Pilares de Cornerstone
+
+La arquitectura de Cornerstone se fundamenta en seis pilares estratégicos que garantizan la escalabilidad, gobernanza y eficiencia de la ingeniería agentic en DeAcero:
+
+1. **La Herramienta Central: Dual-Mode CLI y Servidores MCP**: Operación dual como generador de proyectos (Factory Mode) y herramienta de runtime, con integración nativa al ecosistema Model Context Protocol (**ADR-0025**, **ADR-0024**).
+2. **Estructura del Código: Arquitectura Hexagonal**: Adopción de patrones de diseño que separan la lógica de negocio de los agentes y la infraestructura, facilitando la mantenibilidad y evolución tecnológica (**ADR-0013**).
+3. **Gobernanza y "Quality Gates"**: Aplicación rigurosa de controles de calidad (ADR Gate, Atomic Commits, SemVer Agentic) para asegurar la integridad del ciclo de vida del software (**ADR-0007**, **ADR-0021**, **ADR-0014**, **ADR-0020**, **ADR-0022**).
+4. **Inteligencia Artificial como Código (Prompts as Code)**: Tratamiento de prompts y skills como activos de software versionables, testeables y documentados (**ADR-0021**, **ADR-0018**).
+5. **Telemetría y Observabilidad Centralizada**: Visibilidad total sobre el comportamiento, costos y efectividad de los agentes mediante instrumentación "fire-and-forget" (**ADR-0001** a **ADR-0003**).
+6. **El Oráculo Central: graph-service MCP**: Centralización del descubrimiento de servicios y conocimiento distribuido a través de una interfaz MCP unificada (**ADR-0010**).
+
+---
+
 ## Diagrama de componentes
 
 ```mermaid
 graph TB
-    subgraph template["deagentic/cornerstone"]
-        CJ["cookiecutter.json\n11 variables"]
-        HOOK["post_gen_project.py\nhook post-generación"]
+    subgraph template["cornerstone CLI (Factory Mode)"]
+        CJ["cornerstone new\nselección de starter"]
+        HOOK["post_gen_project.py\n.cornerstone marker"]
     end
 
     subgraph project["Proyecto generado (por equipo)"]
@@ -56,6 +69,7 @@ graph TB
         TEL[".telemetry/\nSDK fire-and-forget"]
         CI[".github/workflows/ci.yml\nADR gate → tests → telemetría"]
         ENV[".env\nSQUIT_API_KEY · AGENTIC_TELEMETRY_URL"]
+        RMCP[".mcp.json\nRuntime MCP Server"]
     end
 
     subgraph services["Servicios centrales"]
@@ -77,7 +91,7 @@ graph TB
     CI  -->|ci.run event| OBS
     TOOLS -->|SQUIT_API_KEY| SQUIT
 
-    CLI["cornerstone CLI\nreport · status · deploy · sync · graph"]
+    CLI["cornerstone CLI (Runtime Mode)\nstatus · emit · eval · mcp"]
     OBS -->|GET /v1/summary| CLI
 ```
 
@@ -108,12 +122,12 @@ graph LR
 
 ## Componentes en detalle
 
-### Template (deagentic/cornerstone)
+### Cornerstone CLI (Factory Mode)
 
-Fuente de verdad del ecosistema. Un equipo corre `cookiecutter gh:deagentic/cornerstone` una sola vez.
+Fuente de verdad del ecosistema distribuido como paquete pip. Un equipo corre `cornerstone new` una sola vez para generar su proyecto con una arquitectura de modo dual guiada por el contexto (ADR-0025).
 
-- **`cookiecutter.json`** — 11 variables: nombre del proyecto, rutas, Python version, SQUIT API key, telemetry URL
-- **`hooks/post_gen_project.py`** — post-generación: parchea placeholders en `_copy_without_render`, emite evento `project.generated`
+- **`cornerstone/data/starters/`** — Catálogo de starters ocultando a cookiecutter como motor interno.
+- **`hooks/post_gen_project.py`** — post-generación: escribe el marker `.cornerstone`, parchea placeholders en `_copy_without_render` y genera el `.mcp.json` que conecta al agente con el Runtime MCP.
 
 ### Instrucciones de agente (multi-plataforma)
 
@@ -203,7 +217,7 @@ Microservicio central para visibilidad cross-team del uso de agentes IA en DeAce
 
 | Evento | Cuándo | Datos clave |
 |---|---|---|
-| `project.generated` | `cookiecutter gh:deagentic/cornerstone` | project_slug, python_version |
+| `project.generated` | `cornerstone new` | project_slug, python_version |
 | `skill.invoked` | Agente activa un skill | skill_name, model, tokens, costo_usd |
 | `tool.executed` | Se ejecuta una tool | tool_name, tool_path, duration_ms |
 | `ci.run` | Finaliza un run de CI | adr_gate_passed, tests_passed, ref |

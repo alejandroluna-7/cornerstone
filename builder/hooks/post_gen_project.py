@@ -53,7 +53,7 @@ def copy_features():
     if not src or not os.path.isdir(src):
         print(f"  [INFO] No features path provided or directory not found: {src!r}")
         print(f"         Add verified .feature files to {dst}/ manually.")
-        return
+        return 0
 
     copied = 0
     for fname in os.listdir(src):
@@ -110,7 +110,7 @@ def _read_or_create_unit_src(unit_path: str) -> str:
     )
 
 
-def generate_stubs():
+def generate_stubs():  # pylint: disable=too-many-locals
     """
     Scan tests/features/*.feature and generate stubs in 3 targets per tool:
       1. adapters/inbound/mcp.py    — thin @mcp.tool() wrapper
@@ -248,7 +248,7 @@ def install_git_hooks():
     hook_path = os.path.join(hooks_dir, "commit-msg")
     with open(hook_path, "w", encoding="utf-8") as f:
         f.write(COMMIT_MSG_HOOK)
-    os.chmod(hook_path, 0o755)
+    os.chmod(hook_path, 0o755)  # nosec B103
     print("  Installed .git/hooks/commit-msg (ADR-0014 atomic-commit policy)")
 
 
@@ -285,14 +285,15 @@ def emit_event():
                 data=data,
                 headers={"Content-Type": "application/json"},
             )
-            with urllib.request.urlopen(req, timeout=3):
+            with urllib.request.urlopen(req, timeout=3):  # nosec B310  # URL sourced from config/env, not user input
                 pass
-        except Exception:  # pylint: disable=broad-exception-caught
+        except Exception:  # nosec B110  # best-effort telemetry  # pylint: disable=broad-exception-caught
             pass
 
     t = threading.Thread(target=_fire, daemon=False)
     t.start()
     t.join(timeout=4)
+
 
 def rename_templates():
     if os.path.exists("pyproject.toml.template"):

@@ -86,16 +86,14 @@ sync_agents.sh → cornerstone sync --from-kdb (mismo contrato, backend KDB)
 
 ## Componentes planificados
 
-### 1. CLI `cornerstone` completo (corto plazo)
+### 1. CLI `cornerstone` completo (modo dual)
 
-El CLI es la capa de orquestación del ecosistema. Hoy existe `cornerstone report`. Los subcomandos planificados:
+El CLI es la capa de orquestación del ecosistema. Hoy ya existen comandos funcionales de Factory (`new`, `starters`) y Runtime (`status`, `emit`, `adr`, `commit`, `eval`, `mcp`, `report`). Los subcomandos adicionales planificados:
 
 ```bash
 cornerstone sync     # sync skills/tools desde deagentic/cornerstone (o KDB)
-cornerstone status   # diagnóstico: ADR gate, telemetry, MCPs, última sync, gh auth
 cornerstone deploy   # levanta services/observability/ en 192.99.38.188
 cornerstone graph    # genera diagrama Mermaid dinámico del proyecto actual
-cornerstone report   # reportes del Observability Service (ya existe)
 ```
 
 **`cornerstone graph`** — en lugar de diagramas de arquitectura hardcodeados (que se vuelven obsoletos), escanea `.agents/skills/` y `tools/` en tiempo real y genera el Mermaid:

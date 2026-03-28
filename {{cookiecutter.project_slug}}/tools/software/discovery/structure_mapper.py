@@ -129,16 +129,24 @@ def _parse_python(f: Path, rel: str) -> Optional[dict]:
 def _py_args(node: ast.FunctionDef) -> list[str]:
     return [a.arg for a in node.args.args]
 
+
 def _py_name(node) -> str:
-    if isinstance(node, ast.Name): return node.id
-    if isinstance(node, ast.Attribute): return f'{_py_name(node.value)}.{node.attr}'
+    if isinstance(node, ast.Name):
+        return node.id
+    if isinstance(node, ast.Attribute):
+        return f'{_py_name(node.value)}.{node.attr}'
     return '?'
 
+
 def _py_decorator(node) -> str:
-    if isinstance(node, ast.Name): return node.id
-    if isinstance(node, ast.Attribute): return f'{_py_name(node.value)}.{node.attr}'
-    if isinstance(node, ast.Call): return _py_decorator(node.func)
+    if isinstance(node, ast.Name):
+        return node.id
+    if isinstance(node, ast.Attribute):
+        return f'{_py_name(node.value)}.{node.attr}'
+    if isinstance(node, ast.Call):
+        return _py_decorator(node.func)
     return '?'
+
 
 def _is_method(node: ast.FunctionDef, tree: ast.Module) -> bool:
     for n in ast.walk(tree):

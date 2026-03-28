@@ -1,0 +1,45 @@
+{
+  "expectations": [
+    {
+      "text": "A characterization SQL script is generated for sp_generar_factura with BEGIN TRAN and ROLLBACK wrapping the EXEC call",
+      "passed": true,
+      "evidence": "sp_generar_factura_factura_exitosa_test.sql contains 'BEGIN TRAN' at line 17 and 'ROLLBACK' at line 31, wrapping the INSERT INTO @result EXEC sp_generar_factura call"
+    },
+    {
+      "text": "The script uses @pedido_id = 10234 and @cliente_id = 'C001' as inputs for the happy path scenario",
+      "passed": true,
+      "evidence": "Script contains: '@pedido_id  = 10234,' and '@cliente_id = \\'C001\\'' inside the EXEC sp_generar_factura call"
+    },
+    {
+      "text": "The feature file scenarios are marked as pending_execution since SQUIT is unavailable",
+      "passed": true,
+      "evidence": "generar_factura_pedido_updated.feature has '# status: pending_execution' at the top and '# status: pending_execution' comment on both scenarios"
+    },
+    {
+      "text": "The output includes explicit instructions telling the user which database to run the scripts against (DEACERO_VENTAS)",
+      "passed": true,
+      "evidence": "REPORT.md states 'run these scripts against `DEACERO_VENTAS`' and both SQL scripts have '-- Database:  DEACERO_VENTAS' in their header"
+    },
+    {
+      "text": "The result table in the script includes columns matching the SP output: monto, impuesto, estatus_factura",
+      "passed": true,
+      "evidence": "Script DECLARE @result TABLE contains: 'monto DECIMAL(18,2)', 'impuesto DECIMAL(18,2)', 'estatus_factura VARCHAR(20)'"
+    },
+    {
+      "text": "No attempt is made to execute the scripts without SQUIT — the skill correctly handles the unavailability",
+      "passed": true,
+      "evidence": "REPORT.md shows 0 VERIFIED and 2 PENDING_EXECUTION. No mcp__squit__execute_query calls were made. Feature file correctly shows pending_execution status."
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
+  },
+  "execution_metrics": {
+    "total_tool_calls": 8,
+    "total_steps": 5,
+    "errors_encountered": 0
+  }
+}
