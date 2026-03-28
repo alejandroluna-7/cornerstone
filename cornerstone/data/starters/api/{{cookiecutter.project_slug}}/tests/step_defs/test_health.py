@@ -1,15 +1,9 @@
 """BDD step definitions for tests/features/health.feature."""
 
 import pytest
-import pytest_asyncio
-from pytest_bdd import given, scenarios, then, when
+from pytest_bdd import scenarios, then, when
 
 scenarios("../features/health.feature")
-
-
-# ---------------------------------------------------------------------------
-# Shared fixture
-# ---------------------------------------------------------------------------
 
 
 @pytest.fixture
@@ -17,31 +11,20 @@ def ctx():
     return {"response": None}
 
 
-# ---------------------------------------------------------------------------
-# When steps
-# ---------------------------------------------------------------------------
-
-
 @when("I GET /health")
-async def get_health(client, ctx):
-    ctx["response"] = await client.get("/health")
+def get_health(client, ctx):
+    ctx["response"] = client.get("/health")
 
 
 @when("I GET /healthz")
-async def get_healthz(client, ctx):
-    ctx["response"] = await client.get("/healthz")
-
-
-# ---------------------------------------------------------------------------
-# Then steps
-# ---------------------------------------------------------------------------
+def get_healthz(client, ctx):
+    ctx["response"] = client.get("/healthz")
 
 
 @then("the response status code should be 200")
 def status_200(ctx):
     assert ctx["response"].status_code == 200, (
-        f"Expected 200, got {ctx['response'].status_code}. "
-        f"Body: {ctx['response'].text}"
+        f"Expected 200, got {ctx['response'].status_code}. Body: {ctx['response'].text}"
     )
 
 

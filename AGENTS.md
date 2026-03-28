@@ -124,3 +124,73 @@ use when generating a new project of that type. See ADR-0023.
 
 When adding a new archetype, add its reference implementation to `services/` and its
 stack dependencies to the `[lint]` extras in `pyproject.toml`.
+
+## 8. Starter Quality Gate (MANDATORY)
+
+**Every Cornerstone starter shipped in `cornerstone/data/starters/` MUST satisfy the following quality gate before being merged or released. No exceptions.**
+
+### 8.1 What "operative and 100% coverage" means
+
+A starter is considered valid only when ALL of the following hold:
+
+1. **It generates a working project** — `cornerstone new` (or `cookiecutter`) completes without error.
+2. **Unit tests pass at generation time** — `pytest tests/unit/ -v` exits 0 on the freshly generated project (no modifications).
+3. **BDD scenarios pass at generation time** — `pytest tests/step_defs/ -v` exits 0 (Gherkin features + step defs fully wired via `scenarios()`).
+4. **Coverage is 100%** — `pytest --cov=<package> --cov-fail-under=100` passes; every line in `src/` is exercised by either a unit or BDD test.
+5. **The scaffold is RED-then-GREEN** — stubs are intentionally minimal but MUST already implement enough to make the scaffold example tests pass. The first sprint goal is to go green on the *domain* tests, not to survive a broken scaffold.
+
+### 8.2 Validation protocol for a new or modified starter
+
+When you create or significantly change a starter, follow this exact sequence:
+
+```bash
+# 1. Generate the project into a temp dir
+python -c "
+from cookiecutter.main import cookiecutter
+cookiecutter('cornerstone/data/starters/<starter>', no_input=True, output_dir='/tmp/starter_qa')
+"
+
+# 2. Install deps (no asyncpg, no real services needed — stubs cover all I/O)
+cd /tmp/starter_qa/<project_slug>
+pip install -e ".[dev]"          # or: pip install <required deps manually>
+
+# 3. Run full test suite with coverage
+PYTHONPATH=. pytest tests/ -v --cov=<package_name> --cov-fail-under=100
+
+# 4. Verify all tests pass, exit 0
+```
+
+If step 3 fails:
+- **Import errors** → fix lazy initialization / missing stubs in the template.
+- **BDD scenarios not collected** → ensure `tests/step_defs/test_<feature>.py` calls `scenarios("../features/<feature>.feature")`.
+- **Assertions fail** → the scaffold implementation must return a real (non-error) response for example inputs.
+
+### 8.3 Patterns that MUST exist in every starter
+
+| Pattern | Purpose |
+|---------|---------|
+| `tests/features/<domain>.feature` | Gherkin contract (immutable spec) |
+| `tests/step_defs/conftest.py` | Shared fixtures (stub store, app factory) |
+| `tests/step_defs/test_<domain>.py` | `scenarios()` binding — **required or BDD never runs** |
+| `tests/unit/test_service.py` | Pure domain unit tests (no I/O) |
+| `pyproject.toml` with `[tool.pytest.ini_options]` | `testpaths = ["tests"]` configured |
+
+### 8.4 CI enforcement
+
+The Cornerstone CI suite (`tests/test_starters_live.py`) generates each starter,
+installs its deps, and runs `pytest` against it. A starter that breaks this test
+MUST NOT be merged. To add a new starter to the live test matrix, append it to
+`STARTERS_UNDER_TEST` in `tests/test_starters_live.py`.
+
+### 8.5 Technology constraints for starters
+
+- **No `asyncpg` at import time** — DB engines must use lazy initialization so tests run without a real database (see `api` starter `app/db.py`).
+- **No sync `httpx.Client` + `ASGITransport`** — use `starlette.testclient.TestClient` for sync BDD step defs in FastAPI starters.
+- **No relative `StaticFiles` paths** — always resolve from `Path(__file__).resolve()` so tests pass regardless of `cwd`.
+- **fastmcp `call_tool()` returns `CallToolResult`** (v3.x) — check `hasattr(result, "data")` before indexing.
+
+### 8.6 Routing
+
+When scaffolding or reviewing a starter, activate:
+- `.agents/skills/software/quality/bdd-writer/SKILL.md` for feature file authorship.
+- `.agents/skills/software/quality/code-reviewer/SKILL.md` for coverage review.

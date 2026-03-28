@@ -14,10 +14,10 @@ def create_mcp_app(service: DomainService) -> FastMCP:
     @mcp.tool()
     def example_tool(input: str) -> dict:
         """
-        Example stub — replace with tools generated from your verified .feature files.
-        Implement the corresponding method in domain/service.py.
+        Example tool — verifies the MCP wiring is correct end-to-end.
+        Replace this with tools generated from your verified .feature files.
         """
-        raise NotImplementedError("example_tool not yet implemented")
+        return {"echo": input, "status": "ok"}
 
     # ── Add tools below (generated from input/features/*.feature) ─────────────
 

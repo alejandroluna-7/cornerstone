@@ -1,17 +1,17 @@
 """Shared test fixtures for {{ cookiecutter.project_name }} API tests.
 
-Uses an in-memory stub database so no real PostgreSQL is required during testing.
-The stub satisfies all SQLAlchemy async patterns used by the routers.
+Uses Starlette's TestClient so no running server is needed and sync step defs
+work without async boilerplate.
+The stub database overrides get_db so no real PostgreSQL is required.
 """
 
 from __future__ import annotations
 
 import uuid
-from typing import Any, AsyncGenerator
+from typing import Any, Generator
 
 import pytest
-import pytest_asyncio
-from httpx import ASGITransport, AsyncClient
+from starlette.testclient import TestClient
 
 from app.db import get_db
 from app.main import app
@@ -23,8 +23,6 @@ from app.main import app
 
 
 class _ScalarResult:
-    """Minimal stand-in for SQLAlchemy ScalarResult."""
-
     def __init__(self, value: Any = 0) -> None:
         self._value = value
 
@@ -39,7 +37,7 @@ class _ScalarResult:
 
 
 class _StubSession:
-    """In-memory stub that satisfies router db.add / commit / refresh / execute patterns."""
+    """In-memory stub satisfying router db.add / commit / refresh / execute patterns."""
 
     def add(self, obj: Any) -> None:
         if not getattr(obj, "id", None):
@@ -60,7 +58,7 @@ class _StubSession:
 # ---------------------------------------------------------------------------
 
 
-async def _override_get_db() -> AsyncGenerator[_StubSession, None]:
+async def _override_get_db():
     yield _StubSession()
 
 
@@ -72,10 +70,8 @@ app.dependency_overrides[get_db] = _override_get_db
 # ---------------------------------------------------------------------------
 
 
-@pytest_asyncio.fixture
-async def client() -> AsyncGenerator[AsyncClient, None]:
-    """Async HTTP client wired to the FastAPI app with stub database."""
-    async with AsyncClient(
-        transport=ASGITransport(app=app), base_url="http://test"
-    ) as ac:
-        yield ac
+@pytest.fixture
+def client() -> Generator[TestClient, None, None]:
+    """Sync test client wired to the FastAPI app; no running server needed."""
+    with TestClient(app, raise_server_exceptions=True) as c:
+        yield c

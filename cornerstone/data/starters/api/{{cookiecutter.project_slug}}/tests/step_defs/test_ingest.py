@@ -15,19 +15,9 @@ _BASE_PAYLOAD = {
 }
 
 
-# ---------------------------------------------------------------------------
-# Shared fixture
-# ---------------------------------------------------------------------------
-
-
 @pytest.fixture
 def ctx():
     return {"payload": None, "response": None}
-
-
-# ---------------------------------------------------------------------------
-# Given steps
-# ---------------------------------------------------------------------------
 
 
 @given('a valid event payload with event_type "ci.run"')
@@ -52,26 +42,15 @@ def payload_missing_timestamp(ctx):
     ctx["payload"] = p
 
 
-# ---------------------------------------------------------------------------
-# When steps
-# ---------------------------------------------------------------------------
-
-
 @when("I POST the payload to /v1/events")
-async def post_event(client, ctx):
-    ctx["response"] = await client.post("/v1/events", json=ctx["payload"])
-
-
-# ---------------------------------------------------------------------------
-# Then steps
-# ---------------------------------------------------------------------------
+def post_event(client, ctx):
+    ctx["response"] = client.post("/v1/events", json=ctx["payload"])
 
 
 @then("the response status code should be 202")
 def status_202(ctx):
     assert ctx["response"].status_code == 202, (
-        f"Expected 202, got {ctx['response'].status_code}. "
-        f"Body: {ctx['response'].text}"
+        f"Expected 202, got {ctx['response'].status_code}. Body: {ctx['response'].text}"
     )
 
 
@@ -84,14 +63,12 @@ def body_has_id(ctx):
 @then("the response status code should be 400")
 def status_400(ctx):
     assert ctx["response"].status_code == 400, (
-        f"Expected 400, got {ctx['response'].status_code}. "
-        f"Body: {ctx['response'].text}"
+        f"Expected 400, got {ctx['response'].status_code}. Body: {ctx['response'].text}"
     )
 
 
 @then("the response status code should be 422")
 def status_422(ctx):
     assert ctx["response"].status_code == 422, (
-        f"Expected 422, got {ctx['response'].status_code}. "
-        f"Body: {ctx['response'].text}"
+        f"Expected 422, got {ctx['response'].status_code}. Body: {ctx['response'].text}"
     )
