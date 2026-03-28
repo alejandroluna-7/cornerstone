@@ -294,29 +294,6 @@ def _parse_soul_baseline(soul_md: str) -> tuple[float, list[int]]:
 
 
 # ---------------------------------------------------------------------------
-# Speciation helper
-# ---------------------------------------------------------------------------
-
-
-def _trigger_speciation(
-    skill_name: str,
-    skill_dir: Path,
-    new_skill_path: Path,
-    verbose: bool,
-) -> None:
-    """Call agent_creator to produce two specialized sub-agents."""
-    from cornerstone.factory.agent_creator import run_agent_creator  # noqa: PLC0415
-
-    run_agent_creator(
-        skill_name=skill_name,
-        skills_root=skill_dir.parent,
-        proposed_skill_path=new_skill_path,
-        mode="evolve",
-        verbose=verbose,
-    )
-
-
-# ---------------------------------------------------------------------------
 # Public API
 # ---------------------------------------------------------------------------
 
@@ -453,21 +430,10 @@ def _score_and_dispatch(
     if _new_wins_all(old_scores, new_scores):
         return ACCEPT
 
-    return _check_speciation(
-        skill_name,
-        skill_dir,
-        new_skill_path,
-        old_skill_md,
-        new_skill_md,
-        evals,
-        verbose,
-    )
+    return _check_speciation(old_skill_md, new_skill_md, evals, verbose)
 
 
 def _check_speciation(
-    skill_name: str,
-    skill_dir: Path,
-    new_skill_path: Path,
     old_skill_md: str,
     new_skill_md: str,
     evals: list[dict],
@@ -484,5 +450,4 @@ def _check_speciation(
         print(f"[eval-gate] {len(new_behaviors)} new behavior(s) — SPECIATE")
         for b in new_behaviors:
             print(f"  + {b}")
-    _trigger_speciation(skill_name, skill_dir, new_skill_path, verbose)
     return SPECIATE
