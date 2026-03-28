@@ -22,9 +22,9 @@ from cornerstone.factory.new import (
 def test_list_starters_returns_all_three():
     starters = list_starters_data()
     assert isinstance(starters, list)
-    assert len(starters) == 3
+    assert len(starters) >= 3
     names = {s["name"] for s in starters}
-    assert names == {"base", "mcp", "api"}
+    assert names == {"base", "mcp", "api", "cli"}
 
 
 def test_list_starters_each_has_name_and_description():
