@@ -7,6 +7,46 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.13.0] — 2026-03-28
+
+- `feat(starters)`: add mandatory quality gate — all starters must ship passing BDD + unit tests
+
+## [0.12.0] — 2026-03-28
+
+- `feat(starters)`: add BDD test infrastructure to mcp and api starters
+
+## [0.11.1] — 2026-03-27
+
+- `test(bdd)`: add Gherkin feature files and step definitions for Phase 5 modules
+
+## [0.11.0] — 2026-03-27
+
+- `feat(phase-5)`: absorb tools/ into cornerstone/runtime/ — complete ADR-0026 Phase 5
+
+## [0.10.1] — 2026-03-27
+
+- `test(coverage)`: complete test coverage for runtime MCP, factory, and CLI
+
+## [0.10.0] — 2026-03-27
+
+- `feat(phase-3-4-5-6)`: Runtime MCP, Factory MCP, CLI routing, deprecations, import isolation
+
+## [0.9.0] — 2026-03-27
+
+- `feat(phase-2)`: package restructure — cornerstone/ skeleton + starters moved to package data
+
+## [0.8.3] — 2026-03-27
+
+- `test(phase-1)`: roundtrip generation tests for all three starters (ADR-0026 §12.1)
+
+## [0.8.2] — 2026-03-27
+
+- `fix(phase-0)`: pre-migration defect remediation before CLI restructure
+
+## [0.8.1] — 2026-03-27
+
+- `fix(starters)`: align .mcp.json with ADR-0026 Runtime MCP contract
+
 ## [0.8.0] — 2026-03-27
 
 - `feat(starters)`: Kedro-style starters system with base, mcp, and api archetypes (ADR-0024)

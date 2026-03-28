@@ -1,0 +1,18 @@
+[importlinter]
+root_packages = cornerstone
+
+[importlinter:contract:factory-isolation]
+name = Factory must not import Runtime
+type = forbidden
+source_modules =
+    cornerstone.factory
+forbidden_modules =
+    cornerstone.runtime
+
+[importlinter:contract:runtime-isolation]
+name = Runtime must not import Factory
+type = forbidden
+source_modules =
+    cornerstone.runtime
+forbidden_modules =
+    cornerstone.factory
