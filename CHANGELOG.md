@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.9.0] — 2026-03-27
+
+- `feat(phase-2)`: package restructure — cornerstone/ skeleton + starters moved to package data
+
 ## [0.8.3] — 2026-03-27
 
 - `test(phase-1)`: roundtrip generation tests for all three starters (ADR-0026 §12.1)

@@ -1,6 +1,6 @@
 [project]
 name = "cornerstone-agentic-ci"
-version = "0.8.3"
+version = "0.9.0"
 description = "Agentic CI template infrastructure for DeAcero"
 requires-python = ">=3.11"
 dependencies = [
@@ -16,7 +16,8 @@ dev = [
     "pre-commit>=3.7",
     "mkdocs>=1.5",
     "mkdocs-material>=9.0",
-    "ruff>=0.4.0"
+    "ruff>=0.4.0",
+    "import-linter>=2.0"
 ]
 lint = [
     "pylint",

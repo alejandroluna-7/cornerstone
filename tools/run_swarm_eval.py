@@ -17,6 +17,7 @@ from pathlib import Path
 def _scaffold_sandbox(repo_root: Path, temp_dir: str, legacy_app_dir: Path) -> Path:
     print(f"[*] Setting up sterile evaluation sandbox in {temp_dir}...")
     try:
+        # TODO(phase-5): Replace with `cornerstone new --starter base` once CLI routing is complete.
         subprocess.run(
             ["cookiecutter", str(repo_root), "--no-input", "--output-dir", temp_dir],
             check=True,
@@ -77,6 +78,7 @@ def _grade_swarm(project_dir: Path):
 
 def _scaffold_project(repo_root: Path, temp_dir: str) -> None:
     try:
+        # TODO(phase-5): Replace with `cornerstone new --starter base` once CLI routing is complete.
         subprocess.run(
             ["cookiecutter", str(repo_root), "--no-input", "--output-dir", temp_dir],
             check=True,
