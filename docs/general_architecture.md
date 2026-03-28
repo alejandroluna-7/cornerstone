@@ -44,9 +44,9 @@ graph TB
 
 ```mermaid
 graph TB
-    subgraph template["deagentic/cornerstone"]
-        CJ["cookiecutter.json\n11 variables"]
-        HOOK["post_gen_project.py\nhook post-generación"]
+    subgraph template["cornerstone CLI (Factory Mode)"]
+        CJ["cornerstone new\nselección de starter"]
+        HOOK["post_gen_project.py\n.cornerstone marker"]
     end
 
     subgraph project["Proyecto generado (por equipo)"]
@@ -56,6 +56,7 @@ graph TB
         TEL[".telemetry/\nSDK fire-and-forget"]
         CI[".github/workflows/ci.yml\nADR gate → tests → telemetría"]
         ENV[".env\nSQUIT_API_KEY · AGENTIC_TELEMETRY_URL"]
+        RMCP[".mcp.json\nRuntime MCP Server"]
     end
 
     subgraph services["Servicios centrales"]
@@ -77,7 +78,7 @@ graph TB
     CI  -->|ci.run event| OBS
     TOOLS -->|SQUIT_API_KEY| SQUIT
 
-    CLI["cornerstone CLI\nreport · status · deploy · sync · graph"]
+    CLI["cornerstone CLI (Runtime Mode)\nstatus · emit · eval · mcp"]
     OBS -->|GET /v1/summary| CLI
 ```
 
@@ -108,12 +109,12 @@ graph LR
 
 ## Componentes en detalle
 
-### Template (deagentic/cornerstone)
+### Cornerstone CLI (Factory Mode)
 
-Fuente de verdad del ecosistema. Un equipo corre `cookiecutter gh:deagentic/cornerstone` una sola vez.
+Fuente de verdad del ecosistema distribuido como paquete pip. Un equipo corre `cornerstone new` una sola vez para generar su proyecto con una arquitectura de modo dual guiada por el contexto (ADR-0025).
 
-- **`cookiecutter.json`** — 11 variables: nombre del proyecto, rutas, Python version, SQUIT API key, telemetry URL
-- **`hooks/post_gen_project.py`** — post-generación: parchea placeholders en `_copy_without_render`, emite evento `project.generated`
+- **`cornerstone/data/starters/`** — Catálogo de starters ocultando a cookiecutter como motor interno.
+- **`hooks/post_gen_project.py`** — post-generación: escribe el marker `.cornerstone`, parchea placeholders en `_copy_without_render` y genera el `.mcp.json` que conecta al agente con el Runtime MCP.
 
 ### Instrucciones de agente (multi-plataforma)
 
@@ -203,7 +204,7 @@ Microservicio central para visibilidad cross-team del uso de agentes IA en DeAce
 
 | Evento | Cuándo | Datos clave |
 |---|---|---|
-| `project.generated` | `cookiecutter gh:deagentic/cornerstone` | project_slug, python_version |
+| `project.generated` | `cornerstone new` | project_slug, python_version |
 | `skill.invoked` | Agente activa un skill | skill_name, model, tokens, costo_usd |
 | `tool.executed` | Se ejecuta una tool | tool_name, tool_path, duration_ms |
 | `ci.run` | Finaliza un run de CI | adr_gate_passed, tests_passed, ref |
