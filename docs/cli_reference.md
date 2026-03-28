@@ -13,8 +13,36 @@ These commands are available when `cornerstone` is run outside a generated proje
 
 ### `cornerstone new`
 Scaffolds a new project from a selected starter.
-- **Usage:** `cornerstone new [--starter NAME] [--name NAME]`
+- **Usage:** `cornerstone new [--starter NAME] [--name NAME] [--output-dir DIR]`
 - **Description:** Generates a project structure based on the specified archetype. It manages all templating and initial environment configuration without exposing the internal recipe engine.
+
+### `cornerstone new agent`
+Creates or evolves an agent skill using an LLM (ADR-0030).
+- **Usage:** `cornerstone new agent <skill-name> [OPTIONS]`
+- **Options:**
+
+| Flag | Description |
+|---|---|
+| *(none)* | Create a new skill from scratch — LLM writes `SKILL.md`, `soul.md`, and initial `evals.json` |
+| `--evolve PATH` | Propose a new `SKILL.md`; LLM decides accept / reject / speciate |
+| `--eval-only` | Generate new evals for uncovered behaviors without changing `SKILL.md` |
+| `--skills-root PATH` | Override the skills directory (default: `.agents/skills/`) |
+
+- **Environment:**
+  - `CORNERSTONE_AGENT_PROVIDER=claude` (default) or `gemini`
+  - `CORNERSTONE_AGENT_MODEL` — override the model (default: `claude-opus-4-6`)
+
+- **Example:**
+```bash
+# Create a new skill
+cornerstone new agent data-lineage-expert
+
+# Propose an evolution and let the LLM decide
+cornerstone new agent bdd-writer --evolve /tmp/bdd-writer-v2.md
+
+# Generate evals only (called by eval gate during sync)
+cornerstone new agent code-reviewer --eval-only
+```
 
 ### `cornerstone starters`
 Lists all available project starters.
@@ -55,6 +83,33 @@ Enforces the ADR (Architecture Decision Record) gate.
 Validates atomic commits and semantic versioning.
 - **Usage:** `cornerstone commit check`
 - **Description:** Ensures that all commits follow the atomic commit policy and strictly adhere to semantic versioning format gates.
+
+### `cornerstone sync`
+Pulls the latest agent skills from the shared `cornerstone-agents` repository.
+- **Usage:** `cornerstone sync [OPTIONS]`
+- **Options:**
+
+| Flag | Description |
+|---|---|
+| *(none)* | Sync declared capabilities from remote repo (fast-path: no-op if cache is current) |
+| `--upgrade` | Bump `agents_ref` to the latest tag, then sync |
+| `--local PATH` | Sync from a local agents repo path (offline / dev workflow) |
+| `--capabilities CAP,...` | Override declared capabilities for this run |
+| `--quiet` | Suppress progress output |
+
+- **Description:** Reads `.cornerstone` to find declared capabilities, performs a git sparse-checkout of only the relevant skill directories, then copies them into `.agents/skills/`. For skills that already exist locally, the **eval gate** runs automatically — new versions are only accepted if they score at least as well as the old version on existing evals. Regressions are rejected and the old skill is preserved. Genuinely new behaviors trigger **speciation** (two specialized sub-agents are created). See [Agentic Skill Evolution](knowledge/agentic-skill-evolution.md) for details.
+
+- **Example:**
+```bash
+# Sync all declared capabilities (fast-path: skips fetch if already up-to-date)
+cornerstone sync
+
+# Sync offline from a local clone of cornerstone-agents
+cornerstone sync --local ~/cornerstone-agents --capabilities server,archaeology
+
+# Bump to latest tag and sync
+cornerstone sync --upgrade
+```
 
 ### `cornerstone eval`
 Runs the swarm evaluation sandbox.
