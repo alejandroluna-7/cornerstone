@@ -30,3 +30,4 @@ This index tracks all ADRs for the template itself (not for generated projects).
 | [ADR-0023](ADR-0023-services-as-reference-implementations.md) | `services/` as Cornerstone Archetype Reference Implementations | accepted |
 | [ADR-0024](ADR-0024-cornerstone-starters-system.md) | Cornerstone Starters System — `cornerstone new --starter` | accepted |
 | [ADR-0025](ADR-0025-cornerstone-pip-first-dual-mode-cli.md) | Cornerstone pip-first CLI — Dual-Mode Context-Aware Architecture | accepted |
+| [ADR-0026](ADR-0026-cornerstone-cli-implementation-plan.md) | Cornerstone CLI — Implementation Plan and Contract Specifications | accepted |
