@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.13.0] — 2026-03-28
+
+- `feat(starters)`: add mandatory quality gate — all starters must ship passing BDD + unit tests
+
 ## [0.12.0] — 2026-03-28
 
 - `feat(starters)`: add BDD test infrastructure to mcp and api starters

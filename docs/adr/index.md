@@ -32,3 +32,4 @@ This index tracks all ADRs for the template itself (not for generated projects).
 | [ADR-0026](ADR-0026-cornerstone-cli-implementation-plan.md) | Cornerstone CLI — Implementation Plan and Contract Specifications | accepted |
 | [ADR-0027](ADR-0027-sonarqube-self-hosted-quality-gate.md) | SonarQube Self-Hosted Quality Gate for Cornerstone CI/CD | accepted |
 | [ADR-0028](ADR-0028-cornerstone-eval-command.md) | Cornerstone Evaluator Integration | accepted |
+| [ADR-0029](ADR-0029-composable-capability-agents-repo.md) | Composable Capability Layers and the Shared Agents Repository | accepted |
