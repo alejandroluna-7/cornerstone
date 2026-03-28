@@ -25,6 +25,8 @@ nav:
   - Roadmap: future.md
   - Architecture Decision Records:
     - Index: adr/index.md
-  - Knowledge Base: knowledge/index.md
+  - Knowledge Base:
+    - Index: knowledge/index.md
+    - Agentic Skill Evolution: knowledge/agentic-skill-evolution.md
   - Tools:
     - Index: tools/index.md

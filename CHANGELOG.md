@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.16.1] — 2026-03-28
+
+- `test(agents)`: unit + BDD tests for eval gate (ADR-0030 §2)
+
 ## [0.16.0] — 2026-03-28
 
 - `feat(agents)`: eval-gated sync — ADR-0030 §2 accept/reject/speciate gate

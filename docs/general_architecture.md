@@ -140,27 +140,52 @@ Cada archivo delega a `AGENTS.md` como fuente única de verdad:
 | `GEMINI.md` | Gemini CLI | Lean — importa AGENTS.md |
 | `.cursorrules` | Cursor IDE | Lean — importa AGENTS.md |
 
-### Skills (`.agents/skills/`) — 21 skills en 7 dominios
+### Skills (`cornerstone-agents`) — 39 skills en taxonomía de 3 capas
+
+Las skills viven en el repositorio compartido `deagentic/cornerstone-agents` y se sincronizan a `.agents/skills/` via `cornerstone sync`. La taxonomía tiene tres capas (ADR-0029):
 
 ```
-.agents/skills/
-├── core/               learning-protocol · tool-writer
-├── software/
-│   ├── architecture/   architect · adr-writer · decision-logger
-│   ├── discovery/      software-archeologist · retro-engineer · unknown-domain-protocol
-│   └── quality/        bdd-writer · code-reviewer
-├── infrastructure/     database-expert · gitops-expert
-├── security/           security-expert
-├── design/stitch/      stitch-design · enhance-prompt · design-md
-│                       stitch-loop · react-components · shadcn-ui · remotion
-└── hardware/           embedded · hardware-analyst · smart-card
-                        serial · usb-hid · bluetooth · nfc-rfid
+cornerstone-agents/
+├── common/                    ← siempre incluido en todos los proyectos
+│   ├── adr-writer/
+│   ├── architect/
+│   ├── bdd-writer/
+│   ├── code-reviewer/
+│   └── ... (13 skills)
+│
+├── capabilities/
+│   ├── archaeology/           ← análisis de código legacy
+│   │   ├── cobol-analyst/
+│   │   ├── retro-engineer/
+│   │   └── ... (6 skills)
+│   ├── server/                ← backends, APIs, MCP servers
+│   ├── frontend/              ← stitch/* skills de UI
+│   ├── hardware/              ← embedded, serial, USB-HID, NFC...
+│   └── pipeline/              ← Kedro, dbt, SQUIT-data (4 skills)
+│
+└── integrations/
+    ├── server+pipeline/       ← emergente: Kedro MCP adapter
+    └── archaeology+pipeline/  ← emergente: pipeline desde arqueología
 ```
 
-Cada skill tiene:
-- **Frontmatter YAML** (`name`, `description`) — usado por el LLM para trigger automático
-- **Protocolo de ejecución** — pasos concretos, output format, circuit breakers
-- **Evals** (`evals/evals.json`) — casos de prueba para validar el skill
+Un proyecto declara sus capacidades en `.cornerstone`:
+```json
+{
+  "capabilities": ["server", "archaeology"],
+  "agents_ref": "main"
+}
+```
+
+`cornerstone sync` resuelve automáticamente las integraciones aplicables y copia solo los skills relevantes.
+
+Cada skill tiene tres artefactos:
+```
+.agents/skills/<nombre>/
+├── SKILL.md      ← implementación: cómo se comporta (puede cambiar)
+├── soul.md       ← especificación: qué debe ser siempre (requiere ADR para cambiar)
+└── evals/
+    └── evals.json ← casos de prueba que definen el comportamiento esperado
+```
 
 ### Tools (`tools/`)
 
@@ -251,28 +276,74 @@ SQUIT es el habilitador del **Archaeology Pipeline**: permite encontrar stored p
 
 ### Sync de Skills
 
+El sync es automático al inicio de sesión MCP y también puede invocarse manualmente con `cornerstone sync`. Incluye un **eval gate** que protege los skills locales de regresiones (ADR-0029, ADR-0030):
+
 ```mermaid
 sequenceDiagram
-    participant C as Claude Code
-    participant H as UserPromptSubmit hook
-    participant S as sync_agents.sh
-    participant G as deagentic/cornerstone
+    participant A as Agente / MCP startup
+    participant S as cornerstone sync
+    participant R as cornerstone-agents repo
+    participant G as eval_gate.py
 
-    C->>H: primer prompt de la sesión
-    H->>S: bash tools/sync_agents.sh 2>/dev/null || true
-    S->>S: leer .agents/.last_sync timestamp
-    alt menos de 24h
-        S-->>C: exit 0 silencioso
-    else más de 24h o primer run
-        S->>G: gh repo clone --depth=1
-        G-->>S: skills actualizados
-        S->>S: rsync → .agents/skills/
-        S->>S: escribir timestamp
+    A->>S: cornerstone sync
+    S->>R: git ls-remote (check HEAD, ~50ms)
+    alt cache ya está en la última versión
+        S-->>A: no-op silencioso
+    else hay commits nuevos
+        S->>R: git fetch --depth=1 + sparse-checkout
+        R-->>S: SKILL.md actualizados
+        loop por cada skill modificado
+            S->>G: run_eval_gate(skill, old_version, new_version)
+            alt nuevo gana en todos los evals
+                G-->>S: ACCEPT → overwrite local
+            else nuevo viola soul.md o regresa en evals
+                G-->>S: REJECT → restaurar versión anterior
+            else nuevo tiene behaviors nuevos no cubiertos
+                G->>G: cornerstone new agent --eval-only
+                G-->>S: SPECIATE → crear dos sub-agentes especializados
+            end
+        end
     end
 ```
 
-**Prerequisito:** `gh auth login` — acceso a repos privados de deagentic.
-**Force sync:** `bash tools/sync_agents.sh --force`
+**Selección de skills por capacidad:**
+```bash
+# Solo descarga common/ + capabilities/server/ + integrations/server+pipeline/
+cornerstone sync --capabilities server,pipeline
+```
+
+### Evolución Agentic de Skills (ADR-0030)
+
+Cornerstone trata los skills como organismos que evolucionan, no como archivos estáticos. El ciclo completo:
+
+```mermaid
+graph TB
+    CREATE["cornerstone new agent &lt;nombre&gt;\ncrea SKILL.md + soul.md + evals"] --> PUSH
+    PUSH["PR a cornerstone-agents"] --> SYNC
+    SYNC["cornerstone sync\n(session start o manual)"] --> GATE
+
+    GATE{"eval_gate.py\n¿El nuevo skill es mejor?"}
+
+    GATE -->|"nuevo gana todos los evals"| ACCEPT["ACCEPT\noverwrite local"]
+    GATE -->|"soul violation\no regresión sin behaviors nuevos"| REJECT["REJECT\nrestaurar versión anterior"]
+    GATE -->|"old gana evals existentes\n+ new tiene behaviors nuevos"| SPECIATE
+
+    SPECIATE["SPECIATE\ncornerstone new agent --evolve"]
+    SPECIATE --> OLD_SUB["bdd-writer\n(behaviors A+B+C hardened)"]
+    SPECIATE --> NEW_SUB["bdd-writer-extended\n(behaviors A+B+D)"]
+```
+
+**Los tres artefactos de un skill:**
+
+| Artefacto | Rol | Quién lo cambia |
+|---|---|---|
+| `SKILL.md` | Implementación — instrucciones al agente | `cornerstone new agent` ó PR humano |
+| `soul.md` | Especificación — invariantes no negociables | Solo con ADR aprobado |
+| `evals/evals.json` | Contrato — casos de prueba | `cornerstone new agent --eval-only` |
+
+**El modelo de especiación** evita que un skill generalista degrade con el tiempo. Cuando un candidato introduce behaviors genuinamente nuevos pero regresa en los existentes, se crean dos sub-agentes especializados — cada uno optimizado para su dominio — en lugar de elegir un ganador.
+
+Ver el artículo completo: [Agentic Skill Evolution](knowledge/agentic-skill-evolution.md).
 
 ---
 
