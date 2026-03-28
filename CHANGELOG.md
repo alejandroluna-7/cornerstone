@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.14.0] — 2026-03-28
+
+- `feat(sync)`: wire cornerstone sync with session-start auto-sync and cache-check fast path
+
 ## [0.13.1] — 2026-03-28
 
 - `fix(cli)`: make new/starters work from any directory + add --starter/--name/--output-dir flags
