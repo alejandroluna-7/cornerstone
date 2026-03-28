@@ -188,6 +188,63 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cli_reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  CLI Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../mcp_guide/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  MCP Guide
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../../general_architecture/" class="md-tabs__link">
         
   
@@ -350,6 +407,87 @@
   
   
     <li class="md-nav__item">
+      <a href="../../getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cli_reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mcp_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../general_architecture/" class="md-nav__link">
         
   
@@ -421,7 +559,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -444,8 +582,8 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -515,7 +653,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -538,8 +676,8 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1337,14 +1475,12 @@ post-gen hook with a Jinja rendering error.</p>
 - Calls <code>write_cornerstone_marker("mcp")</code>  (see section 3)
 - Calls <code>emit_event()</code></p>
 <h4 id="12-duplicate-adr-numbers">1.2 Duplicate ADR numbers</h4>
-<p>Two ADRs share the number 0020 and two share 0021:
-- <code>ADR-0020-agentic-semantic-versioning.md</code> (correct)
-- <code>ADR-0020-sonarqube-self-hosted-quality-gate.md</code> (must be renumbered to ADR-0027)
-- <code>ADR-0021-cornerstone-eval-command.md</code> (correct)
-- <code>ADR-0021-skill-files-as-executable-prompt-logic.md</code> (must be renumbered to ADR-0028)</p>
-<p>Renumber the duplicate files and update any cross-references in other ADRs and
-<code>docs/adr/index.md</code>. The canonical numbering must be restored before new ADRs are
-written, since the duplicate state causes confusion in the <code>list_adrs()</code> Runtime MCP tool.</p>
+<p>Two ADRs shared the number 0020 and two shared 0021. They have been renumbered:
+- <code>ADR-0020-agentic-semantic-versioning.md</code> (canonical ADR-0020)
+- <code>ADR-0027-sonarqube-self-hosted-quality-gate.md</code> (renumbered from ADR-0020)
+- <code>ADR-0021-skill-files-as-executable-prompt-logic.md</code> (canonical ADR-0021)
+- <code>ADR-0028-cornerstone-eval-command.md</code> (renumbered from ADR-0021)</p>
+<p>Cross-references in other ADRs and <code>docs/adr/index.md</code> have been updated accordingly.</p>
 <h4 id="13-missing-cornerstone-marker">1.3 Missing <code>.cornerstone</code> marker</h4>
 <p>The <code>.cornerstone</code> marker file is the foundation of dual-mode context detection. As of
 today, no hook writes it. The three starter hooks (<code>base</code>, <code>mcp</code>, <code>api</code>) must all be
