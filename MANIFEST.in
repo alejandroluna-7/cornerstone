@@ -1,0 +1,2 @@
+recursive-include cornerstone/data *
+recursive-include cornerstone/data .*
