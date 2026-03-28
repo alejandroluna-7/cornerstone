@@ -2,11 +2,9 @@
   "mcpServers": {
     "cornerstone": {
       "command": "cornerstone",
-      "args": ["mcp"],
-      "env": {
-        "SQUIT_API_KEY": "{{ cookiecutter.squit_api_key }}"
-      },
-      "description": "Cornerstone scaffolding server — scaffold sub-projects, list archetypes, inspect schemas. Run `pip install -e path/to/cornerstone/` to activate."
+      "args": ["--mode", "runtime", "mcp"],
+      "envFile": ".env",
+      "description": "Cornerstone Runtime knowledge server — ADRs, skills, conventions, sub-agents, tools. Query ADRs before designing anything new. Activate the correct skill before acting."
     }
   }
 }
