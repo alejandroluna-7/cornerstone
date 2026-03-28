@@ -229,13 +229,37 @@ def _gate_one_skill(
     return outcome
 
 
+def _trigger_speciation(skill_dir: Path, rel_path: str, verbose: bool) -> None:
+    """Invoke cornerstone new agent --evolve as a subprocess to produce two sub-agents."""
+    import sys  # noqa: PLC0415
+
+    skill_name = Path(rel_path).parent.name
+    if verbose:
+        print(f"[sync] speciating  : {skill_name}")
+    subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "cornerstone.cli",
+            "new",
+            "agent",
+            skill_name,
+            "--evolve",
+            str(skill_dir / "SKILL.md"),
+            "--skills-root",
+            str(skill_dir.parent),
+        ],
+        check=False,
+    )
+
+
 def _apply_gate_decisions(
     skills_dir: Path,
     old_snapshot: dict[str, str],
     verbose: bool,
 ) -> None:
-    """For each changed skill, run gate and restore rejected ones."""
-    from cornerstone.runtime.eval_gate import REJECT  # noqa: PLC0415
+    """For each changed skill, run gate, restore rejected ones, trigger speciation."""
+    from cornerstone.runtime.eval_gate import REJECT, SPECIATE  # noqa: PLC0415
 
     for rel_path, old_content in old_snapshot.items():
         skill_file = skills_dir / rel_path
@@ -252,6 +276,8 @@ def _apply_gate_decisions(
                 print(f"[sync] restoring   : {rel_path} (gate rejected new version)")
             skill_file.parent.mkdir(parents=True, exist_ok=True)
             skill_file.write_text(old_content, encoding="utf-8")
+        elif outcome == SPECIATE:
+            _trigger_speciation(skills_dir / Path(rel_path).parent, rel_path, verbose)
 
 
 def sync_agents(

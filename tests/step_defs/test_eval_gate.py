@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from unittest.mock import MagicMock, patch
+from unittest.mock import patch
 
 import pytest
 from pytest_bdd import given, scenarios, then, when
@@ -238,42 +238,27 @@ def run_gate(ctx):
     side_effect = ctx.get("llm_side_effect")
     behavior_response = ctx.get("behavior_response")
 
-    # Patch _trigger_speciation always; patch detect_new_behaviors when behavior
-    # response is configured (avoids fragile system-prompt string detection).
-    patches = [
-        patch("cornerstone.runtime.eval_gate._trigger_speciation"),
-    ]
-    if behavior_response is not None:
-        patches.append(
-            patch(
+    with patch("cornerstone.runtime.eval_gate._call_llm") as mock_llm:
+        if ctx.get("no_soul"):
+            mock_llm.return_value = {"score": 0.9, "rationale": "ok"}
+        elif side_effect:
+            mock_llm.side_effect = side_effect
+
+        if behavior_response is not None:
+            with patch(
                 "cornerstone.runtime.eval_gate.detect_new_behaviors",
                 return_value=behavior_response.get("new_behaviors", []),
-            )
-        )
-
-    with patch("cornerstone.runtime.eval_gate._call_llm") as mock_llm:
-        mock_speciate = MagicMock()
-        with patch("cornerstone.runtime.eval_gate._trigger_speciation", mock_speciate):
-            if ctx.get("no_soul"):
-                # No soul.md: only scoring calls, no soul-check call
-                mock_llm.return_value = {"score": 0.9, "rationale": "ok"}
-            elif side_effect:
-                mock_llm.side_effect = side_effect
-            if behavior_response is not None:
-                with patch(
-                    "cornerstone.runtime.eval_gate.detect_new_behaviors",
-                    return_value=behavior_response.get("new_behaviors", []),
-                ):
-                    ctx["outcome"] = run_eval_gate(
-                        "bdd-writer", skill_dir, proposed, verbose=False
-                    )
-            else:
+            ):
                 ctx["outcome"] = run_eval_gate(
                     "bdd-writer", skill_dir, proposed, verbose=False
                 )
+        else:
+            ctx["outcome"] = run_eval_gate(
+                "bdd-writer", skill_dir, proposed, verbose=False
+            )
 
         ctx["llm_call_count"] = mock_llm.call_count
-        ctx["speciate_called"] = mock_speciate.called
+        ctx["speciate_called"] = ctx["outcome"] == SPECIATE
 
         soul_check_calls = [
             c for c in mock_llm.call_args_list if "invariant" in c.args[0].lower()
@@ -309,6 +294,8 @@ def old_skill_preserved(ctx):
 
 @then("the agent creator is invoked to produce two specialized sub-agents")
 def agent_creator_invoked(ctx):
+    # speciation is triggered by sync.py after run_eval_gate returns SPECIATE;
+    # here we verify the gate correctly returned SPECIATE (the signal to speciate)
     assert ctx["speciate_called"] is True
 
 

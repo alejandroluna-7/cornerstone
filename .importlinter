@@ -1,5 +1,6 @@
 [importlinter]
-root_packages = cornerstone
+root_packages =
+    cornerstone
 
 [importlinter:contract:factory-isolation]
 name = Factory must not import Runtime

@@ -348,47 +348,17 @@ def test_dispatch_reject_below_min_pass_rate(mock_llm, tmp_path):
 # ---------------------------------------------------------------------------
 
 
-@patch("cornerstone.runtime.eval_gate._trigger_speciation")
 @patch("cornerstone.runtime.eval_gate._call_llm")
-def test_speciation_triggered_when_new_behaviors_found(
-    mock_llm, mock_speciate, tmp_path
-):
-    skill_dir = _write_skill_dir(tmp_path)
-    proposed = tmp_path / "proposed.md"
-    proposed.write_text(NEW_SKILL, encoding="utf-8")
-
+def test_speciation_triggered_when_new_behaviors_found(mock_llm, tmp_path):
     mock_llm.return_value = {"new_behaviors": ["Handles COBOL"]}
-
-    outcome = _check_speciation(
-        "test-skill",
-        skill_dir,
-        proposed,
-        OLD_SKILL,
-        NEW_SKILL,
-        EVALS,
-        verbose=False,
-    )
+    outcome = _check_speciation(OLD_SKILL, NEW_SKILL, EVALS, verbose=False)
     assert outcome == SPECIATE
-    mock_speciate.assert_called_once()
 
 
 @patch("cornerstone.runtime.eval_gate._call_llm")
 def test_reject_when_no_new_behaviors(mock_llm, tmp_path):
-    skill_dir = _write_skill_dir(tmp_path)
-    proposed = tmp_path / "proposed.md"
-    proposed.write_text(NEW_SKILL, encoding="utf-8")
-
     mock_llm.return_value = {"new_behaviors": []}
-
-    outcome = _check_speciation(
-        "test-skill",
-        skill_dir,
-        proposed,
-        OLD_SKILL,
-        NEW_SKILL,
-        EVALS,
-        verbose=False,
-    )
+    outcome = _check_speciation(OLD_SKILL, NEW_SKILL, EVALS, verbose=False)
     assert outcome == REJECT
 
 
