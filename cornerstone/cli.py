@@ -25,7 +25,18 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--version", action="store_true", help="Print version")
     subparsers = parser.add_subparsers(dest="command")
 
-    subparsers.add_parser("new", help="Scaffold a new project")
+    new_p = subparsers.add_parser("new", help="Scaffold a new project")
+    new_p.add_argument(
+        "--starter", default="base", help="Starter template name (default: base)"
+    )
+    new_p.add_argument("--name", default=None, help="Project name")
+    new_p.add_argument(
+        "--output-dir", default=".", help="Where to create the project (default: .)"
+    )
+    new_p.add_argument(
+        "--list", action="store_true", help="List available starters and exit"
+    )
+
     subparsers.add_parser("starters", help="List available starters")
     subparsers.add_parser("mcp", help="Start MCP server (factory or runtime)")
     subparsers.add_parser("version", help="Print version")
@@ -62,10 +73,28 @@ def _factory_starters() -> int:
 
 
 def _factory_new(args: argparse.Namespace) -> int:
-    from cornerstone.factory.new import scaffold_project  # noqa: PLC0415
+    from cornerstone.factory.new import list_starters_data, scaffold_project  # noqa: PLC0415
 
+    if getattr(args, "list", False):
+        return _factory_starters()
+
+    starter = getattr(args, "starter", "base") or "base"
     name = getattr(args, "name", None) or input("Project name: ").strip()
-    scaffold_project("base", name)
+    output_dir = getattr(args, "output_dir", ".") or "."
+
+    known = [s["name"] for s in list_starters_data()]
+    if starter not in known:
+        print(
+            f"cornerstone: unknown starter {starter!r}. Known: {known}", file=sys.stderr
+        )
+        return 1
+
+    try:
+        result = scaffold_project(starter, name, output_dir=output_dir)
+        print(f"  created: {result['path']} ({result['files_created']} files)")
+    except Exception as exc:  # noqa: BLE001
+        print(f"cornerstone new: {exc}", file=sys.stderr)
+        return 1
     return 0
 
 
@@ -125,8 +154,19 @@ def _run_runtime(command: str | None, args: argparse.Namespace) -> int:
 # ---------------------------------------------------------------------------
 
 
+_FACTORY_BOOTSTRAP_COMMANDS = {"new", "starters", "version"}
+
+
 def _dispatch(args: argparse.Namespace) -> int:
-    """Detect context and route to factory or runtime handler."""
+    """Detect context and route to factory or runtime handler.
+
+    Bootstrap commands (new, starters, version) always run as factory — they
+    are the entry point for creating a project and must not require an existing
+    .cornerstone marker or starters.yml to be present.
+    """
+    if args.command in _FACTORY_BOOTSTRAP_COMMANDS or getattr(args, "version", False):
+        return _run_factory(args.command, args)
+
     try:
         mode, _root = detect_context(mode_override=args.mode)
     except ContextError as exc:
