@@ -1,6 +1,6 @@
 [project]
 name = "cornerstone-agentic-ci"
-version = "0.8.2"
+version = "0.8.3"
 description = "Agentic CI template infrastructure for DeAcero"
 requires-python = ">=3.11"
 dependencies = [
@@ -31,18 +31,28 @@ lint = [
     "pydantic-settings",    # observability (api archetype)
 ]
 
+[project.scripts]
+cornerstone = "cornerstone.cli:main"
+
 [build-system]
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
-include = ["tools*"]
+include = ["tools*", "cornerstone*"]
+
+[tool.setuptools.package-data]
+cornerstone = [
+    "data/starters.yml",
+    "data/starters/**/*",
+    "data/starters/**/.*",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 
 [tool.pylint.master]
-init-hook='import sys; sys.path.extend(["services/observability", "services/graph-service/src"])'
+init-hook='import sys; sys.path.extend(["services/observability", "services/graph-service/src", "cornerstone"])'
 ignore-paths = ["services/observability/alembic/"]
 
 [tool.pylint.format]
@@ -72,6 +82,7 @@ skips = ["*_test.py", "test_*.py"]
 [tool.ruff]
 exclude = [
     "*cookiecutter.project_slug*",
-    "builder"
+    "builder",
+    "cornerstone/data/starters"
 ]
 force-exclude = true

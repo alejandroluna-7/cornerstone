@@ -4,7 +4,7 @@ import pytest
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).parent.parent
-STARTERS_ROOT = REPO_ROOT / "starters"
+STARTERS_ROOT = REPO_ROOT / "cornerstone" / "data" / "starters"
 
 STARTERS = ["base", "mcp", "api"]
 

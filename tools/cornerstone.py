@@ -22,6 +22,10 @@ ADR-0016 — Cornerstone Status Command specifies the exact checks and
 output contract that this module implements.
 """
 
+# DEPRECATED: This module is being migrated to the `cornerstone` package (ADR-0025).
+# Use the `cornerstone` CLI instead of invoking this file directly.
+# This file will become a tombstone shim in Phase 8.
+
 import argparse
 import json
 import os

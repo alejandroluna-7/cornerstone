@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.8.3] — 2026-03-27
+
+- `test(phase-1)`: roundtrip generation tests for all three starters (ADR-0026 §12.1)
+
 ## [0.8.2] — 2026-03-27
 
 - `fix(phase-0)`: pre-migration defect remediation before CLI restructure
