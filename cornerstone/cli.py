@@ -45,6 +45,22 @@ def _build_parser() -> argparse.ArgumentParser:
     status_p.add_argument("--json", action="store_true")
     subparsers.add_parser("init", help="Initialise .cornerstone marker")
 
+    sync_p = subparsers.add_parser(
+        "sync", help="Sync agent skills from cornerstone-agents repo"
+    )
+    sync_p.add_argument(
+        "--upgrade", action="store_true", help="Bump agents_ref to latest tag then sync"
+    )
+    sync_p.add_argument(
+        "--local", metavar="PATH", help="Sync from a local agents repo path (offline)"
+    )
+    sync_p.add_argument(
+        "--capabilities",
+        metavar="CAP,...",
+        help="Override declared capabilities (comma-separated)",
+    )
+    sync_p.add_argument("--quiet", action="store_true", help="Suppress progress output")
+
     return parser
 
 
@@ -132,6 +148,21 @@ def _runtime_init() -> int:
     return init_project()
 
 
+def _runtime_sync(args: argparse.Namespace) -> int:
+    from pathlib import Path  # noqa: PLC0415
+
+    from cornerstone.runtime.sync import sync_agents, sync_local  # noqa: PLC0415
+
+    verbose = not getattr(args, "quiet", False)
+    caps_arg = getattr(args, "capabilities", None)
+    capabilities = [c.strip() for c in caps_arg.split(",")] if caps_arg else None
+    local_path = getattr(args, "local", None)
+
+    if local_path:
+        return sync_local(Path(local_path), capabilities or ["common"], verbose=verbose)
+    return sync_agents(capabilities=capabilities, verbose=verbose)
+
+
 def _run_runtime(command: str | None, args: argparse.Namespace) -> int:
     if command == "mcp":
         from cornerstone.runtime.mcp import serve_mcp  # noqa: PLC0415
@@ -142,6 +173,8 @@ def _run_runtime(command: str | None, args: argparse.Namespace) -> int:
         return _runtime_status(args)
     if command == "init":
         return _runtime_init()
+    if command == "sync":
+        return _runtime_sync(args)
     if command in ("version", None) or getattr(args, "version", False):
         _print_version()
         return 0

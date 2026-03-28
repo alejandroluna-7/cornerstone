@@ -59,21 +59,76 @@ def _sparse_paths(capabilities: list[str], integrations: list[str]) -> list[str]
     return paths
 
 
-def _clone_or_update(repo_url: str, ref: str, cache_dir: Path) -> bool:
-    """Clone agents repo into cache_dir (or fetch latest if already cloned)."""
-    if (cache_dir / ".git").exists():
+def _remote_head(repo_url: str, ref: str) -> str | None:
+    """Return remote commit SHA for ref via ls-remote (no fetch). None on failure."""
+    try:
         result = subprocess.run(
-            ["git", "-C", str(cache_dir), "fetch", "--depth=1", "origin", ref],
+            ["git", "ls-remote", repo_url, ref],
             capture_output=True,
+            text=True,
+            timeout=8,
         )
-        if result.returncode != 0:
-            return False
-        subprocess.run(
-            ["git", "-C", str(cache_dir), "checkout", "FETCH_HEAD"],
-            capture_output=True,
-        )
-    else:
-        cache_dir.mkdir(parents=True, exist_ok=True)
+    except (subprocess.TimeoutExpired, OSError):
+        return None
+    if result.returncode != 0 or not result.stdout.strip():
+        return None
+    return result.stdout.split()[0]
+
+
+def _local_head(cache_dir: Path) -> str | None:
+    """Return local HEAD commit SHA. None if not a git repo."""
+    result = subprocess.run(
+        ["git", "-C", str(cache_dir), "rev-parse", "HEAD"],
+        capture_output=True,
+        text=True,
+    )
+    return result.stdout.strip() if result.returncode == 0 else None
+
+
+def _is_cache_current(repo_url: str, ref: str, cache_dir: Path) -> bool:
+    """True if local cache is already at remote HEAD — safe to skip fetch."""
+    if not (cache_dir / ".git").exists():
+        return False
+    remote = _remote_head(repo_url, ref)
+    if remote is None:
+        return True  # network unavailable — treat cache as current
+    return remote == _local_head(cache_dir)
+
+
+def _fetch_into(repo_url: str, ref: str, cache_dir: Path) -> bool:
+    """Fetch the repo into an already-cloned cache_dir."""
+    result = subprocess.run(
+        ["git", "-C", str(cache_dir), "fetch", "--depth=1", "origin", ref],
+        capture_output=True,
+    )
+    if result.returncode != 0:
+        return False
+    subprocess.run(
+        ["git", "-C", str(cache_dir), "checkout", "FETCH_HEAD"],
+        capture_output=True,
+    )
+    return True
+
+
+def _clone_into(repo_url: str, ref: str, cache_dir: Path) -> bool:
+    """Clone the repo sparse into cache_dir."""
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    result = subprocess.run(
+        [
+            "git",
+            "clone",
+            "--depth=1",
+            "--filter=blob:none",
+            "--sparse",
+            "--branch",
+            ref,
+            repo_url,
+            str(cache_dir),
+        ],
+        capture_output=True,
+    )
+    if result.returncode != 0:
+        # Retry without --branch (handles repos with no tags yet)
         result = subprocess.run(
             [
                 "git",
@@ -81,30 +136,21 @@ def _clone_or_update(repo_url: str, ref: str, cache_dir: Path) -> bool:
                 "--depth=1",
                 "--filter=blob:none",
                 "--sparse",
-                "--branch",
-                ref,
                 repo_url,
                 str(cache_dir),
             ],
             capture_output=True,
         )
-        if result.returncode != 0:
-            # Try without --branch (for repos without tags yet — use HEAD)
-            result = subprocess.run(
-                [
-                    "git",
-                    "clone",
-                    "--depth=1",
-                    "--filter=blob:none",
-                    "--sparse",
-                    repo_url,
-                    str(cache_dir),
-                ],
-                capture_output=True,
-            )
-            if result.returncode != 0:
-                return False
-    return True
+    return result.returncode == 0
+
+
+def _clone_or_update(repo_url: str, ref: str, cache_dir: Path) -> bool:
+    """Fetch only when remote has new commits; skip entirely if cache is current."""
+    if _is_cache_current(repo_url, ref, cache_dir):
+        return True  # fast path — nothing to do
+    if (cache_dir / ".git").exists():
+        return _fetch_into(repo_url, ref, cache_dir)
+    return _clone_into(repo_url, ref, cache_dir)
 
 
 def _apply_sparse_checkout(cache_dir: Path, paths: list[str]) -> bool:

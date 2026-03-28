@@ -340,6 +340,23 @@ def list_tools(scaffold: str = "") -> list[dict[str, str]]:
 # ---------------------------------------------------------------------------
 
 
+def _sync_on_startup() -> None:
+    """Pull latest agent skills from cornerstone-agents on session start.
+
+    Fast path: ls-remote check first — only fetches if remote has new commits.
+    Silent on network failure — cached skills continue to work.
+    agents_ref defaults to 'main' so teams always get the latest skills
+    without any manual intervention.
+    """
+    try:
+        from cornerstone.runtime.sync import sync_agents  # noqa: PLC0415
+
+        sync_agents(verbose=False)
+    except Exception:  # noqa: BLE001
+        pass  # never block MCP startup due to sync failure
+
+
 def serve_mcp() -> None:
     """Start the Runtime MCP server."""
+    _sync_on_startup()
     mcp.run()
