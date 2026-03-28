@@ -40,6 +40,19 @@ graph TB
 
 ---
 
+## Los 6 Pilares de Cornerstone
+
+La arquitectura de Cornerstone se fundamenta en seis pilares estratégicos que garantizan la escalabilidad, gobernanza y eficiencia de la ingeniería agentic en DeAcero:
+
+1. **La Herramienta Central: Dual-Mode CLI y Servidores MCP**: Operación dual como generador de proyectos (Factory Mode) y herramienta de runtime, con integración nativa al ecosistema Model Context Protocol (**ADR-0025**, **ADR-0024**).
+2. **Estructura del Código: Arquitectura Hexagonal**: Adopción de patrones de diseño que separan la lógica de negocio de los agentes y la infraestructura, facilitando la mantenibilidad y evolución tecnológica (**ADR-0013**).
+3. **Gobernanza y "Quality Gates"**: Aplicación rigurosa de controles de calidad (ADR Gate, Atomic Commits, SemVer Agentic) para asegurar la integridad del ciclo de vida del software (**ADR-0007**, **ADR-0021**, **ADR-0014**, **ADR-0020**, **ADR-0022**).
+4. **Inteligencia Artificial como Código (Prompts as Code)**: Tratamiento de prompts y skills como activos de software versionables, testeables y documentados (**ADR-0021**, **ADR-0018**).
+5. **Telemetría y Observabilidad Centralizada**: Visibilidad total sobre el comportamiento, costos y efectividad de los agentes mediante instrumentación "fire-and-forget" (**ADR-0001** a **ADR-0003**).
+6. **El Oráculo Central: graph-service MCP**: Centralización del descubrimiento de servicios y conocimiento distribuido a través de una interfaz MCP unificada (**ADR-0010**).
+
+---
+
 ## Diagrama de componentes
 
 ```mermaid
