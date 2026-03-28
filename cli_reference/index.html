@@ -310,17 +310,20 @@
   
   
   
-    <li class="md-tabs__item">
-      <a href="../knowledge/" class="md-tabs__link">
-        
+    
+    
+      <li class="md-tabs__item">
+        <a href="../knowledge/" class="md-tabs__link">
+          
   
   
     
   
   Knowledge Base
 
-      </a>
-    </li>
+        </a>
+      </li>
+    
   
 
       
@@ -523,6 +526,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#cornerstone-new-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cornerstone new agent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#cornerstone-starters" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -610,6 +624,17 @@
     <span class="md-ellipsis">
       
         cornerstone commit check
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cornerstone-sync" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cornerstone sync
       
     </span>
   </a>
@@ -805,9 +830,32 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../knowledge/" class="md-nav__link">
+    
+    
+      
         
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../knowledge/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -821,7 +869,59 @@
   
   
 
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Knowledge Base
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../knowledge/agentic-skill-evolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agentic Skill Evolution
+  
+
+    
+  </span>
+  
+  
+
       </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -943,6 +1043,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#cornerstone-new-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cornerstone new agent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#cornerstone-starters" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1037,6 +1148,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#cornerstone-sync" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cornerstone sync
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#cornerstone-eval" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1091,8 +1213,57 @@
 <p>These commands are available when <code>cornerstone</code> is run outside a generated project. They are primarily used for generating new projects and discovering archetypes.</p>
 <h3 id="cornerstone-new"><code>cornerstone new</code></h3>
 <p>Scaffolds a new project from a selected starter.
-- <strong>Usage:</strong> <code>cornerstone new [--starter NAME] [--name NAME]</code>
+- <strong>Usage:</strong> <code>cornerstone new [--starter NAME] [--name NAME] [--output-dir DIR]</code>
 - <strong>Description:</strong> Generates a project structure based on the specified archetype. It manages all templating and initial environment configuration without exposing the internal recipe engine.</p>
+<h3 id="cornerstone-new-agent"><code>cornerstone new agent</code></h3>
+<p>Creates or evolves an agent skill using an LLM (ADR-0030).
+- <strong>Usage:</strong> <code>cornerstone new agent &lt;skill-name&gt; [OPTIONS]</code>
+- <strong>Options:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>(none)</em></td>
+<td>Create a new skill from scratch — LLM writes <code>SKILL.md</code>, <code>soul.md</code>, and initial <code>evals.json</code></td>
+</tr>
+<tr>
+<td><code>--evolve PATH</code></td>
+<td>Propose a new <code>SKILL.md</code>; LLM decides accept / reject / speciate</td>
+</tr>
+<tr>
+<td><code>--eval-only</code></td>
+<td>Generate new evals for uncovered behaviors without changing <code>SKILL.md</code></td>
+</tr>
+<tr>
+<td><code>--skills-root PATH</code></td>
+<td>Override the skills directory (default: <code>.agents/skills/</code>)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Environment:</strong></li>
+<li><code>CORNERSTONE_AGENT_PROVIDER=claude</code> (default) or <code>gemini</code></li>
+<li>
+<p><code>CORNERSTONE_AGENT_MODEL</code> — override the model (default: <code>claude-opus-4-6</code>)</p>
+</li>
+<li>
+<p><strong>Example:</strong>
+<div class="highlight"><pre><span></span><code><span class="c1"># Create a new skill</span>
+cornerstone<span class="w"> </span>new<span class="w"> </span>agent<span class="w"> </span>data-lineage-expert
+
+<span class="c1"># Propose an evolution and let the LLM decide</span>
+cornerstone<span class="w"> </span>new<span class="w"> </span>agent<span class="w"> </span>bdd-writer<span class="w"> </span>--evolve<span class="w"> </span>/tmp/bdd-writer-v2.md
+
+<span class="c1"># Generate evals only (called by eval gate during sync)</span>
+cornerstone<span class="w"> </span>new<span class="w"> </span>agent<span class="w"> </span>code-reviewer<span class="w"> </span>--eval-only
+</code></pre></div></p>
+</li>
+</ul>
 <h3 id="cornerstone-starters"><code>cornerstone starters</code></h3>
 <p>Lists all available project starters.
 - <strong>Usage:</strong> <code>cornerstone starters</code>
@@ -1123,6 +1294,57 @@
 <p>Validates atomic commits and semantic versioning.
 - <strong>Usage:</strong> <code>cornerstone commit check</code>
 - <strong>Description:</strong> Ensures that all commits follow the atomic commit policy and strictly adhere to semantic versioning format gates.</p>
+<h3 id="cornerstone-sync"><code>cornerstone sync</code></h3>
+<p>Pulls the latest agent skills from the shared <code>cornerstone-agents</code> repository.
+- <strong>Usage:</strong> <code>cornerstone sync [OPTIONS]</code>
+- <strong>Options:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>(none)</em></td>
+<td>Sync declared capabilities from remote repo (fast-path: no-op if cache is current)</td>
+</tr>
+<tr>
+<td><code>--upgrade</code></td>
+<td>Bump <code>agents_ref</code> to the latest tag, then sync</td>
+</tr>
+<tr>
+<td><code>--local PATH</code></td>
+<td>Sync from a local agents repo path (offline / dev workflow)</td>
+</tr>
+<tr>
+<td><code>--capabilities CAP,...</code></td>
+<td>Override declared capabilities for this run</td>
+</tr>
+<tr>
+<td><code>--quiet</code></td>
+<td>Suppress progress output</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>
+<p><strong>Description:</strong> Reads <code>.cornerstone</code> to find declared capabilities, performs a git sparse-checkout of only the relevant skill directories, then copies them into <code>.agents/skills/</code>. For skills that already exist locally, the <strong>eval gate</strong> runs automatically — new versions are only accepted if they score at least as well as the old version on existing evals. Regressions are rejected and the old skill is preserved. Genuinely new behaviors trigger <strong>speciation</strong> (two specialized sub-agents are created). See <a href="../knowledge/agentic-skill-evolution/">Agentic Skill Evolution</a> for details.</p>
+</li>
+<li>
+<p><strong>Example:</strong>
+<div class="highlight"><pre><span></span><code><span class="c1"># Sync all declared capabilities (fast-path: skips fetch if already up-to-date)</span>
+cornerstone<span class="w"> </span>sync
+
+<span class="c1"># Sync offline from a local clone of cornerstone-agents</span>
+cornerstone<span class="w"> </span>sync<span class="w"> </span>--local<span class="w"> </span>~/cornerstone-agents<span class="w"> </span>--capabilities<span class="w"> </span>server,archaeology
+
+<span class="c1"># Bump to latest tag and sync</span>
+cornerstone<span class="w"> </span>sync<span class="w"> </span>--upgrade
+</code></pre></div></p>
+</li>
+</ul>
 <h3 id="cornerstone-eval"><code>cornerstone eval</code></h3>
 <p>Runs the swarm evaluation sandbox.
 - <strong>Usage:</strong> <code>cornerstone eval [--dry-run] [--model MODEL]</code>

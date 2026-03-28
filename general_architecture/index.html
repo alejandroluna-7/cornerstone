@@ -310,17 +310,20 @@
   
   
   
-    <li class="md-tabs__item">
-      <a href="../knowledge/" class="md-tabs__link">
-        
+    
+    
+      <li class="md-tabs__item">
+        <a href="../knowledge/" class="md-tabs__link">
+          
   
   
     
   
   Knowledge Base
 
-      </a>
-    </li>
+        </a>
+      </li>
+    
   
 
       
@@ -632,10 +635,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#skills-agentsskills-21-skills-en-7-dominios" class="md-nav__link">
+  <a href="#skills-cornerstone-agents-39-skills-en-taxonomia-de-3-capas" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Skills (.agents/skills/) — 21 skills en 7 dominios
+        Skills (cornerstone-agents) — 39 skills en taxonomía de 3 capas
       
     </span>
   </a>
@@ -702,6 +705,17 @@
     <span class="md-ellipsis">
       
         Sync de Skills
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#evolucion-agentic-de-skills-adr-0030" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Evolución Agentic de Skills (ADR-0030)
       
     </span>
   </a>
@@ -865,9 +879,32 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../knowledge/" class="md-nav__link">
+    
+    
+      
         
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../knowledge/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -881,7 +918,59 @@
   
   
 
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Knowledge Base
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../knowledge/agentic-skill-evolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agentic Skill Evolution
+  
+
+    
+  </span>
+  
+  
+
       </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -1058,10 +1147,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#skills-agentsskills-21-skills-en-7-dominios" class="md-nav__link">
+  <a href="#skills-cornerstone-agents-39-skills-en-taxonomia-de-3-capas" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Skills (.agents/skills/) — 21 skills en 7 dominios
+        Skills (cornerstone-agents) — 39 skills en taxonomía de 3 capas
       
     </span>
   </a>
@@ -1128,6 +1217,17 @@
     <span class="md-ellipsis">
       
         Sync de Skills
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#evolucion-agentic-de-skills-adr-0030" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Evolución Agentic de Skills (ADR-0030)
       
     </span>
   </a>
@@ -1371,24 +1471,44 @@
 </tr>
 </tbody>
 </table>
-<h3 id="skills-agentsskills-21-skills-en-7-dominios">Skills (<code>.agents/skills/</code>) — 21 skills en 7 dominios</h3>
-<div class="highlight"><pre><span></span><code>.agents/skills/
-├── core/               learning-protocol · tool-writer
-├── software/
-│   ├── architecture/   architect · adr-writer · decision-logger
-│   ├── discovery/      software-archeologist · retro-engineer · unknown-domain-protocol
-│   └── quality/        bdd-writer · code-reviewer
-├── infrastructure/     database-expert · gitops-expert
-├── security/           security-expert
-├── design/stitch/      stitch-design · enhance-prompt · design-md
-│                       stitch-loop · react-components · shadcn-ui · remotion
-└── hardware/           embedded · hardware-analyst · smart-card
-                        serial · usb-hid · bluetooth · nfc-rfid
+<h3 id="skills-cornerstone-agents-39-skills-en-taxonomia-de-3-capas">Skills (<code>cornerstone-agents</code>) — 39 skills en taxonomía de 3 capas</h3>
+<p>Las skills viven en el repositorio compartido <code>deagentic/cornerstone-agents</code> y se sincronizan a <code>.agents/skills/</code> via <code>cornerstone sync</code>. La taxonomía tiene tres capas (ADR-0029):</p>
+<div class="highlight"><pre><span></span><code>cornerstone-agents/
+├── common/                    ← siempre incluido en todos los proyectos
+│   ├── adr-writer/
+│   ├── architect/
+│   ├── bdd-writer/
+│   ├── code-reviewer/
+│   └── ... (13 skills)
+│
+├── capabilities/
+│   ├── archaeology/           ← análisis de código legacy
+│   │   ├── cobol-analyst/
+│   │   ├── retro-engineer/
+│   │   └── ... (6 skills)
+│   ├── server/                ← backends, APIs, MCP servers
+│   ├── frontend/              ← stitch/* skills de UI
+│   ├── hardware/              ← embedded, serial, USB-HID, NFC...
+│   └── pipeline/              ← Kedro, dbt, SQUIT-data (4 skills)
+│
+└── integrations/
+    ├── server+pipeline/       ← emergente: Kedro MCP adapter
+    └── archaeology+pipeline/  ← emergente: pipeline desde arqueología
 </code></pre></div>
-<p>Cada skill tiene:
-- <strong>Frontmatter YAML</strong> (<code>name</code>, <code>description</code>) — usado por el LLM para trigger automático
-- <strong>Protocolo de ejecución</strong> — pasos concretos, output format, circuit breakers
-- <strong>Evals</strong> (<code>evals/evals.json</code>) — casos de prueba para validar el skill</p>
+<p>Un proyecto declara sus capacidades en <code>.cornerstone</code>:
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;capabilities&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;server&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;archaeology&quot;</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">&quot;agents_ref&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;main&quot;</span>
+<span class="p">}</span>
+</code></pre></div></p>
+<p><code>cornerstone sync</code> resuelve automáticamente las integraciones aplicables y copia solo los skills relevantes.</p>
+<p>Cada skill tiene tres artefactos:
+<div class="highlight"><pre><span></span><code>.agents/skills/&lt;nombre&gt;/
+├── SKILL.md      ← implementación: cómo se comporta (puede cambiar)
+├── soul.md       ← especificación: qué debe ser siempre (requiere ADR para cambiar)
+└── evals/
+    └── evals.json ← casos de prueba que definen el comportamiento esperado
+</code></pre></div></p>
 <h3 id="tools-tools">Tools (<code>tools/</code>)</h3>
 <div class="highlight"><pre><span></span><code>tools/
 ├── check_adr_gate.py       ← ADR gate (CI enforcement)
@@ -1532,25 +1652,81 @@ cornerstone<span class="w"> </span>report<span class="w"> </span>events<span cla
 </table>
 <p>SQUIT es el habilitador del <strong>Archaeology Pipeline</strong>: permite encontrar stored procedures por significado de negocio ("cálculo de precio mínimo", "ajuste de inventario") sin conocer el nombre del objeto.</p>
 <h3 id="sync-de-skills">Sync de Skills</h3>
+<p>El sync es automático al inicio de sesión MCP y también puede invocarse manualmente con <code>cornerstone sync</code>. Incluye un <strong>eval gate</strong> que protege los skills locales de regresiones (ADR-0029, ADR-0030):</p>
 <pre class="mermaid"><code>sequenceDiagram
-    participant C as Claude Code
-    participant H as UserPromptSubmit hook
-    participant S as sync_agents.sh
-    participant G as deagentic/cornerstone
+    participant A as Agente / MCP startup
+    participant S as cornerstone sync
+    participant R as cornerstone-agents repo
+    participant G as eval_gate.py
 
-    C-&gt;&gt;H: primer prompt de la sesión
-    H-&gt;&gt;S: bash tools/sync_agents.sh 2&gt;/dev/null || true
-    S-&gt;&gt;S: leer .agents/.last_sync timestamp
-    alt menos de 24h
-        S--&gt;&gt;C: exit 0 silencioso
-    else más de 24h o primer run
-        S-&gt;&gt;G: gh repo clone --depth=1
-        G--&gt;&gt;S: skills actualizados
-        S-&gt;&gt;S: rsync → .agents/skills/
-        S-&gt;&gt;S: escribir timestamp
+    A-&gt;&gt;S: cornerstone sync
+    S-&gt;&gt;R: git ls-remote (check HEAD, ~50ms)
+    alt cache ya está en la última versión
+        S--&gt;&gt;A: no-op silencioso
+    else hay commits nuevos
+        S-&gt;&gt;R: git fetch --depth=1 + sparse-checkout
+        R--&gt;&gt;S: SKILL.md actualizados
+        loop por cada skill modificado
+            S-&gt;&gt;G: run_eval_gate(skill, old_version, new_version)
+            alt nuevo gana en todos los evals
+                G--&gt;&gt;S: ACCEPT → overwrite local
+            else nuevo viola soul.md o regresa en evals
+                G--&gt;&gt;S: REJECT → restaurar versión anterior
+            else nuevo tiene behaviors nuevos no cubiertos
+                G-&gt;&gt;G: cornerstone new agent --eval-only
+                G--&gt;&gt;S: SPECIATE → crear dos sub-agentes especializados
+            end
+        end
     end</code></pre>
-<p><strong>Prerequisito:</strong> <code>gh auth login</code> — acceso a repos privados de deagentic.
-<strong>Force sync:</strong> <code>bash tools/sync_agents.sh --force</code></p>
+<p><strong>Selección de skills por capacidad:</strong>
+<div class="highlight"><pre><span></span><code><span class="c1"># Solo descarga common/ + capabilities/server/ + integrations/server+pipeline/</span>
+cornerstone<span class="w"> </span>sync<span class="w"> </span>--capabilities<span class="w"> </span>server,pipeline
+</code></pre></div></p>
+<h3 id="evolucion-agentic-de-skills-adr-0030">Evolución Agentic de Skills (ADR-0030)</h3>
+<p>Cornerstone trata los skills como organismos que evolucionan, no como archivos estáticos. El ciclo completo:</p>
+<pre class="mermaid"><code>graph TB
+    CREATE["cornerstone new agent &amp;lt;nombre&amp;gt;\ncrea SKILL.md + soul.md + evals"] --&gt; PUSH
+    PUSH["PR a cornerstone-agents"] --&gt; SYNC
+    SYNC["cornerstone sync\n(session start o manual)"] --&gt; GATE
+
+    GATE{"eval_gate.py\n¿El nuevo skill es mejor?"}
+
+    GATE --&gt;|"nuevo gana todos los evals"| ACCEPT["ACCEPT\noverwrite local"]
+    GATE --&gt;|"soul violation\no regresión sin behaviors nuevos"| REJECT["REJECT\nrestaurar versión anterior"]
+    GATE --&gt;|"old gana evals existentes\n+ new tiene behaviors nuevos"| SPECIATE
+
+    SPECIATE["SPECIATE\ncornerstone new agent --evolve"]
+    SPECIATE --&gt; OLD_SUB["bdd-writer\n(behaviors A+B+C hardened)"]
+    SPECIATE --&gt; NEW_SUB["bdd-writer-extended\n(behaviors A+B+D)"]</code></pre>
+<p><strong>Los tres artefactos de un skill:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Artefacto</th>
+<th>Rol</th>
+<th>Quién lo cambia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SKILL.md</code></td>
+<td>Implementación — instrucciones al agente</td>
+<td><code>cornerstone new agent</code> ó PR humano</td>
+</tr>
+<tr>
+<td><code>soul.md</code></td>
+<td>Especificación — invariantes no negociables</td>
+<td>Solo con ADR aprobado</td>
+</tr>
+<tr>
+<td><code>evals/evals.json</code></td>
+<td>Contrato — casos de prueba</td>
+<td><code>cornerstone new agent --eval-only</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>El modelo de especiación</strong> evita que un skill generalista degrade con el tiempo. Cuando un candidato introduce behaviors genuinamente nuevos pero regresa en los existentes, se crean dos sub-agentes especializados — cada uno optimizado para su dominio — en lugar de elegir un ganador.</p>
+<p>Ver el artículo completo: <a href="../knowledge/agentic-skill-evolution/">Agentic Skill Evolution</a>.</p>
 <hr />
 <h2 id="variables-de-entorno">Variables de entorno</h2>
 <p>Todas centralizadas en <code>.env</code>. El archivo se genera pre-llenado con los valores del cookiecutter.</p>
