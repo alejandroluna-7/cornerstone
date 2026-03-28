@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.16.0] — 2026-03-28
+
+- `feat(agents)`: eval-gated sync — ADR-0030 §2 accept/reject/speciate gate
+
 ## [0.15.0] — 2026-03-28
 
 - `feat(agents)`: ADR-0030 agentic skill evolution — soul.md, speciation model, cornerstone new agent
