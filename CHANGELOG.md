@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.11.1] — 2026-03-27
+
+- `test(bdd)`: add Gherkin feature files and step definitions for Phase 5 modules
+
 ## [0.11.0] — 2026-03-27
 
 - `feat(phase-5)`: absorb tools/ into cornerstone/runtime/ — complete ADR-0026 Phase 5
