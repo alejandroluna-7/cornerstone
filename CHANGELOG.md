@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.13.1] — 2026-03-28
+
+- `fix(cli)`: make new/starters work from any directory + add --starter/--name/--output-dir flags
+
 ## [0.13.0] — 2026-03-28
 
 - `feat(starters)`: add mandatory quality gate — all starters must ship passing BDD + unit tests
