@@ -1,20 +1,23 @@
 [project]
 name = "cornerstone-agentic-ci"
-version = "0.8.0"
+version = "0.13.0"
 description = "Agentic CI template infrastructure for DeAcero"
 requires-python = ">=3.11"
+dependencies = [
+    "PyYAML>=6.0",
+    "cookiecutter>=2.1",
+    "fastmcp>=2.0",
+]
 
 [project.optional-dependencies]
 dev = [
     "pytest>=8.0",
     "pytest-bdd>=7.0",
-    "PyYAML>=6.0",
     "pre-commit>=3.7",
     "mkdocs>=1.5",
     "mkdocs-material>=9.0",
-    "fastmcp>=2.0",
-    "cookiecutter>=2.1",
-    "ruff>=0.4.0"
+    "ruff>=0.4.0",
+    "import-linter>=2.0"
 ]
 lint = [
     "pylint",
@@ -29,18 +32,31 @@ lint = [
     "pydantic-settings",    # observability (api archetype)
 ]
 
+[project.scripts]
+cornerstone = "cornerstone.cli:main"
+
 [build-system]
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
-include = ["tools*"]
+include = ["tools*", "cornerstone*"]
+
+[tool.setuptools.package-data]
+cornerstone = [
+    "data/starters.yml",
+    "data/starters/**/*",
+    "data/starters/**/.*",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = [
+    "slow: marks tests that generate projects and run subprocesses (deselect with '-m not slow')",
+]
 
 [tool.pylint.master]
-init-hook='import sys; sys.path.extend(["services/observability", "services/graph-service/src"])'
+init-hook='import sys; sys.path.extend(["services/observability", "services/graph-service/src", "cornerstone"])'
 ignore-paths = ["services/observability/alembic/"]
 
 [tool.pylint.format]
@@ -70,6 +86,7 @@ skips = ["*_test.py", "test_*.py"]
 [tool.ruff]
 exclude = [
     "*cookiecutter.project_slug*",
-    "builder"
+    "builder",
+    "cornerstone/data/starters"
 ]
 force-exclude = true

@@ -49,15 +49,13 @@ Fix: replace the entire file with a purpose-built hook that:
 
 #### 1.2 Duplicate ADR numbers
 
-Two ADRs share the number 0020 and two share 0021:
-- `ADR-0020-agentic-semantic-versioning.md` (correct)
-- `ADR-0020-sonarqube-self-hosted-quality-gate.md` (must be renumbered to ADR-0027)
-- `ADR-0021-cornerstone-eval-command.md` (correct)
-- `ADR-0021-skill-files-as-executable-prompt-logic.md` (must be renumbered to ADR-0028)
+Two ADRs shared the number 0020 and two shared 0021. They have been renumbered:
+- `ADR-0020-agentic-semantic-versioning.md` (canonical ADR-0020)
+- `ADR-0027-sonarqube-self-hosted-quality-gate.md` (renumbered from ADR-0020)
+- `ADR-0021-skill-files-as-executable-prompt-logic.md` (canonical ADR-0021)
+- `ADR-0028-cornerstone-eval-command.md` (renumbered from ADR-0021)
 
-Renumber the duplicate files and update any cross-references in other ADRs and
-`docs/adr/index.md`. The canonical numbering must be restored before new ADRs are
-written, since the duplicate state causes confusion in the `list_adrs()` Runtime MCP tool.
+Cross-references in other ADRs and `docs/adr/index.md` have been updated accordingly.
 
 #### 1.3 Missing `.cornerstone` marker
 
