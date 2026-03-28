@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.12.0] — 2026-03-28
+
+- `feat(starters)`: add BDD test infrastructure to mcp and api starters
+
 ## [0.11.1] — 2026-03-27
 
 - `test(bdd)`: add Gherkin feature files and step definitions for Phase 5 modules

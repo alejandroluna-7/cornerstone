@@ -1,8 +1,11 @@
 import secrets
+from pathlib import Path
 
 from fastapi import Depends, FastAPI, HTTPException, status
 from fastapi.security import HTTPBasic, HTTPBasicCredentials
 from fastapi.staticfiles import StaticFiles
+
+_HERE = Path(__file__).resolve().parent.parent
 
 from .config import settings
 from .routers import health, ingest, query
@@ -113,4 +116,4 @@ async def dashboard_auth_middleware(request, call_next):
     return await call_next(request)
 
 
-app.mount("/", StaticFiles(directory="dashboard/static", html=True), name="dashboard")
+app.mount("/", StaticFiles(directory=str(_HERE / "dashboard" / "static"), html=True), name="dashboard")

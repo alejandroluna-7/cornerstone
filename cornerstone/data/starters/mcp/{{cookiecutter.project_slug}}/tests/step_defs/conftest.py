@@ -42,7 +42,7 @@ class _StubStore:
 # ── Async helper ──────────────────────────────────────────────────────────────
 
 def _call(app, tool_name: str, **kwargs) -> dict:
-    """Invoke a FastMCP tool synchronously; return parsed JSON result."""
+    """Invoke a FastMCP tool synchronously; return parsed result dict."""
     from fastmcp import Client
 
     async def _run():
@@ -50,6 +50,9 @@ def _call(app, tool_name: str, **kwargs) -> dict:
             return await client.call_tool(tool_name, kwargs)
 
     result = asyncio.run(_run())
+    # fastmcp >= 3.x returns CallToolResult with .data; 2.x returned list of TextContent
+    if hasattr(result, "data"):
+        return result.data or {}
     if result:
         first = result[0]
         text = first.text if hasattr(first, "text") else str(first)
