@@ -25,7 +25,39 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--version", action="store_true", help="Print version")
     subparsers = parser.add_subparsers(dest="command")
 
-    subparsers.add_parser("new", help="Scaffold a new project")
+    new_p = subparsers.add_parser("new", help="Scaffold a new project or agent skill")
+    new_p.add_argument(
+        "subtype",
+        nargs="?",
+        default=None,
+        help="'agent' to create/evolve a skill via LLM; omit for project scaffolding",
+    )
+    new_p.add_argument(
+        "skill_name", nargs="?", default=None, help="Skill name (agent mode)"
+    )
+    new_p.add_argument(
+        "--starter", default="base", help="Starter template name (default: base)"
+    )
+    new_p.add_argument("--name", default=None, help="Project name")
+    new_p.add_argument(
+        "--output-dir", default=".", help="Where to create the project (default: .)"
+    )
+    new_p.add_argument(
+        "--list", action="store_true", help="List available starters and exit"
+    )
+    # agent sub-mode flags
+    new_p.add_argument("--evolve", metavar="PATH", help="Path to proposed new SKILL.md")
+    new_p.add_argument(
+        "--eval-only",
+        action="store_true",
+        help="Generate evals only (no SKILL.md changes)",
+    )
+    new_p.add_argument(
+        "--skills-root",
+        metavar="PATH",
+        help="Root of skills directory (default: .agents/skills/)",
+    )
+
     subparsers.add_parser("starters", help="List available starters")
     subparsers.add_parser("mcp", help="Start MCP server (factory or runtime)")
     subparsers.add_parser("version", help="Print version")
@@ -33,6 +65,22 @@ def _build_parser() -> argparse.ArgumentParser:
     status_p = subparsers.add_parser("status", help="Check project readiness")
     status_p.add_argument("--json", action="store_true")
     subparsers.add_parser("init", help="Initialise .cornerstone marker")
+
+    sync_p = subparsers.add_parser(
+        "sync", help="Sync agent skills from cornerstone-agents repo"
+    )
+    sync_p.add_argument(
+        "--upgrade", action="store_true", help="Bump agents_ref to latest tag then sync"
+    )
+    sync_p.add_argument(
+        "--local", metavar="PATH", help="Sync from a local agents repo path (offline)"
+    )
+    sync_p.add_argument(
+        "--capabilities",
+        metavar="CAP,...",
+        help="Override declared capabilities (comma-separated)",
+    )
+    sync_p.add_argument("--quiet", action="store_true", help="Suppress progress output")
 
     return parser
 
@@ -61,11 +109,70 @@ def _factory_starters() -> int:
     return 0
 
 
-def _factory_new(args: argparse.Namespace) -> int:
-    from cornerstone.factory.new import scaffold_project  # noqa: PLC0415
+def _factory_new_agent(args: argparse.Namespace) -> int:
+    from pathlib import Path  # noqa: PLC0415
 
+    from cornerstone.factory.agent_creator import run_agent_creator  # noqa: PLC0415
+
+    skill_name = getattr(args, "skill_name", None)
+    if not skill_name:
+        print("cornerstone new agent: skill name required", file=sys.stderr)
+        print(
+            "  usage: cornerstone new agent <skill-name> [--evolve PATH]",
+            file=sys.stderr,
+        )
+        return 1
+
+    skills_root_arg = getattr(args, "skills_root", None)
+    skills_root = (
+        Path(skills_root_arg) if skills_root_arg else Path.cwd() / ".agents" / "skills"
+    )
+
+    evolve_path_arg = getattr(args, "evolve", None)
+    evolve_path = Path(evolve_path_arg) if evolve_path_arg else None
+
+    eval_only = getattr(args, "eval_only", False)
+    if eval_only:
+        mode = "eval-only"
+    elif evolve_path:
+        mode = "evolve"
+    else:
+        mode = "create"
+
+    try:
+        run_agent_creator(skill_name, skills_root, evolve_path, mode=mode)
+    except Exception as exc:  # noqa: BLE001
+        print(f"cornerstone new agent: {exc}", file=sys.stderr)
+        return 1
+    return 0
+
+
+def _factory_new(args: argparse.Namespace) -> int:
+    from cornerstone.factory.new import list_starters_data, scaffold_project  # noqa: PLC0415
+
+    if getattr(args, "subtype", None) == "agent":
+        return _factory_new_agent(args)
+
+    if getattr(args, "list", False):
+        return _factory_starters()
+
+    starter = getattr(args, "starter", "base") or "base"
     name = getattr(args, "name", None) or input("Project name: ").strip()
-    scaffold_project("base", name)
+    output_dir = getattr(args, "output_dir", ".") or "."
+
+    known = [s["name"] for s in list_starters_data()]
+    if starter not in known:
+        print(
+            f"cornerstone: unknown starter {starter!r}. Known: {known}", file=sys.stderr
+        )
+        return 1
+
+    try:
+        result = scaffold_project(starter, name, output_dir=output_dir)
+        print(f"  created: {result['path']} ({result['files_created']} files)")
+    except Exception as exc:  # noqa: BLE001
+        print(f"cornerstone new: {exc}", file=sys.stderr)
+        return 1
     return 0
 
 
@@ -103,6 +210,21 @@ def _runtime_init() -> int:
     return init_project()
 
 
+def _runtime_sync(args: argparse.Namespace) -> int:
+    from pathlib import Path  # noqa: PLC0415
+
+    from cornerstone.runtime.sync import sync_agents, sync_local  # noqa: PLC0415
+
+    verbose = not getattr(args, "quiet", False)
+    caps_arg = getattr(args, "capabilities", None)
+    capabilities = [c.strip() for c in caps_arg.split(",")] if caps_arg else None
+    local_path = getattr(args, "local", None)
+
+    if local_path:
+        return sync_local(Path(local_path), capabilities or ["common"], verbose=verbose)
+    return sync_agents(capabilities=capabilities, verbose=verbose)
+
+
 def _run_runtime(command: str | None, args: argparse.Namespace) -> int:
     if command == "mcp":
         from cornerstone.runtime.mcp import serve_mcp  # noqa: PLC0415
@@ -113,6 +235,8 @@ def _run_runtime(command: str | None, args: argparse.Namespace) -> int:
         return _runtime_status(args)
     if command == "init":
         return _runtime_init()
+    if command == "sync":
+        return _runtime_sync(args)
     if command in ("version", None) or getattr(args, "version", False):
         _print_version()
         return 0
@@ -125,8 +249,19 @@ def _run_runtime(command: str | None, args: argparse.Namespace) -> int:
 # ---------------------------------------------------------------------------
 
 
+_FACTORY_BOOTSTRAP_COMMANDS = {"new", "starters", "version"}
+
+
 def _dispatch(args: argparse.Namespace) -> int:
-    """Detect context and route to factory or runtime handler."""
+    """Detect context and route to factory or runtime handler.
+
+    Bootstrap commands (new, starters, version) always run as factory — they
+    are the entry point for creating a project and must not require an existing
+    .cornerstone marker or starters.yml to be present.
+    """
+    if args.command in _FACTORY_BOOTSTRAP_COMMANDS or getattr(args, "version", False):
+        return _run_factory(args.command, args)
+
     try:
         mode, _root = detect_context(mode_override=args.mode)
     except ContextError as exc:
