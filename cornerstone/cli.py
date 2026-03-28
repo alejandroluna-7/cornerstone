@@ -25,7 +25,16 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--version", action="store_true", help="Print version")
     subparsers = parser.add_subparsers(dest="command")
 
-    new_p = subparsers.add_parser("new", help="Scaffold a new project")
+    new_p = subparsers.add_parser("new", help="Scaffold a new project or agent skill")
+    new_p.add_argument(
+        "subtype",
+        nargs="?",
+        default=None,
+        help="'agent' to create/evolve a skill via LLM; omit for project scaffolding",
+    )
+    new_p.add_argument(
+        "skill_name", nargs="?", default=None, help="Skill name (agent mode)"
+    )
     new_p.add_argument(
         "--starter", default="base", help="Starter template name (default: base)"
     )
@@ -35,6 +44,18 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     new_p.add_argument(
         "--list", action="store_true", help="List available starters and exit"
+    )
+    # agent sub-mode flags
+    new_p.add_argument("--evolve", metavar="PATH", help="Path to proposed new SKILL.md")
+    new_p.add_argument(
+        "--eval-only",
+        action="store_true",
+        help="Generate evals only (no SKILL.md changes)",
+    )
+    new_p.add_argument(
+        "--skills-root",
+        metavar="PATH",
+        help="Root of skills directory (default: .agents/skills/)",
     )
 
     subparsers.add_parser("starters", help="List available starters")
@@ -88,8 +109,49 @@ def _factory_starters() -> int:
     return 0
 
 
+def _factory_new_agent(args: argparse.Namespace) -> int:
+    from pathlib import Path  # noqa: PLC0415
+
+    from cornerstone.factory.agent_creator import run_agent_creator  # noqa: PLC0415
+
+    skill_name = getattr(args, "skill_name", None)
+    if not skill_name:
+        print("cornerstone new agent: skill name required", file=sys.stderr)
+        print(
+            "  usage: cornerstone new agent <skill-name> [--evolve PATH]",
+            file=sys.stderr,
+        )
+        return 1
+
+    skills_root_arg = getattr(args, "skills_root", None)
+    skills_root = (
+        Path(skills_root_arg) if skills_root_arg else Path.cwd() / ".agents" / "skills"
+    )
+
+    evolve_path_arg = getattr(args, "evolve", None)
+    evolve_path = Path(evolve_path_arg) if evolve_path_arg else None
+
+    eval_only = getattr(args, "eval_only", False)
+    if eval_only:
+        mode = "eval-only"
+    elif evolve_path:
+        mode = "evolve"
+    else:
+        mode = "create"
+
+    try:
+        run_agent_creator(skill_name, skills_root, evolve_path, mode=mode)
+    except Exception as exc:  # noqa: BLE001
+        print(f"cornerstone new agent: {exc}", file=sys.stderr)
+        return 1
+    return 0
+
+
 def _factory_new(args: argparse.Namespace) -> int:
     from cornerstone.factory.new import list_starters_data, scaffold_project  # noqa: PLC0415
+
+    if getattr(args, "subtype", None) == "agent":
+        return _factory_new_agent(args)
 
     if getattr(args, "list", False):
         return _factory_starters()
