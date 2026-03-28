@@ -92,16 +92,15 @@ def _run_factory(command: str | None, args: argparse.Namespace) -> int:
 
 
 def _runtime_status(args: argparse.Namespace) -> int:
-    """Delegate status check to tools/cornerstone.py (Phase 5 will absorb it)."""
-    import importlib.util  # noqa: PLC0415
-    from pathlib import Path  # noqa: PLC0415
+    from cornerstone.runtime.status import check_status  # noqa: PLC0415
 
-    tools_path = Path(__file__).resolve().parent.parent / "tools" / "cornerstone.py"
-    spec = importlib.util.spec_from_file_location("tools.cornerstone", tools_path)
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    json_out = getattr(args, "json", False)
-    return mod.check_status(json_output=json_out)
+    return check_status(json_output=getattr(args, "json", False))
+
+
+def _runtime_init() -> int:
+    from cornerstone.runtime.init_cmd import init_project  # noqa: PLC0415
+
+    return init_project()
 
 
 def _run_runtime(command: str | None, args: argparse.Namespace) -> int:
@@ -112,6 +111,8 @@ def _run_runtime(command: str | None, args: argparse.Namespace) -> int:
         return 0
     if command == "status":
         return _runtime_status(args)
+    if command == "init":
+        return _runtime_init()
     if command in ("version", None) or getattr(args, "version", False):
         _print_version()
         return 0
