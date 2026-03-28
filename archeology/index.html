@@ -644,8 +644,8 @@
 </ul>
 <h2 id="2-architecture-map">2. Architecture Map</h2>
 <ul>
-<li><code>/cookiecutter.json</code>: The core template variable configuration.</li>
-<li><code>/hooks/post_gen_project.py</code>: Python script that executes immediately after project generation to patch specific files that bypassed Jinja rendering.</li>
+<li><code>cornerstone/data/starters/</code>: The packaged catalog of archetype templates.</li>
+<li><code>/hooks/post_gen_project.py</code>: Python script that executes immediately after project generation to establish the <code>.cornerstone</code> marker and patch specific files.</li>
 <li><code>/{{cookiecutter.project_slug}}/</code>: The blueprint directory.</li>
 <li><code>/AGENTS.md</code>: The supreme instruction set for all AI agents.</li>
 <li><code>/.agents/skills/</code>: The specialized sub-agent definitions.</li>
@@ -654,13 +654,13 @@
 </ul>
 <h2 id="3-data-flow">3. Data Flow</h2>
 <ol>
-<li>User runs <code>cookiecutter gh:deagentic/Cornerstone</code></li>
-<li>Cookiecutter prompts user based on <code>cookiecutter.json</code>.</li>
-<li>Cookiecutter renders the <code>{{cookiecutter.project_slug}}</code> directory structure and replaces variables inside files.</li>
-<li>Cookiecutter skips rendering for files listed in <code>_copy_without_render</code>.</li>
-<li>Cookiecutter executes <code>hooks/post_gen_project.py</code>.</li>
-<li>The hook script manually reads, patches (<code>__LIBRARY_PATH__</code>, etc.), and overwrites <code>tools/check_adr_gate.py</code> and <code>.github/workflows/ci.yml</code>.</li>
-<li>Output is a fully initialized Agentic CI Python project.</li>
+<li>User runs <code>cornerstone new</code> (Factory Mode)</li>
+<li>Cornerstone loads the requested starter (using internal cookiecutter engine).</li>
+<li>The internal engine renders the <code>{{cookiecutter.project_slug}}</code> directory structure and replaces variables inside files.</li>
+<li>It skips rendering for files listed in <code>_copy_without_render</code>.</li>
+<li>It executes <code>hooks/post_gen_project.py</code>.</li>
+<li>The hook script manually writes the <code>.cornerstone</code> marker, writes <code>.mcp.json</code> Runtime MCP configuration, patches (<code>__LIBRARY_PATH__</code>, etc.), and overwrites <code>tools/check_adr_gate.py</code> and <code>.github/workflows/ci.yml</code>.</li>
+<li>Output is a fully initialized Agentic CI Python project ready for the Runtime CLI Mode.</li>
 </ol>
 
 

@@ -488,10 +488,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#1-cli-cornerstone-completo-corto-plazo" class="md-nav__link">
+  <a href="#1-cli-cornerstone-completo-modo-dual" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. CLI cornerstone completo (corto plazo)
+        1. CLI cornerstone completo (modo dual)
       
     </span>
   </a>
@@ -810,10 +810,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#1-cli-cornerstone-completo-corto-plazo" class="md-nav__link">
+  <a href="#1-cli-cornerstone-completo-modo-dual" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. CLI cornerstone completo (corto plazo)
+        1. CLI cornerstone completo (modo dual)
       
     </span>
   </a>
@@ -1043,13 +1043,11 @@ sync_agents.sh → cornerstone sync --from-kdb (mismo contrato, backend KDB)
 </code></pre></div>
 <hr />
 <h2 id="componentes-planificados">Componentes planificados</h2>
-<h3 id="1-cli-cornerstone-completo-corto-plazo">1. CLI <code>cornerstone</code> completo (corto plazo)</h3>
-<p>El CLI es la capa de orquestación del ecosistema. Hoy existe <code>cornerstone report</code>. Los subcomandos planificados:</p>
+<h3 id="1-cli-cornerstone-completo-modo-dual">1. CLI <code>cornerstone</code> completo (modo dual)</h3>
+<p>El CLI es la capa de orquestación del ecosistema. Hoy ya existen comandos funcionales de Factory (<code>new</code>, <code>starters</code>) y Runtime (<code>status</code>, <code>emit</code>, <code>adr</code>, <code>commit</code>, <code>eval</code>, <code>mcp</code>, <code>report</code>). Los subcomandos adicionales planificados:</p>
 <div class="highlight"><pre><span></span><code>cornerstone<span class="w"> </span>sync<span class="w">     </span><span class="c1"># sync skills/tools desde deagentic/cornerstone (o KDB)</span>
-cornerstone<span class="w"> </span>status<span class="w">   </span><span class="c1"># diagnóstico: ADR gate, telemetry, MCPs, última sync, gh auth</span>
 cornerstone<span class="w"> </span>deploy<span class="w">   </span><span class="c1"># levanta services/observability/ en VPS-IP-REDACTED</span>
 cornerstone<span class="w"> </span>graph<span class="w">    </span><span class="c1"># genera diagrama Mermaid dinámico del proyecto actual</span>
-cornerstone<span class="w"> </span>report<span class="w">   </span><span class="c1"># reportes del Observability Service (ya existe)</span>
 </code></pre></div>
 <p><strong><code>cornerstone graph</code></strong> — en lugar de diagramas de arquitectura hardcodeados (que se vuelven obsoletos), escanea <code>.agents/skills/</code> y <code>tools/</code> en tiempo real y genera el Mermaid:</p>
 <div class="highlight"><pre><span></span><code>cornerstone<span class="w"> </span>graph<span class="w"> </span>&gt;<span class="w"> </span>docs/general_architecture.md

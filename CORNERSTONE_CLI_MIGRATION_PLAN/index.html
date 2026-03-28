@@ -1,0 +1,2038 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Cornerstone CLI Migration Plan - Cornerstone Agentic CI</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cornerstone-cli-migration-plan" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Cornerstone Agentic CI" class="md-header__button md-logo" aria-label="Cornerstone Agentic CI" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Cornerstone Agentic CI
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cornerstone CLI Migration Plan
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../general_architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../future/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Roadmap
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../adr/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Architecture Decision Records
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../knowledge/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Knowledge Base
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../tools/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Tools
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Cornerstone Agentic CI" class="md-nav__button md-logo" aria-label="Cornerstone Agentic CI" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Cornerstone Agentic CI
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../general_architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../future/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../adr/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Decision Records
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture Decision Records
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../knowledge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Knowledge Base
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../tools/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tools
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#phase-0-fix-pre-existing-defects-no-architectural-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 0 — Fix pre-existing defects (no architectural change)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 0 — Fix pre-existing defects (no architectural change)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#files-modified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files modified
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#write_cornerstone_marker-helper" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        write_cornerstone_marker helper
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#breaking-changes-and-mitigation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Breaking changes and mitigation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rollback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rollback
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-1-roundtrip-generation-ci-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 1 — Roundtrip generation CI tests
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 1 — Roundtrip generation CI tests">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#files-created" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files created
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#files-modified_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files modified
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-invariants-all-three-starters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test invariants (all three starters)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#breaking-changes-and-mitigation_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Breaking changes and mitigation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verification_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rollback_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rollback
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-2-package-restructure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 2 — Package restructure
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 2 — Package restructure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#files-created_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files created
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#files-modified_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files modified
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#files-kept-not-moved" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files kept (not moved)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#importlibresources-migration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        importlib.resources migration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#breaking-changes-and-mitigation_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Breaking changes and mitigation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verification_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rollback_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rollback
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-3-implement-runtime-mcp-knowledge-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 3 — Implement Runtime MCP knowledge server
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 3 — Implement Runtime MCP knowledge server">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#files-created-modified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files created / modified
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#breaking-changes-and-mitigation_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Breaking changes and mitigation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verification_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rollback_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rollback
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-4-implement-factory-mcp-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 4 — Implement Factory MCP server
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 4 — Implement Factory MCP server">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#files-modified_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files modified
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verification_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rollback_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rollback
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-5-deprecate-legacy-template-surfaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 5 — Deprecate legacy template surfaces
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 5 — Deprecate legacy template surfaces">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#files-modified_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files modified
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#files-not-deleted-yet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files NOT deleted yet
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verification_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-6-import-isolation-enforcement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 6 — Import isolation enforcement
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 6 — Import isolation enforcement">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#files-created-modified_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files created / modified
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verification_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rollback_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rollback
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#runtime-mcp-filesystem-contract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Runtime MCP Filesystem Contract
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#context-detection-decision-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context Detection Decision Table
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#file-inventory-all-files-touched-across-all-phases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        File Inventory — All Files Touched Across All Phases
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="File Inventory — All Files Touched Across All Phases">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#phase-0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 0
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 3
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 4
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 5
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 6
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary-of-invariants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary of Invariants
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cornerstone-cli-migration-plan">Cornerstone CLI Migration Plan</h1>
+<p><strong>Version:</strong> 1.0
+<strong>Date:</strong> 2026-03-27
+<strong>Status:</strong> Approved for execution
+<strong>ADR reference:</strong> ADR-0026 (Implementation Plan and Contract Specifications)</p>
+<p>This document is the step-by-step engineering execution plan for migrating the Cornerstone
+repository to the pip-first, dual-mode CLI architecture defined in ADR-0025 and specified
+in ADR-0026. Engineers execute phases in sequence. No phase may begin before the previous
+phase's verification checklist is complete.</p>
+<hr />
+<h2 id="phase-0-fix-pre-existing-defects-no-architectural-change">Phase 0 — Fix pre-existing defects (no architectural change)</h2>
+<p><strong>Goal:</strong> Eliminate known breakage so every subsequent phase starts on a stable foundation.</p>
+<h3 id="files-modified">Files modified</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>starters/mcp/hooks/post_gen_project.py</code></td>
+<td>Rewrite entirely: remove <code>ARCHETYPE</code> variable and all archetype-conditional logic; add <code>write_cornerstone_marker("mcp")</code> call; fix telemetry event to not reference archetype</td>
+</tr>
+<tr>
+<td><code>starters/base/hooks/post_gen_project.py</code></td>
+<td>Add <code>write_cornerstone_marker("base")</code> call (before <code>emit_project_generated_event</code>)</td>
+</tr>
+<tr>
+<td><code>starters/api/hooks/post_gen_project.py</code></td>
+<td>Add <code>write_cornerstone_marker("api")</code> call (before <code>emit_project_generated_event</code>)</td>
+</tr>
+<tr>
+<td><code>starters/base/{{cookiecutter.project_slug}}/tools/sync_agents.sh</code></td>
+<td>Change <code>.last_sync</code> write path from <code>.agents/skills/.last_sync</code> to <code>.agents/.last_sync</code> (project root relative)</td>
+</tr>
+<tr>
+<td><code>docs/adr/ADR-0020-sonarqube-self-hosted-quality-gate.md</code></td>
+<td>Rename to <code>ADR-0027-sonarqube-self-hosted-quality-gate.md</code>; update header number</td>
+</tr>
+<tr>
+<td><code>docs/adr/ADR-0021-skill-files-as-executable-prompt-logic.md</code></td>
+<td>Rename to <code>ADR-0028-skill-files-as-executable-prompt-logic.md</code>; update header number</td>
+</tr>
+<tr>
+<td><code>docs/adr/index.md</code></td>
+<td>Update index entries for renumbered ADRs; add ADR-0026 entry</td>
+</tr>
+<tr>
+<td><code>pyproject.toml</code></td>
+<td>Move <code>PyYAML&gt;=6.0</code>, <code>cookiecutter&gt;=2.1</code>, <code>fastmcp&gt;=2.0</code> from <code>[dev]</code> to <code>[project.dependencies]</code></td>
+</tr>
+<tr>
+<td><code>tools/cornerstone.py</code></td>
+<td>Remove <code>_parse_starters_yaml()</code>, <code>_apply_field()</code>, <code>_parse_starters_line()</code>, and the <code>try/except ImportError</code> YAML fallback block; always use <code>yaml.safe_load()</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="write_cornerstone_marker-helper"><code>write_cornerstone_marker</code> helper</h3>
+<p>Each hook gains this shared helper function (copy into each hook file; it will be
+deduplicated into the package in Phase 2):</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">write_cornerstone_marker</span><span class="p">(</span><span class="n">starter</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span><span class="o">,</span><span class="w"> </span><span class="nn">json</span>
+    <span class="n">marker</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">&quot;starter&quot;</span><span class="p">:</span> <span class="n">starter</span><span class="p">,</span>
+        <span class="s2">&quot;cornerstone_version&quot;</span><span class="p">:</span> <span class="s2">&quot;0.8.0&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;generated_at&quot;</span><span class="p">:</span> <span class="n">datetime</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">(</span><span class="n">datetime</span><span class="o">.</span><span class="n">timezone</span><span class="o">.</span><span class="n">utc</span><span class="p">)</span>
+            <span class="o">.</span><span class="n">isoformat</span><span class="p">()</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;+00:00&quot;</span><span class="p">,</span> <span class="s2">&quot;Z&quot;</span><span class="p">),</span>
+    <span class="p">}</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;.cornerstone&quot;</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">marker</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  wrote: .cornerstone&quot;</span><span class="p">)</span>
+</code></pre></div>
+<p>The version <code>"0.8.0"</code> is read from the installed package at Phase 2+; hardcoded here
+for Phase 0 correctness.</p>
+<h3 id="breaking-changes-and-mitigation">Breaking changes and mitigation</h3>
+<ul>
+<li>None. No public API surface changes. All changes are internal fixes.</li>
+<li>ADR renumbering: any cross-references in other ADRs to ADR-0020 (SonarQube) or
+  ADR-0021 (Skill Files) must be updated. Search: <code>grep -r "ADR-0020\|ADR-0021" docs/</code>
+  before renaming, then update all references.</li>
+</ul>
+<h3 id="verification">Verification</h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># 1. MCP starter hook no longer crashes</span>
+cookiecutter<span class="w"> </span>starters/mcp<span class="w"> </span>--no-input<span class="w"> </span>--output-dir<span class="w"> </span>/tmp/test-mcp-p0
+<span class="nb">test</span><span class="w"> </span>-f<span class="w"> </span>/tmp/test-mcp-p0/my-mcp-service/.cornerstone<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;PASS&quot;</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;FAIL&quot;</span>
+
+<span class="c1"># 2. Base starter writes .cornerstone</span>
+cookiecutter<span class="w"> </span>starters/base<span class="w"> </span>--no-input<span class="w"> </span>--output-dir<span class="w"> </span>/tmp/test-base-p0
+<span class="nb">test</span><span class="w"> </span>-f<span class="w"> </span>/tmp/test-base-p0/my-project/.cornerstone<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;PASS&quot;</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;FAIL&quot;</span>
+
+<span class="c1"># 3. API starter writes .cornerstone</span>
+cookiecutter<span class="w"> </span>starters/api<span class="w"> </span>--no-input<span class="w"> </span>--output-dir<span class="w"> </span>/tmp/test-api-p0
+<span class="nb">test</span><span class="w"> </span>-f<span class="w"> </span>/tmp/test-api-p0/my-api-service/.cornerstone<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;PASS&quot;</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;FAIL&quot;</span>
+
+<span class="c1"># 4. No duplicate ADR numbers</span>
+ls<span class="w"> </span>docs/adr/<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">&quot;^ADR-0020|^ADR-0021&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l
+<span class="c1"># Expected: 2 (one of each)</span>
+
+<span class="c1"># 5. YAML import works without fallback</span>
+python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;from tools.cornerstone import _load_starters; print(_load_starters())&quot;</span>
+
+<span class="c1"># 6. .last_sync path fix — confirm sync_agents.sh writes to .agents/.last_sync</span>
+grep<span class="w"> </span><span class="s2">&quot;LAST_SYNC_FILE&quot;</span><span class="w"> </span><span class="s2">&quot;starters/base/{{cookiecutter.project_slug}}/tools/sync_agents.sh&quot;</span>
+<span class="c1"># Must NOT show &quot;skills/.last_sync&quot;</span>
+</code></pre></div>
+<h3 id="rollback">Rollback</h3>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>revert<span class="w"> </span>HEAD<span class="w">  </span><span class="c1"># Phase 0 is a single commit</span>
+</code></pre></div>
+<hr />
+<h2 id="phase-1-roundtrip-generation-ci-tests">Phase 1 — Roundtrip generation CI tests</h2>
+<p><strong>Goal:</strong> Establish a CI safety net that will catch regressions in any starter before
+any restructure lands.</p>
+<h3 id="files-created">Files created</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tests/test_starters_roundtrip.py</code></td>
+<td>Parametrised pytest: generates each starter, asserts invariants</td>
+</tr>
+</tbody>
+</table>
+<h3 id="files-modified_1">Files modified</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.github/workflows/ci.yml</code></td>
+<td>Add <code>roundtrip-tests</code> job: <code>pytest tests/test_starters_roundtrip.py -v</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="test-invariants-all-three-starters">Test invariants (all three starters)</h3>
+<p>Each roundtrip test asserts:
+1. <code>cookiecutter &lt;starter&gt; --no-input</code> exits 0
+2. <code>.cornerstone</code> exists in project root
+3. <code>.cornerstone</code> is valid JSON with keys <code>starter</code>, <code>cornerstone_version</code>, <code>generated_at</code>
+4. <code>.mcp.json</code> exists in project root
+5. <code>.mcp.json</code> contains <code>"--mode"</code> and <code>"runtime"</code> in the <code>args</code> array
+6. <code>.mcp.json</code> contains <code>"envFile"</code> key (NOT <code>env.SQUIT_API_KEY</code> as plaintext)
+7. <code>SQUIT_API_KEY</code> does NOT appear as a value (not a key) in <code>.mcp.json</code>
+8. For MCP starter only: <code>ARCHETYPE</code> does NOT appear in the hook output or generated files</p>
+<h3 id="breaking-changes-and-mitigation_1">Breaking changes and mitigation</h3>
+<ul>
+<li>None. Tests are additive.</li>
+</ul>
+<h3 id="verification_1">Verification</h3>
+<div class="highlight"><pre><span></span><code>pytest<span class="w"> </span>tests/test_starters_roundtrip.py<span class="w"> </span>-v
+<span class="c1"># All tests must pass before Phase 2 begins</span>
+</code></pre></div>
+<h3 id="rollback_1">Rollback</h3>
+<p>Delete <code>tests/test_starters_roundtrip.py</code> and revert CI config change.</p>
+<hr />
+<h2 id="phase-2-package-restructure">Phase 2 — Package restructure</h2>
+<p><strong>Goal:</strong> Create the <code>cornerstone/</code> package absorbing all logic from <code>tools/cornerstone.py</code>
+and related scripts; move starters into package data; update all path resolution to use
+<code>importlib.resources</code>.</p>
+<h3 id="files-created_1">Files created</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cornerstone/__init__.py</code></td>
+<td><code>__version__ = "0.8.0"</code></td>
+</tr>
+<tr>
+<td><code>cornerstone/cli.py</code></td>
+<td>Global <code>--mode</code> flag; <code>detect_context()</code> call; route to factory/runtime subcommands</td>
+</tr>
+<tr>
+<td><code>cornerstone/context.py</code></td>
+<td><code>ContextMode</code>, <code>detect_context()</code>, <code>find_project_root()</code>, <code>find_factory_root()</code>, <code>ContextError</code></td>
+</tr>
+<tr>
+<td><code>cornerstone/factory/__init__.py</code></td>
+<td>Empty</td>
+</tr>
+<tr>
+<td><code>cornerstone/factory/new.py</code></td>
+<td><code>scaffold_project()</code>, <code>list_starters()</code>, <code>get_starter_schema()</code>, <code>get_starter_path()</code> using <code>importlib.resources</code></td>
+</tr>
+<tr>
+<td><code>cornerstone/factory/mcp.py</code></td>
+<td>Factory MCP server (3 tools per ADR-0026 section 4)</td>
+</tr>
+<tr>
+<td><code>cornerstone/runtime/__init__.py</code></td>
+<td>Empty</td>
+</tr>
+<tr>
+<td><code>cornerstone/runtime/status.py</code></td>
+<td><code>check_status()</code> absorbed from <code>tools/cornerstone.py</code></td>
+</tr>
+<tr>
+<td><code>cornerstone/runtime/emit.py</code></td>
+<td><code>emit_event()</code> absorbed from <code>tools/emit_ci_event.py</code></td>
+</tr>
+<tr>
+<td><code>cornerstone/runtime/adr.py</code></td>
+<td><code>check_adr_gate()</code> absorbed from <code>tools/check_adr_gate.py</code></td>
+</tr>
+<tr>
+<td><code>cornerstone/runtime/commit.py</code></td>
+<td><code>check_atomic_commit()</code> absorbed from <code>tools/check_atomic_commit.py</code></td>
+</tr>
+<tr>
+<td><code>cornerstone/runtime/eval.py</code></td>
+<td><code>run_eval()</code> absorbed from <code>tools/run_swarm_eval.py</code></td>
+</tr>
+<tr>
+<td><code>cornerstone/runtime/mcp.py</code></td>
+<td>Runtime MCP server stub (9 tools; completed in Phase 3)</td>
+</tr>
+<tr>
+<td><code>cornerstone/runtime/init_cmd.py</code></td>
+<td><code>cornerstone init</code> — retroactive <code>.cornerstone</code> writer</td>
+</tr>
+<tr>
+<td><code>cornerstone/data/starters.yml</code></td>
+<td>Moved from repo root <code>starters.yml</code></td>
+</tr>
+<tr>
+<td><code>cornerstone/data/starters/base/</code></td>
+<td>Moved from <code>starters/base/</code> (with fixed hook from Phase 0)</td>
+</tr>
+<tr>
+<td><code>cornerstone/data/starters/mcp/</code></td>
+<td>Moved from <code>starters/mcp/</code> (with fixed hook from Phase 0)</td>
+</tr>
+<tr>
+<td><code>cornerstone/data/starters/api/</code></td>
+<td>Moved from <code>starters/api/</code></td>
+</tr>
+<tr>
+<td><code>.importlinter</code></td>
+<td>Import isolation contracts (factory/runtime separation)</td>
+</tr>
+<tr>
+<td><code>MANIFEST.in</code></td>
+<td><code>recursive-include cornerstone/data *</code> and <code>recursive-include cornerstone/data .*</code></td>
+</tr>
+<tr>
+<td><code>tests/test_context.py</code></td>
+<td>Unit tests for all rows of the decision table (ADR-0026 section 3.3)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="files-modified_2">Files modified</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pyproject.toml</code></td>
+<td>Entry point → <code>cornerstone.cli:main</code>; <code>packages.find</code> → <code>include = ["cornerstone*"]</code>; add <code>package-data</code> section; add <code>import-linter</code> to dev deps; update ruff exclude to include <code>cornerstone/data/starters</code></td>
+</tr>
+<tr>
+<td><code>.pre-commit-config.yaml</code></td>
+<td>Add <code>^cornerstone/data/starters/</code> to all exclude patterns that currently have <code>^starters/</code></td>
+</tr>
+<tr>
+<td><code>tools/cornerstone.py</code></td>
+<td>Replace body with deprecation shim: print deprecation warning; import and delegate to <code>cornerstone.cli:main</code></td>
+</tr>
+<tr>
+<td><code>starters.yml</code> (root)</td>
+<td>Replace content with redirect comment pointing to <code>cornerstone/data/starters.yml</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="files-kept-not-moved">Files kept (not moved)</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tools/check_adr_gate.py</code></td>
+<td>Used directly by <code>ci.yml</code>; becomes a shim in Phase 5</td>
+</tr>
+<tr>
+<td><code>tools/check_atomic_commit.py</code></td>
+<td>Referenced by git hooks in generated projects</td>
+</tr>
+<tr>
+<td><code>tools/emit_ci_event.py</code></td>
+<td>Used directly by <code>ci.yml</code></td>
+</tr>
+<tr>
+<td><code>tools/run_swarm_eval.py</code></td>
+<td>Updated in Phase 5</td>
+</tr>
+</tbody>
+</table>
+<h3 id="importlibresources-migration"><code>importlib.resources</code> migration</h3>
+<p>All occurrences of <code>_REPO_ROOT / "starters.yml"</code> in <code>tools/cornerstone.py</code> are replaced
+in <code>cornerstone/factory/new.py</code> with the <code>get_starter_path()</code> function using
+<code>importlib.resources.as_file()</code> (see ADR-0026 section 6.1).</p>
+<h3 id="breaking-changes-and-mitigation_2">Breaking changes and mitigation</h3>
+<ul>
+<li>Entry point changes from <code>tools.cornerstone:main</code> to <code>cornerstone.cli:main</code>. Any
+  developer with an editable install must reinstall: <code>pip install -e .</code></li>
+<li><code>starters.yml</code> moves from repo root to <code>cornerstone/data/starters.yml</code>. Document in CHANGELOG.md.</li>
+</ul>
+<h3 id="verification_2">Verification</h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># 1. Package installs correctly</span>
+pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>cornerstone<span class="w"> </span>version
+
+<span class="c1"># 2. Context detection works</span>
+mkdir<span class="w"> </span>/tmp/factory-test<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>cp<span class="w"> </span>cornerstone/data/starters.yml<span class="w"> </span>/tmp/factory-test/
+<span class="nb">cd</span><span class="w"> </span>/tmp/factory-test<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>cornerstone<span class="w"> </span>starters
+
+<span class="c1"># 3. Roundtrip tests still pass with new package structure</span>
+pytest<span class="w"> </span>tests/test_starters_roundtrip.py<span class="w"> </span>tests/test_context.py<span class="w"> </span>-v
+
+<span class="c1"># 4. Import isolation passes</span>
+lint-imports
+
+<span class="c1"># 5. Shim still works</span>
+python<span class="w"> </span>tools/cornerstone.py<span class="w"> </span>starters<span class="w">  </span><span class="c1"># must print deprecation warning + starter list</span>
+
+<span class="c1"># 6. No _REPO_ROOT references remain in cornerstone/ package</span>
+grep<span class="w"> </span>-r<span class="w"> </span><span class="s2">&quot;_REPO_ROOT&quot;</span><span class="w"> </span>cornerstone/<span class="w">  </span><span class="c1"># must return nothing</span>
+</code></pre></div>
+<h3 id="rollback_2">Rollback</h3>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>revert<span class="w"> </span>HEAD~N..HEAD<span class="w">  </span><span class="c1"># revert Phase 2 commits</span>
+pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.<span class="w">          </span><span class="c1"># reinstall with old entry point</span>
+</code></pre></div>
+<hr />
+<h2 id="phase-3-implement-runtime-mcp-knowledge-server">Phase 3 — Implement Runtime MCP knowledge server</h2>
+<p><strong>Goal:</strong> Deliver the 9-tool Runtime MCP server so agents inside generated projects gain
+structured access to ADRs, skills, tools, conventions, and sub-agents.</p>
+<h3 id="files-created-modified">Files created / modified</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cornerstone/runtime/mcp.py</code></td>
+<td>Implement all 9 tools per ADR-0026 section 5</td>
+</tr>
+<tr>
+<td><code>cornerstone/data/starters/base/{{cookiecutter.project_slug}}/.mcp.json</code></td>
+<td>Update args to <code>["--mode", "runtime", "mcp"]</code>; add <code>"envFile": ".env"</code>; remove plaintext <code>SQUIT_API_KEY</code>; update description to Runtime personality</td>
+</tr>
+<tr>
+<td><code>cornerstone/data/starters/mcp/{{cookiecutter.project_slug}}/.mcp.json</code></td>
+<td>Same changes</td>
+</tr>
+<tr>
+<td><code>cornerstone/data/starters/api/{{cookiecutter.project_slug}}/.mcp.json</code></td>
+<td>Same changes</td>
+</tr>
+<tr>
+<td><code>cornerstone/data/starters/base/cookiecutter.json</code></td>
+<td>Write <code>squit_api_key</code> to <code>.env</code> only, not <code>.mcp.json</code></td>
+</tr>
+<tr>
+<td><code>cornerstone/data/starters/mcp/cookiecutter.json</code></td>
+<td>Same</td>
+</tr>
+<tr>
+<td><code>cornerstone/data/starters/base/{{cookiecutter.project_slug}}/.env.example</code></td>
+<td>Add <code>SQUIT_API_KEY=</code> line with comment</td>
+</tr>
+<tr>
+<td><code>cornerstone/data/starters/mcp/{{cookiecutter.project_slug}}/.env.example</code></td>
+<td>Same</td>
+</tr>
+<tr>
+<td><code>cornerstone/data/starters/api/{{cookiecutter.project_slug}}/.env.example</code></td>
+<td>Same</td>
+</tr>
+</tbody>
+</table>
+<h3 id="breaking-changes-and-mitigation_3">Breaking changes and mitigation</h3>
+<ul>
+<li><code>.mcp.json</code> schema change in all starters: projects generated before Phase 3 have the
+  old <code>env.SQUIT_API_KEY</code> format. Use <code>cornerstone init --update</code> to migrate. Document in CHANGELOG.</li>
+</ul>
+<h3 id="verification_3">Verification</h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># Runtime MCP starts cleanly inside a generated project</span>
+cookiecutter<span class="w"> </span>cornerstone/data/starters/base<span class="w"> </span>--no-input<span class="w"> </span>--output-dir<span class="w"> </span>/tmp/rt-test
+<span class="nb">cd</span><span class="w"> </span>/tmp/rt-test/my-project
+cornerstone<span class="w"> </span>--mode<span class="w"> </span>runtime<span class="w"> </span>mcp<span class="w"> </span><span class="p">&amp;</span>
+sleep<span class="w"> </span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="nb">kill</span><span class="w"> </span>%1
+
+<span class="c1"># Roundtrip tests pass (check .mcp.json envFile and args)</span>
+pytest<span class="w"> </span>tests/test_starters_roundtrip.py<span class="w"> </span>-v
+
+<span class="c1"># No SQUIT_API_KEY plaintext in generated .mcp.json</span>
+cat<span class="w"> </span>/tmp/rt-test/my-project/.mcp.json<span class="w"> </span><span class="p">|</span><span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">&quot;import json,sys; d=json.load(sys.stdin); \</span>
+<span class="s2">   assert &#39;SQUIT_API_KEY&#39; not in str(d.get(&#39;mcpServers&#39;,{}).get(&#39;cornerstone&#39;,{}).get(&#39;env&#39;,{})), \</span>
+<span class="s2">   &#39;PLAINTEXT KEY FOUND&#39;&quot;</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;PASS&quot;</span>
+</code></pre></div>
+<h3 id="rollback_3">Rollback</h3>
+<p>Revert <code>.mcp.json</code> changes in all starters. <code>cornerstone/runtime/mcp.py</code> removal is safe — additive only.</p>
+<hr />
+<h2 id="phase-4-implement-factory-mcp-server">Phase 4 — Implement Factory MCP server</h2>
+<p><strong>Goal:</strong> Refactor the existing <code>serve_mcp()</code> shim into the canonical <code>cornerstone/factory/mcp.py</code>.</p>
+<h3 id="files-modified_3">Files modified</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cornerstone/factory/mcp.py</code></td>
+<td>Fully implement Factory MCP server: <code>list_starters</code>, <code>get_starter_schema</code>, <code>scaffold_project</code> tools; server name <code>"cornerstone-factory"</code>; use <code>importlib.resources</code> path resolution</td>
+</tr>
+<tr>
+<td><code>cornerstone/cli.py</code></td>
+<td>Wire <code>cornerstone mcp</code> in Factory mode to <code>cornerstone.factory.mcp:serve_mcp</code>; Runtime mode to <code>cornerstone.runtime.mcp:serve_mcp</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="verification_4">Verification</h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># Factory MCP starts from Cornerstone repo root</span>
+cornerstone<span class="w"> </span>mcp<span class="w"> </span><span class="p">&amp;</span>
+sleep<span class="w"> </span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="nb">kill</span><span class="w"> </span>%1
+
+<span class="c1"># Factory MCP starts with explicit flag from any directory</span>
+cornerstone<span class="w"> </span>--mode<span class="w"> </span>factory<span class="w"> </span>mcp<span class="w"> </span><span class="p">&amp;</span>
+sleep<span class="w"> </span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="nb">kill</span><span class="w"> </span>%1
+</code></pre></div>
+<h3 id="rollback_4">Rollback</h3>
+<p>Revert <code>cornerstone/factory/mcp.py</code> and <code>cli.py</code> changes. The shim path from Phase 2 restores.</p>
+<hr />
+<h2 id="phase-5-deprecate-legacy-template-surfaces">Phase 5 — Deprecate legacy template surfaces</h2>
+<p><strong>Goal:</strong> Mark <code>builder/</code> and the root <code>{{cookiecutter.project_slug}}/</code> template as
+deprecated; update <code>run_swarm_eval.py</code> to use the <code>cornerstone new</code> CLI; update all docs.</p>
+<h3 id="files-modified_4">Files modified</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>builder/README.md</code></td>
+<td>Create with DEPRECATED notice: use <code>cornerstone new --starter mcp</code></td>
+</tr>
+<tr>
+<td><code>{{cookiecutter.project_slug}}/README.md</code></td>
+<td>Add DEPRECATED notice: use <code>cornerstone new --starter base</code></td>
+</tr>
+<tr>
+<td><code>tools/run_swarm_eval.py</code></td>
+<td>Replace <code>subprocess.run(["cookiecutter", str(repo_root), ...])</code> with <code>subprocess.run(["cornerstone", "new", "--starter", "base", ...])</code></td>
+</tr>
+<tr>
+<td><code>services/observability/requirements.txt</code></td>
+<td>Resolve ADR-0017 violation: fold into <code>pyproject.toml</code> or add documented exception</td>
+</tr>
+<tr>
+<td><code>README.md</code> (root)</td>
+<td>Replace <code>cookiecutter gh:deagentic/cornerstone</code> with <code>pip install git+https://github.com/deagentic/cornerstone &amp;&amp; cornerstone new</code></td>
+</tr>
+<tr>
+<td>All docs referencing <code>cookiecutter</code> CLI</td>
+<td>Update to <code>cornerstone new</code></td>
+</tr>
+<tr>
+<td><code>starters.yml</code> (root)</td>
+<td>Replace with redirect comment (if not done in Phase 2)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="files-not-deleted-yet">Files NOT deleted yet</h3>
+<p><code>builder/</code> and <code>{{cookiecutter.project_slug}}/</code> are marked deprecated but not deleted.
+Deletion follows one release cycle.</p>
+<h3 id="verification_5">Verification</h3>
+<div class="highlight"><pre><span></span><code>cornerstone<span class="w"> </span><span class="nb">eval</span><span class="w"> </span>--dry-run
+cat<span class="w"> </span>builder/README.md<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>DEPRECATED
+grep<span class="w"> </span><span class="s2">&quot;cookiecutter gh:&quot;</span><span class="w"> </span>README.md<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l<span class="w">  </span><span class="c1"># Expected: 0</span>
+</code></pre></div>
+<hr />
+<h2 id="phase-6-import-isolation-enforcement">Phase 6 — Import isolation enforcement</h2>
+<p><strong>Goal:</strong> Machine-enforce the factory/runtime import boundary in CI.</p>
+<h3 id="files-created-modified_1">Files created / modified</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.importlinter</code></td>
+<td>Finalize with contracts from ADR-0026 section 8.2</td>
+</tr>
+<tr>
+<td><code>pyproject.toml</code></td>
+<td>Confirm <code>import-linter</code> in dev deps</td>
+</tr>
+<tr>
+<td><code>.github/workflows/ci.yml</code></td>
+<td>Add <code>lint-check-imports</code> job: <code>pip install import-linter &amp;&amp; lint-imports</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="verification_6">Verification</h3>
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>import-linter
+lint-imports
+<span class="c1"># Expected: &quot;All contracts OK.&quot;</span>
+</code></pre></div>
+<h3 id="rollback_5">Rollback</h3>
+<p>Remove <code>.importlinter</code>. Remove <code>lint-check-imports</code> from CI. Boundary becomes advisory only.</p>
+<hr />
+<h2 id="runtime-mcp-filesystem-contract">Runtime MCP Filesystem Contract</h2>
+<p>All paths relative to <code>project_root</code> (directory containing <code>.cornerstone</code>).
+All tools call <code>find_project_root()</code> first — never <code>os.getcwd()</code> directly.</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Path pattern</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>get_project_context</code></td>
+<td><code>&lt;root&gt;/AGENTS.md</code></td>
+<td>Single file; return error dict if missing</td>
+</tr>
+<tr>
+<td><code>get_conventions</code></td>
+<td>No filesystem read</td>
+<td>Returns embedded constant dict</td>
+</tr>
+<tr>
+<td><code>list_adrs</code></td>
+<td><code>&lt;root&gt;/docs/adr/*.md</code></td>
+<td>Sorted by filename; parse <code># ADR-XXXX</code> heading</td>
+</tr>
+<tr>
+<td><code>get_adr</code></td>
+<td><code>&lt;root&gt;/docs/adr/ADR-{n:04d}-*.md</code></td>
+<td>Glob; first match; error if no match</td>
+</tr>
+<tr>
+<td><code>search_adrs</code></td>
+<td><code>&lt;root&gt;/docs/adr/*.md</code></td>
+<td>All files; case-insensitive grep</td>
+</tr>
+<tr>
+<td><code>list_skills</code></td>
+<td><code>&lt;root&gt;/.agents/skills/*/SKILL.md</code></td>
+<td>One directory per skill</td>
+</tr>
+<tr>
+<td><code>get_skill</code></td>
+<td><code>&lt;root&gt;/.agents/skills/&lt;name&gt;/SKILL.md</code></td>
+<td>Exact name match; error if missing</td>
+</tr>
+<tr>
+<td><code>list_subagents</code></td>
+<td><code>&lt;root&gt;/.agents/subagents/*/manifest.yml</code> OR <code>*/AGENTS.md</code></td>
+<td>Either format accepted</td>
+</tr>
+<tr>
+<td><code>list_tools</code></td>
+<td><code>&lt;root&gt;/tools/*.py</code> OR <code>&lt;root&gt;/tools/&lt;scaffold&gt;/*.py</code></td>
+<td>First comment line = purpose</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="context-detection-decision-table">Context Detection Decision Table</h2>
+<p>Implementation target for <code>tests/test_context.py</code> — all rows must be covered:</p>
+<table>
+<thead>
+<tr>
+<th>Test ID</th>
+<th><code>.cornerstone</code> in tree</th>
+<th><code>starters.yml</code> in tree</th>
+<th><code>--mode</code> flag</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CTX-01</td>
+<td>Yes</td>
+<td>No</td>
+<td>omitted</td>
+<td>RUNTIME</td>
+</tr>
+<tr>
+<td>CTX-02</td>
+<td>No</td>
+<td>Yes</td>
+<td>omitted</td>
+<td>FACTORY</td>
+</tr>
+<tr>
+<td>CTX-03</td>
+<td>Yes</td>
+<td>Yes (same dir)</td>
+<td>omitted</td>
+<td>RUNTIME</td>
+</tr>
+<tr>
+<td>CTX-04</td>
+<td>Yes</td>
+<td>Yes (different dirs)</td>
+<td>omitted</td>
+<td>RUNTIME</td>
+</tr>
+<tr>
+<td>CTX-05</td>
+<td>No</td>
+<td>No</td>
+<td>omitted</td>
+<td>ContextError</td>
+</tr>
+<tr>
+<td>CTX-06</td>
+<td>Yes</td>
+<td>No</td>
+<td><code>factory</code></td>
+<td>FACTORY</td>
+</tr>
+<tr>
+<td>CTX-07</td>
+<td>No</td>
+<td>Yes</td>
+<td><code>runtime</code></td>
+<td>RUNTIME</td>
+</tr>
+<tr>
+<td>CTX-08</td>
+<td>No</td>
+<td>No</td>
+<td><code>factory</code></td>
+<td>FACTORY</td>
+</tr>
+<tr>
+<td>CTX-09</td>
+<td>No</td>
+<td>No</td>
+<td><code>runtime</code></td>
+<td>RUNTIME</td>
+</tr>
+<tr>
+<td>CTX-10</td>
+<td>Yes</td>
+<td>Yes</td>
+<td><code>factory</code></td>
+<td>FACTORY</td>
+</tr>
+<tr>
+<td>CTX-11</td>
+<td>Yes</td>
+<td>No</td>
+<td><code>runtime</code></td>
+<td>RUNTIME</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="file-inventory-all-files-touched-across-all-phases">File Inventory — All Files Touched Across All Phases</h2>
+<h3 id="phase-0">Phase 0</h3>
+<ul>
+<li><code>starters/mcp/hooks/post_gen_project.py</code> — rewrite</li>
+<li><code>starters/base/hooks/post_gen_project.py</code> — add marker write</li>
+<li><code>starters/api/hooks/post_gen_project.py</code> — add marker write</li>
+<li><code>starters/base/{{cookiecutter.project_slug}}/tools/sync_agents.sh</code> — fix <code>.last_sync</code> path</li>
+<li><code>docs/adr/ADR-0020-sonarqube-self-hosted-quality-gate.md</code> → rename to ADR-0027</li>
+<li><code>docs/adr/ADR-0021-skill-files-as-executable-prompt-logic.md</code> → rename to ADR-0028</li>
+<li><code>docs/adr/index.md</code> — update references + add ADR-0026</li>
+<li><code>pyproject.toml</code> — move deps to <code>[project.dependencies]</code></li>
+<li><code>tools/cornerstone.py</code> — remove fallback YAML parser</li>
+</ul>
+<h3 id="phase-1">Phase 1</h3>
+<ul>
+<li><code>tests/test_starters_roundtrip.py</code> — create</li>
+<li><code>.github/workflows/ci.yml</code> — add roundtrip-tests job</li>
+</ul>
+<h3 id="phase-2">Phase 2</h3>
+<ul>
+<li><code>cornerstone/__init__.py</code> — create</li>
+<li><code>cornerstone/cli.py</code> — create</li>
+<li><code>cornerstone/context.py</code> — create</li>
+<li><code>cornerstone/factory/__init__.py</code> — create</li>
+<li><code>cornerstone/factory/new.py</code> — create</li>
+<li><code>cornerstone/factory/mcp.py</code> — create (stub; completed Phase 4)</li>
+<li><code>cornerstone/runtime/__init__.py</code> — create</li>
+<li><code>cornerstone/runtime/status.py</code> — create</li>
+<li><code>cornerstone/runtime/emit.py</code> — create</li>
+<li><code>cornerstone/runtime/adr.py</code> — create</li>
+<li><code>cornerstone/runtime/commit.py</code> — create</li>
+<li><code>cornerstone/runtime/eval.py</code> — create</li>
+<li><code>cornerstone/runtime/mcp.py</code> — create (stub; completed Phase 3)</li>
+<li><code>cornerstone/runtime/init_cmd.py</code> — create</li>
+<li><code>cornerstone/data/starters.yml</code> — move from <code>starters.yml</code></li>
+<li><code>cornerstone/data/starters/base/</code> — move from <code>starters/base/</code></li>
+<li><code>cornerstone/data/starters/mcp/</code> — move from <code>starters/mcp/</code></li>
+<li><code>cornerstone/data/starters/api/</code> — move from <code>starters/api/</code></li>
+<li><code>.importlinter</code> — create</li>
+<li><code>MANIFEST.in</code> — create</li>
+<li><code>tests/test_context.py</code> — create</li>
+<li><code>pyproject.toml</code> — update entry point, packages.find, package-data, ruff excludes</li>
+<li><code>.pre-commit-config.yaml</code> — update exclude patterns</li>
+<li><code>tools/cornerstone.py</code> — replace with deprecation shim</li>
+<li><code>starters.yml</code> — replace with redirect comment</li>
+</ul>
+<h3 id="phase-3">Phase 3</h3>
+<ul>
+<li><code>cornerstone/runtime/mcp.py</code> — complete implementation</li>
+<li><code>cornerstone/data/starters/*/{{cookiecutter.project_slug}}/.mcp.json</code> — update args, envFile, description (all three starters)</li>
+<li><code>cornerstone/data/starters/base/cookiecutter.json</code> — squit_api_key to .env only</li>
+<li><code>cornerstone/data/starters/mcp/cookiecutter.json</code> — same</li>
+<li><code>cornerstone/data/starters/*/.env.example</code> — add SQUIT_API_KEY entry (all three starters)</li>
+</ul>
+<h3 id="phase-4">Phase 4</h3>
+<ul>
+<li><code>cornerstone/factory/mcp.py</code> — complete Factory MCP implementation</li>
+<li><code>cornerstone/cli.py</code> — wire factory/runtime mcp routing</li>
+</ul>
+<h3 id="phase-5">Phase 5</h3>
+<ul>
+<li><code>builder/README.md</code> — create with DEPRECATED notice</li>
+<li><code>{{cookiecutter.project_slug}}/README.md</code> — add DEPRECATED notice (root template)</li>
+<li><code>tools/run_swarm_eval.py</code> — update cookiecutter invocation to <code>cornerstone new</code></li>
+<li><code>services/observability/requirements.txt</code> — resolve ADR-0017 violation</li>
+<li><code>README.md</code> — update installation and usage instructions</li>
+<li><code>docs/</code> — update all references from <code>cookiecutter</code> CLI to <code>cornerstone new</code></li>
+</ul>
+<h3 id="phase-6">Phase 6</h3>
+<ul>
+<li><code>.importlinter</code> — finalize contracts</li>
+<li><code>pyproject.toml</code> — confirm import-linter in dev deps</li>
+<li><code>.github/workflows/ci.yml</code> — add lint-check-imports job</li>
+</ul>
+<hr />
+<h2 id="summary-of-invariants">Summary of Invariants</h2>
+<p>The following must be true after every phase completes and forever after:</p>
+<ol>
+<li><code>.cornerstone</code> is ALWAYS written by every starter's post-gen hook, BEFORE telemetry emission.</li>
+<li><code>.mcp.json</code> in generated projects NEVER contains a plaintext <code>SQUIT_API_KEY</code> value.</li>
+<li><code>.mcp.json</code> in generated projects ALWAYS passes <code>--mode runtime</code> to the MCP server.</li>
+<li>Runtime MCP tools ALWAYS resolve <code>project_root</code> from <code>.cornerstone</code> location, not cwd.</li>
+<li><code>cornerstone/factory/</code> NEVER imports from <code>cornerstone/runtime/</code>, enforced by import-linter.</li>
+<li><code>cornerstone/runtime/</code> NEVER imports from <code>cornerstone/factory/</code>, enforced by import-linter.</li>
+<li>All starters pass roundtrip generation tests in CI before any Phase 2+ commit lands.</li>
+<li><code>PyYAML</code> is a hard dependency — no fallback YAML parser exists in the package.</li>
+<li>Starters are loaded via <code>importlib.resources.as_file()</code> — no <code>_REPO_ROOT</code> path hacks.</li>
+<li>The <code>.cornerstone</code> marker file is committed to version control in every generated project.</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.indexes", "search.suggest"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      
+        <script src="../javascripts/mermaid.js"></script>
+      
+    
+  </body>
+</html>

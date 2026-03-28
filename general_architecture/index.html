@@ -427,6 +427,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#los-6-pilares-de-cornerstone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Los 6 Pilares de Cornerstone
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#diagrama-de-componentes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -461,10 +472,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#template-deagenticcornerstone" class="md-nav__link">
+  <a href="#cornerstone-cli-factory-mode" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Template (deagentic/cornerstone)
+        Cornerstone CLI (Factory Mode)
       
     </span>
   </a>
@@ -842,6 +853,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#los-6-pilares-de-cornerstone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Los 6 Pilares de Cornerstone
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#diagrama-de-componentes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -876,10 +898,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#template-deagenticcornerstone" class="md-nav__link">
+  <a href="#cornerstone-cli-factory-mode" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Template (deagentic/cornerstone)
+        Cornerstone CLI (Factory Mode)
       
     </span>
   </a>
@@ -1075,11 +1097,22 @@
     CS --&gt;|telemetría de agentes| OBS
     CS --&gt;|búsqueda semántica| SQUIT_SVC</code></pre>
 <hr />
+<h2 id="los-6-pilares-de-cornerstone">Los 6 Pilares de Cornerstone</h2>
+<p>La arquitectura de Cornerstone se fundamenta en seis pilares estratégicos que garantizan la escalabilidad, gobernanza y eficiencia de la ingeniería agentic en DeAcero:</p>
+<ol>
+<li><strong>La Herramienta Central: Dual-Mode CLI y Servidores MCP</strong>: Operación dual como generador de proyectos (Factory Mode) y herramienta de runtime, con integración nativa al ecosistema Model Context Protocol (<strong>ADR-0025</strong>, <strong>ADR-0024</strong>).</li>
+<li><strong>Estructura del Código: Arquitectura Hexagonal</strong>: Adopción de patrones de diseño que separan la lógica de negocio de los agentes y la infraestructura, facilitando la mantenibilidad y evolución tecnológica (<strong>ADR-0013</strong>).</li>
+<li><strong>Gobernanza y "Quality Gates"</strong>: Aplicación rigurosa de controles de calidad (ADR Gate, Atomic Commits, SemVer Agentic) para asegurar la integridad del ciclo de vida del software (<strong>ADR-0007</strong>, <strong>ADR-0021</strong>, <strong>ADR-0014</strong>, <strong>ADR-0020</strong>, <strong>ADR-0022</strong>).</li>
+<li><strong>Inteligencia Artificial como Código (Prompts as Code)</strong>: Tratamiento de prompts y skills como activos de software versionables, testeables y documentados (<strong>ADR-0021</strong>, <strong>ADR-0018</strong>).</li>
+<li><strong>Telemetría y Observabilidad Centralizada</strong>: Visibilidad total sobre el comportamiento, costos y efectividad de los agentes mediante instrumentación "fire-and-forget" (<strong>ADR-0001</strong> a <strong>ADR-0003</strong>).</li>
+<li><strong>El Oráculo Central: graph-service MCP</strong>: Centralización del descubrimiento de servicios y conocimiento distribuido a través de una interfaz MCP unificada (<strong>ADR-0010</strong>).</li>
+</ol>
+<hr />
 <h2 id="diagrama-de-componentes">Diagrama de componentes</h2>
 <pre class="mermaid"><code>graph TB
-    subgraph template["deagentic/cornerstone"]
-        CJ["cookiecutter.json\n11 variables"]
-        HOOK["post_gen_project.py\nhook post-generación"]
+    subgraph template["cornerstone CLI (Factory Mode)"]
+        CJ["cornerstone new\nselección de starter"]
+        HOOK["post_gen_project.py\n.cornerstone marker"]
     end
 
     subgraph project["Proyecto generado (por equipo)"]
@@ -1089,6 +1122,7 @@
         TEL[".telemetry/\nSDK fire-and-forget"]
         CI[".github/workflows/ci.yml\nADR gate → tests → telemetría"]
         ENV[".env\nSQUIT_API_KEY · AGENTIC_TELEMETRY_URL"]
+        RMCP[".mcp.json\nRuntime MCP Server"]
     end
 
     subgraph services["Servicios centrales"]
@@ -1110,7 +1144,7 @@
     CI  --&gt;|ci.run event| OBS
     TOOLS --&gt;|SQUIT_API_KEY| SQUIT
 
-    CLI["cornerstone CLI\nreport · status · deploy · sync · graph"]
+    CLI["cornerstone CLI (Runtime Mode)\nstatus · emit · eval · mcp"]
     OBS --&gt;|GET /v1/summary| CLI</code></pre>
 <hr />
 <h2 id="los-4-core-pipelines">Los 4 Core Pipelines</h2>
@@ -1160,11 +1194,11 @@
 </table>
 <hr />
 <h2 id="componentes-en-detalle">Componentes en detalle</h2>
-<h3 id="template-deagenticcornerstone">Template (deagentic/cornerstone)</h3>
-<p>Fuente de verdad del ecosistema. Un equipo corre <code>cookiecutter gh:deagentic/cornerstone</code> una sola vez.</p>
+<h3 id="cornerstone-cli-factory-mode">Cornerstone CLI (Factory Mode)</h3>
+<p>Fuente de verdad del ecosistema distribuido como paquete pip. Un equipo corre <code>cornerstone new</code> una sola vez para generar su proyecto con una arquitectura de modo dual guiada por el contexto (ADR-0025).</p>
 <ul>
-<li><strong><code>cookiecutter.json</code></strong> — 11 variables: nombre del proyecto, rutas, Python version, SQUIT API key, telemetry URL</li>
-<li><strong><code>hooks/post_gen_project.py</code></strong> — post-generación: parchea placeholders en <code>_copy_without_render</code>, emite evento <code>project.generated</code></li>
+<li><strong><code>cornerstone/data/starters/</code></strong> — Catálogo de starters ocultando a cookiecutter como motor interno.</li>
+<li><strong><code>hooks/post_gen_project.py</code></strong> — post-generación: escribe el marker <code>.cornerstone</code>, parchea placeholders en <code>_copy_without_render</code> y genera el <code>.mcp.json</code> que conecta al agente con el Runtime MCP.</li>
 </ul>
 <h3 id="instrucciones-de-agente-multi-plataforma">Instrucciones de agente (multi-plataforma)</h3>
 <p>Cada archivo delega a <code>AGENTS.md</code> como fuente única de verdad:</p>
@@ -1289,7 +1323,7 @@
 <tbody>
 <tr>
 <td><code>project.generated</code></td>
-<td><code>cookiecutter gh:deagentic/cornerstone</code></td>
+<td><code>cornerstone new</code></td>
 <td>project_slug, python_version</td>
 </tr>
 <tr>
