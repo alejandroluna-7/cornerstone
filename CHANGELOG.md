@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.18.2] — 2026-03-28
+
+- `refactor`: absorb legacy CI tools into native CLI (Phase 5)
+
 ## [0.18.1] — 2026-03-28
 
 - `refactor`: absorb legacy CI tools into native CLI (Phase 5)
