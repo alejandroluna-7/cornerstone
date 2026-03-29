@@ -1,22 +1,14 @@
 """
-Post-generation hook: writes the .cornerstone marker, copies feature files,
-generates MCP tool stubs, patches CI files, installs git hooks, and emits
-a project.generated telemetry event if AGENTIC_TELEMETRY_URL is configured.
+Post-generation hook: substitutes placeholder tokens, writes .cornerstone marker,
+and emits a project.generated telemetry event.
 """
 
 import datetime
 import json
 import os
-import re
 import shutil
 import threading
 import urllib.request
-
-
-PACKAGE = "{{ cookiecutter.package_name }}"
-PROJECT = "{{ cookiecutter.project_name }}"
-FEATURES_PATH = "{{ cookiecutter.features_path }}"
-PYTHON_VERSION = "{{ cookiecutter.python_version }}"
 
 
 def write_cornerstone_marker(starter: str) -> None:
@@ -35,199 +27,34 @@ def write_cornerstone_marker(starter: str) -> None:
     print("  wrote: .cornerstone")
 
 
-# ── 1. Copy verified feature files ────────────────────────────────────────────
-
-
-def copy_features() -> int:
-    src = FEATURES_PATH
-    dst = os.path.join("tests", "features")
-    if not src or not os.path.isdir(src):
-        print(f"  [INFO] No features path provided or directory not found: {src!r}")
-        print(f"         Add verified .feature files to {dst}/ manually.")
-        return 0
-
-    copied = 0
-    for fname in os.listdir(src):
-        if fname.endswith(".feature"):
-            shutil.copy2(os.path.join(src, fname), os.path.join(dst, fname))
-            copied += 1
-    print(f"  Copied {copied} feature file(s) from {src} → {dst}/")
-    return copied
-
-
-# ── 2. Generate MCP tool stubs from feature files ─────────────────────────────
-
-_FEATURE_NAME_RE = re.compile(r"^Feature:\s+(.+)$", re.MULTILINE | re.IGNORECASE)
-_TOOL_TAG_RE = re.compile(r"@tool:\s*(\S+)")
-_SP_TAG_RE = re.compile(r"@sp:\s*(\S+)")
-_CLASS_TAG_RE = re.compile(r"@class:\s*(\S+)")
-
-
-def _feature_to_tool_name(feature_file: str) -> str:
-    stem = os.path.splitext(os.path.basename(feature_file))[0]
-    return re.sub(r"[^a-z0-9_]", "_", stem.lower()).strip("_")
-
-
-def _tool_class_name(tool_name: str) -> str:
-    return "".join(part.capitalize() for part in tool_name.split("_"))
-
-
-def _get_tool_name(content: str, fname: str) -> str:
-    tool_match = _TOOL_TAG_RE.search(content)
-    if tool_match:
-        return re.sub(r"[^a-z0-9_]", "_", tool_match.group(1).lower())
-    sp_match = _SP_TAG_RE.search(content)
-    if sp_match:
-        return re.sub(r"[^a-z0-9_]", "_", sp_match.group(1).lower())
-    class_match = _CLASS_TAG_RE.search(content)
-    if class_match:
-        return re.sub(r"[^a-z0-9_]", "_", class_match.group(1).lower())
-    return _feature_to_tool_name(fname)
-
-
-def _read_or_create_unit_src(unit_path: str) -> str:
-    if os.path.isfile(unit_path):
-        with open(unit_path, "r", encoding="utf-8") as f:
-            return f.read()
-    return (
-        f'"""\nUnit tests for {PACKAGE} domain service.\n"""\n'
-        f"import pytest\n\n\n"
-        f"@pytest.fixture\n"
-        f"def svc(stub_store):\n"
-        f"    from {PACKAGE}.domain.service import DomainService\n"
-        f"    return DomainService(store=stub_store)\n"
-    )
-
-
-def generate_stubs() -> None:  # pylint: disable=too-many-locals
-    mcp_path = os.path.join("src", PACKAGE, "adapters", "inbound", "mcp.py")
-    domain_path = os.path.join("src", PACKAGE, "domain", "service.py")
-    unit_path = os.path.join("tests", "unit", "test_service.py")
-    features_dir = os.path.join("tests", "features")
-
-    if not os.path.isfile(mcp_path) or not os.path.isdir(features_dir):
-        return
-
-    with open(mcp_path, "r", encoding="utf-8") as f:
-        mcp_src = f.read()
-    with open(domain_path, "r", encoding="utf-8") as f:
-        domain_src = f.read()
-
-    unit_src = _read_or_create_unit_src(unit_path)
-
-    stubs_added = 0
-    for fname in sorted(os.listdir(features_dir)):
-        if not fname.endswith(".feature"):
-            continue
-
-        fpath = os.path.join(features_dir, fname)
-        with open(fpath, encoding="utf-8") as f:
-            content = f.read()
-
-        tool_name = _get_tool_name(content, fname)
-
-        if f"def {tool_name}" in mcp_src:
-            continue
-
-        title_match = _FEATURE_NAME_RE.search(content)
-        title = title_match.group(1).strip() if title_match else fname
-        class_name = _tool_class_name(tool_name)
-
-        mcp_stub = f"""
-    @mcp.tool()
-    def {tool_name}(**kwargs) -> dict:
-        \"\"\"
-        Generated from: {fname}
-        Feature: {title}
-        \"\"\"
-        return service.{tool_name}(**kwargs)
-"""
-        mcp_src = mcp_src.replace("    return mcp\n", mcp_stub + "    return mcp\n", 1)
-
-        domain_stub = f"""
-    def {tool_name}(self, **kwargs) -> dict:
-        raise NotImplementedError("{tool_name} not yet implemented")
-"""
-        domain_src += domain_stub
-
-        unit_stub = f"""
-
-class Test{class_name}:
-    def test_{tool_name}_raises_until_implemented(self, svc):
-        with pytest.raises(NotImplementedError):
-            svc.{tool_name}()
-"""
-        unit_src += unit_stub
-
-        stubs_added += 1
-
-    if stubs_added:
-        with open(mcp_path, "w", encoding="utf-8") as f:
-            f.write(mcp_src)
-        with open(domain_path, "w", encoding="utf-8") as f:
-            f.write(domain_src)
-        with open(unit_path, "w", encoding="utf-8") as f:
-            f.write(unit_src)
-        print(
-            f"  Generated {stubs_added} tool stub(s) in domain/service.py + adapters/inbound/mcp.py + tests/unit/test_service.py"
-        )
-
-
-# ── 3. Patch _copy_without_render files ───────────────────────────────────────
-
 SUBSTITUTIONS = {
-    "__PYTHON_VERSION__": PYTHON_VERSION,
-    "__PACKAGE_NAME__": PACKAGE,
+    "__LIBRARY_PATH__": "{{ cookiecutter.library_path }}",
+    "__PACKAGE_NAME__": "{{ cookiecutter.package_name }}",
+    "__ADR_PATH__": "{{ cookiecutter.adr_path }}",
+    "__PYTHON_VERSION__": "{{ cookiecutter.python_version }}",
+    "__AGENTIC_TELEMETRY_URL__": "{{ cookiecutter.agentic_telemetry_url }}",
+    '"timeout": 60': '"timeout": {{ cookiecutter.adr_gate_timeout }}',
 }
 
 FILES_TO_PATCH = [
     os.path.join(".github", "workflows", "ci.yml"),
+    os.path.join(".claude", "settings.json"),
 ]
 
 
-def patch_files() -> None:
-    for path in FILES_TO_PATCH:
-        if not os.path.exists(path):
-            continue
-        with open(path, "r", encoding="utf-8") as f:
-            content = f.read()
-        for placeholder, value in SUBSTITUTIONS.items():
-            content = content.replace(placeholder, value)
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(content)
-
-
-# ── 4. Install git hooks ──────────────────────────────────────────────────────
-
-COMMIT_MSG_HOOK = """\
-#!/usr/bin/env bash
-# commit-msg hook — enforces ADR-0014 one-feature-per-commit policy.
-set -euo pipefail
-REPO_ROOT="$(git rev-parse --show-toplevel)"
-CHECKER="$REPO_ROOT/tools/check_atomic_commit.py"
-if [[ ! -f "$CHECKER" ]]; then
-    echo "[atomic-commit] WARNING: $CHECKER not found — skipping gate." >&2
-    exit 0
-fi
-python "$CHECKER" "$1"
-"""
-
-
-def install_git_hooks() -> None:
-    hooks_dir = os.path.join(".git", "hooks")
-    if not os.path.isdir(hooks_dir):
+def patch_file(path: str) -> None:
+    if not os.path.exists(path):
         return
-    hook_path = os.path.join(hooks_dir, "commit-msg")
-    with open(hook_path, "w", encoding="utf-8") as f:
-        f.write(COMMIT_MSG_HOOK)
-    os.chmod(hook_path, 0o755)  # nosec B103
-    print("  Installed .git/hooks/commit-msg (ADR-0014 atomic-commit policy)")
+    with open(path, "r", encoding="utf-8") as f:
+        content = f.read()
+    for placeholder, value in SUBSTITUTIONS.items():
+        content = content.replace(placeholder, value)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(content)
+    print(f"  patched: {path}")
 
 
-# ── 5. Telemetry ──────────────────────────────────────────────────────────────
-
-
-def emit_event() -> None:
+def emit_project_generated_event() -> None:
     url = os.environ.get("AGENTIC_TELEMETRY_URL", "").strip()
     if not url:
         url = "{{ cookiecutter.agentic_telemetry_url }}".strip()
@@ -243,12 +70,15 @@ def emit_event() -> None:
         .replace("+00:00", "Z"),
         "schema_version": "1.0",
         "payload": {
-            "starter": "mcp",
             "python_version": "{{ cookiecutter.python_version }}",
+            "template_version": "unknown",
             "cookiecutter_vars": {
                 "project_name": "{{ cookiecutter.project_name }}",
                 "project_slug": "{{ cookiecutter.project_slug }}",
                 "package_name": "{{ cookiecutter.package_name }}",
+                "python_version": "{{ cookiecutter.python_version }}",
+                "library_path": "{{ cookiecutter.library_path }}",
+                "adr_path": "{{ cookiecutter.adr_path }}",
             },
         },
     }
@@ -264,9 +94,9 @@ def emit_event() -> None:
                 data=data,
                 headers={"Content-Type": "application/json"},
             )
-            with urllib.request.urlopen(req, timeout=3):  # nosec B310  # URL sourced from config/env, not user input
+            with urllib.request.urlopen(req, timeout=3):
                 pass
-        except Exception:  # nosec B110  # best-effort telemetry  # pylint: disable=broad-exception-caught  # noqa: BLE001
+        except Exception:
             pass
         finally:
             sent.set()
@@ -276,33 +106,34 @@ def emit_event() -> None:
     sent.wait(timeout=4)
 
 
+def install_git_hooks() -> None:
+    import subprocess
+    if not os.path.isdir(".git"):
+        return
+    if not os.path.exists(os.path.join("tools", "install_hooks.sh")):
+        return
+    try:
+        subprocess.run(["bash", os.path.join("tools", "install_hooks.sh")], check=True)
+    except Exception as exc:
+        print(f"  Git hook install skipped ({exc}).")
+
+
 def rename_templates() -> None:
     if os.path.exists("pyproject.toml.template"):
         os.rename("pyproject.toml.template", "pyproject.toml")
 
 
-# ── Main ──────────────────────────────────────────────────────────────────────
-
 if __name__ == "__main__":
-    print("\n=== cornerstone-builder post-gen (starter: mcp) ===")
+    print("\nPatching template placeholders...")
+    for file_path in FILES_TO_PATCH:
+        patch_file(file_path)
+
     write_cornerstone_marker("mcp")
-    copy_features()
-    generate_stubs()
-    patch_files()
+    emit_project_generated_event()
     install_git_hooks()
-    emit_event()
     rename_templates()
 
-    print(f"""
-Project generated successfully!
-
-  cd {{ cookiecutter.project_slug }}
-  pip install -e ".[dev]"
-  pytest tests/ -v          ← tests will FAIL — that is the spec
-
-First sprint: make pytest go green by implementing domain methods in src/{PACKAGE}/domain/service.py
-Each failing test corresponds to a .feature file — the failure IS the contract.
-
-Write ADR-0002 before your first code change.
-  docs/adr/ADR-0001-project-architecture.md already exists.
-""")
+    print("\nProject generated successfully!")
+    print("  cd {{ cookiecutter.project_slug }}")
+    print("  Run 'cornerstone sync' to initialize agent skills.")
+    print("  Open docs/adr/index.md — write ADR-0001 before any code.")
