@@ -7,6 +7,18 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.21.1] — 2026-03-29
+
+- `fix(ci)`: enable coverage reporting and fix artifact flow for SonarQube
+
+## [0.21.0] — 2026-03-29
+
+- `feat`: deep mkdocs integration and ignore site artifacts
+
+## [0.20.0] — 2026-03-29
+
+- `feat`: implement ADR management workflow tool (fix imports and format)
+
 ## [0.19.0] — 2026-03-29
 
 - `feat(agents)`: implement eval-gated sync (ADR-0030)

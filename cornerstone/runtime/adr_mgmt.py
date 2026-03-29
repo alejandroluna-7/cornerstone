@@ -235,7 +235,7 @@ def supersede_adr(project_root: Path, old_id: int, new_id: int) -> int:
 
 
 def _refresh_index(project_root: Path) -> None:
-    """Regenerate index.md from existing ADR files."""
+    """Regenerate index.md from existing ADR files and update mkdocs.yml if present."""
     adr_dir = _get_adr_dir(project_root)
     index_path = adr_dir / INDEX_FILE
 
@@ -250,3 +250,43 @@ def _refresh_index(project_root: Path) -> None:
 
     index_path.write_text(header + "".join(lines), encoding="utf-8")
     print(f"  refreshed: {INDEX_FILE}")
+
+    _update_mkdocs_nav(project_root, adrs)
+
+
+def _update_mkdocs_nav(project_root: Path, adrs: list[dict[str, str]]) -> None:
+    """Attempt to update the ADR section in mkdocs.yml navigation."""
+    mkdocs_path = project_root / "mkdocs.yml"
+    if not mkdocs_path.exists():
+        return
+
+    try:
+        content = mkdocs_path.read_text(encoding="utf-8")
+
+        # We look for the 'Architecture Decision Records' section
+        # Match from header until next nav item at the same indentation level
+        pattern = re.compile(
+            r"(^\s*-\s*Architecture Decision Records:\s*)\n(.*?)(?=\n\s*-\s*|\Z)",
+            re.MULTILINE | re.DOTALL,
+        )
+
+        match = pattern.search(content)
+        if not match:
+            return
+
+        header_line = match.group(1).rstrip()
+        base_indent = header_line[: header_line.find("-")]
+        child_indent = base_indent + "  "
+
+        new_section = f"{header_line}\n{child_indent}- Index: adr/index.md"
+        for entry in adrs:
+            label = f"ADR-{entry['number']}: {entry['title']}"
+            new_section += f"\n{child_indent}- \"{label}\": adr/{entry['filename']}"
+
+        new_content = content[: match.start()] + new_section + content[match.end() :]
+        if new_content != content:
+            mkdocs_path.write_text(new_content, encoding="utf-8")
+            print("  updated: mkdocs.yml navigation")
+
+    except Exception as exc:
+        print(f"  Warning: could not update mkdocs.yml ({exc})")
