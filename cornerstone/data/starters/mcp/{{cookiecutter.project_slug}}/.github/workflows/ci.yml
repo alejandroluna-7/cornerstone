@@ -35,7 +35,7 @@ jobs:
         run: pytest tests/ -v
 
       - name: ADR gate
-        run: python tools/check_adr_gate.py
+        run: cornerstone adr-gate
         continue-on-error: false
 
       - name: Generate coverage report
