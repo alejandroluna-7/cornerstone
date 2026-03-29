@@ -31,6 +31,8 @@ STARTERS_UNDER_TEST = [
         [
             "fastapi",
             "uvicorn",
+            "sqlalchemy",
+            "asyncpg",
             "pydantic",
             "pydantic-settings",
             "starlette",
@@ -38,6 +40,10 @@ STARTERS_UNDER_TEST = [
             "pytest-bdd",
             "pytest-asyncio",
         ],
+    ),
+    (
+        "cli",
+        ["fastmcp", "pytest-bdd"],
     ),
 ]
 

@@ -47,7 +47,6 @@ cornerstone = [
     "data/starters.yml",
     "data/starters/**/*",
     "data/starters/**/.*",
-    "data/agents/**/*",
 ]
 
 [tool.pytest.ini_options]

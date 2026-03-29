@@ -1,6 +1,6 @@
 """
-Post-generation hook: substitutes placeholder tokens in _copy_without_render files
-and emits a project.generated telemetry event if AGENTIC_TELEMETRY_URL is configured.
+Post-generation hook: substitutes placeholder tokens, writes .cornerstone marker,
+and emits a project.generated telemetry event.
 """
 
 import datetime
@@ -33,16 +33,10 @@ SUBSTITUTIONS = {
     "__ADR_PATH__": "{{ cookiecutter.adr_path }}",
     "__PYTHON_VERSION__": "{{ cookiecutter.python_version }}",
     "__AGENTIC_TELEMETRY_URL__": "{{ cookiecutter.agentic_telemetry_url }}",
-    # ADR gate timeout: replace the default 60s in settings.json with the
-    # user-configured value from cookiecutter.json (adr_gate_timeout).
-    # settings.json is rendered by Jinja for string fields but cannot use Jinja
-    # for numeric fields without breaking JSON validity, so we patch post-generation.
     '"timeout": 60': '"timeout": {{ cookiecutter.adr_gate_timeout }}',
 }
 
 FILES_TO_PATCH = [
-    os.path.join("tools", "check_adr_gate.py"),
-    os.path.join("tools", "emit_ci_event.py"),
     os.path.join(".github", "workflows", "ci.yml"),
     os.path.join(".claude", "settings.json"),
 ]
@@ -61,16 +55,7 @@ def patch_file(path: str) -> None:
 
 
 def emit_project_generated_event() -> None:
-    """
-    Fire a project.generated telemetry event if AGENTIC_TELEMETRY_URL is configured.
-
-    Uses the URL baked into the template at generation time (cookiecutter variable),
-    or falls back to the env var if set at hook execution time.
-    Best-effort: any failure is silently swallowed.
-    """
-    # Prefer env var (allows org-wide override without re-generating)
     url = os.environ.get("AGENTIC_TELEMETRY_URL", "").strip()
-    # Fall back to the value provided at cookiecutter generation time
     if not url:
         url = "{{ cookiecutter.agentic_telemetry_url }}".strip()
     if not url:
@@ -109,67 +94,31 @@ def emit_project_generated_event() -> None:
                 data=data,
                 headers={"Content-Type": "application/json"},
             )
-            with urllib.request.urlopen(req, timeout=3):  # nosec B310  # URL sourced from config/env, not user input
+            with urllib.request.urlopen(req, timeout=3):
                 pass
-        except Exception:  # nosec B110  # best-effort telemetry  # pylint: disable=broad-exception-caught  # noqa: BLE001
+        except Exception:
             pass
         finally:
             sent.set()
 
     t = threading.Thread(target=_fire, daemon=False)
     t.start()
-    sent.wait(timeout=4)  # wait briefly so process doesn't exit before send
+    sent.wait(timeout=4)
 
 
 def install_git_hooks() -> None:
-    """
-    Install Cornerstone git hooks (.git/hooks/pre-commit) by running
-    tools/install_hooks.sh if git is available and a .git directory exists.
-    """
     import subprocess
-
     if not os.path.isdir(".git"):
         return
     if not os.path.exists(os.path.join("tools", "install_hooks.sh")):
         return
     try:
-        subprocess.run(
-            ["bash", os.path.join("tools", "install_hooks.sh")],
-            check=True,
-        )
-    except Exception as exc:  # pylint: disable=broad-exception-caught  # noqa: BLE001
+        subprocess.run(["bash", os.path.join("tools", "install_hooks.sh")], check=True)
+    except Exception as exc:
         print(f"  Git hook install skipped ({exc}).")
-        print("  Manual install: bash tools/install_hooks.sh")
-
-
-def install_skills_globally() -> None:
-    """
-    Copy the generated project's .agents/skills/ tree into ~/.claude/.agents/skills/
-    so skills are available globally across all Claude Code sessions.
-
-    Falls back to printing the correct manual command if the copy fails.
-    """
-    src = os.path.join(".agents", "skills")
-    dst = os.path.expanduser(os.path.join("~", ".claude", ".agents", "skills"))
-
-    if not os.path.isdir(src):
-        return
-
-    try:
-        print(f"\n  Note: existing skills in {dst} will be updated.")
-        os.makedirs(dst, exist_ok=True)
-        shutil.copytree(src, dst, dirs_exist_ok=True)
-        print(f"  Skills installed to {dst}")
-    except Exception as exc:  # pylint: disable=broad-exception-caught  # noqa: BLE001
-        print(f"  Auto-install skipped ({exc}).")
-        print(f"  Manual install: cp -r .agents/skills/* {dst}")
 
 
 def rename_templates() -> None:
-    """
-    Rename pyproject.toml.template back to pyproject.toml to avoid Ruff parse
-    errors in the root repository.
-    """
     if os.path.exists("pyproject.toml.template"):
         os.rename("pyproject.toml.template", "pyproject.toml")
 
@@ -182,9 +131,9 @@ if __name__ == "__main__":
     write_cornerstone_marker("base")
     emit_project_generated_event()
     install_git_hooks()
-    install_skills_globally()
     rename_templates()
 
     print("\nProject generated successfully!")
     print("  cd {{ cookiecutter.project_slug }}")
+    print("  Run 'cornerstone sync' to initialize agent skills.")
     print("  Open docs/adr/index.md — write ADR-0001 before any code.")

@@ -161,6 +161,16 @@ def scaffold_project(
             )
         )
         files_created = _count_files(output_path)
+
+        # Trigger initial skill sync (ADR-0029 §4)
+        try:
+            from cornerstone.runtime.sync import sync_agents  # noqa: PLC0415
+
+            sync_agents(project_root=output_path, verbose=False)
+        except Exception as exc:  # noqa: BLE001
+            print(f"  Warning: initial skill sync failed ({exc}).")
+            print("  Run 'cornerstone sync' manually after setup.")
+
     finally:
         shutil.rmtree(str(tmp_parent), ignore_errors=True)
 
