@@ -14,6 +14,7 @@ import json
 import shutil
 import subprocess
 import tempfile
+from datetime import datetime
 from pathlib import Path
 
 _AGENTS_REPO_DEFAULT = "https://github.com/deagentic/cornerstone-agents"
@@ -294,6 +295,13 @@ def _apply_gate_decisions(
         _gate_and_apply(rel_path, old_content, skills_dir, old_snapshot, verbose)
 
 
+def _write_last_sync(project_root: Path) -> None:
+    """Write timestamp to .agents/.last_sync."""
+    last_sync = project_root / ".agents" / ".last_sync"
+    last_sync.parent.mkdir(parents=True, exist_ok=True)
+    last_sync.write_text(datetime.now().isoformat(), encoding="utf-8")
+
+
 def sync_agents(
     project_root: Path | None = None,
     repo_url: str | None = None,
@@ -354,6 +362,8 @@ def sync_agents(
     # Step 6: run eval gate — restore rejected skills
     if old_snapshot:
         _apply_gate_decisions(skills_dir, old_snapshot, verbose)
+
+    _write_last_sync(root)
 
     return 0
 
@@ -429,5 +439,7 @@ def sync_local(
     # Run eval gate
     if old_snapshot:
         _apply_gate_decisions(skills_dir, old_snapshot, verbose)
+
+    _write_last_sync(root)
 
     return 0
