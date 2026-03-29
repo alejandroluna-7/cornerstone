@@ -45,15 +45,15 @@ cornerstone new
 
 | Componente | Ubicación | Propósito |
 |---|---|---|
-| Instrucciones de agente | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursorrules` | Claude Code, Gemini y Cursor preconfigurados |
-| Skills de agentes | `.agents/skills/` | 21 skills en 7 dominios — sincronizados automáticamente |
+| Instrucciones de agente | `AGENTS.md` (router), `CLAUDE.md`, `GEMINI.md` | Enrutamiento jerárquico por contexto (ADR-0029) |
+| Skills de agentes | `.agents/skills/` | Composed capabilities via sparse-checkout de `deagentic/cornerstone-agents` |
 | Herramientas de discovery | `tools/software/discovery/` | SQUIT client, SQL topology, call tree, decompilers y más |
 | ADR gate | `tools/check_adr_gate.py` | Bloquea merges en cambios de librería sin ADR |
 | CI/CD | `.github/workflows/ci.yml` | ADR gate + tests + emisión de telemetría |
 | SDK de telemetría | `.telemetry/` | Observabilidad cross-team — fire-and-forget, opt-in |
 | Variables de entorno | `.env` / `.env.example` | Todas las vars centralizadas |
 | Setup multiplataforma | `setup/install.sh`, `setup/install.bat` | Linux/Mac y Windows |
-| Sync automático | `tools/sync_agents.sh` | Actualiza skills al inicio de cada sesión |
+| Sync automático | `cornerstone sync` | Sincroniza solo los skills necesarios para el proyecto |
 
 ---
 
@@ -88,20 +88,19 @@ Todo proyecto generado con Cornerstone está estructurado para ejecutar los 4 pi
 
 ---
 
-## Skills disponibles (21)
+## Skills disponibles (39)
 
-Los skills se sincronizan automáticamente desde `deagentic/cornerstone` al inicio de cada sesión Claude Code.
+Los skills se sincronizan bajo demanda desde `deagentic/cornerstone-agents` mediante el comando `cornerstone sync`.
 
-| Dominio | Skills |
+| Capacidad | Descripción |
 |---|---|
-| `core` | learning-protocol, tool-writer |
-| `software/architecture` | architect, adr-writer, decision-logger |
-| `software/discovery` | software-archeologist, retro-engineer, unknown-domain-protocol |
-| `software/quality` | bdd-writer, code-reviewer, technical-writer |
-| `infrastructure` | database-expert, gitops-expert |
-| `security` | security-expert |
-| `design/stitch` | stitch-design, enhance-prompt, design-md, stitch-loop, react-components, shadcn-ui, remotion |
-| `hardware` | embedded-specialist, hardware-analyst, smart-card, serial, usb-hid, bluetooth, nfc-rfid |
+| `common` | Skills universales (ADR, Architect, BDD, etc.) siempre incluidos |
+| `cli` | Manejo de versiones y estándares POSIX |
+| `archaeology` | SQUIT, COBOL, retro-engineering de legacy |
+| `server` | APIs, Hexagonal architecture, FastMCP |
+| `frontend` | Stitch design loop, shadcn-ui, React |
+| `hardware` | Serial, Bluetooth, NFC, USB-HID |
+| `pipeline` | Kedro builder, dbt, data-lineage |
 
 ---
 
@@ -123,8 +122,8 @@ bash setup/install.sh      # Instalar pre-commit hooks (Linux/Mac)
 open docs/adr/index.md
 ```
 
-El sync de skills corre automáticamente al abrir el proyecto en Claude Code.
-Para forzar manualmente: `bash tools/sync_agents.sh --force`
+El sync de skills corre automáticamente en el primer `new` y puede forzarse con `cornerstone sync`.
+Para override de capacidades: `cornerstone sync --capabilities archaeology,server`
 
 ---
 
