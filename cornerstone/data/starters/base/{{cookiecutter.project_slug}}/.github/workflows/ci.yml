@@ -35,7 +35,7 @@ jobs:
 
       - name: Run ADR gate
         run: |
-          python tools/check_adr_gate.py \
+          cornerstone adr-gate \
             --changed-files "${{ steps.diff.outputs.changed }}" \
             --new-files "${{ steps.diff.outputs.new_files }}" \
             --commit-message "${{ github.event.head_commit.message || '' }}"
@@ -88,7 +88,7 @@ jobs:
         env:
           AGENTIC_TELEMETRY_URL: ${{ secrets.AGENTIC_TELEMETRY_URL }}
         run: |
-          python tools/emit_ci_event.py \
+          cornerstone emit-event \
             --adr-gate-passed "${{ needs.adr-gate.result == 'success' }}" \
             --tests-passed "${{ job.status == 'success' }}" \
             --lint-passed "${{ job.status == 'success' }}" \
