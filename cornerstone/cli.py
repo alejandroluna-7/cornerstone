@@ -102,6 +102,26 @@ def _build_parser() -> argparse.ArgumentParser:
     emit_p.add_argument("--duration-ms", type=int, default=0)
     emit_p.add_argument("--workflow", default="CI")
 
+    adr_mgmt_p = subparsers.add_parser(
+        "adr", help="Manage ADRs (init, new, list, supersede)"
+    )
+    adr_mgmt_sub = adr_mgmt_p.add_subparsers(dest="adr_command")
+
+    adr_mgmt_sub.add_parser("init", help="Initialise ADR directory and index.md")
+
+    adr_new_p = adr_mgmt_sub.add_parser("new", help="Create a new ADR")
+    adr_new_p.add_argument("title", help="ADR title")
+
+    adr_mgmt_sub.add_parser("list", help="List all ADRs")
+
+    adr_mgmt_sub.add_parser("refresh", help="Regenerate index.md from ADR files")
+
+    adr_sup_p = adr_mgmt_sub.add_parser("supersede", help="Mark an ADR as superseded")
+    adr_sup_p.add_argument(
+        "old_id", type=int, help="Number of the old ADR to supersede"
+    )
+    adr_sup_p.add_argument("new_id", type=int, help="Number of the new ADR")
+
     return parser
 
 
@@ -275,6 +295,46 @@ def _runtime_emit_event() -> int:
     return 0
 
 
+def _runtime_adr_mgmt(args: argparse.Namespace) -> int:
+    from cornerstone.runtime.adr_mgmt import (
+        init_adr,
+        list_adrs,
+        new_adr,
+        supersede_adr,
+        _refresh_index,  # noqa: PLC0415
+    )
+    from pathlib import Path  # noqa: PLC0415
+
+    root = Path.cwd()
+    cmd = args.adr_command
+
+    if cmd == "init":
+        return init_adr(root)
+    if cmd == "new":
+        return new_adr(root, args.title)
+    if cmd == "list":
+        entries = list_adrs(root)
+        if not entries:
+            print("No ADRs found.")
+            return 0
+        print(f"\n{'ID':<10} | {'Title':<40} | {'Status':<15} | {'Date':<10}")
+        print("-" * 85)
+        for e in entries:
+            print(
+                f"ADR-{e['number']:<6} | {e['title'][:40]:<40} | {e['status'][:15]:<15} | {e['date']:<10}"
+            )
+        print()
+        return 0
+    if cmd == "refresh":
+        _refresh_index(root)
+        return 0
+    if cmd == "supersede":
+        return supersede_adr(root, args.old_id, args.new_id)
+
+    print(f"Unknown ADR command: {cmd}", file=sys.stderr)
+    return 1
+
+
 def _run_runtime(command: str | None, args: argparse.Namespace) -> int:
     if command == "mcp":
         from cornerstone.runtime.mcp import serve_mcp  # noqa: PLC0415
@@ -293,6 +353,8 @@ def _run_runtime(command: str | None, args: argparse.Namespace) -> int:
         return _runtime_check_commit()
     if command == "emit-event":
         return _runtime_emit_event()
+    if command == "adr":
+        return _runtime_adr_mgmt(args)
     if command in ("version", None) or getattr(args, "version", False):
         _print_version()
         return 0
