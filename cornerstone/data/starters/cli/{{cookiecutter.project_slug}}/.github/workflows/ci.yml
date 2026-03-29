@@ -23,7 +23,7 @@ jobs:
         run: pip install git+https://github.com/deagentic/cornerstone.git
 
       - name: Install dependencies
-        run: pip install -e ".[dev]"
+        run: pip install -e ".[dev]" pytest-cov
 
       - name: Lint
         run: ruff check src/ tests/

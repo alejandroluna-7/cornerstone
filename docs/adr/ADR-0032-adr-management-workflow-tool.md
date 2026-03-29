@@ -39,6 +39,7 @@ ADR authorship in Cornerstone was primarily driven by agents using the `adr-writ
 - Unified workflow: `cornerstone adr new "Title"`.
 - Guaranteed MADR compliance.
 - Automated `index.md` management.
+- Integration with `mkdocs.yml` navigation: `cornerstone adr refresh` automatically updates the site sidebar.
 - Easier discovery of past decisions via `cornerstone adr list`.
 
 ### Negative Consequences
