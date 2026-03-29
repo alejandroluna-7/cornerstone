@@ -85,17 +85,22 @@ jobs:
       - name: Build docs (Strict Mode)
         run: mkdocs build --strict
 
-      - name: Generate coverage report
-        run: pytest tests/ --cov=tools/ --cov-report=xml --quiet || true
+      - name: Static Analysis
+        run: ruff check cornerstone/ tests/ || true
 
-      - name: Generate linter reports for SonarQube
+      - name: Run unit tests
+        run: pytest tests/ --cov=cornerstone/ --cov-report=xml --quiet || true
+
+      - name: Report quality metrics
+        if: always()
         run: |
           mkdir -p reports
-          ruff check --output-format=json tools/ services/ hooks/ > reports/ruff.json || true
-          bandit -r tools/ services/ hooks/ -f json -o reports/bandit.json || true
-          flake8 tools/ services/ hooks/ > reports/flake8.txt || true
-          mypy tools/ services/ hooks/ --ignore-missing-imports --no-error-summary > reports/mypy.txt || true
-          pylint tools/ services/ hooks/ --output-format=parseable --disable=all --enable=E,W > reports/pylint.txt || true
+          ruff check --output-format=json cornerstone/ services/ hooks/ > reports/ruff.json || true
+          bandit -r cornerstone/ services/ hooks/ -f json -o reports/bandit.json || true
+          flake8 cornerstone/ services/ hooks/ > reports/flake8.txt || true
+          mypy cornerstone/ services/ hooks/ --ignore-missing-imports --no-error-summary > reports/mypy.txt || true
+          pylint cornerstone/ services/ hooks/ --output-format=parseable --disable=all --enable=E,W > reports/pylint.txt || true
+
 
       - name: Upload linter reports
         if: always()
