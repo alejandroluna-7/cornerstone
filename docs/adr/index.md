@@ -1,37 +1,36 @@
-# Architecture Decision Records — Cornerstone
+# Architecture Decision Records
 
-This index tracks all ADRs for the template itself (not for generated projects).
-
-| ADR | Title | Status |
-|-----|-------|--------|
-| [ADR-0001](ADR-0001-observability-system.md) | Adopt a Central Telemetry Microservice for Cross-Team AI Agent Observability | accepted |
-| [ADR-0002](ADR-0002-postgresql-jsonb-event-schema.md) | Use Single Events Table with JSONB Payload over Typed Per-Event Tables | accepted |
-| [ADR-0003](ADR-0003-opt-in-telemetry-via-env-var.md) | Activate Telemetry via Environment Variable (Mandatory but Zero-Config) | accepted |
-| [ADR-0004](ADR-0004-project-level-claude-settings.md) | Add Project-Level `.claude/settings.json` to Prevent Global Settings Corruption | accepted |
-| [ADR-0005](ADR-0005-session-start-skill-sync.md) | Sync Agent Skills at Session Start via UserPromptSubmit Hook | accepted |
-| [ADR-0006](ADR-0006-env-scaffold-and-secrets-at-generation-time.md) | Centralized `.env` Scaffold with Secrets Prompted at Generation Time | accepted |
-| [ADR-0007](ADR-0007-owasp-cicd-security-posture.md) | OWASP CI/CD Security Posture for Cornerstone | accepted |
-| [ADR-0008](ADR-0008-stitch-skills-replace-ux-expert.md) | Replace ux-expert with stitch-skills pipeline | accepted |
-| [ADR-0009](ADR-0009-problem-intake-skill.md) | Add problem-intake skill for archaeology brief generation | accepted |
-| [ADR-0010](ADR-0010-graph-service-centralized-mcp.md) | graph-service como MCP centralizado | accepted |
-| [ADR-0011](ADR-0011-cornerstone-builder-spec-driven-pipeline.md) | cornerstone-builder — pipeline spec-driven con arquetipos | accepted |
-| [ADR-0012](ADR-0012-characterization-tester-skill.md) | characterization-tester skill — Verificación de comportamiento legacy | accepted |
-| [ADR-0013](ADR-0013-hexagonal-architecture-standard.md) | Hexagonal Architecture as Standard for cornerstone-builder Archetypes | accepted |
-| [ADR-0014](ADR-0014-atomic-commit-policy.md) | One-Feature-per-Commit Policy Enforced via commit-msg Hook | accepted |
-| [ADR-0015](ADR-0015-kubernetes-ecosystem-environments.md) | Adopt Kubernetes, Artifact Registry, and Automated Env Stages | accepted |
-| [ADR-0016](ADR-0016-cornerstone-status-command.md) | Implement cornerstone status command | accepted |
-| [ADR-0017](ADR-0017-root-pyproject-toml-dependency-management.md) | Root pyproject.toml for Dependency Management | accepted |
-| [ADR-0018](ADR-0018-mkdocs-and-technical-writer.md) | MkDocs Material and Technical Writer Agent | accepted |
-| [ADR-0019](ADR-0019-swarm-e2e-evaluations.md) | Swarm End-to-End Evaluations (Sandbox Benchmarking) | accepted |
-| [ADR-0020](ADR-0020-agentic-semantic-versioning.md) | Agentic Semantic Versioning via commit-msg Hook | accepted |
-| [ADR-0021](ADR-0021-skill-files-as-executable-prompt-logic.md) | Skill Files Are Executable Prompt Logic Subject to the ADR Gate | accepted |
-| [ADR-0022](ADR-0022-cognitive-complexity-gate.md) | Cognitive Complexity Gate via Pre-commit and SonarQube | accepted |
-| [ADR-0023](ADR-0023-services-as-reference-implementations.md) | `services/` as Cornerstone Archetype Reference Implementations | accepted |
-| [ADR-0024](ADR-0024-cornerstone-starters-system.md) | Cornerstone Starters System — `cornerstone new --starter` | accepted |
-| [ADR-0025](ADR-0025-cornerstone-pip-first-dual-mode-cli.md) | Cornerstone pip-first CLI — Dual-Mode Context-Aware Architecture | accepted |
-| [ADR-0026](ADR-0026-cornerstone-cli-implementation-plan.md) | Cornerstone CLI — Implementation Plan and Contract Specifications | accepted |
-| [ADR-0027](ADR-0027-sonarqube-self-hosted-quality-gate.md) | SonarQube Self-Hosted Quality Gate for Cornerstone CI/CD | accepted |
-| [ADR-0028](ADR-0028-cornerstone-eval-command.md) | Cornerstone Evaluator Integration | accepted |
-| [ADR-0029](ADR-0029-composable-capability-agents-repo.md) | Composable Capability Layers and the Shared Agents Repository | accepted |
-| [ADR-0030](ADR-0030-agentic-skill-evolution.md) | Agentic Skill Evolution — soul.md, Eval-Gated Sync, and `cornerstone new agent` | accepted |
-| [ADR-0031](ADR-0031-composable-capabilities-cli-migration.md) | Composable Capabilities Taxonomy and CLI Absorption | accepted |
+| ID | Title | Status | Date |
+|----|-------|--------|------|
+| [ADR-0001](ADR-0001-observability-system.md) | Observability system | accepted | 2026-03-17 |
+| [ADR-0002](ADR-0002-postgresql-jsonb-event-schema.md) | Postgresql jsonb event schema | accepted | 2026-03-17 |
+| [ADR-0003](ADR-0003-opt-in-telemetry-via-env-var.md) | Opt in telemetry via env var | accepted | 2026-03-17 |
+| [ADR-0004](ADR-0004-project-level-claude-settings.md) | Project level claude settings | accepted | 2026-03-18 |
+| [ADR-0005](ADR-0005-session-start-skill-sync.md) | Session start skill sync | accepted | 2026-03-18 |
+| [ADR-0006](ADR-0006-env-scaffold-and-secrets-at-generation-time.md) | Env scaffold and secrets at generation time | accepted | 2026-03-18 |
+| [ADR-0007](ADR-0007-owasp-cicd-security-posture.md) | Owasp cicd security posture | accepted | 2026-03-19 |
+| [ADR-0008](ADR-0008-stitch-skills-replace-ux-expert.md) | Stitch skills replace ux expert | Accepted | 2026-03-19 |
+| [ADR-0009](ADR-0009-problem-intake-skill.md) | Problem intake skill | Accepted | 2026-03-19 |
+| [ADR-0010](ADR-0010-graph-service-centralized-mcp.md) | Graph service centralized mcp | Accepted | 2026-03-26 |
+| [ADR-0011](ADR-0011-cornerstone-builder-spec-driven-pipeline.md) | Cornerstone builder spec driven pipeline | Accepted | 2026-03-26 |
+| [ADR-0012](ADR-0012-characterization-tester-skill.md) | Characterization tester skill | Accepted | 2026-03-19 |
+| [ADR-0013](ADR-0013-hexagonal-architecture-standard.md) | Hexagonal architecture standard | Accepted | 2026-03-20 |
+| [ADR-0014](ADR-0014-atomic-commit-policy.md) | Atomic commit policy | accepted | 2026-03-21 |
+| [ADR-0015](ADR-0015-kubernetes-ecosystem-environments.md) | Kubernetes ecosystem environments | accepted | 2026-03-26 |
+| [ADR-0016](ADR-0016-cornerstone-status-command.md) | Cornerstone status command | Accepted | 2026-03-26 |
+| [ADR-0017](ADR-0017-root-pyproject-toml-dependency-management.md) | Root pyproject toml dependency management | Accepted | 2026-03-26 |
+| [ADR-0018](ADR-0018-mkdocs-and-technical-writer.md) | Mkdocs and technical writer | Accepted | 2026-03-26 |
+| [ADR-0019](ADR-0019-swarm-e2e-evaluations.md) | Swarm e2e evaluations | Accepted | 2026-03-26 |
+| [ADR-0020](ADR-0020-agentic-semantic-versioning.md) | Agentic semantic versioning | Accepted | 2026-03-27 |
+| [ADR-0021](ADR-0021-skill-files-as-executable-prompt-logic.md) | Skill files as executable prompt logic | Accepted | 2026-03-27 |
+| [ADR-0022](ADR-0022-cognitive-complexity-gate.md) | Cognitive complexity gate | Accepted | 2026-03-27 |
+| [ADR-0023](ADR-0023-services-as-reference-implementations.md) | Services as reference implementations | Accepted | 2026-03-27 |
+| [ADR-0024](ADR-0024-cornerstone-starters-system.md) | Cornerstone starters system | Accepted | 2026-03-27 |
+| [ADR-0025](ADR-0025-cornerstone-pip-first-dual-mode-cli.md) | Cornerstone pip first dual mode cli | Accepted | 2026-03-27 |
+| [ADR-0026](ADR-0026-cornerstone-cli-implementation-plan.md) | Cornerstone cli implementation plan | Accepted | 2026-03-27 |
+| [ADR-0027](ADR-0027-sonarqube-self-hosted-quality-gate.md) | Sonarqube self hosted quality gate | accepted | 2026-03-26 |
+| [ADR-0028](ADR-0028-cornerstone-eval-command.md) | Cornerstone eval command | Accepted | 2026-03-26 |
+| [ADR-0029](ADR-0029-composable-capability-agents-repo.md) | Composable capability agents repo | Accepted | 2026-03-28 |
+| [ADR-0030](ADR-0030-agentic-skill-evolution.md) | Agentic skill evolution | Accepted | 2026-03-28 |
+| [ADR-0031](ADR-0031-composable-capabilities-cli-migration.md) | Composable capabilities cli migration | Accepted | 2026-03-29 |
+| [ADR-0032](ADR-0032-adr-management-workflow-tool.md) | Adr management workflow tool | accepted | 2026-03-29 |
