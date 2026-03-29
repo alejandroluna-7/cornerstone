@@ -1354,8 +1354,9 @@
     end
 
     subgraph project["Proyecto generado (por equipo)"]
-        INSTR["Instrucciones multi-plataforma\nAGENTS.md · CLAUDE.md · GEMINI.md · .cursorrules"]
-        SKILLS[".agents/skills/\n21 skills · 7 dominios"]
+        INSTR["Instrucciones multi-plataforma\nAGENTS.md (router) · CLAUDE.md · GEMINI.md"]
+        FRAGS[".agents/AGENTS.*.md\nFragmentos por capacidad"]
+        SKILLS[".agents/skills/\nCopiado desde shared brain via sparse-checkout"]
         TOOLS["tools/\nADR gate · discovery · emit_ci"]
         TEL[".telemetry/\nSDK fire-and-forget"]
         CI[".github/workflows/ci.yml\nADR gate → tests → telemetría"]
