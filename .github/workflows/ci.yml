@@ -36,6 +36,14 @@ jobs:
           echo "$NEW" >> $GITHUB_OUTPUT
           echo "EOF" >> $GITHUB_OUTPUT
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install cornerstone
+        run: pip install -e .
+
       - name: Run ADR gate
         run: |
           BASE=${{ github.event.pull_request.base.sha || github.event.before }}
