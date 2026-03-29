@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.22.0] — 2026-03-29
+
+- `feat`: implement cornerstone doctor and update commands (ADR-0033)
+
 ## [0.21.2] — 2026-03-29
 
 - `fix`: reduce security noise and improve coverage configuration
