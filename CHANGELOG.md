@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.18.5] — 2026-03-29
+
+- `fix`: update starter post-gen hooks and ci workflows
+
 ## [0.18.4] — 2026-03-28
 
 - `fix`: update starter dependencies and cleanup package data
