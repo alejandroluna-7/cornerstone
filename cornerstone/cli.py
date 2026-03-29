@@ -168,6 +168,7 @@ def _factory_new_agent(args: argparse.Namespace) -> int:
 
 
 def _factory_new(args: argparse.Namespace) -> int:
+    from pathlib import Path  # noqa: PLC0415
     from cornerstone.factory.new import list_starters_data, scaffold_project  # noqa: PLC0415
 
     if getattr(args, "subtype", None) == "agent":
@@ -190,6 +191,11 @@ def _factory_new(args: argparse.Namespace) -> int:
     try:
         result = scaffold_project(starter, name, output_dir=output_dir)
         print(f"  created: {result['path']} ({result['files_created']} files)")
+
+        # Initial skill sync (ADR-0029 §4)
+        from cornerstone.runtime.sync import sync_agents  # noqa: PLC0415
+
+        sync_agents(project_root=Path(result["path"]), verbose=False)
     except Exception as exc:  # noqa: BLE001
         print(f"cornerstone new: {exc}", file=sys.stderr)
         return 1
