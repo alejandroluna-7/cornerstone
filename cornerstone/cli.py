@@ -1,7 +1,7 @@
 """Cornerstone CLI — dual-mode routing (ADR-0026 §3).
 
-Factory mode  : scaffold new projects, list starters, start Factory MCP server.
-Runtime mode  : project health, ADR gate, start Runtime MCP server.
+Factory mode: scaffold new projects, list starters, start Factory MCP server.
+Runtime mode: project health, ADR gate, start Runtime MCP server.
 """
 
 from __future__ import annotations
@@ -11,17 +11,7 @@ import sys
 from pathlib import Path
 
 
-def _build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="cornerstone")
-    parser.add_argument(
-        "--mode",
-        choices=["factory", "runtime"],
-        help="Force CLI mode (default: auto-detect)",
-    )
-    parser.add_argument("--version", action="store_true", help="Print version")
-    subparsers = parser.add_subparsers(dest="command")
-
-    # --- Factory Commands ---
+def _add_factory_commands(subparsers: argparse._SubParsersAction) -> None:
     new_p = subparsers.add_parser("new", help="Scaffold a new project or agent skill")
     new_p.add_argument(
         "subtype", nargs="?", choices=["agent"], help="Subtype to create"
@@ -50,10 +40,9 @@ def _build_parser() -> argparse.ArgumentParser:
     )
 
     subparsers.add_parser("starters", help="List available starters")
-    subparsers.add_parser("mcp", help="Start MCP server (factory or runtime)")
-    subparsers.add_parser("version", help="Print version")
 
-    # --- Runtime Commands ---
+
+def _add_runtime_commands(subparsers: argparse._SubParsersAction) -> None:
     status_p = subparsers.add_parser("status", help="Check project readiness")
     status_p.add_argument("--json", action="store_true")
     subparsers.add_parser("init", help="Initialise .cornerstone marker")
@@ -94,6 +83,8 @@ def _build_parser() -> argparse.ArgumentParser:
     emit_p.add_argument("--duration-ms", type=int, default=0)
     emit_p.add_argument("--workflow", default="CI")
 
+
+def _add_adr_mgmt_commands(subparsers: argparse._SubParsersAction) -> None:
     adr_mgmt_p = subparsers.add_parser(
         "adr", help="Manage ADRs (init, new, list, supersede)"
     )
@@ -108,6 +99,24 @@ def _build_parser() -> argparse.ArgumentParser:
         "old_id", type=int, help="Number of the old ADR to supersede"
     )
     adr_sup_p.add_argument("new_id", type=int, help="Number of the new ADR")
+
+
+def _build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="cornerstone")
+    parser.add_argument(
+        "--mode",
+        choices=["factory", "runtime"],
+        help="Force CLI mode (default: auto-detect)",
+    )
+    parser.add_argument("--version", action="store_true", help="Print version")
+    subparsers = parser.add_subparsers(dest="command")
+
+    _add_factory_commands(subparsers)
+    _add_runtime_commands(subparsers)
+    _add_adr_mgmt_commands(subparsers)
+
+    subparsers.add_parser("mcp", help="Start MCP server (factory or runtime)")
+    subparsers.add_parser("version", help="Print version")
 
     doctor_p = subparsers.add_parser(
         "doctor", help="Run diagnostics and fix common issues"
@@ -373,6 +382,10 @@ def _run_runtime(command: str | None, args: argparse.Namespace) -> int:
 
 
 def main() -> None:
+    from cornerstone.logger import setup_logging  # noqa: PLC0415
+
+    setup_logging()
+
     parser = _build_parser()
     args = parser.parse_args()
     if getattr(args, "version", False) or args.command == "version":
