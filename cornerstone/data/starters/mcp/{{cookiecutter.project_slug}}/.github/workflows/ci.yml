@@ -16,6 +16,12 @@ jobs:
         with:
           python-version: "__PYTHON_VERSION__"
 
+      - name: Install cornerstone
+        run: pip install git+https://github.com/deagentic/cornerstone.git
+
+      - name: Install cornerstone
+        run: pip install git+https://github.com/deagentic/cornerstone.git
+
       - name: Install dependencies
         run: pip install -e ".[dev]"
 
@@ -35,7 +41,7 @@ jobs:
         run: pytest tests/ -v
 
       - name: ADR gate
-        run: python tools/check_adr_gate.py
+        run: cornerstone adr-gate
         continue-on-error: false
 
       - name: Generate coverage report

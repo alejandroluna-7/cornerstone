@@ -16,6 +16,14 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "__PYTHON_VERSION__"
+
+      - name: Install cornerstone
+        run: pip install git+https://github.com/deagentic/cornerstone.git
+
       - name: Get changed and new files
         id: diff
         run: |
@@ -35,7 +43,7 @@ jobs:
 
       - name: Run ADR gate
         run: |
-          python tools/check_adr_gate.py \
+          cornerstone adr-gate \
             --changed-files "${{ steps.diff.outputs.changed }}" \
             --new-files "${{ steps.diff.outputs.new_files }}" \
             --commit-message "${{ github.event.head_commit.message || '' }}"
@@ -49,10 +57,6 @@ jobs:
       matrix:
         python-version: ["__PYTHON_VERSION__"]
 
-    defaults:
-      run:
-        working-directory: __LIBRARY_PATH__
-
     env:
       AGENTIC_TELEMETRY_URL: ${{ secrets.AGENTIC_TELEMETRY_URL }}
 
@@ -64,31 +68,39 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
+      - name: Install cornerstone
+        run: pip install git+https://github.com/deagentic/cornerstone.git
+
       - name: Install dependencies
+        working-directory: __LIBRARY_PATH__
         run: pip install -e ".[dev]"
 
       - name: Lint
+        working-directory: __LIBRARY_PATH__
         run: ruff check __PACKAGE_NAME__/ tests/ || true
 
       - name: Type check
+        working-directory: __LIBRARY_PATH__
         run: mypy __PACKAGE_NAME__/ || true
 
       - name: Run tests
+        working-directory: __LIBRARY_PATH__
         run: pytest tests/ -v --tb=short
 
       - name: Build docs (Strict Mode)
+        working-directory: __LIBRARY_PATH__
         run: mkdocs build --strict
 
       - name: Generate coverage report
+        working-directory: __LIBRARY_PATH__
         run: pytest tests/ --cov=__PACKAGE_NAME__/ --cov-report=xml --quiet || true
 
       - name: Emit CI telemetry
         if: always()
-        working-directory: .
         env:
           AGENTIC_TELEMETRY_URL: ${{ secrets.AGENTIC_TELEMETRY_URL }}
         run: |
-          python tools/emit_ci_event.py \
+          cornerstone emit-event \
             --adr-gate-passed "${{ needs.adr-gate.result == 'success' }}" \
             --tests-passed "${{ job.status == 'success' }}" \
             --lint-passed "${{ job.status == 'success' }}" \
@@ -105,7 +117,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0  # full history required for blame and new-code detection
+          fetch-depth: 0
 
       - name: SonarQube Scan
         uses: SonarSource/sonarqube-scan-action@v5
