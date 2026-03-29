@@ -46,3 +46,6 @@ context/
 # Agent coordination (runtime sentinels, never commit)
 .agents/.repair_in_progress
 .agents/.last_sync
+
+# Agent shared skills repo clone
+.agents/_repo/

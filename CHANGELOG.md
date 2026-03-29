@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.21.2] — 2026-03-29
+
+- `fix(starters)`: align starter CI/CD and Sonar properties with core fixes
+
 ## [0.21.1] — 2026-03-29
 
 - `fix(ci)`: enable coverage reporting and fix artifact flow for SonarQube
