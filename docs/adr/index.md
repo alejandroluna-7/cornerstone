@@ -34,3 +34,4 @@
 | [ADR-0030](ADR-0030-agentic-skill-evolution.md) | Agentic skill evolution | Accepted | 2026-03-28 |
 | [ADR-0031](ADR-0031-composable-capabilities-cli-migration.md) | Composable capabilities cli migration | Accepted | 2026-03-29 |
 | [ADR-0032](ADR-0032-adr-management-workflow-tool.md) | Adr management workflow tool | accepted | 2026-03-29 |
+| [ADR-0033](ADR-0033-cornerstone-doctor-and-update.md) | Cornerstone doctor and update | Proposed | 2026-03-29 |

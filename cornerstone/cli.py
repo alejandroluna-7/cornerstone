@@ -8,45 +8,36 @@ from __future__ import annotations
 
 import argparse
 import sys
-
-from cornerstone.context import ContextError, ContextMode, detect_context
-
-
-# ---------------------------------------------------------------------------
-# Argument parser
-# ---------------------------------------------------------------------------
+from pathlib import Path
 
 
 def _build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="cornerstone", description="Cornerstone CLI")
+    parser = argparse.ArgumentParser(prog="cornerstone")
     parser.add_argument(
-        "--mode", choices=["factory", "runtime"], help="Override context detection"
+        "--mode",
+        choices=["factory", "runtime"],
+        help="Force CLI mode (default: auto-detect)",
     )
     parser.add_argument("--version", action="store_true", help="Print version")
     subparsers = parser.add_subparsers(dest="command")
 
+    # --- Factory Commands ---
     new_p = subparsers.add_parser("new", help="Scaffold a new project or agent skill")
     new_p.add_argument(
-        "subtype",
-        nargs="?",
-        default=None,
-        help="'agent' to create/evolve a skill via LLM; omit for project scaffolding",
+        "subtype", nargs="?", choices=["agent"], help="Subtype to create"
+    )
+    new_p.add_argument("skill_name", nargs="?", help="Name for the new agent skill")
+    new_p.add_argument("--starter", "-s", help="Starter name (e.g. mcp, api)")
+    new_p.add_argument("--name", "-n", help="Project display name")
+    new_p.add_argument("--output-dir", "-o", help="Output directory")
+    new_p.add_argument(
+        "--list", "-l", action="store_true", help="List available starters"
     )
     new_p.add_argument(
-        "skill_name", nargs="?", default=None, help="Skill name (agent mode)"
+        "--evolve",
+        metavar="PATH",
+        help="Base skill to evolve from (creates two sub-agents)",
     )
-    new_p.add_argument(
-        "--starter", default="base", help="Starter template name (default: base)"
-    )
-    new_p.add_argument("--name", default=None, help="Project name")
-    new_p.add_argument(
-        "--output-dir", default=".", help="Where to create the project (default: .)"
-    )
-    new_p.add_argument(
-        "--list", action="store_true", help="List available starters and exit"
-    )
-    # agent sub-mode flags
-    new_p.add_argument("--evolve", metavar="PATH", help="Path to proposed new SKILL.md")
     new_p.add_argument(
         "--eval-only",
         action="store_true",
@@ -62,6 +53,7 @@ def _build_parser() -> argparse.ArgumentParser:
     subparsers.add_parser("mcp", help="Start MCP server (factory or runtime)")
     subparsers.add_parser("version", help="Print version")
 
+    # --- Runtime Commands ---
     status_p = subparsers.add_parser("status", help="Check project readiness")
     status_p.add_argument("--json", action="store_true")
     subparsers.add_parser("init", help="Initialise .cornerstone marker")
@@ -106,39 +98,38 @@ def _build_parser() -> argparse.ArgumentParser:
         "adr", help="Manage ADRs (init, new, list, supersede)"
     )
     adr_mgmt_sub = adr_mgmt_p.add_subparsers(dest="adr_command")
-
     adr_mgmt_sub.add_parser("init", help="Initialise ADR directory and index.md")
-
     adr_new_p = adr_mgmt_sub.add_parser("new", help="Create a new ADR")
     adr_new_p.add_argument("title", help="ADR title")
-
     adr_mgmt_sub.add_parser("list", help="List all ADRs")
-
     adr_mgmt_sub.add_parser("refresh", help="Regenerate index.md from ADR files")
-
     adr_sup_p = adr_mgmt_sub.add_parser("supersede", help="Mark an ADR as superseded")
     adr_sup_p.add_argument(
         "old_id", type=int, help="Number of the old ADR to supersede"
     )
     adr_sup_p.add_argument("new_id", type=int, help="Number of the new ADR")
 
+    doctor_p = subparsers.add_parser(
+        "doctor", help="Run diagnostics and fix common issues"
+    )
+    doctor_p.add_argument(
+        "--fix", action="store_true", help="Apply fixes automatically"
+    )
+
+    update_p = subparsers.add_parser(
+        "update", help="Update project to latest template version"
+    )
+    update_p.add_argument(
+        "--dry-run", action="store_true", help="Show what would be updated"
+    )
+
     return parser
-
-
-# ---------------------------------------------------------------------------
-# Version helper
-# ---------------------------------------------------------------------------
 
 
 def _print_version() -> None:
     from cornerstone import __version__  # noqa: PLC0415
 
     print(f"cornerstone {__version__}")
-
-
-# ---------------------------------------------------------------------------
-# Factory mode dispatch
-# ---------------------------------------------------------------------------
 
 
 def _factory_starters() -> int:
@@ -150,34 +141,25 @@ def _factory_starters() -> int:
 
 
 def _factory_new_agent(args: argparse.Namespace) -> int:
-    from pathlib import Path  # noqa: PLC0415
-
     from cornerstone.factory.agent_creator import run_agent_creator  # noqa: PLC0415
 
     skill_name = getattr(args, "skill_name", None)
     if not skill_name:
         print("cornerstone new agent: skill name required", file=sys.stderr)
-        print(
-            "  usage: cornerstone new agent <skill-name> [--evolve PATH]",
-            file=sys.stderr,
-        )
         return 1
 
     skills_root_arg = getattr(args, "skills_root", None)
     skills_root = (
         Path(skills_root_arg) if skills_root_arg else Path.cwd() / ".agents" / "skills"
     )
-
     evolve_path_arg = getattr(args, "evolve", None)
     evolve_path = Path(evolve_path_arg) if evolve_path_arg else None
 
-    eval_only = getattr(args, "eval_only", False)
-    if eval_only:
+    mode = "create"
+    if getattr(args, "eval_only", False):
         mode = "eval-only"
     elif evolve_path:
         mode = "evolve"
-    else:
-        mode = "create"
 
     try:
         run_agent_creator(skill_name, skills_root, evolve_path, mode=mode)
@@ -188,12 +170,10 @@ def _factory_new_agent(args: argparse.Namespace) -> int:
 
 
 def _factory_new(args: argparse.Namespace) -> int:
-    from pathlib import Path  # noqa: PLC0415
     from cornerstone.factory.new import list_starters_data, scaffold_project  # noqa: PLC0415
 
     if getattr(args, "subtype", None) == "agent":
         return _factory_new_agent(args)
-
     if getattr(args, "list", False):
         return _factory_starters()
 
@@ -211,8 +191,6 @@ def _factory_new(args: argparse.Namespace) -> int:
     try:
         result = scaffold_project(starter, name, output_dir=output_dir)
         print(f"  created: {result['path']} ({result['files_created']} files)")
-
-        # Initial skill sync (ADR-0029 §4)
         from cornerstone.runtime.sync import sync_agents  # noqa: PLC0415
 
         sync_agents(project_root=Path(result["path"]), verbose=False)
@@ -222,28 +200,6 @@ def _factory_new(args: argparse.Namespace) -> int:
     return 0
 
 
-def _run_factory(command: str | None, args: argparse.Namespace) -> int:
-    if command == "starters":
-        return _factory_starters()
-    if command == "new":
-        return _factory_new(args)
-    if command == "mcp":
-        from cornerstone.factory.mcp import serve_mcp  # noqa: PLC0415
-
-        serve_mcp()
-        return 0
-    if command in ("version", None) or getattr(args, "version", False):
-        _print_version()
-        return 0
-    print(f"Unknown factory command: {command}", file=sys.stderr)
-    return 1
-
-
-# ---------------------------------------------------------------------------
-# Runtime mode dispatch
-# ---------------------------------------------------------------------------
-
-
 def _runtime_status(args: argparse.Namespace) -> int:
     from cornerstone.runtime.status import check_status  # noqa: PLC0415
 
@@ -251,14 +207,12 @@ def _runtime_status(args: argparse.Namespace) -> int:
 
 
 def _runtime_init() -> int:
-    from cornerstone.runtime.init_cmd import init_project  # noqa: PLC0415
+    from cornerstone.runtime.init_cmd import init_marker  # noqa: PLC0415
 
-    return init_project()
+    return init_marker(Path.cwd())
 
 
 def _runtime_sync(args: argparse.Namespace) -> int:
-    from pathlib import Path  # noqa: PLC0415
-
     from cornerstone.runtime.sync import sync_agents, sync_local  # noqa: PLC0415
 
     verbose = not getattr(args, "quiet", False)
@@ -296,18 +250,16 @@ def _runtime_emit_event() -> int:
 
 
 def _runtime_adr_mgmt(args: argparse.Namespace) -> int:
-    from cornerstone.runtime.adr_mgmt import (
+    from cornerstone.runtime.adr_mgmt import (  # noqa: PLC0415
+        _refresh_index,
         init_adr,
         list_adrs,
         new_adr,
         supersede_adr,
-        _refresh_index,  # noqa: PLC0415
     )
-    from pathlib import Path  # noqa: PLC0415
 
     root = Path.cwd()
     cmd = args.adr_command
-
     if cmd == "init":
         return init_adr(root)
     if cmd == "new":
@@ -330,12 +282,44 @@ def _runtime_adr_mgmt(args: argparse.Namespace) -> int:
         return 0
     if cmd == "supersede":
         return supersede_adr(root, args.old_id, args.new_id)
-
-    print(f"Unknown ADR command: {cmd}", file=sys.stderr)
     return 1
 
 
-def _run_runtime(command: str | None, args: argparse.Namespace) -> int:
+def _dispatch(args: argparse.Namespace) -> int:
+    from cornerstone.context import ContextMode, detect_context  # noqa: PLC0415
+
+    if args.command in ("new", "starters"):
+        return _run_factory(args.command, args)
+
+    try:
+        mode, _ = detect_context(Path.cwd(), args.mode)
+    except Exception:  # noqa: BLE001
+        mode = ContextMode.RUNTIME
+
+    if mode == ContextMode.FACTORY:
+        return _run_factory(args.command, args)
+    return _run_runtime(args.command, args)
+
+
+def _run_factory(command: str | None, args: argparse.Namespace) -> int:
+    if command == "starters":
+        return _factory_starters()
+    if command == "new":
+        return _factory_new(args)
+    if command == "mcp":
+        from cornerstone.factory.mcp import serve_mcp  # noqa: PLC0415
+
+        serve_mcp()
+        return 0
+    if command in ("version", None) or getattr(args, "version", False):
+        _print_version()
+        return 0
+    print(f"Unknown factory command: {command}", file=sys.stderr)
+    return 1
+
+
+def _run_runtime_core(command: str, args: argparse.Namespace) -> int | None:
+    """Handle core runtime commands."""
     if command == "mcp":
         from cornerstone.runtime.mcp import serve_mcp  # noqa: PLC0415
 
@@ -347,6 +331,19 @@ def _run_runtime(command: str | None, args: argparse.Namespace) -> int:
         return _runtime_init()
     if command == "sync":
         return _runtime_sync(args)
+    if command == "doctor":
+        from cornerstone.runtime.doctor import run_doctor  # noqa: PLC0415
+
+        return run_doctor(Path.cwd(), fix=getattr(args, "fix", False))
+    if command == "update":
+        from cornerstone.runtime.update import run_update  # noqa: PLC0415
+
+        return run_update(Path.cwd(), dry_run=getattr(args, "dry_run", False))
+    return None
+
+
+def _run_runtime_gates(command: str, args: argparse.Namespace) -> int | None:
+    """Handle gate-related commands."""
     if command == "adr-gate":
         return _runtime_adr_gate()
     if command == "check-commit":
@@ -355,50 +352,32 @@ def _run_runtime(command: str | None, args: argparse.Namespace) -> int:
         return _runtime_emit_event()
     if command == "adr":
         return _runtime_adr_mgmt(args)
+    return None
+
+
+def _run_runtime(command: str | None, args: argparse.Namespace) -> int:
     if command in ("version", None) or getattr(args, "version", False):
         _print_version()
         return 0
+
+    res = _run_runtime_core(command, args)
+    if res is not None:
+        return res
+
+    res = _run_runtime_gates(command, args)
+    if res is not None:
+        return res
+
     print(f"Unknown runtime command: {command}", file=sys.stderr)
     return 1
-
-
-# ---------------------------------------------------------------------------
-# Entry point
-# ---------------------------------------------------------------------------
-
-
-_FACTORY_BOOTSTRAP_COMMANDS = {"new", "starters", "version"}
-
-
-def _dispatch(args: argparse.Namespace) -> int:
-    """Detect context and route to factory or runtime handler.
-
-    Bootstrap commands (new, starters, version) always run as factory — they
-    are the entry point for creating a project and must not require an existing
-    .cornerstone marker or starters.yml to be present.
-    """
-    if args.command in _FACTORY_BOOTSTRAP_COMMANDS or getattr(args, "version", False):
-        return _run_factory(args.command, args)
-
-    try:
-        mode, _root = detect_context(mode_override=args.mode)
-    except ContextError as exc:
-        print(f"cornerstone: {exc}", file=sys.stderr)
-        return 1
-
-    if mode == ContextMode.FACTORY:
-        return _run_factory(args.command, args)
-    return _run_runtime(args.command, args)
 
 
 def main() -> None:
     parser = _build_parser()
     args = parser.parse_args()
-
     if getattr(args, "version", False) or args.command == "version":
         _print_version()
         sys.exit(0)
-
     sys.exit(_dispatch(args))
 
 
