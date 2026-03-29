@@ -34,3 +34,4 @@ This index tracks all ADRs for the template itself (not for generated projects).
 | [ADR-0028](ADR-0028-cornerstone-eval-command.md) | Cornerstone Evaluator Integration | accepted |
 | [ADR-0029](ADR-0029-composable-capability-agents-repo.md) | Composable Capability Layers and the Shared Agents Repository | accepted |
 | [ADR-0030](ADR-0030-agentic-skill-evolution.md) | Agentic Skill Evolution — soul.md, Eval-Gated Sync, and `cornerstone new agent` | accepted |
+| [ADR-0031](ADR-0031-composable-capabilities-cli-migration.md) | Composable Capabilities Taxonomy and CLI Absorption | accepted |

@@ -82,6 +82,26 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     sync_p.add_argument("--quiet", action="store_true", help="Suppress progress output")
 
+    adr_p = subparsers.add_parser("adr-gate", help="Run the ADR gate check")
+    adr_p.add_argument("--changed-files", metavar="FILES", default="")
+    adr_p.add_argument("--new-files", metavar="FILES", default="")
+    adr_p.add_argument("--commit-message", metavar="MSG", default="")
+    adr_p.add_argument("--skip-adr", action="store_true", default=False)
+
+    commit_p = subparsers.add_parser("check-commit", help="Check atomic commit gate")
+    commit_p.add_argument("commit_msg_file", nargs="?")
+    commit_p.add_argument("--message", "-m")
+
+    emit_p = subparsers.add_parser("emit-event", help="Emit ci.run telemetry event")
+    emit_p.add_argument("--adr-gate-passed", default="false")
+    emit_p.add_argument("--tests-passed", default="false")
+    emit_p.add_argument("--lint-passed", default="false")
+    emit_p.add_argument("--run-id", default="")
+    emit_p.add_argument("--ref", default="")
+    emit_p.add_argument("--commit-sha", default="")
+    emit_p.add_argument("--duration-ms", type=int, default=0)
+    emit_p.add_argument("--workflow", default="CI")
+
     return parser
 
 
@@ -148,6 +168,7 @@ def _factory_new_agent(args: argparse.Namespace) -> int:
 
 
 def _factory_new(args: argparse.Namespace) -> int:
+    from pathlib import Path  # noqa: PLC0415
     from cornerstone.factory.new import list_starters_data, scaffold_project  # noqa: PLC0415
 
     if getattr(args, "subtype", None) == "agent":
@@ -170,6 +191,11 @@ def _factory_new(args: argparse.Namespace) -> int:
     try:
         result = scaffold_project(starter, name, output_dir=output_dir)
         print(f"  created: {result['path']} ({result['files_created']} files)")
+
+        # Initial skill sync (ADR-0029 §4)
+        from cornerstone.runtime.sync import sync_agents  # noqa: PLC0415
+
+        sync_agents(project_root=Path(result["path"]), verbose=False)
     except Exception as exc:  # noqa: BLE001
         print(f"cornerstone new: {exc}", file=sys.stderr)
         return 1
@@ -225,6 +251,30 @@ def _runtime_sync(args: argparse.Namespace) -> int:
     return sync_agents(capabilities=capabilities, verbose=verbose)
 
 
+def _runtime_adr_gate() -> int:
+    from cornerstone.runtime.adr import main  # noqa: PLC0415
+
+    idx = sys.argv.index("adr-gate")
+    main(sys.argv[idx + 1 :])
+    return 0
+
+
+def _runtime_check_commit() -> int:
+    from cornerstone.runtime.commit import main  # noqa: PLC0415
+
+    idx = sys.argv.index("check-commit")
+    main(sys.argv[idx + 1 :])
+    return 0
+
+
+def _runtime_emit_event() -> int:
+    from cornerstone.runtime.emit import main  # noqa: PLC0415
+
+    idx = sys.argv.index("emit-event")
+    main(sys.argv[idx + 1 :])
+    return 0
+
+
 def _run_runtime(command: str | None, args: argparse.Namespace) -> int:
     if command == "mcp":
         from cornerstone.runtime.mcp import serve_mcp  # noqa: PLC0415
@@ -237,6 +287,12 @@ def _run_runtime(command: str | None, args: argparse.Namespace) -> int:
         return _runtime_init()
     if command == "sync":
         return _runtime_sync(args)
+    if command == "adr-gate":
+        return _runtime_adr_gate()
+    if command == "check-commit":
+        return _runtime_check_commit()
+    if command == "emit-event":
+        return _runtime_emit_event()
     if command in ("version", None) or getattr(args, "version", False):
         _print_version()
         return 0

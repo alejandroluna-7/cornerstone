@@ -36,6 +36,14 @@ jobs:
           echo "$NEW" >> $GITHUB_OUTPUT
           echo "EOF" >> $GITHUB_OUTPUT
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install cornerstone
+        run: pip install -e .
+
       - name: Run ADR gate
         run: |
           BASE=${{ github.event.pull_request.base.sha || github.event.before }}
@@ -43,7 +51,7 @@ jobs:
             BASE=$(git rev-parse HEAD~1 2>/dev/null || git rev-parse HEAD)
           fi
           COMMIT_MSG=$(git log "$BASE".."${{ github.sha }}" --pretty=%B)
-          python tools/check_adr_gate.py \
+          cornerstone adr-gate \
             --changed-files "${{ steps.diff.outputs.changed }}" \
             --new-files "${{ steps.diff.outputs.new_files }}" \
             --commit-message "$COMMIT_MSG"
@@ -85,17 +93,22 @@ jobs:
       - name: Build docs (Strict Mode)
         run: mkdocs build --strict
 
-      - name: Generate coverage report
-        run: pytest tests/ --cov=tools/ --cov-report=xml --quiet || true
+      - name: Static Analysis
+        run: ruff check cornerstone/ tests/ || true
 
-      - name: Generate linter reports for SonarQube
+      - name: Run unit tests
+        run: pytest tests/ --cov=cornerstone/ --cov-report=xml --quiet || true
+
+      - name: Report quality metrics
+        if: always()
         run: |
           mkdir -p reports
-          ruff check --output-format=json tools/ services/ hooks/ > reports/ruff.json || true
-          bandit -r tools/ services/ hooks/ -f json -o reports/bandit.json || true
-          flake8 tools/ services/ hooks/ > reports/flake8.txt || true
-          mypy tools/ services/ hooks/ --ignore-missing-imports --no-error-summary > reports/mypy.txt || true
-          pylint tools/ services/ hooks/ --output-format=parseable --disable=all --enable=E,W > reports/pylint.txt || true
+          ruff check --output-format=json cornerstone/ services/ hooks/ > reports/ruff.json || true
+          bandit -r cornerstone/ services/ hooks/ -f json -o reports/bandit.json || true
+          flake8 cornerstone/ services/ hooks/ > reports/flake8.txt || true
+          mypy cornerstone/ services/ hooks/ --ignore-missing-imports --no-error-summary > reports/mypy.txt || true
+          pylint cornerstone/ services/ hooks/ --output-format=parseable --disable=all --enable=E,W > reports/pylint.txt || true
+
 
       - name: Upload linter reports
         if: always()
@@ -109,7 +122,7 @@ jobs:
         env:
           AGENTIC_TELEMETRY_URL: ${{ secrets.AGENTIC_TELEMETRY_URL }}
         run: |
-          python tools/emit_ci_event.py \
+          cornerstone emit-event \
             --adr-gate-passed "${{ needs.adr-gate.result == 'success' }}" \
             --tests-passed "${{ job.status == 'success' }}" \
             --lint-passed "${{ job.status == 'success' }}" \

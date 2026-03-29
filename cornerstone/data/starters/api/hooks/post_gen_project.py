@@ -1,6 +1,5 @@
 """
-Post-generation hook: emits a project.generated telemetry event if
-AGENTIC_TELEMETRY_URL is configured, then prints next steps.
+Post-generation hook: writes .cornerstone marker and emits telemetry.
 """
 
 import datetime
@@ -14,7 +13,10 @@ def write_cornerstone_marker(starter: str) -> None:
     import datetime, json
     marker = {
         "starter": starter,
-        "cornerstone_version": "0.8.0",
+        "capabilities": ["server"],
+        "agents_repo": "https://github.com/deagentic/cornerstone-agents",
+        "agents_ref": "master",
+        "cornerstone_version": "0.13.0",
         "generated_at": datetime.datetime.now(datetime.timezone.utc)
             .isoformat().replace("+00:00", "Z"),
     }
@@ -60,9 +62,9 @@ def emit_project_generated_event() -> None:
                 data=data,
                 headers={"Content-Type": "application/json"},
             )
-            with urllib.request.urlopen(req, timeout=3):  # nosec B310
+            with urllib.request.urlopen(req, timeout=3):
                 pass
-        except Exception:  # pylint: disable=broad-exception-caught  # noqa: BLE001
+        except Exception:
             pass
         finally:
             sent.set()
@@ -78,6 +80,7 @@ if __name__ == "__main__":
 
     print("\nProject generated successfully!")
     print("  cd {{ cookiecutter.project_slug }}")
+    print("  Run 'cornerstone sync' to initialize agent skills.")
     print("  cp .env.example .env  # then fill in POSTGRES_PASSWORD")
     print("  docker compose up -d")
     print("  docker compose exec api alembic upgrade head")

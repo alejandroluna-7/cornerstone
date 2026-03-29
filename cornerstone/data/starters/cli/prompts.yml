@@ -1,0 +1,28 @@
+project_name:
+  title: "Project Name"
+  text: |
+    Human-readable name for your MCP service.
+    Spaces, hyphens, and underscores are allowed.
+  regex_validator: "^[\\w \\-]{2,}$"
+  error_message: "Must be at least 2 characters (letters, digits, spaces, hyphens, underscores)."
+
+description:
+  title: "Description"
+  text: "One-line description of what this MCP server exposes."
+
+github_username:
+  title: "GitHub Username / Org"
+  text: "The GitHub user or organization that will own this repository."
+
+graph_service_url:
+  title: "Graph Service URL (optional)"
+  text: |
+    URL of your running graph-service MCP instance.
+    Used to pre-configure the MCP client in generated code.
+    Leave blank to skip.
+
+agentic_telemetry_url:
+  title: "Agentic Telemetry URL (optional)"
+  text: |
+    URL of your Cornerstone Observability deployment (e.g. https://obs.kronosb.com).
+    Leave blank to disable telemetry.

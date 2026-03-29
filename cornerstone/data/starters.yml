@@ -22,3 +22,10 @@ starters:
       - alembic
       - pydantic
       - pydantic-settings
+
+  cli:
+    description: "Pip-first dual-mode application (CLI + MCP) conforming to ADR-0025"
+    directory: starters/cli
+    reference: null
+    stack:
+      - fastmcp

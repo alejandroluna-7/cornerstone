@@ -43,7 +43,7 @@ if [[ -n "${COMMIT_MSG_FILE:-}" ]] && [[ -f "$COMMIT_MSG_FILE" ]]; then
   COMMIT_MSG=$(cat "$COMMIT_MSG_FILE")
 fi
 
-python tools/check_adr_gate.py \
+cornerstone adr-gate \
   --changed-files "$STAGED" \
   --new-files     "$NEW_FILES" \
   --commit-message "$COMMIT_MSG"'
@@ -63,7 +63,7 @@ if [[ -f "$COMMIT_MSG_HOOK" ]]; then
     echo 'NEW_FILES=$(git diff --cached --name-only --diff-filter=A 2>/dev/null || true)' >> "$COMMIT_MSG_HOOK"
     echo 'COMMIT_MSG=""' >> "$COMMIT_MSG_HOOK"
     echo 'if [[ -n "${COMMIT_MSG_FILE:-}" ]] && [[ -f "$COMMIT_MSG_FILE" ]]; then COMMIT_MSG=$(cat "$COMMIT_MSG_FILE"); fi' >> "$COMMIT_MSG_HOOK"
-    echo 'python tools/check_adr_gate.py --changed-files "$STAGED" --new-files "$NEW_FILES" --commit-message "$COMMIT_MSG"' >> "$COMMIT_MSG_HOOK"
+    echo 'cornerstone adr-gate --changed-files "$STAGED" --new-files "$NEW_FILES" --commit-message "$COMMIT_MSG"' >> "$COMMIT_MSG_HOOK"
     echo "# --- END cornerstone:adr-gate ---" >> "$COMMIT_MSG_HOOK"
     echo "[cornerstone:hooks] Appended ADR gate to existing hook: $COMMIT_MSG_HOOK"
     echo "[cornerstone:hooks] WARNING: existing hook was preserved — verify merged behavior."

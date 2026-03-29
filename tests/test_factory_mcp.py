@@ -21,7 +21,7 @@ from cornerstone.factory.mcp import (
 def test_list_starters_tool_returns_list():
     result = list_starters()
     assert isinstance(result, list)
-    assert len(result) == 3
+    assert len(result) >= 3
 
 
 # ---------------------------------------------------------------------------

@@ -7,6 +7,38 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.18.6] — 2026-03-29
+
+- `refactor`: move sync logic to cli to satisfy architectural constraints
+
+## [0.18.5] — 2026-03-29
+
+- `fix`: update starter post-gen hooks and ci workflows
+
+## [0.18.4] — 2026-03-28
+
+- `fix`: update starter dependencies and cleanup package data
+
+## [0.18.3] — 2026-03-28
+
+- `fix(ci)`: correct indentation and paths in CI workflow
+
+## [0.18.2] — 2026-03-28
+
+- `refactor`: absorb legacy CI tools into native CLI (Phase 5)
+
+## [0.18.1] — 2026-03-28
+
+- `refactor`: absorb legacy CI tools into native CLI (Phase 5)
+
+## [0.18.0] — 2026-03-28
+
+- `feat`: add dual-mode cli starter per ADR-0025
+
+## [0.17.0] — 2026-03-28
+
+- `feat`: implement ADR-0029 composable capability taxonomy
+
 ## [0.16.1] — 2026-03-28
 
 - `test(agents)`: unit + BDD tests for eval gate (ADR-0030 §2)

@@ -1,6 +1,6 @@
 [project]
 name = "cornerstone-agentic-ci"
-version = "0.16.1"
+version = "0.18.6"
 description = "Agentic CI template infrastructure for DeAcero"
 requires-python = ">=3.11"
 dependencies = [
@@ -47,7 +47,6 @@ cornerstone = [
     "data/starters.yml",
     "data/starters/**/*",
     "data/starters/**/.*",
-    "data/agents/**/*",
 ]
 
 [tool.pytest.ini_options]
