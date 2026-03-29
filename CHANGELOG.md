@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.18.4] — 2026-03-28
+
+- `fix`: update starter dependencies and cleanup package data
+
 ## [0.18.3] — 2026-03-28
 
 - `fix(ci)`: correct indentation and paths in CI workflow
