@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.18.0] — 2026-03-28
+
+- `feat`: add dual-mode cli starter per ADR-0025
+
 ## [0.17.0] — 2026-03-28
 
 - `feat`: implement ADR-0029 composable capability taxonomy
