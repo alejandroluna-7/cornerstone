@@ -236,3 +236,129 @@ graph LR
 3. **Un proyecto, un `project_slug`** — el Observability Service es una instancia central. La identidad del proyecto es el slug.
 4. **General antes que específico** — cualquier skill o tool creado para un proyecto debe generalizarse y subirse a `deagentic/cornerstone`. Lo específico del dominio vive en el proyecto; lo reutilizable en el template.
 5. **Mermaid dinámico** — ningún diagrama de arquitectura es estático. `cornerstone graph` genera el diagrama desde el estado real del proyecto.
+
+---
+
+## Research Track: ICLR 2027 Experiment Pipeline
+
+> Cornerstone contiene los ingredientes para una publicación académica en ICLR 2027.
+> Esta sección define los 7 experimentos que conectan hallazgos de ICLR 2025 con la infraestructura existente.
+> Referencia completa: `papers/experiment-design-protocol.docx`
+> Meta-análisis de papers fuente: `papers/meta-analisis-iclr2025.docx`
+
+### Papers fuente (ICLR 2025)
+
+| Paper | Concepto clave | Aplicación a Cornerstone |
+|---|---|---|
+| **ADAS** (Hu et al., UBC/Vector) | Meta Agent Search — programar agentes en código Turing-completo | Meta-agente que genera skills nuevos sobre cornerstone-agents |
+| **AFlow** (Zhang et al., Fudan) | MCTS sobre workflows representados como código + Operators | MCTS Skill Selection sobre el catálogo de 39+ skills |
+| **SWE-Search** (Antoniades et al., UCSB/Mila) | Value Agent con feedback cualitativo NL + numérico | Value Agent para evaluar estado de modernización de repos |
+| **WorfBench** (Qiao et al.) | Benchmark DAG de workflow generation | Benchmark industrial derivado de repos DeAcero |
+
+### Experimentos
+
+```mermaid
+gantt
+    title Research Track — ICLR 2027 Submission
+    dateFormat YYYY-MM-DD
+    axisFormat %b %d
+    section P0 — Crítico
+    EXP-01 Baseline metricas              :exp01, 2026-04-01, 14d
+    EXP-06 JIT Instantiation formal       :exp06, after exp01, 21d
+    EXP-02 MCTS Skill Selection           :exp02, 2026-05-01, 42d
+    section P1 — Alto
+    EXP-03 Value Agent modernizacion      :exp03, 2026-05-15, 28d
+    EXP-05 DAG Benchmark industrial       :exp05, 2026-06-15, 28d
+    EXP-04 Meta Agent Search de skills    :exp04, 2026-06-15, 42d
+    section P2 — Longitudinal
+    EXP-07 Knowledge Loop medible         :exp07, 2026-07-15, 28d
+    section Paper
+    Writing + arXiv                       :paper, 2026-08-15, 35d
+    ICLR 2027 submission deadline         :milestone, 2026-09-20, 0d
+```
+
+#### EXP-01 — Baseline de Costo, Throughput y Calidad por Skill `P0`
+
+- **Hipótesis:** Sin baseline cuantitativo, cualquier mejora es anecdótica.
+- **Método:** Instrumentar 5+ repos activos durante 2 semanas; extraer métricas con `cornerstone report`.
+- **Métricas:** Costo USD/skill, throughput (CI runs/día), quality gate pass rate, tokens/skill, time-to-completion.
+- **Dependencias:** Observability service operativo, telemetry SDK conectado.
+- **Output:** JSON schema de métricas base; dashboard reproducible.
+
+#### EXP-02 — MCTS Skill Selection vs. Routing Determinista `P0`
+
+- **Hipótesis:** Un selector MCTS que explora combinaciones de skills descubrirá combinaciones no contempladas por el routing manual, mejorando CI pass rate ≥ 5%.
+- **Paper fuente:** AFlow — soft mixed probability selection: `P_mixed(i) = λ·(1/n) + (1-λ)·softmax(α·(s_i - s_max))`.
+- **Método:** Implementar selección MCTS sobre las ~200 combinaciones viables de skills. Cada nodo MCTS = combinación de skills. Evaluación = CI pass rate + costo (Pareto). 20 iteraciones. Comparar contra routing determinista actual (AGENTS.md).
+- **Dependencias:** EXP-01 completado, `cornerstone sync` operativo, ≥ 10 skills disponibles.
+- **Success criteria:** ≥ 5% mejora en CI pass rate; ≥ 2 combinaciones de skills nuevas descubiertas.
+
+#### EXP-03 — Value Agent para Evaluación de Modernización `P1`
+
+- **Hipótesis:** Un Value Agent que genera score + explicación NL produce priorizaciones más útiles que métricas cuantitativas solas.
+- **Paper fuente:** SWE-Search — hybrid value function (numérico + qualitative NL).
+- **Método:** VA evalúa 10 repos usando output de discovery tools + telemetry. 3 ingenieros rankean independientemente. Medir correlación Spearman (target: ρ ≥ 0.7). Ablation: score+NL vs. score-only vs. NL-only.
+- **Dependencias:** EXP-01 completado, discovery tools ejecutados en ≥ 5 repos.
+
+#### EXP-04 — Meta Agent Search para Generación de Skills `P1`
+
+- **Hipótesis:** Un meta-agente que analiza el archivo de skills y programa skills nuevos puede descubrir patterns no contemplados por humanos.
+- **Paper fuente:** ADAS — Meta Agent Search con archivo creciente + stepping stones.
+- **Método:** 25 iteraciones. Meta-agente (Claude Opus) genera nuevo skill como `SKILL.md` + `evals.json`. Auto-reflexión para novedad. Evaluación en 3 repos de validación. Documentar stepping stones (como ADAS Fig 2a).
+- **Dependencias:** EXP-01 y EXP-02 completados, ≥ 20 skills con evals.json.
+- **Presupuesto estimado:** ~200 USD en tokens.
+
+#### EXP-05 — DAG Workflow Benchmark sobre Repos Industriales `P1`
+
+- **Hipótesis:** Un benchmark derivado de repos industriales reales mostrará gaps chain-vs-graph mayores que WorfBench (> 15%).
+- **Paper fuente:** WorfBench — workflow generation como DAGs; f1_chain vs. f1_graph.
+- **Método:** Anotar manualmente 50 gold-standard workflows sobre 10 repos. Evaluar GPT-4, Claude-3.5, Llama-3.1-70B con two-shot prompting. Calcular f1_chain y f1_graph con WorfEval. Análisis de errores (Granularity, Explicitness, Graph, Format).
+- **Dependencias:** Discovery tools ejecutados en ≥ 10 repos, grafos de dependencias generados.
+- **Nota IP:** Anonimizar nombres de tablas/procedures; publicar solo estructura DAG.
+
+#### EXP-06 — JIT Instantiation: Medición Formal del Overhead `P0`
+
+- **Hipótesis:** JIT instantiation reduce consumo de tokens de contexto ≥ 40% vs. cargar todas las skills, sin degradar CI pass rate (< 2% diferencia).
+- **Paper fuente:** Contribución original de Cornerstone — ningún paper de ICLR estudia esto.
+- **Método:** 5 repos × 10 tasks cada uno en dos modos: (A) JIT routing actual, (B) ALL skills cargados. Medir tokens, CI pass rate, latencia, costo USD. Analizar: distribución de skills cargados vs. usados en modo ALL.
+- **Dependencias:** EXP-01 completado, ≥ 2 configuraciones de capabilities distintas.
+- **Esta es la contribución más original para ICLR.**
+
+#### EXP-07 — Knowledge Loop como Lifelong Learning Medible `P2`
+
+- **Hipótesis:** Skills que se benefician del knowledge loop mejoran su performance medida en evals a lo largo del tiempo.
+- **Paper fuente:** ADAS (archivo creciente) + Cornerstone (learning-protocol).
+- **Método:** Experimento longitudinal. Al final del periodo, regresión eval_score vs. num_learnings por skill. Medir PRs generados por learning-protocol, merge rate, time-to-improvement.
+- **Dependencias:** Todos los experimentos anteriores completados; ≥ 20 entries en learning_log.md.
+
+### Mapeo a secciones del paper
+
+| Sección del paper ICLR 2027 | Experimentos fuente |
+|---|---|
+| Problem Formulation — JIT skill instantiation | EXP-06 |
+| Method — MCTS Skill Selection | EXP-02 |
+| Method — Value Agent | EXP-03 |
+| Experiments — Baseline | EXP-01 |
+| Experiments — JIT vs. All | EXP-06 |
+| Experiments — MCTS results | EXP-02 |
+| Experiments — Industrial Benchmark | EXP-05 |
+| Experiments — Meta Agent skills | EXP-04 |
+| Lifelong Learning analysis | EXP-07 |
+
+### Recursos estimados
+
+| Recurso | Estimación | Notas |
+|---|---|---|
+| Tokens API (Claude + GPT-4) | ~800-1200 USD total | EXP-04 es el más costoso (~200 USD) |
+| Tiempo de ingeniería | ~12 person-weeks | 2-3 ingenieros × 4 meses |
+| Anotación manual (EXP-05) | ~2 person-weeks | 50 gold standard workflows |
+| Co-autor académico | 1 persona | Recomendado para framing teórico |
+
+### Conferencias alternativas (paralelas a ICLR 2027)
+
+| Conferencia | Deadline estimado | Contenido |
+|---|---|---|
+| **ICSE 2027** | Sep-Oct 2026 | EXP-05 benchmark + EXP-06 JIT (software engineering angle) |
+| **FSE / ASE 2027** | ~Mar 2027 | Paper de sistema completo sobre Cornerstone |
+| **MLSys 2027** | ~Oct 2026 | EXP-06 + EXP-01 (systems + cost perspective) |
+| **NeurIPS Datasets Track** | ~May 2027 | EXP-05 como dataset contribution |
