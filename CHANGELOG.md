@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.18.6] — 2026-03-29
+
+- `refactor`: move sync logic to cli to satisfy architectural constraints
+
 ## [0.18.5] — 2026-03-29
 
 - `fix`: update starter post-gen hooks and ci workflows

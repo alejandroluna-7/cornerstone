@@ -28,12 +28,12 @@ def write_cornerstone_marker(starter: str) -> None:
 
 
 SUBSTITUTIONS = {
-    "__LIBRARY_PATH__": "{{ cookiecutter.library_path }}",
+
     "__PACKAGE_NAME__": "{{ cookiecutter.package_name }}",
-    "__ADR_PATH__": "{{ cookiecutter.adr_path }}",
+
     "__PYTHON_VERSION__": "{{ cookiecutter.python_version }}",
     "__AGENTIC_TELEMETRY_URL__": "{{ cookiecutter.agentic_telemetry_url }}",
-    '"timeout": 60': '"timeout": {{ cookiecutter.adr_gate_timeout }}',
+
 }
 
 FILES_TO_PATCH = [
@@ -77,7 +77,7 @@ def emit_project_generated_event() -> None:
                 "project_slug": "{{ cookiecutter.project_slug }}",
                 "package_name": "{{ cookiecutter.package_name }}",
                 "python_version": "{{ cookiecutter.python_version }}",
-                "library_path": "{{ cookiecutter.library_path }}",
+
                 "adr_path": "{{ cookiecutter.adr_path }}",
             },
         },
