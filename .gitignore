@@ -23,3 +23,5 @@ services/observability/.env
 claude-desktop-debian
 site/
 site/
+logs/*
+!logs/.gitkeep
