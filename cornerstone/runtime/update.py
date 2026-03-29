@@ -7,7 +7,7 @@ import shutil
 import tempfile
 from pathlib import Path
 
-from cornerstone.factory.new import get_starter_path
+from cornerstone.data import get_starter_path
 
 
 def _read_marker(project_root: Path) -> dict:
