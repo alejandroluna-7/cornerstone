@@ -11,6 +11,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
+    "pytest-cov",
     "pytest>=8.0",
     "pytest-bdd>=7.0",
     "pre-commit>=3.7",
