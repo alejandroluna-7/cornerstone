@@ -50,7 +50,7 @@ def _call_claude(system: str, prompt: str, model: str) -> dict:
                 "json",
                 "--model",
                 model,
-                "--system",
+                "--system-prompt",
                 system,
                 "--print",
                 f"@{ctx_path}",
@@ -153,7 +153,7 @@ Scoring guide:
 """
 
 
-def _score_one_eval(skill_md: str, eval_entry: dict) -> float:
+def _score_one_eval(skill_md: str, eval_entry: dict, verbose: bool = False) -> float:
     """Ask LLM: how well would an agent following skill_md perform on this eval?"""
     assertions_text = "\n".join(
         f"- {a['text']}" for a in eval_entry.get("assertions", [])
@@ -168,14 +168,21 @@ def _score_one_eval(skill_md: str, eval_entry: dict) -> float:
     )
     try:
         result = _call_llm(_SCORE_SYSTEM, prompt)
-        return float(result.get("score", 0.0))
-    except Exception:  # noqa: BLE001
+        score = float(result.get("score", 0.0))
+        if verbose:
+            print(
+                f"  - Eval #{eval_entry.get('id')}: score={score:.2f} | {result.get('rationale')}"
+            )
+        return score
+    except Exception as exc:  # noqa: BLE001
+        if verbose:
+            print(f"  - Eval #{eval_entry.get('id')}: FAILED to score ({exc})")
         return 0.0
 
 
-def score_skill(skill_md: str, evals: list[dict]) -> list[float]:
+def score_skill(skill_md: str, evals: list[dict], verbose: bool = False) -> list[float]:
     """Score all evals for a skill. Returns list of 0.0–1.0 floats."""
-    return [_score_one_eval(skill_md, e) for e in evals]
+    return [_score_one_eval(skill_md, e, verbose) for e in evals]
 
 
 # ---------------------------------------------------------------------------
@@ -405,10 +412,10 @@ def _score_and_dispatch(
 ) -> str:
     if verbose:
         print("[eval-gate] scoring old skill...")
-    old_scores = score_skill(old_skill_md, evals)
+    old_scores = score_skill(old_skill_md, evals, verbose)
     if verbose:
         print("[eval-gate] scoring new skill...")
-    new_scores = score_skill(new_skill_md, evals)
+    new_scores = score_skill(new_skill_md, evals, verbose)
 
     old_avg = sum(old_scores) / len(old_scores)
     new_avg = sum(new_scores) / len(new_scores)

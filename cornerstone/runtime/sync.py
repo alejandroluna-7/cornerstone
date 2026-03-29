@@ -163,7 +163,7 @@ def _apply_sparse_checkout(cache_dir: Path, paths: list[str]) -> bool:
 
 
 def _copy_skills(cache_dir: Path, skills_dir: Path) -> int:
-    """Copy checked-out files from cache into .agents/skills/. Returns file count."""
+    """Copy checked-out folders from cache into .agents/skills/. Returns skill count."""
     if skills_dir.exists():
         shutil.rmtree(skills_dir)
     skills_dir.mkdir(parents=True, exist_ok=True)
@@ -174,12 +174,14 @@ def _copy_skills(cache_dir: Path, skills_dir: Path) -> int:
         layer_dir = cache_dir / layer
         if not layer_dir.is_dir():
             continue
-        for skill_file in layer_dir.rglob("SKILL.md"):
-            # Determine destination path relative to layer root
-            rel = skill_file.relative_to(layer_dir)
+        # Find all directories that contain a SKILL.md (these are our skill packages)
+        for skill_marker in layer_dir.rglob("SKILL.md"):
+            skill_source_dir = skill_marker.parent
+            rel = skill_source_dir.relative_to(layer_dir)
             dest = skills_dir / rel
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(skill_file, dest)
+            if dest.exists():
+                shutil.rmtree(dest)
+            shutil.copytree(skill_source_dir, dest)
             count += 1
         # Also copy AGENTS.*.md fragments to .agents/
         for fragment in layer_dir.rglob("AGENTS.*.md"):
@@ -253,31 +255,43 @@ def _trigger_speciation(skill_dir: Path, rel_path: str, verbose: bool) -> None:
     )
 
 
+def _gate_and_apply(
+    rel_path: str,
+    old_content: str,
+    skills_dir: Path,
+    old_snapshot: dict[str, str],
+    verbose: bool,
+) -> None:
+    from cornerstone.runtime.eval_gate import REJECT, SPECIATE  # noqa: PLC0415
+
+    skill_file = skills_dir / rel_path
+    new_content = (
+        skill_file.read_text(encoding="utf-8") if skill_file.exists() else None
+    )
+    if new_content is None or new_content == old_content:
+        return
+
+    if verbose:
+        print(f"[sync] gating      : {rel_path}")
+
+    outcome = _gate_one_skill(rel_path, new_content, old_snapshot, skills_dir, verbose)
+    if outcome == REJECT:
+        if verbose:
+            print(f"[sync] restoring   : {rel_path} (gate rejected new version)")
+        skill_file.parent.mkdir(parents=True, exist_ok=True)
+        skill_file.write_text(old_content, encoding="utf-8")
+    elif outcome == SPECIATE:
+        _trigger_speciation(skills_dir / Path(rel_path).parent, rel_path, verbose)
+
+
 def _apply_gate_decisions(
     skills_dir: Path,
     old_snapshot: dict[str, str],
     verbose: bool,
 ) -> None:
     """For each changed skill, run gate, restore rejected ones, trigger speciation."""
-    from cornerstone.runtime.eval_gate import REJECT, SPECIATE  # noqa: PLC0415
-
     for rel_path, old_content in old_snapshot.items():
-        skill_file = skills_dir / rel_path
-        new_content = (
-            skill_file.read_text(encoding="utf-8") if skill_file.exists() else None
-        )
-        if new_content is None or new_content == old_content:
-            continue
-        outcome = _gate_one_skill(
-            rel_path, new_content, old_snapshot, skills_dir, verbose
-        )
-        if outcome == REJECT:
-            if verbose:
-                print(f"[sync] restoring   : {rel_path} (gate rejected new version)")
-            skill_file.parent.mkdir(parents=True, exist_ok=True)
-            skill_file.write_text(old_content, encoding="utf-8")
-        elif outcome == SPECIATE:
-            _trigger_speciation(skills_dir / Path(rel_path).parent, rel_path, verbose)
+        _gate_and_apply(rel_path, old_content, skills_dir, old_snapshot, verbose)
 
 
 def sync_agents(
@@ -361,15 +375,17 @@ def _resolve_layers(
 
 
 def _copy_layer(layer_dir: Path, skills_dir: Path) -> int:
-    """Copy SKILL.md files and AGENTS fragments from one layer. Returns count."""
+    """Copy skill folders and AGENTS fragments from one layer. Returns count."""
     if not layer_dir.is_dir():
         return 0
     count = 0
-    for skill_file in layer_dir.rglob("SKILL.md"):
-        rel = skill_file.relative_to(layer_dir)
+    for skill_marker in layer_dir.rglob("SKILL.md"):
+        skill_source_dir = skill_marker.parent
+        rel = skill_source_dir.relative_to(layer_dir)
         dest = skills_dir / rel
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(skill_file, dest)
+        if dest.exists():
+            shutil.rmtree(dest)
+        shutil.copytree(skill_source_dir, dest)
         count += 1
     for fragment in layer_dir.rglob("AGENTS.*.md"):
         dest = skills_dir.parent / fragment.name
@@ -397,6 +413,9 @@ def sync_local(
         if integrations:
             print(f"[sync] integrations: {', '.join(integrations)}")
 
+    # Snapshot before overwrite
+    old_snapshot = _snapshot_skills(skills_dir)
+
     if skills_dir.exists():
         shutil.rmtree(skills_dir)
     skills_dir.mkdir(parents=True, exist_ok=True)
@@ -406,4 +425,9 @@ def sync_local(
 
     if verbose:
         print(f"[sync] copied {count} skill file(s) → {skills_dir}")
+
+    # Run eval gate
+    if old_snapshot:
+        _apply_gate_decisions(skills_dir, old_snapshot, verbose)
+
     return 0
