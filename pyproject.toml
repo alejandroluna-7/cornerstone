@@ -1,6 +1,6 @@
 [project]
 name = "cornerstone-agentic-ci"
-version = "0.21.1"
+version = "0.21.2"
 description = "Agentic CI template infrastructure for DeAcero"
 requires-python = ">=3.11"
 dependencies = [
@@ -53,6 +53,13 @@ cornerstone = [
 testpaths = ["tests"]
 markers = [
     "slow: marks tests that generate projects and run subprocesses (deselect with '-m not slow')",
+]
+
+[tool.coverage.run]
+source = ["cornerstone"]
+omit = [
+    "cornerstone/data/starters/*",
+    "*/{{cookiecutter.project_slug}}/*",
 ]
 
 [tool.pylint.master]
