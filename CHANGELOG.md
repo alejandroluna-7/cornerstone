@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.19.0] — 2026-03-29
+
+- `feat(agents)`: implement eval-gated sync (ADR-0030)
+
 ## [0.18.6] — 2026-03-29
 
 - `refactor`: move sync logic to cli to satisfy architectural constraints
