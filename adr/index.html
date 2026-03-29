@@ -64,7 +64,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#architecture-decision-records-cornerstone" class="md-skip">
+        <a href="#architecture-decision-records" class="md-skip">
           Skip to content
         </a>
       
@@ -820,171 +820,208 @@
 
 
 
-<h1 id="architecture-decision-records-cornerstone">Architecture Decision Records — Cornerstone</h1>
-<p>This index tracks all ADRs for the template itself (not for generated projects).</p>
+<h1 id="architecture-decision-records">Architecture Decision Records</h1>
 <table>
 <thead>
 <tr>
-<th>ADR</th>
+<th>ID</th>
 <th>Title</th>
 <th>Status</th>
+<th>Date</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><a href="ADR-0001-observability-system/">ADR-0001</a></td>
-<td>Adopt a Central Telemetry Microservice for Cross-Team AI Agent Observability</td>
+<td>Observability system</td>
 <td>accepted</td>
+<td>2026-03-17</td>
 </tr>
 <tr>
 <td><a href="ADR-0002-postgresql-jsonb-event-schema/">ADR-0002</a></td>
-<td>Use Single Events Table with JSONB Payload over Typed Per-Event Tables</td>
+<td>Postgresql jsonb event schema</td>
 <td>accepted</td>
+<td>2026-03-17</td>
 </tr>
 <tr>
 <td><a href="ADR-0003-opt-in-telemetry-via-env-var/">ADR-0003</a></td>
-<td>Activate Telemetry via Environment Variable (Mandatory but Zero-Config)</td>
+<td>Opt in telemetry via env var</td>
 <td>accepted</td>
+<td>2026-03-17</td>
 </tr>
 <tr>
 <td><a href="ADR-0004-project-level-claude-settings/">ADR-0004</a></td>
-<td>Add Project-Level <code>.claude/settings.json</code> to Prevent Global Settings Corruption</td>
+<td>Project level claude settings</td>
 <td>accepted</td>
+<td>2026-03-18</td>
 </tr>
 <tr>
 <td><a href="ADR-0005-session-start-skill-sync/">ADR-0005</a></td>
-<td>Sync Agent Skills at Session Start via UserPromptSubmit Hook</td>
+<td>Session start skill sync</td>
 <td>accepted</td>
+<td>2026-03-18</td>
 </tr>
 <tr>
 <td><a href="ADR-0006-env-scaffold-and-secrets-at-generation-time/">ADR-0006</a></td>
-<td>Centralized <code>.env</code> Scaffold with Secrets Prompted at Generation Time</td>
+<td>Env scaffold and secrets at generation time</td>
 <td>accepted</td>
+<td>2026-03-18</td>
 </tr>
 <tr>
 <td><a href="ADR-0007-owasp-cicd-security-posture/">ADR-0007</a></td>
-<td>OWASP CI/CD Security Posture for Cornerstone</td>
+<td>Owasp cicd security posture</td>
 <td>accepted</td>
+<td>2026-03-19</td>
 </tr>
 <tr>
 <td><a href="ADR-0008-stitch-skills-replace-ux-expert/">ADR-0008</a></td>
-<td>Replace ux-expert with stitch-skills pipeline</td>
-<td>accepted</td>
+<td>Stitch skills replace ux expert</td>
+<td>Accepted</td>
+<td>2026-03-19</td>
 </tr>
 <tr>
 <td><a href="ADR-0009-problem-intake-skill/">ADR-0009</a></td>
-<td>Add problem-intake skill for archaeology brief generation</td>
-<td>accepted</td>
+<td>Problem intake skill</td>
+<td>Accepted</td>
+<td>2026-03-19</td>
 </tr>
 <tr>
 <td><a href="ADR-0010-graph-service-centralized-mcp/">ADR-0010</a></td>
-<td>graph-service como MCP centralizado</td>
-<td>accepted</td>
+<td>Graph service centralized mcp</td>
+<td>Accepted</td>
+<td>2026-03-26</td>
 </tr>
 <tr>
 <td><a href="ADR-0011-cornerstone-builder-spec-driven-pipeline/">ADR-0011</a></td>
-<td>cornerstone-builder — pipeline spec-driven con arquetipos</td>
-<td>accepted</td>
+<td>Cornerstone builder spec driven pipeline</td>
+<td>Accepted</td>
+<td>2026-03-26</td>
 </tr>
 <tr>
 <td><a href="ADR-0012-characterization-tester-skill/">ADR-0012</a></td>
-<td>characterization-tester skill — Verificación de comportamiento legacy</td>
-<td>accepted</td>
+<td>Characterization tester skill</td>
+<td>Accepted</td>
+<td>2026-03-19</td>
 </tr>
 <tr>
 <td><a href="ADR-0013-hexagonal-architecture-standard/">ADR-0013</a></td>
-<td>Hexagonal Architecture as Standard for cornerstone-builder Archetypes</td>
-<td>accepted</td>
+<td>Hexagonal architecture standard</td>
+<td>Accepted</td>
+<td>2026-03-20</td>
 </tr>
 <tr>
 <td><a href="ADR-0014-atomic-commit-policy/">ADR-0014</a></td>
-<td>One-Feature-per-Commit Policy Enforced via commit-msg Hook</td>
+<td>Atomic commit policy</td>
 <td>accepted</td>
+<td>2026-03-21</td>
 </tr>
 <tr>
 <td><a href="ADR-0015-kubernetes-ecosystem-environments/">ADR-0015</a></td>
-<td>Adopt Kubernetes, Artifact Registry, and Automated Env Stages</td>
+<td>Kubernetes ecosystem environments</td>
 <td>accepted</td>
+<td>2026-03-26</td>
 </tr>
 <tr>
 <td><a href="ADR-0016-cornerstone-status-command/">ADR-0016</a></td>
-<td>Implement cornerstone status command</td>
-<td>accepted</td>
+<td>Cornerstone status command</td>
+<td>Accepted</td>
+<td>2026-03-26</td>
 </tr>
 <tr>
 <td><a href="ADR-0017-root-pyproject-toml-dependency-management/">ADR-0017</a></td>
-<td>Root pyproject.toml for Dependency Management</td>
-<td>accepted</td>
+<td>Root pyproject toml dependency management</td>
+<td>Accepted</td>
+<td>2026-03-26</td>
 </tr>
 <tr>
 <td><a href="ADR-0018-mkdocs-and-technical-writer/">ADR-0018</a></td>
-<td>MkDocs Material and Technical Writer Agent</td>
-<td>accepted</td>
+<td>Mkdocs and technical writer</td>
+<td>Accepted</td>
+<td>2026-03-26</td>
 </tr>
 <tr>
 <td><a href="ADR-0019-swarm-e2e-evaluations/">ADR-0019</a></td>
-<td>Swarm End-to-End Evaluations (Sandbox Benchmarking)</td>
-<td>accepted</td>
+<td>Swarm e2e evaluations</td>
+<td>Accepted</td>
+<td>2026-03-26</td>
 </tr>
 <tr>
 <td><a href="ADR-0020-agentic-semantic-versioning/">ADR-0020</a></td>
-<td>Agentic Semantic Versioning via commit-msg Hook</td>
-<td>accepted</td>
+<td>Agentic semantic versioning</td>
+<td>Accepted</td>
+<td>2026-03-27</td>
 </tr>
 <tr>
 <td><a href="ADR-0021-skill-files-as-executable-prompt-logic/">ADR-0021</a></td>
-<td>Skill Files Are Executable Prompt Logic Subject to the ADR Gate</td>
-<td>accepted</td>
+<td>Skill files as executable prompt logic</td>
+<td>Accepted</td>
+<td>2026-03-27</td>
 </tr>
 <tr>
 <td><a href="ADR-0022-cognitive-complexity-gate/">ADR-0022</a></td>
-<td>Cognitive Complexity Gate via Pre-commit and SonarQube</td>
-<td>accepted</td>
+<td>Cognitive complexity gate</td>
+<td>Accepted</td>
+<td>2026-03-27</td>
 </tr>
 <tr>
 <td><a href="ADR-0023-services-as-reference-implementations/">ADR-0023</a></td>
-<td><code>services/</code> as Cornerstone Archetype Reference Implementations</td>
-<td>accepted</td>
+<td>Services as reference implementations</td>
+<td>Accepted</td>
+<td>2026-03-27</td>
 </tr>
 <tr>
 <td><a href="ADR-0024-cornerstone-starters-system/">ADR-0024</a></td>
-<td>Cornerstone Starters System — <code>cornerstone new --starter</code></td>
-<td>accepted</td>
+<td>Cornerstone starters system</td>
+<td>Accepted</td>
+<td>2026-03-27</td>
 </tr>
 <tr>
 <td><a href="ADR-0025-cornerstone-pip-first-dual-mode-cli/">ADR-0025</a></td>
-<td>Cornerstone pip-first CLI — Dual-Mode Context-Aware Architecture</td>
-<td>accepted</td>
+<td>Cornerstone pip first dual mode cli</td>
+<td>Accepted</td>
+<td>2026-03-27</td>
 </tr>
 <tr>
 <td><a href="ADR-0026-cornerstone-cli-implementation-plan/">ADR-0026</a></td>
-<td>Cornerstone CLI — Implementation Plan and Contract Specifications</td>
-<td>accepted</td>
+<td>Cornerstone cli implementation plan</td>
+<td>Accepted</td>
+<td>2026-03-27</td>
 </tr>
 <tr>
 <td><a href="ADR-0027-sonarqube-self-hosted-quality-gate/">ADR-0027</a></td>
-<td>SonarQube Self-Hosted Quality Gate for Cornerstone CI/CD</td>
+<td>Sonarqube self hosted quality gate</td>
 <td>accepted</td>
+<td>2026-03-26</td>
 </tr>
 <tr>
 <td><a href="ADR-0028-cornerstone-eval-command/">ADR-0028</a></td>
-<td>Cornerstone Evaluator Integration</td>
-<td>accepted</td>
+<td>Cornerstone eval command</td>
+<td>Accepted</td>
+<td>2026-03-26</td>
 </tr>
 <tr>
 <td><a href="ADR-0029-composable-capability-agents-repo/">ADR-0029</a></td>
-<td>Composable Capability Layers and the Shared Agents Repository</td>
-<td>accepted</td>
+<td>Composable capability agents repo</td>
+<td>Accepted</td>
+<td>2026-03-28</td>
 </tr>
 <tr>
 <td><a href="ADR-0030-agentic-skill-evolution/">ADR-0030</a></td>
-<td>Agentic Skill Evolution — soul.md, Eval-Gated Sync, and <code>cornerstone new agent</code></td>
-<td>accepted</td>
+<td>Agentic skill evolution</td>
+<td>Accepted</td>
+<td>2026-03-28</td>
 </tr>
 <tr>
 <td><a href="ADR-0031-composable-capabilities-cli-migration/">ADR-0031</a></td>
-<td>Composable Capabilities Taxonomy and CLI Absorption</td>
+<td>Composable capabilities cli migration</td>
+<td>Accepted</td>
+<td>2026-03-29</td>
+</tr>
+<tr>
+<td><a href="ADR-0032-adr-management-workflow-tool/">ADR-0032</a></td>
+<td>Adr management workflow tool</td>
 <td>accepted</td>
+<td>2026-03-29</td>
 </tr>
 </tbody>
 </table>
