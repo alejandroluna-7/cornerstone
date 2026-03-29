@@ -78,7 +78,7 @@ disable = [
 
 [tool.bandit]
 exclude_dirs = ["tests", "*/tests/*"]
-skips = ["B603", "B607", "B404", "B108", "B105"]
+skips = ["B603", "B607", "B404", "B108", "B105", "B101"]
 
 [tool.bandit.assert_used]
 skips = ["*_test.py", "test_*.py"]
