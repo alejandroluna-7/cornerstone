@@ -17,3 +17,46 @@ source_modules =
     cornerstone.runtime
 forbidden_modules =
     cornerstone.factory
+
+[importlinter:contract:context-isolation]
+name = Context must not import CLI, Factory, or Runtime
+type = forbidden
+source_modules =
+    cornerstone.context
+forbidden_modules =
+    cornerstone.cli
+    cornerstone.factory
+    cornerstone.runtime
+
+[importlinter:contract:data-isolation]
+name = Data must not import active logic layers
+type = forbidden
+source_modules =
+    cornerstone.data
+forbidden_modules =
+    cornerstone.cli
+    cornerstone.factory
+    cornerstone.runtime
+
+[importlinter:contract:logger-isolation]
+name = Logger must be entirely independent
+type = forbidden
+source_modules =
+    cornerstone.logger
+forbidden_modules =
+    cornerstone.cli
+    cornerstone.factory
+    cornerstone.runtime
+    cornerstone.context
+
+[importlinter:contract:entrypoint-isolation]
+name = Nothing should import CLI (Entrypoint isolation)
+type = forbidden
+source_modules =
+    cornerstone.factory
+    cornerstone.runtime
+    cornerstone.context
+    cornerstone.data
+    cornerstone.logger
+forbidden_modules =
+    cornerstone.cli
