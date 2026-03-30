@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.25.0] — 2026-03-30
+
+- `feat(gitops)`: centralize starters and implement Git Flow CLI
+
 ## [0.24.0] — 2026-03-30
 
 - `feat(scaffold)`: enforce entrypoint and adapter isolation in generated cli and mcp projects
