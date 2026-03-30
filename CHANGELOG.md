@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.23.1] — 2026-03-29
+
+- `fix(quality)`: address sonarqube/pylint findings and improve test coverage
+
 ## [0.23.0] — 2026-03-29
 
 - `feat`: enhance doctor, add update command, and refactor-complexity skill
