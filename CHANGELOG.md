@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.23.0] — 2026-03-29
+
+- `feat`: enhance doctor, add update command, and refactor-complexity skill
+
 ## [0.22.0] — 2026-03-29
 
 - `feat`: implement cornerstone doctor and update commands (ADR-0033)

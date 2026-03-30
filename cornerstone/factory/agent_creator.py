@@ -1,7 +1,6 @@
 """Factory: cornerstone new agent — agentic skill creator and evolver (ADR-0030).
 
 This module implements the LLM-driven skill authorship workflow:
-
   cornerstone new agent <skill-name>             # create from scratch
   cornerstone new agent <skill-name> --evolve    # evolve existing skill
   cornerstone new agent <skill-name> --eval-only # generate evals only (used by eval_gate)
@@ -20,6 +19,7 @@ And produces:
   - new_evals.json       (covering evals for uncovered behaviors)
   - soul_violations      (list of violations found)
 """
+# pylint: disable=too-many-arguments,subprocess-run-check,too-many-locals,too-many-positional-arguments
 
 from __future__ import annotations
 
@@ -225,7 +225,7 @@ def _call_gemini(system: str, context: str, model: str) -> dict:
         import google.generativeai as genai  # type: ignore[import]
     except ImportError as e:
         raise RuntimeError(
-            "google-generativeai not installed. " "Run: pip install google-generativeai"
+            "google-generativeai not installed. Run: pip install google-generativeai"
         ) from e
 
     api_key = os.environ.get("GOOGLE_API_KEY")

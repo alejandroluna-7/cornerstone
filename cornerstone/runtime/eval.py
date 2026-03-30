@@ -1,4 +1,5 @@
 """Runtime: swarm evaluation runner — absorbed from tools/run_swarm_eval.py (ADR-0026 Phase 5)."""
+# pylint: disable=unused-argument
 
 from __future__ import annotations
 

@@ -1,7 +1,6 @@
 """Runtime: eval-gated sync — soul check, A/B scoring, speciation (ADR-0030 §2).
 
 Orchestrates the three-outcome eval gate for cornerstone sync:
-
   1. Soul invariant check  — LLM reads soul.md + new SKILL.md; violation → REJECT
   2. A/B eval scoring      — LLM scores old and new skill on each existing eval
   3. Outcome dispatch:
@@ -12,6 +11,7 @@ Orchestrates the three-outcome eval gate for cornerstone sync:
 All LLM calls use the same provider dispatch as agent_creator
 (CORNERSTONE_AGENT_PROVIDER=claude|gemini, default: claude).
 """
+# pylint: disable=subprocess-run-check,too-many-arguments,unused-argument,too-many-positional-arguments
 
 from __future__ import annotations
 
@@ -174,7 +174,7 @@ def _score_one_eval(skill_md: str, eval_entry: dict, verbose: bool = False) -> f
                 f"  - Eval #{eval_entry.get('id')}: score={score:.2f} | {result.get('rationale')}"
             )
         return score
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:  # pylint: disable=broad-exception-caught  # noqa: BLE001
         if verbose:
             print(f"  - Eval #{eval_entry.get('id')}: FAILED to score ({exc})")
         return 0.0
@@ -223,7 +223,7 @@ def detect_new_behaviors(
     try:
         result = _call_llm(_BEHAVIOR_SYSTEM, prompt)
         return result.get("new_behaviors", [])
-    except Exception:  # noqa: BLE001
+    except Exception:  # pylint: disable=broad-exception-caught  # noqa: BLE001
         return []
 
 
