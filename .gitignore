@@ -25,3 +25,7 @@ site/
 site/
 logs/*
 !logs/.gitkeep
+
+# Agentic CI local sync
+.agents/_repo/
+.agents/.last_sync
