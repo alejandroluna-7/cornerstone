@@ -12,12 +12,31 @@
 - **Quality Gate:** Every starter MUST have 100% test coverage and pass the live generation test.
 
 ## 3. Context Routing (ADR-0029)
+
+### Domains & Capabilities
 | Working in...              | Load before acting                         |
 |----------------------------|--------------------------------------------|
 | `cornerstone/`             | READ `.agents/AGENTS.cli.md`               |
 | `services/`                | READ `.agents/AGENTS.server.md`            |
-| `docs/adr/`                | Use `adr-writer` from `common/`            |
-| `tests/`                   | Use `code-reviewer` from `common/`         |
+| Legacy code / Discovery    | READ `.agents/AGENTS.archaeology.md`       |
+
+### Common Skills
+| Task / Context                        | Use Agent Skill                             |
+|---------------------------------------|---------------------------------------------|
+| Architecture & System Design          | `architect`                                 |
+| Writing ADRs (`docs/adr/`)            | `adr-writer`                                |
+| Documenting Technical Decisions       | `decision-logger`                           |
+| Code Review & Tests (`tests/`)        | `code-reviewer`                             |
+| Characterization Testing              | `characterization-tester`                   |
+| Writing BDD Specs                     | `bdd-writer`                                |
+| Refactoring & Complexity              | `refactor-complexity`                       |
+| Writing Documentation                 | `technical-writer`                          |
+| Security Reviews                      | `security-expert`                           |
+| CI/CD & Infrastructure                | `gitops-expert`                             |
+| Custom Tool Creation (`tools/`)       | `tool-writer`                               |
+| Instrumentation & Telemetry           | `telemetry`                                 |
+| Learning & Pattern Sharing            | `learning-protocol`                         |
+| Creating & Updating Skills            | `skill-creator` (Built-in)                  |
 
 ## 4. Initialization & Setup
 Run the dogfooding setup:
