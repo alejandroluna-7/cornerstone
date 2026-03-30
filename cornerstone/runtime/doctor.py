@@ -1,4 +1,5 @@
 """Runtime: cornerstone doctor — diagnostic and self-healing tool (ADR-0033)."""
+# pylint: disable=logging-fstring-interpolation
 
 from __future__ import annotations
 
