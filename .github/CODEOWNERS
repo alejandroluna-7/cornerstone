@@ -1,6 +1,6 @@
-# Default owners for all files
-*       @ElCuboNegro
+# Default owners for all files (main branch protection requires approval from these owners)
+*       @ElCuboNegro @cvlechia
 
 # Specialized areas
-/docs/adr/     @ElCuboNegro
-/cornerstone/  @ElCuboNegro
+/docs/adr/     @ElCuboNegro @cvlechia
+/cornerstone/  @ElCuboNegro @cvlechia

@@ -101,6 +101,46 @@ def _add_adr_mgmt_commands(subparsers: argparse._SubParsersAction) -> None:
     adr_sup_p.add_argument("new_id", type=int, help="Number of the new ADR")
 
 
+def _add_flow_commands(subparsers: argparse._SubParsersAction) -> None:
+    flow_p = subparsers.add_parser("flow", help="Git Flow wrapper commands (ADR-0036)")
+    flow_sub = flow_p.add_subparsers(dest="flow_command", required=True)
+
+    flow_sub.add_parser("init", help="Initialize Git Flow base branches")
+
+    for target in ["feature", "release", "hotfix"]:
+        target_p = flow_sub.add_parser(target, help=f"Manage {target} branches")
+        target_sub = target_p.add_subparsers(dest="flow_action", required=True)
+
+        start_p = target_sub.add_parser("start", help=f"Start a new {target}")
+        if target in ["release", "hotfix"]:
+            start_p.add_argument(
+                "name",
+                nargs="?",
+                help=f"Version for the {target} (optional if --bump is used)",
+            )
+            start_p.add_argument(
+                "--bump",
+                choices=["major", "minor", "patch"],
+                help="Automatically bump the latest git tag",
+            )
+        else:
+            start_p.add_argument("name", help=f"Name for the {target}")
+
+        finish_p = target_sub.add_parser("finish", help=f"Finish a {target} locally")
+        finish_p.add_argument("name", help=f"Name/version for the {target}")
+
+        publish_p = target_sub.add_parser(
+            "publish", help=f"Publish a {target} to origin"
+        )
+        publish_p.add_argument("name", help=f"Name/version for the {target}")
+
+    tag_p = flow_sub.add_parser("tag", help="Manage git tags and semantic versions")
+    tag_sub = tag_p.add_subparsers(dest="flow_action", required=True)
+    tag_sub.add_parser("latest", help="Show the latest semantic version tag")
+    bump_p = tag_sub.add_parser("bump", help="Show the next bumped version")
+    bump_p.add_argument("level", choices=["major", "minor", "patch"])
+
+
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="cornerstone")
     parser.add_argument(
@@ -114,6 +154,7 @@ def _build_parser() -> argparse.ArgumentParser:
     _add_factory_commands(subparsers)
     _add_runtime_commands(subparsers)
     _add_adr_mgmt_commands(subparsers)
+    _add_flow_commands(subparsers)
 
     subparsers.add_parser("mcp", help="Start MCP server (factory or runtime)")
     subparsers.add_parser("version", help="Print version")
@@ -348,6 +389,10 @@ def _run_runtime_core(command: str, args: argparse.Namespace) -> int | None:  # 
         from cornerstone.runtime.update import run_update  # noqa: PLC0415
 
         return run_update(Path.cwd(), dry_run=getattr(args, "dry_run", False))
+    if command == "flow":
+        from cornerstone.runtime.flow import main as flow_main  # noqa: PLC0415
+
+        return flow_main(args)
     return None
 
 
