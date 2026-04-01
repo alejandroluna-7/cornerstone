@@ -16,3 +16,9 @@
 |----------------------------|--------------------------------------------|
 | `{{cookiecutter.library_path}}/` | Use standard `common/` skills        |
 | `docs/` or `tests/`        | Use standard `common/` skills              |
+
+## 4. The Cornerstone Swarm (Ruflo-Inspired)
+- **The Orchestrator:** The primary "Queen" agent skill for task decomposition and coordination.
+- **Agent Booster:** Local WASM/AST-based optimization for simple code tasks (formatting, linting).
+- **Context Autopilot:** Local session memory store and retrieval to overcome context limits.
+- **Self-Learning Intelligence:** Automated routing based on success-rate telemetry and local logs.
