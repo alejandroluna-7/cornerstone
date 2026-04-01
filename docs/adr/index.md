@@ -37,3 +37,4 @@
 | [ADR-0033](ADR-0033-cornerstone-doctor-and-update.md) | Cornerstone doctor and update | Proposed | 2026-03-29 |
 | [ADR-0035](ADR-0035-common-template-inheritance.md) | Common template inheritance | Accepted | 2026-03-29 |
 | [ADR-0036](ADR-0036-github-branch-strategy.md) | GitHub branch strategy | Accepted | 2026-03-29 |
+| [ADR-0038](ADR-0038-ruflo-integration.md) | Ruflo-Inspired Agentic Infrastructure Integration | Accepted | 2026-04-01 |
