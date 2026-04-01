@@ -1,11 +1,21 @@
-"""Tests for cornerstone/runtime/mcp.py — 9 Runtime MCP tools."""
+"""Tests for cornerstone/runtime/mcp.py — Runtime MCP tools."""
 
 from __future__ import annotations
 
 import pytest
-from unittest.mock import patch
+from unittest.mock import patch, MagicMock
 
 from cornerstone.runtime.mcp import (
+    _require_root,
+    _docstring_first_line,
+    _purpose_from_py,
+    _read_skill_purpose,
+    _parse_adr_meta,
+    _adr_matches_query,
+    _parse_subagent_manifest,
+    _parse_subagent_agents_md,
+    _sync_on_startup,
+    serve_mcp,
     get_project_context,
     get_conventions,
     list_adrs,
@@ -409,3 +419,243 @@ def test_retrieve_memory_delegates_to_retrieve(tmp_path, monkeypatch):
         result = retrieve_memory("query term")
         mock.assert_called_once_with("query term", 5)
         assert result == ["found context"]
+
+
+# ---------------------------------------------------------------------------
+# _require_root — ContextError when outside project
+# ---------------------------------------------------------------------------
+
+
+def test_require_root_raises_outside_project(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)  # no .cornerstone marker
+    from cornerstone.context import ContextError
+
+    with pytest.raises(ContextError):
+        _require_root()
+
+
+# ---------------------------------------------------------------------------
+# _docstring_first_line
+# ---------------------------------------------------------------------------
+
+
+def test_docstring_first_line_inline_closing_quotes():
+    assert _docstring_first_line('"""Return the value."""') == "Return the value."
+
+
+def test_docstring_first_line_no_closing_quotes():
+    assert _docstring_first_line('"""Return the value.') == "Return the value."
+
+
+def test_docstring_first_line_single_quotes():
+    assert _docstring_first_line("'''Return the value.'''") == "Return the value."
+
+
+# ---------------------------------------------------------------------------
+# _purpose_from_py
+# ---------------------------------------------------------------------------
+
+
+def test_purpose_from_py_oserror(tmp_path):
+    missing = tmp_path / "ghost.py"
+    assert _purpose_from_py(missing) == ""
+
+
+def test_purpose_from_py_blank_then_non_comment(tmp_path):
+    f = tmp_path / "tool.py"
+    f.write_text("\nx = 1\n")
+    assert _purpose_from_py(f) == ""
+
+
+def test_purpose_from_py_docstring(tmp_path):
+    f = tmp_path / "tool.py"
+    f.write_text('"""My tool purpose."""\n')
+    assert _purpose_from_py(f) == "My tool purpose."
+
+
+def test_purpose_from_py_single_quote_docstring(tmp_path):
+    f = tmp_path / "tool.py"
+    f.write_text("'''My tool purpose.'''\n")
+    assert _purpose_from_py(f) == "My tool purpose."
+
+
+# ---------------------------------------------------------------------------
+# _read_skill_purpose
+# ---------------------------------------------------------------------------
+
+
+def test_read_skill_purpose_oserror(tmp_path):
+    missing = tmp_path / "SKILL.md"
+    assert _read_skill_purpose(missing) == ""
+
+
+def test_read_skill_purpose_only_headings(tmp_path):
+    f = tmp_path / "SKILL.md"
+    f.write_text("# Heading\n## Subheading\n")
+    assert _read_skill_purpose(f) == ""
+
+
+# ---------------------------------------------------------------------------
+# _parse_adr_meta
+# ---------------------------------------------------------------------------
+
+
+def test_parse_adr_meta_oserror(tmp_path):
+    missing = tmp_path / "ADR-0001-foo.md"
+    assert _parse_adr_meta(missing) == {}
+
+
+# ---------------------------------------------------------------------------
+# _adr_matches_query
+# ---------------------------------------------------------------------------
+
+
+def test_adr_matches_query_by_filename(tmp_path):
+    path = tmp_path / "ADR-0001-authentication.md"
+    path.write_text("# ADR\n")
+    matched, excerpt = _adr_matches_query(path, "authentication")
+    assert matched is True
+    assert "authentication" in excerpt
+
+
+def test_adr_matches_query_oserror(tmp_path):
+    missing = tmp_path / "ADR-0001-missing.md"
+    matched, excerpt = _adr_matches_query(missing, "anything")
+    assert matched is False
+    assert excerpt == ""
+
+
+# ---------------------------------------------------------------------------
+# _parse_subagent_manifest
+# ---------------------------------------------------------------------------
+
+
+def test_parse_subagent_manifest_oserror(tmp_path):
+    subdir = tmp_path / "my-agent"
+    subdir.mkdir()
+    missing = subdir / "manifest.yml"
+    result = _parse_subagent_manifest(missing)
+    assert result["name"] == "my-agent"
+    assert result["role"] == ""
+    assert result["trigger"] == ""
+
+
+# ---------------------------------------------------------------------------
+# _parse_subagent_agents_md
+# ---------------------------------------------------------------------------
+
+
+def test_parse_subagent_agents_md_oserror(tmp_path):
+    subdir = tmp_path / "my-agent"
+    subdir.mkdir()
+    missing = subdir / "AGENTS.md"
+    result = _parse_subagent_agents_md(missing)
+    assert result["name"] == "my-agent"
+    assert result["role"] == ""
+
+
+def test_parse_subagent_agents_md_extracts_role_and_trigger(tmp_path):
+    subdir = tmp_path / "coder-agent"
+    subdir.mkdir()
+    agents_md = subdir / "AGENTS.md"
+    agents_md.write_text("# Coder Agent\ntrigger: when implementation is needed\n")
+    result = _parse_subagent_agents_md(agents_md)
+    assert result["name"] == "coder-agent"
+    assert result["role"] == "Coder Agent"
+    assert "implementation" in result["trigger"]
+
+
+# ---------------------------------------------------------------------------
+# list_adrs — non-ADR .md files skipped
+# ---------------------------------------------------------------------------
+
+
+def test_list_adrs_skips_non_adr_files(tmp_path, monkeypatch):
+    root = _setup_project(tmp_path)
+    monkeypatch.chdir(root)
+    adr_dir = root / "docs" / "adr"
+    adr_dir.mkdir(parents=True)
+    (adr_dir / "index.md").write_text("# Index\n")
+    _make_adr(adr_dir, 1, "valid adr")
+
+    result = list_adrs()
+    assert len(result) == 1
+
+
+# ---------------------------------------------------------------------------
+# search_adrs — no dir + non-ADR files skipped
+# ---------------------------------------------------------------------------
+
+
+def test_search_adrs_returns_empty_when_no_adr_dir(tmp_path, monkeypatch):
+    root = _setup_project(tmp_path)
+    monkeypatch.chdir(root)
+    result = search_adrs("anything")
+    assert result == []
+
+
+def test_search_adrs_skips_non_adr_files(tmp_path, monkeypatch):
+    root = _setup_project(tmp_path)
+    monkeypatch.chdir(root)
+    adr_dir = root / "docs" / "adr"
+    adr_dir.mkdir(parents=True)
+    (adr_dir / "index.md").write_text("# Index about auth\n")
+    _make_adr(adr_dir, 1, "authentication system")
+
+    result = search_adrs("auth")
+    assert len(result) == 1
+
+
+# ---------------------------------------------------------------------------
+# list_subagents — non-dir items + AGENTS.md-based subagents
+# ---------------------------------------------------------------------------
+
+
+def test_list_subagents_skips_files_in_subagents_dir(tmp_path, monkeypatch):
+    root = _setup_project(tmp_path)
+    monkeypatch.chdir(root)
+    subagents_dir = root / ".agents" / "subagents"
+    subagents_dir.mkdir(parents=True)
+    (subagents_dir / "README.md").write_text("not a subagent\n")
+
+    result = list_subagents()
+    assert result == []
+
+
+def test_list_subagents_reads_agents_md(tmp_path, monkeypatch):
+    root = _setup_project(tmp_path)
+    monkeypatch.chdir(root)
+    subagents_dir = root / ".agents" / "subagents" / "coder"
+    subagents_dir.mkdir(parents=True)
+    (subagents_dir / "AGENTS.md").write_text("# Coder\ntrigger: implement features\n")
+
+    result = list_subagents()
+    assert len(result) == 1
+    assert result[0]["name"] == "coder"
+
+
+# ---------------------------------------------------------------------------
+# _sync_on_startup + serve_mcp
+# ---------------------------------------------------------------------------
+
+
+def test_sync_on_startup_swallows_import_error():
+    with patch.dict("sys.modules", {"cornerstone.runtime.sync": None}):
+        _sync_on_startup()  # must not raise
+
+
+def test_sync_on_startup_calls_sync_agents():
+    mock_module = MagicMock()
+    with patch.dict("sys.modules", {"cornerstone.runtime.sync": mock_module}):
+        _sync_on_startup()
+        mock_module.sync_agents.assert_called_once_with(verbose=False)
+
+
+def test_serve_mcp_calls_sync_and_run():
+    with (
+        patch("cornerstone.runtime.mcp._sync_on_startup") as mock_sync,
+        patch("cornerstone.runtime.mcp.mcp") as mock_mcp,
+    ):
+        serve_mcp()
+        mock_sync.assert_called_once()
+        mock_mcp.run.assert_called_once()

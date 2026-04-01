@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.26.2] — 2026-04-01
+
+- `fix(quality)`: fix sonarqube gate failures — security hotspot, type error, coverage
+
 ## [0.26.1] — 2026-04-01
 
 - `fix(ci)`: fix sonarqube build workflow — generate reports before scan
