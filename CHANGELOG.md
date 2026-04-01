@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.26.1] — 2026-04-01
+
+- `fix(ci)`: fix sonarqube build workflow — generate reports before scan
+
 ## [0.26.0] — 2026-04-01
 
 - `feat(swarm)`: integrate ruflo-inspired agentic infrastructure and swarm protocols

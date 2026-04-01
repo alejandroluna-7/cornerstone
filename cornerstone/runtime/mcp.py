@@ -275,7 +275,10 @@ def search_adrs(query: str) -> list[dict[str, str]]:
 def agent_booster(task_description: str, file_path: str) -> str:
     """Run a local, fast code transformation (e.g. formatting/linting) to save tokens."""
     root = _require_root()
-    return run_booster_task(task_description, root / file_path)
+    resolved = (root / file_path).resolve()
+    if not str(resolved).startswith(str(root.resolve())):
+        return "Error: file_path must be within the project root."
+    return run_booster_task(task_description, resolved)
 
 
 @mcp.tool()
