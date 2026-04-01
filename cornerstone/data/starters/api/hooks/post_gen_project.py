@@ -4,17 +4,19 @@ Post-generation hook: writes .cornerstone marker and emits telemetry.
 
 import datetime
 import json
+from collections import OrderedDict  # noqa: F401
 import os
 import threading
 import urllib.request
 
 
 def write_cornerstone_marker(starter: str) -> None:
-    import datetime, json
-    from collections import OrderedDict
+    import datetime
+    import json
+    from collections import OrderedDict  # noqa: F401
 
     # Capture all cookiecutter variables (ADR-0033)
-    vars_to_save = {{ cookiecutter }}
+    vars_to_save = {{cookiecutter}}  # noqa: F821
 
     marker = {
         "starter": starter,
@@ -24,14 +26,11 @@ def write_cornerstone_marker(starter: str) -> None:
         "agents_ref": "master",
         "cornerstone_version": "0.13.0",
         "template_version": "0.13.0",
-        "generated_at": datetime.datetime.now(datetime.timezone.utc)
-            .isoformat().replace("+00:00", "Z"),
+        "generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z"),
     }
     with open(".cornerstone", "w", encoding="utf-8") as f:
         json.dump(marker, f, indent=2)
     print("  wrote: .cornerstone")
-
-
 
 
 def emit_project_generated_event() -> None:
@@ -45,9 +44,7 @@ def emit_project_generated_event() -> None:
         "event_type": "project.generated",
         "project_slug": "{{ cookiecutter.project_slug }}",
         "github_username": "{{ cookiecutter.github_username }}",
-        "timestamp": datetime.datetime.now(datetime.timezone.utc)
-        .isoformat()
-        .replace("+00:00", "Z"),
+        "timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z"),
         "schema_version": "1.0",
         "payload": {
             "starter": "api",

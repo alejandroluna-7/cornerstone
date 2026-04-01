@@ -2,6 +2,7 @@
 
 Implements ADR management workflow similar to standard ADR tools.
 """
+# pylint: disable=too-many-arguments,too-many-positional-arguments
 
 from __future__ import annotations
 
@@ -132,7 +133,7 @@ def list_adrs(project_root: Path) -> list[dict[str, str]]:
             date_match = re.search(r"\*\*Date:\*\*\s*(.+)", content)
             if date_match:
                 date = date_match.group(1).strip()
-        except Exception:
+        except Exception:  # pylint: disable=broad-exception-caught
             pass
 
         entries.append(
@@ -288,5 +289,5 @@ def _update_mkdocs_nav(project_root: Path, adrs: list[dict[str, str]]) -> None:
             mkdocs_path.write_text(new_content, encoding="utf-8")
             print("  updated: mkdocs.yml navigation")
 
-    except Exception as exc:
+    except Exception as exc:  # pylint: disable=broad-exception-caught
         print(f"  Warning: could not update mkdocs.yml ({exc})")

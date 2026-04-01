@@ -1,12 +1,12 @@
 """Runtime: cornerstone sync — pull declared capabilities from cornerstone-agents repo.
 
 Implements ADR-0029: sparse-checkout-based capability selection.
-
 Each project's .cornerstone file declares which capabilities it needs.
 This module resolves those capabilities to git sparse-checkout paths,
 clones/updates the agents repo into .agents/_repo/, and copies the
 selected skill files into .agents/skills/.
 """
+# pylint: disable=subprocess-run-check,unused-argument,too-many-locals
 
 from __future__ import annotations
 
@@ -223,7 +223,7 @@ def _gate_one_skill(
         proposed_path = Path(f.name)
     try:
         outcome = run_eval_gate(skill_name, skill_dir, proposed_path, verbose=verbose)
-    except Exception:  # noqa: BLE001
+    except Exception:  # pylint: disable=broad-exception-caught  # noqa: BLE001
         outcome = ACCEPT  # gate unavailable — accept and warn
         if verbose:
             print(f"[sync] eval-gate unavailable for {skill_name} — accepting")
