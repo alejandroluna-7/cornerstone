@@ -276,26 +276,26 @@ def _runtime_sync(args: argparse.Namespace) -> int:
 
 
 def _runtime_adr_gate() -> int:
-    from cornerstone.runtime.adr import main  # noqa: PLC0415
+    from cornerstone.runtime.adr import main as _adr_main  # noqa: PLC0415
 
     idx = sys.argv.index("adr-gate")
-    main(sys.argv[idx + 1 :])
+    _adr_main(sys.argv[idx + 1 :])
     return 0
 
 
 def _runtime_check_commit() -> int:
-    from cornerstone.runtime.commit import main  # noqa: PLC0415
+    from cornerstone.runtime.commit import main as _commit_main  # noqa: PLC0415
 
     idx = sys.argv.index("check-commit")
-    main(sys.argv[idx + 1 :])
+    _commit_main(sys.argv[idx + 1 :])
     return 0
 
 
 def _runtime_emit_event() -> int:
-    from cornerstone.runtime.emit import main  # noqa: PLC0415
+    from cornerstone.runtime.emit import main as _emit_main  # noqa: PLC0415
 
     idx = sys.argv.index("emit-event")
-    main(sys.argv[idx + 1 :])
+    _emit_main(sys.argv[idx + 1 :])
     return 0
 
 

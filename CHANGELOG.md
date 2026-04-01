@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.26.3] — 2026-04-01
+
+- `test(runtime)`: achieve 100% coverage on mcp.py, booster.py, memory.py
+
 ## [0.26.2] — 2026-04-01
 
 - `fix(quality)`: fix sonarqube gate failures — security hotspot, type error, coverage
