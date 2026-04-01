@@ -38,7 +38,7 @@ def list_starters_data() -> list[dict]:
     try:
         starters_yml = get_starters_yml_path()
         starters = _load_starters(starters_yml)
-    except Exception:  # noqa: BLE001
+    except Exception:  # pylint: disable=broad-exception-caught  # noqa: BLE001
         return []
 
     result = []

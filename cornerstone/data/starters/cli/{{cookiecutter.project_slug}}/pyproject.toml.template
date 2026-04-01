@@ -34,6 +34,27 @@ layers = [
     "{{cookiecutter.package_name}}.domain",
 ]
 
+[[tool.importlinter.contracts]]
+name = "Entrypoint isolation"
+type = "forbidden"
+source_modules = [
+    "{{cookiecutter.package_name}}.adapters",
+    "{{cookiecutter.package_name}}.ports",
+    "{{cookiecutter.package_name}}.domain",
+]
+forbidden_modules = [
+    "{{cookiecutter.package_name}}.cli",
+    "{{cookiecutter.package_name}}.server",
+]
+
+[[tool.importlinter.contracts]]
+name = "Adapter isolation"
+type = "independence"
+modules = [
+    "{{cookiecutter.package_name}}.adapters.inbound",
+    "{{cookiecutter.package_name}}.adapters.outbound",
+]
+
 [build-system]
 requires = ["setuptools>=68"]
 build-backend = "setuptools.backends.legacy:build"

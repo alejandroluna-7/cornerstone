@@ -352,7 +352,7 @@ def _sync_on_startup() -> None:
         from cornerstone.runtime.sync import sync_agents  # noqa: PLC0415
 
         sync_agents(verbose=False)
-    except Exception:  # noqa: BLE001
+    except Exception:  # pylint: disable=broad-exception-caught  # noqa: BLE001
         pass  # never block MCP startup due to sync failure
 
 

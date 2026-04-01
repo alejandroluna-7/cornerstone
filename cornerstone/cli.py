@@ -172,7 +172,7 @@ def _factory_new_agent(args: argparse.Namespace) -> int:
 
     try:
         run_agent_creator(skill_name, skills_root, evolve_path, mode=mode)
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:  # pylint: disable=broad-exception-caught  # noqa: BLE001
         print(f"cornerstone new agent: {exc}", file=sys.stderr)
         return 1
     return 0
@@ -203,7 +203,7 @@ def _factory_new(args: argparse.Namespace) -> int:
         from cornerstone.runtime.sync import sync_agents  # noqa: PLC0415
 
         sync_agents(project_root=Path(result["path"]), verbose=False)
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:  # pylint: disable=broad-exception-caught  # noqa: BLE001
         print(f"cornerstone new: {exc}", file=sys.stderr)
         return 1
     return 0
@@ -216,9 +216,9 @@ def _runtime_status(args: argparse.Namespace) -> int:
 
 
 def _runtime_init() -> int:
-    from cornerstone.runtime.init_cmd import init_marker  # noqa: PLC0415
+    from cornerstone.runtime.init_cmd import init_project  # noqa: PLC0415
 
-    return init_marker(Path.cwd())
+    return init_project(Path.cwd())
 
 
 def _runtime_sync(args: argparse.Namespace) -> int:
@@ -258,7 +258,7 @@ def _runtime_emit_event() -> int:
     return 0
 
 
-def _runtime_adr_mgmt(args: argparse.Namespace) -> int:
+def _runtime_adr_mgmt(args: argparse.Namespace) -> int:  # pylint: disable=too-many-return-statements
     from cornerstone.runtime.adr_mgmt import (  # noqa: PLC0415
         _refresh_index,
         init_adr,
@@ -302,7 +302,7 @@ def _dispatch(args: argparse.Namespace) -> int:
 
     try:
         mode, _ = detect_context(Path.cwd(), args.mode)
-    except Exception:  # noqa: BLE001
+    except Exception:  # pylint: disable=broad-exception-caught  # noqa: BLE001
         mode = ContextMode.RUNTIME
 
     if mode == ContextMode.FACTORY:
@@ -327,7 +327,7 @@ def _run_factory(command: str | None, args: argparse.Namespace) -> int:
     return 1
 
 
-def _run_runtime_core(command: str, args: argparse.Namespace) -> int | None:
+def _run_runtime_core(command: str, args: argparse.Namespace) -> int | None:  # pylint: disable=too-many-return-statements
     """Handle core runtime commands."""
     if command == "mcp":
         from cornerstone.runtime.mcp import serve_mcp  # noqa: PLC0415
