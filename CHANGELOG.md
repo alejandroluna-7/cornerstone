@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.26.0] — 2026-04-01
+
+- `feat(swarm)`: integrate ruflo-inspired agentic infrastructure and swarm protocols
+
 ## [0.25.0] — 2026-03-30
 
 - `feat(gitops)`: centralize starters and implement Git Flow CLI
