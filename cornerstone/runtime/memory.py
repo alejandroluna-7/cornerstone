@@ -52,7 +52,7 @@ def retrieve(query: str, limit: int = 5) -> list[str]:
     return [content for _, content in scored_items[:limit]]
 
 
-def build_knowledge_graph() -> dict[str, list[str]]:
+def build_knowledge_graph() -> dict[str, Any]:
     """Analyze the project and build a relationship graph (e.g., ADR dependencies)."""
     # Placeholder for more complex knowledge graph building
     return {"status": "Knowledge graph building not yet implemented."}

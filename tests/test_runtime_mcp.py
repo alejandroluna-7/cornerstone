@@ -215,6 +215,33 @@ def test_list_skills_returns_list(tmp_path, monkeypatch):
     assert result[0]["name"] == "architect"
 
 
+def test_list_skills_includes_routing_metadata(tmp_path, monkeypatch):
+    root = _setup_project(tmp_path)
+    monkeypatch.chdir(root)
+    skill_dir = root / ".agents" / "skills" / "architect"
+    skill_dir.mkdir(parents=True)
+    (skill_dir / "SKILL.md").write_text("# Architect\n\nDesigns systems.\n")
+
+    result = list_skills()
+
+    assert result[0]["success_rate"] == 0.95
+    assert result[0]["routing_score"] == 95.0
+
+
+def test_list_skills_lower_score_for_reimplementation(tmp_path, monkeypatch):
+    root = _setup_project(tmp_path)
+    monkeypatch.chdir(root)
+    skill_dir = root / ".agents" / "skills" / "re-implementation"
+    skill_dir.mkdir(parents=True)
+    (skill_dir / "SKILL.md").write_text(
+        "# Re-implementation\n\nRefactors legacy code.\n"
+    )
+
+    result = list_skills()
+
+    assert result[0]["success_rate"] == 0.82
+
+
 def test_list_skills_returns_empty_when_no_skills_dir(tmp_path, monkeypatch):
     root = _setup_project(tmp_path)
     monkeypatch.chdir(root)
@@ -347,6 +374,14 @@ def test_agent_booster_delegates_to_run_booster_task(tmp_path, monkeypatch):
         result = agent_booster("format this file", "test.py")
         mock.assert_called_once()
         assert result == "formatted"
+
+
+def test_agent_booster_rejects_path_traversal(tmp_path, monkeypatch):
+    root = _setup_project(tmp_path)
+    monkeypatch.chdir(root)
+
+    result = agent_booster("format", "../../etc/passwd")
+    assert "Error" in result
 
 
 # ---------------------------------------------------------------------------
