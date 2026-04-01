@@ -829,12 +829,6 @@
       
         
       
-        
-      
-        
-      
-        
-      
     
     
     
@@ -2075,90 +2069,6 @@
     
   
     ADR-0033: Cornerstone doctor and update
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../ADR-0035-common-template-inheritance/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ADR-0035: Common template inheritance
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../ADR-0036-github-branch-strategy/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ADR-0036: Github branch strategy
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../ADR-0038-ruflo-integration/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ADR-0038: Ruflo integration
   
 
     
@@ -4162,26 +4072,6 @@ contains only:
 <p>The capability sub-context files are dense and domain-specific. They are only
 loaded when that context is active, keeping the default session token cost to
 the root AGENTS.md plus <code>common/</code> skills only.</p>
-<p>To properly map cross-cutting and universal capabilities, the root AGENTS.md also maintains a <strong>Common Skills</strong> routing table. This is critical for skills that dictate structural governance (like the <code>architect</code> acting before structural changes) and the knowledge feedback loop (like the built-in <code>skill-creator</code> feeding the <code>learning-protocol</code>).</p>
-<div class="highlight"><pre><span></span><code><span class="gu">### Common Skills</span>
-
-| Task / Context                        | Use Agent Skill                             |
-|---------------------------------------|---------------------------------------------|
-| Architecture &amp; System Design          | <span class="sb">`architect`</span>                                 |
-| Writing ADRs (<span class="sb">`docs/adr/`</span>)            | <span class="sb">`adr-writer`</span>                                |
-| Documenting Technical Decisions       | <span class="sb">`decision-logger`</span>                           |
-| Code Review &amp; Tests (<span class="sb">`tests/`</span>)        | <span class="sb">`code-reviewer`</span>                             |
-| Characterization Testing              | <span class="sb">`characterization-tester`</span>                   |
-| Writing BDD Specs                     | <span class="sb">`bdd-writer`</span>                                |
-| Refactoring &amp; Complexity              | <span class="sb">`refactor-complexity`</span>                       |
-| Writing Documentation                 | <span class="sb">`technical-writer`</span>                          |
-| Security Reviews                      | <span class="sb">`security-expert`</span>                           |
-| CI/CD &amp; Infrastructure                | <span class="sb">`gitops-expert`</span>                             |
-| Custom Tool Creation (<span class="sb">`tools/`</span>)       | <span class="sb">`tool-writer`</span>                               |
-| Instrumentation &amp; Telemetry           | <span class="sb">`telemetry`</span>                                 |
-| Learning &amp; Pattern Sharing            | <span class="sb">`learning-protocol`</span>                         |
-| Creating &amp; Updating Skills            | <span class="sb">`skill-creator`</span> (Built-in)                  |
-</code></pre></div>
 <h3 id="6-named-starters-become-capability-presets">6. Named starters become capability presets</h3>
 <p>Starters are no longer monolithic templates. They are <strong>named presets</strong> — a
 convenience alias for a capability combination plus a project scaffold:</p>

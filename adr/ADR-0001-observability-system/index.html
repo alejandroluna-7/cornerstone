@@ -9,7 +9,7 @@
       
       
       
-        <link rel="prev" href="../ADR-0038-ruflo-integration/">
+        <link rel="prev" href="../ADR-0033-cornerstone-doctor-and-update/">
       
       
         <link rel="next" href="../ADR-0002-postgresql-jsonb-event-schema/">
@@ -829,12 +829,6 @@
       
         
       
-        
-      
-        
-      
-        
-      
     
     
     
@@ -1097,23 +1091,6 @@
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Implementation">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#sdk-testing-strategy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        SDK Testing Strategy
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -2037,90 +2014,6 @@
                 
   
   
-  
-  
-    <li class="md-nav__item">
-      <a href="../ADR-0035-common-template-inheritance/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ADR-0035: Common template inheritance
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../ADR-0036-github-branch-strategy/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ADR-0036: Github branch strategy
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../ADR-0038-ruflo-integration/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ADR-0038: Ruflo integration
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
     
   
   
@@ -2324,23 +2217,6 @@
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Implementation">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#sdk-testing-strategy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        SDK Testing Strategy
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -3814,23 +3690,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Implementation">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#sdk-testing-strategy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        SDK Testing Strategy
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
         <li class="md-nav__item">
@@ -3935,8 +3794,6 @@
 <li>Dashboard: HTML static (Tier 1) + optional Grafana (Tier 2)</li>
 <li>CLI: <code>cornerstone report</code> subcommand</li>
 </ul>
-<h3 id="sdk-testing-strategy">SDK Testing Strategy</h3>
-<p>Python's standard import machinery natively rejects importing directories prefixed with a dot (like <code>.telemetry</code>). To allow exhaustive <code>pytest</code> coverage of the SDK without moving it or polluting the final generated project's structure, <code>tests/test_telemetry.py</code> employs a dynamic module-injection pattern. It uses <code>importlib.util</code> and <code>sys.modules</code> to manually parse and register the <code>.telemetry</code> directory as a proper Python package (<code>telemetry</code>) strictly during test execution, preserving relative imports inside the SDK files.</p>
 <h2 id="links">Links</h2>
 <ul>
 <li>Child decision on schema: <a href="../ADR-0002-postgresql-jsonb-event-schema/">ADR-0002</a></li>
