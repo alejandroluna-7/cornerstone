@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import pytest
+from unittest.mock import patch
 
 from cornerstone.runtime.mcp import (
     get_project_context,
@@ -14,6 +15,9 @@ from cornerstone.runtime.mcp import (
     get_skill,
     list_subagents,
     list_tools,
+    agent_booster,
+    store_memory,
+    retrieve_memory,
 )
 
 
@@ -325,3 +329,48 @@ def test_list_tools_with_scaffold_arg(tmp_path, monkeypatch):
     assert len(result) == 1
     assert result[0]["name"] == "helper"
     assert result[0]["purpose"] == "Helps with base scaffold tasks"
+
+
+# ---------------------------------------------------------------------------
+# agent_booster
+# ---------------------------------------------------------------------------
+
+
+def test_agent_booster_delegates_to_run_booster_task(tmp_path, monkeypatch):
+    root = _setup_project(tmp_path)
+    monkeypatch.chdir(root)
+    (root / "test.py").write_text("x=1\n")
+
+    with patch(
+        "cornerstone.runtime.mcp.run_booster_task", return_value="formatted"
+    ) as mock:
+        result = agent_booster("format this file", "test.py")
+        mock.assert_called_once()
+        assert result == "formatted"
+
+
+# ---------------------------------------------------------------------------
+# store_memory & retrieve_memory
+# ---------------------------------------------------------------------------
+
+
+def test_store_memory_delegates_to_remember(tmp_path, monkeypatch):
+    root = _setup_project(tmp_path)
+    monkeypatch.chdir(root)
+
+    with patch("cornerstone.runtime.mcp.remember") as mock:
+        result = store_memory("important context")
+        mock.assert_called_once_with("important context", None)
+        assert "success" in result
+
+
+def test_retrieve_memory_delegates_to_retrieve(tmp_path, monkeypatch):
+    root = _setup_project(tmp_path)
+    monkeypatch.chdir(root)
+
+    with patch(
+        "cornerstone.runtime.mcp.retrieve", return_value=["found context"]
+    ) as mock:
+        result = retrieve_memory("query term")
+        mock.assert_called_once_with("query term", 5)
+        assert result == ["found context"]

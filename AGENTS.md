@@ -37,6 +37,31 @@
 | Instrumentation & Telemetry           | `telemetry`                                 |
 | Learning & Pattern Sharing            | `learning-protocol`                         |
 | Creating & Updating Skills            | `skill-creator` (Built-in)                  |
+| Complex feature development           | `sparc-methodology`                         |
+| Multi-agent coordination / anti-drift | `swarm-anti-drift`                          |
+
+## 3a. Universal Agent Runtime Rules (ADR-0038)
+
+These rules apply to **every agent, every session**.
+
+### Memory-First Mandate
+1. **Before starting any task:** `retrieve_memory(query="<task keywords>")` — score ≥ 0.7 means reuse the pattern.
+2. **After completing any significant task:** `store_memory(key="<pattern>", namespace="patterns")` — never let learnings die with the session.
+
+### 3-Tier Model Routing
+Route to the cheapest model capable of the task:
+
+| Tier | Handler | Use When |
+|------|---------|----------|
+| **1 — Trivial** | Direct Edit/Bash (no LLM call) | Format, rename, 1-liner, import fix |
+| **2 — Simple** | Haiku | Isolated function, known pattern, complexity < 30% |
+| **3 — Complex** | Sonnet / Opus | Architecture, security, cross-module reasoning |
+
+### Concurrency Mandate
+One message = ALL related independent operations. Batch all parallel agent spawns, file reads, memory operations, and terminal commands into a single message. Never block on one operation before starting another if they are independent.
+
+### Anti-Drift Rule
+When 2+ agents work in parallel: use `swarm-anti-drift` skill. Checkpoint every 10 sub-tasks. Max 6 concurrent agents.
 
 ## 4. Initialization & Setup
 Run the dogfooding setup:
