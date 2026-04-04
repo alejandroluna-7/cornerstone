@@ -125,3 +125,77 @@ def test_init_git_repo_error(mock_run):
     mock_run.side_effect = subprocess.CalledProcessError(1, "cmd")
     with pytest.raises(SystemExit):
         _init_git_repo(Path("."))
+
+
+# ---------------------------------------------------------------------------
+# run_evaluation — non-existent legacy path
+# ---------------------------------------------------------------------------
+
+
+def test_run_evaluation_path_not_found(tmp_path, capsys):
+    from cornerstone.runtime.eval import run_evaluation
+    import pytest
+
+    with pytest.raises(SystemExit):
+        run_evaluation("nonexistent/path", dry_run=True, model="claude")
+
+
+# ---------------------------------------------------------------------------
+# run_evaluation — swarm errors (FileNotFoundError)
+# ---------------------------------------------------------------------------
+
+
+@patch("cornerstone.runtime.eval._scaffold_via_cookiecutter")
+@patch("cornerstone.runtime.eval._init_git_repo")
+@patch("shutil.copytree")
+def test_run_evaluation_swarm_file_not_found(
+    mock_copy, mock_git, mock_scaffold, tmp_path, capsys
+):
+    from cornerstone.runtime.eval import run_evaluation
+    import pytest
+
+    legacy = tmp_path / "fake_legacy"
+    legacy.mkdir()
+    (legacy / "objective.md").write_text("do something")
+
+    with (
+        patch("subprocess.run", side_effect=FileNotFoundError),
+        patch(
+            "cornerstone.runtime.eval._get_swarm_command",
+            return_value=("cli", ["nonexistent_cmd"]),
+        ),
+        patch("pathlib.Path.rglob", return_value=[]),
+    ):
+        with pytest.raises(SystemExit):
+            run_evaluation(
+                str(legacy.relative_to(tmp_path.parent.parent)),
+                dry_run=False,
+                model="claude",
+            )
+
+
+@patch("cornerstone.runtime.eval._scaffold_via_cookiecutter")
+@patch("cornerstone.runtime.eval._init_git_repo")
+@patch("shutil.copytree")
+def test_run_evaluation_swarm_nonzero_exit(
+    mock_copy, mock_git, mock_scaffold, tmp_path, capsys
+):
+    from cornerstone.runtime.eval import run_evaluation
+    from unittest.mock import MagicMock
+
+    # fake_legacy/ exists at the repo root — use it as the relative path
+    mock_result = MagicMock()
+    mock_result.returncode = 1
+
+    with (
+        patch("subprocess.run", return_value=mock_result),
+        patch("cornerstone.runtime.eval._grade_swarm_output"),
+        patch(
+            "cornerstone.runtime.eval._get_swarm_command",
+            return_value=("cli cmd", ["cmd"]),
+        ),
+        patch("pathlib.Path.rglob", return_value=[]),
+    ):
+        run_evaluation("fake_legacy", dry_run=False, model="claude")
+    out = capsys.readouterr().out
+    assert "IGNITION" in out or "error" in out.lower() or "Swarm" in out
