@@ -12,6 +12,17 @@
           }
         ]
       }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "bash",
+            "command": "if [ ! -d \".venv\" ]; then python3 -m venv .venv && .venv/bin/pip install -e \".[dev]\" && .venv/bin/python -m cornerstone.cli --mode runtime init && .venv/bin/python -m cornerstone.cli --mode runtime sync; fi"
+          }
+        ]
+      }
     ]
   }
 }
