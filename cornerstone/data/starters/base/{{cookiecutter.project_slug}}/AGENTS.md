@@ -16,3 +16,38 @@
 |----------------------------|--------------------------------------------|
 | `{{cookiecutter.library_path}}/` | Use standard `common/` skills        |
 | `docs/` or `tests/`        | Use standard `common/` skills              |
+<<<<<<< Updated upstream
+=======
+| Starting a new feature     | `.agents/skills/software/quality/tech-lead/SKILL.md` |
+| Writing tests              | `.agents/skills/software/quality/tdd-developer/SKILL.md` |
+| Writing BDD scenarios      | `.agents/skills/software/quality/bdd-writer/SKILL.md` |
+| Reviewing code             | `.agents/skills/software/quality/code-reviewer/SKILL.md` |
+| Validating before merge    | `.agents/skills/software/quality/qa-validator/SKILL.md` |
+
+## 3a. Universal Agent Runtime Rules
+- **Memory-first:** Before acting, check `output/` and `context/` for prior session state.
+- **3-tier model routing:** Trivial tasks (formatting, search) → no LLM; Simple tasks → Haiku; Complex (architecture, review) → Sonnet/Opus.
+- **Concurrency mandate:** Run independent sub-tasks in parallel whenever possible.
+- **Anti-drift:** After every 10 sub-tasks, verify you are still aligned with the original story goal.
+
+## 3b. TDD+BDD Development Workflow (mandatory for all new features)
+
+```
+Story
+ ├── 1. tech-lead      → define ACs and DoD (BLOCK if ACs are vague)
+ ├── 2. bdd-writer     → write Gherkin scenarios (BEFORE any code)
+ ├── 3. tdd-developer  → write failing unit tests (RED phase)
+ ├── 4. tdd-developer  → implement until green (GREEN + REFACTOR)
+ ├── 5. code-reviewer  → review diff + TDD discipline check
+ └── 6. qa-validator   → scenario coverage audit + exploratory testing
+```
+
+**Invariant:** No implementation without prior failing tests. A PR with implementation
+but no test evidence predating it is automatically rejected.
+
+## 4. The Cornerstone Swarm (Ruflo-Inspired)
+- **The Orchestrator:** The primary "Queen" agent skill for task decomposition and coordination.
+- **Agent Booster:** Local WASM/AST-based optimization for simple code tasks (formatting, linting).
+- **Context Autopilot:** Local session memory store and retrieval to overcome context limits.
+- **Self-Learning Intelligence:** Automated routing based on success-rate telemetry and local logs.
+>>>>>>> Stashed changes
