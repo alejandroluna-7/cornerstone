@@ -7,6 +7,41 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+<<<<<<< Updated upstream
+=======
+## [0.26.5] — 2026-04-03
+
+- `test(coverage)`: raise test coverage from 73% to 97% across cornerstone modules
+
+## [0.26.4] — 2026-04-01
+
+- `fix(lint)`: zero flake8/pylint errors — E203 excluded, templates excluded, W0621 fixed
+
+## [0.26.3] — 2026-04-01
+
+- `test(runtime)`: achieve 100% coverage on mcp.py, booster.py, memory.py
+
+## [0.26.2] — 2026-04-01
+
+- `fix(quality)`: fix sonarqube gate failures — security hotspot, type error, coverage
+
+## [0.26.1] — 2026-04-01
+
+- `fix(ci)`: fix sonarqube build workflow — generate reports before scan
+
+## [0.26.0] — 2026-04-01
+
+- `feat(swarm)`: integrate ruflo-inspired agentic infrastructure and swarm protocols
+
+## [0.25.0] — 2026-03-30
+
+- `feat(gitops)`: centralize starters and implement Git Flow CLI
+
+## [0.24.0] — 2026-03-30
+
+- `feat(scaffold)`: enforce entrypoint and adapter isolation in generated cli and mcp projects
+
+>>>>>>> Stashed changes
 ## [0.23.1] — 2026-03-29
 
 - `fix(quality)`: address sonarqube/pylint findings and improve test coverage
