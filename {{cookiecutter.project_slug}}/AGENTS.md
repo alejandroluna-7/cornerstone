@@ -29,10 +29,23 @@
 
 ## 3. Initialization & Setup
 
+**CRITICAL: UPON FIRST ENTERING THIS REPOSITORY**, you MUST autonomously verify if the environment is initialized. Check if the `.venv` directory exists in the project root. If it does NOT exist, you MUST run the following commands immediately before proceeding with the user's request:
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev]"
+cornerstone --mode runtime init
+cornerstone --mode runtime sync
+```
+
 Run environment setup before any analysis. Do not ask the user.
 
 * **Windows:** `setup\install.bat`
 * **Linux / macOS:** `bash setup/install.sh`
+* **Install dependencies**: `pip install -e ".[dev]"`
+* **Lint**: `ruff check {{cookiecutter.package_name}}/ tests/`
+* **Type check**: `mypy {{cookiecutter.package_name}}/`
+* **Run tests**: `pytest tests/ -v`
 
 **Semantic Code Search:** If a Semantic Code Search MCP is configured for this project, consult `.agents/skills/semantic-code-search.md` to use it. Query by business meaning to find relevant code, then start the Archeologist flow and output lineage and `.feature` BDD files. If no MCP is configured, use `tools/software/discovery/` tools directly.
 

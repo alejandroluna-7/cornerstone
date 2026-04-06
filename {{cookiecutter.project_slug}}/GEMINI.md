@@ -1,7 +1,5 @@
-# Agentic CI System Rules
+# Agent Directives
 
-This project uses a unified Agentic CI infrastructure governed by `AGENTS.md`.
+All agent directives, including initialization, project context, and rules, have been consolidated into `AGENTS.md`.
 
-You MUST read and strictly adhere to the routing directives, learning protocols, and deduplication mandates located in `AGENTS.md` at the root of this project.
-
-**Action Required:** Proceed immediately to read `AGENTS.md` to understand your available `.agents/skills/` and your operating constraints.
+**CRITICAL: Proceed immediately to read `AGENTS.md` before taking any further actions.**

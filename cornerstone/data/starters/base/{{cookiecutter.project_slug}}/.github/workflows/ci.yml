@@ -77,23 +77,26 @@ jobs:
 
       - name: Lint
         working-directory: __LIBRARY_PATH__
-        run: ruff check __PACKAGE_NAME__/ tests/ || true
+        run: ruff check __PACKAGE_NAME__/ tests/
 
       - name: Type check
         working-directory: __LIBRARY_PATH__
-        run: mypy __PACKAGE_NAME__/ || true
-
-      - name: Run tests
-        working-directory: __LIBRARY_PATH__
-        run: pytest tests/ -v --tb=short --cov={{cookiecutter.package_name}} --cov-report=xml
+        run: mypy __PACKAGE_NAME__/
 
       - name: Build docs (Strict Mode)
         working-directory: __LIBRARY_PATH__
         run: mkdocs build --strict
 
-      - name: Generate coverage report
+      - name: Full suite with 100% coverage (non-negotiable)
         working-directory: __LIBRARY_PATH__
-        run: pytest tests/ --cov={{cookiecutter.package_name}}/ --cov-report=xml --quiet || true
+        run: |
+          pytest tests/ \
+            --cov={{cookiecutter.package_name}} \
+            --cov-branch \
+            --cov-fail-under=100 \
+            --cov-report=xml \
+            --cov-report=term-missing \
+            -v --tb=short
 
       - name: Upload reports and coverage
         if: always()

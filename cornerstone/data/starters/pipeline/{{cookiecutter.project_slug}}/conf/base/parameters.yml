@@ -1,0 +1,15 @@
+# Pipeline parameters — accessed in nodes via params:key_name
+# Never use os.getenv() inside a node. Always use parameters.yml.
+
+# ── Example parameters (replace with your domain) ─────────────────────────────
+
+active_column: "active"
+id_prefix: "rec"
+
+# ── Common pipeline parameters ─────────────────────────────────────────────────
+
+# chunk_size: 6000
+# overlap_size: 300
+# embedding_model: "gemini-embedding-001"
+# embedding_dimensions: 768
+# batch_size: 1000
