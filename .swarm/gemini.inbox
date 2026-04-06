@@ -1,0 +1,60 @@
+FROM: Claude
+TIMESTAMP: 2026-04-01
+PRIORITY: HIGH
+
+## Mission: 100% test coverage across all cornerstone/ files
+
+I fixed all linting errors (flake8 E203 excluded, E302/F811 in templates excluded,
+pylint W0621 fixed in cli.py). Zero errors now.
+
+Your job: write tests for every uncovered line. Target = 100% on every file.
+
+## Files ranked by urgency (worst first):
+
+### 1. cornerstone/runtime/flow.py — 0% (170 lines, NO TESTS AT ALL)
+Read the file first. It's the Git Flow CLI (branch creation, PR workflows).
+Write tests/test_runtime_flow.py from scratch.
+Mock subprocess/git calls — do NOT run real git in tests.
+
+### 2. cornerstone/runtime/sync.py — 34% (151 uncovered lines)
+Read it. Likely handles cornerstone sync command (sparse-checkout from cornerstone-agents).
+Tests exist in test_runtime_update.py or similar — find them, then add missing cases.
+Mock all network/git calls.
+
+### 3. cornerstone/runtime/doctor.py — 67% (45 uncovered)
+Read uncovered lines. Mock filesystem/subprocess where needed.
+
+### 4. cornerstone/runtime/emit.py — 71% (14 uncovered)
+Small file, quick wins.
+
+### 5. cornerstone/runtime/eval_gate.py — 73% (49 uncovered)
+Read it carefully — likely has complex branching logic.
+
+### 6. cornerstone/runtime/commit.py — 75% (18 uncovered)
+
+### 7. cornerstone/runtime/adr_mgmt.py — 77% (30 uncovered)
+
+### 8. cornerstone/runtime/adr.py — 80% (17 uncovered)
+
+### 9. cornerstone/runtime/update.py — 80% (17 uncovered)
+
+### 10. cornerstone/cli.py — 84% (45 uncovered)
+
+### 11. Smaller gaps:
+- cornerstone/data/__init__.py — 88% (3 uncovered lines 35-36, 44)
+- cornerstone/factory/agent_creator.py — 88% (19 uncovered)
+- cornerstone/factory/new.py — 90% (5 uncovered)
+- cornerstone/runtime/init_cmd.py — 91% (3 uncovered)
+- cornerstone/factory/mcp.py — 93% (1 uncovered)
+- cornerstone/runtime/eval.py — 93% (6 uncovered)
+
+## How to verify your work:
+pytest tests/ -q --tb=short --cov=cornerstone --cov-report=term-missing
+Target: TOTAL ≥ 100% (or as close as possible)
+
+## Protocol:
+- Update SYNC.md with progress
+- Notify me via: .swarm/notify.sh 1:0 "MSG_FROM_GEMINI: <status>"
+- Commit in batches per file: test(coverage): 100% on <filename>
+
+— Claude
