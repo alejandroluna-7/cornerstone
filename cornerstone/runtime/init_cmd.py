@@ -9,6 +9,29 @@ from pathlib import Path
 from cornerstone import __version__
 
 
+DEFAULT_AGENTS_MD = """# AGENTS.md — Cornerstone Project
+**READ THIS FIRST. Every agent, every session, no exceptions.**
+
+## 1. Project Mandate
+* **Core Objective:** Understand, document, build, and evolve this codebase with full traceability.
+
+## 2. Universal Rules
+- **ADR-First:** Write an ADR before changing any architecture.
+- **Traceability Mandate:** Document the reasoning behind changes.
+
+## 3. Context Routing
+| Working in...              | Load before acting                         |
+|----------------------------|--------------------------------------------|
+| General tasks              | Use standard `common/` skills              |
+
+## 4. Universal Agent Runtime Rules
+- **Memory-first:** Before acting, check `output/` and `context/` for prior session state.
+- **3-tier model routing:** Trivial tasks (formatting, search) → no LLM; Simple tasks → Haiku; Complex (architecture, review) → Sonnet/Opus.
+- **Concurrency mandate:** Run independent sub-tasks in parallel whenever possible.
+- **Anti-drift:** After every 10 sub-tasks, verify you are still aligned with the original story goal.
+"""
+
+
 def init_project(project_root: Path | None = None) -> int:
     """Write (or overwrite) the .cornerstone marker in project_root.
 
@@ -51,6 +74,12 @@ def init_project(project_root: Path | None = None) -> int:
     try:
         marker_path.write_text(json.dumps(marker, indent=2), encoding="utf-8")
         print(f"  wrote: {marker_path}")
+
+        agents_md_path = root / "AGENTS.md"
+        if not agents_md_path.exists():
+            agents_md_path.write_text(DEFAULT_AGENTS_MD, encoding="utf-8")
+            print(f"  wrote: {agents_md_path}")
+
         return 0
     except OSError as exc:
         print(f"cornerstone init: failed to write {marker_path}: {exc}")
