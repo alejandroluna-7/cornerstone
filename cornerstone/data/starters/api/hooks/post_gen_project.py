@@ -23,7 +23,7 @@ def write_cornerstone_marker(starter: str) -> None:
         "capabilities": ["server"],
         "cookiecutter_vars": vars_to_save,
         "agents_repo": "https://github.com/deagentic/cornerstone-agents",
-        "agents_ref": "master",
+        "agents_ref": "main",
         "cornerstone_version": "0.13.0",
         "template_version": "0.13.0",
         "generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z"),
