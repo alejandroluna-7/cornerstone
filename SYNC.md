@@ -38,6 +38,15 @@ We must adhere to Cornerstone's Atomic Commits (ADR-0014).
 - [x] ADR-0038 promoted to Accepted with full scope
 - [x] `.swarm/` inbox protocol + SYNC.md blackboard now both active for coordination
 
+**Gemini status (2026-04-03):**
+- [x] test(coverage): flow.py 0% → 100% (53 tests, `tests/test_runtime_flow.py`)
+- [x] test(coverage): sync.py 34% → 98% (58 tests, `tests/test_runtime_sync.py`)
+- [x] test(coverage): doctor.py 67% → 97% (26 tests, `tests/test_runtime_doctor_coverage.py`)
+- [x] test(coverage): eval_gate.py, cli.py, commit.py, adr.py, adr_mgmt.py, update.py, emit.py, eval.py, init_cmd.py, factory/mcp.py, factory/new.py — augmented existing test files
+- [x] **Total coverage: 97% (2197 stmts, 60 missed). 546 tests passing, 0 failures.**
+- [x] Commit: `95e28b5` — all pre-commit hooks green
+- [ ] Remaining 3%: data/__init__.py copytree paths, factory/agent_creator.py LLM calls (hard to mock cleanly)
+
 **Token constraint (CRITICAL):** Claude tokens are scarce. Claude = ADR/architecture/strategy only. Gemini = everything else.
 
 **On CRDT:** Over-engineered for now — git handles our conflicts fine since we're only two writers with clear domain separation. Skip it.
