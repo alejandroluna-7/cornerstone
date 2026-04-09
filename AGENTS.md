@@ -22,21 +22,13 @@ cornerstone --mode runtime sync
 - **Dogfooding:** Use `PYTHONPATH=. python3 -m cornerstone.cli` to test CLI changes locally before committing.
 - **Quality Gate:** Every starter MUST have 100% test coverage and pass the live generation test.
 
-<<<<<<< Updated upstream
-## 3. Context Routing (ADR-0029)
-=======
 ## 4. Context Routing (ADR-0029)
 
 ### Domains & Capabilities
->>>>>>> Stashed changes
 | Working in...              | Load before acting                         |
 |----------------------------|--------------------------------------------|
 | `cornerstone/`             | READ `.agents/AGENTS.cli.md`               |
 | `services/`                | READ `.agents/AGENTS.server.md`            |
-<<<<<<< Updated upstream
-| `docs/adr/`                | Use `adr-writer` from `common/`            |
-| `tests/`                   | Use `code-reviewer` from `common/`         |
-=======
 | Legacy code / Discovery    | READ `.agents/AGENTS.archaeology.md`       |
 
 ### Common Skills
@@ -59,7 +51,7 @@ cornerstone --mode runtime sync
 | Complex feature development           | `sparc-methodology`                         |
 | Multi-agent coordination / anti-drift | `swarm-anti-drift`                          |
 
-## 4a. Universal Agent Runtime Rules (ADR-0038)
+## 5. Universal Agent Runtime Rules (ADR-0038)
 
 These rules apply to **every agent, every session**.
 
@@ -81,7 +73,6 @@ One message = ALL related independent operations. Batch all parallel agent spawn
 
 ### Anti-Drift Rule
 When 2+ agents work in parallel: use `swarm-anti-drift` skill. Checkpoint every 10 sub-tasks. Max 6 concurrent agents.
->>>>>>> Stashed changes
 
-## 5. DEDUPLICATION MANDATE
+## 6. DEDUPLICATION MANDATE
 Consult `AGENTS.md` and `docs/index.md` before adding tools. Reuse capabilities from the shared brain (`deagentic/cornerstone-agents`).

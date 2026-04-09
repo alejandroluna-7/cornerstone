@@ -40,6 +40,9 @@ jobs:
       - name: Run BDD tests
         run: pytest tests/ -v
 
+      - name: MCP security gate
+        run: python tools/red_team_mcp.py --fail-on HIGH
+
       - name: ADR gate
         run: cornerstone adr-gate
         continue-on-error: false

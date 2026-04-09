@@ -120,12 +120,16 @@
 2026-03-30T00:07:55+00:00 | reason=[skip-adr] | files=[services/auth/module.py] | msg='fix: trivial fix [skip-adr]'
 2026-03-30T00:07:59+00:00 | reason=--skip-adr flag | files=[services/my_service/module.py] | msg='fix: trivial fix'
 2026-03-30T00:07:59+00:00 | reason=[skip-adr] | files=[services/my_service/module.py] | msg='fix: trivial fix [skip-adr]'
+<<<<<<< HEAD
 <<<<<<< Updated upstream
 =======
+=======
+>>>>>>> feature/ruflo-integration
 2026-03-30T00:33:48+00:00 | reason=--skip-adr flag | files=[services/auth/module.py] | msg='feat: some change'
 2026-03-30T00:33:48+00:00 | reason=[skip-adr] | files=[services/auth/module.py] | msg='fix: trivial fix [skip-adr]'
 2026-03-30T00:33:52+00:00 | reason=--skip-adr flag | files=[services/my_service/module.py] | msg='fix: trivial fix'
 2026-03-30T00:33:52+00:00 | reason=[skip-adr] | files=[services/my_service/module.py] | msg='fix: trivial fix [skip-adr]'
+<<<<<<< HEAD
 2026-04-01T11:56:31+00:00 | reason=--skip-adr flag | files=[services/auth/module.py] | msg='feat: some change'
 2026-04-01T11:56:31+00:00 | reason=[skip-adr] | files=[services/auth/module.py] | msg='fix: trivial fix [skip-adr]'
 2026-04-01T11:56:35+00:00 | reason=--skip-adr flag | files=[services/my_service/module.py] | msg='fix: trivial fix'
@@ -280,3 +284,5 @@
 2026-04-04T04:05:26+00:00 | reason=reason | files=[f.py] | msg='msg'
 2026-04-04T04:05:26+00:00 | reason=--skip-adr flag | files=[services/foo.py] | msg=''
 >>>>>>> Stashed changes
+=======
+>>>>>>> feature/ruflo-integration

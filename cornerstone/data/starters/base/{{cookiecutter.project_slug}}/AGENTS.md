@@ -16,8 +16,6 @@
 |----------------------------|--------------------------------------------|
 | `{{cookiecutter.library_path}}/` | Use standard `common/` skills        |
 | `docs/` or `tests/`        | Use standard `common/` skills              |
-<<<<<<< Updated upstream
-=======
 | Starting a new feature     | `.agents/skills/software/quality/tech-lead/SKILL.md` |
 | Writing tests              | `.agents/skills/software/quality/tdd-developer/SKILL.md` |
 | Writing BDD scenarios      | `.agents/skills/software/quality/bdd-writer/SKILL.md` |
@@ -50,4 +48,3 @@ but no test evidence predating it is automatically rejected.
 - **Agent Booster:** Local WASM/AST-based optimization for simple code tasks (formatting, linting).
 - **Context Autopilot:** Local session memory store and retrieval to overcome context limits.
 - **Self-Learning Intelligence:** Automated routing based on success-rate telemetry and local logs.
->>>>>>> Stashed changes
