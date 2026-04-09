@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.27.1] — 2026-04-09
+
+- `fix(sync)`: change default agents_ref from master to main
+
 ## [0.27.0] — 2026-04-09
 
 - `feat(init)`: automatically create AGENTS.md if missing during cornerstone init

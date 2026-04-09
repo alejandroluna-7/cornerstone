@@ -166,6 +166,15 @@ def _build_parser() -> argparse.ArgumentParser:
         "--fix", action="store_true", help="Apply fixes automatically"
     )
 
+    upgrade_p = subparsers.add_parser(
+        "upgrade", help="Check for CLI updates and upgrade automatically"
+    )
+    upgrade_p.add_argument(
+        "--branch",
+        default="staging",
+        help="Branch to upgrade from (default: staging for now)",
+    )
+
     update_p = subparsers.add_parser(
         "update", help="Update project to latest template version"
     )
@@ -385,6 +394,10 @@ def _run_runtime_core(command: str, args: argparse.Namespace) -> int | None:  # 
         from cornerstone.runtime.doctor import run_doctor  # noqa: PLC0415
 
         return run_doctor(Path.cwd(), fix=getattr(args, "fix", False))
+    if command == "upgrade":
+        from cornerstone.runtime.self_update import run_upgrade  # noqa: PLC0415
+
+        return run_upgrade(branch=getattr(args, "branch", "staging"))
     if command == "update":
         from cornerstone.runtime.update import run_update  # noqa: PLC0415
 
