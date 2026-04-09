@@ -321,7 +321,7 @@ def sync_agents(
 
     effective_caps = capabilities or marker.get("capabilities", ["common"])
     effective_url = repo_url or marker.get("agents_repo", _AGENTS_REPO_DEFAULT)
-    effective_ref = ref or marker.get("agents_ref", "master")
+    effective_ref = ref or marker.get("agents_ref", "main")
 
     cache_dir = root / _AGENTS_CACHE_DIR
     skills_dir = root / _AGENTS_SKILLS_DIR

@@ -50,7 +50,7 @@ def init_project(project_root: Path | None = None) -> int:
 
     existing_caps = ["common"]
     existing_agents_repo = "https://github.com/deagentic/cornerstone-agents"
-    existing_agents_ref = "master"
+    existing_agents_ref = "main"
     if marker_path.exists():
         try:
             prev = json.loads(marker_path.read_text(encoding="utf-8"))
