@@ -3698,17 +3698,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#cornerstone-eval" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        cornerstone eval
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -3953,10 +3942,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#cornerstonepy-status" class="md-nav__link">
+  <a href="#cornerstone-status" class="md-nav__link">
     <span class="md-ellipsis">
       
-        cornerstone.py status
+        cornerstone status
       
     </span>
   </a>
@@ -4139,27 +4128,6 @@ bash<span class="w"> </span>tools/sync_agents.sh<span class="w"> </span>--force
 <li>Template placeholder <code>{{cookiecutter.project_slug}}</code> is used to locate skills within the cloned upstream repo.</li>
 <li>Overwrites <code>.agents/skills/</code> content from upstream; local-only additions may be lost on next sync.</li>
 </ul>
-<h3 id="cornerstone-eval"><code>cornerstone eval</code></h3>
-<div class="highlight"><pre><span></span><code><span class="nt">path</span><span class="p">:</span><span class="w">         </span><span class="s">&quot;tools/cornerstone.py&quot;</span><span class="w">  </span><span class="c1"># orchestrates tools/run_swarm_eval.py</span>
-<span class="nt">domain</span><span class="p">:</span><span class="w">       </span><span class="l l-Scalar l-Scalar-Plain">ci</span>
-<span class="nt">status</span><span class="p">:</span><span class="w">       </span><span class="l l-Scalar l-Scalar-Plain">experimental</span>
-<span class="nt">output</span><span class="p">:</span><span class="w">       </span><span class="l l-Scalar l-Scalar-Plain">text-stdout</span><span class="w">   </span><span class="c1"># CLI progress and final Swarm report</span>
-<span class="nt">dependencies</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">stdlib</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">cookiecutter</span><span class="p p-Indicator">]</span>
-<span class="nt">invoked_by</span><span class="p">:</span><span class="w">   </span><span class="p p-Indicator">[</span><span class="nv">manual</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">technical committee</span><span class="p p-Indicator">]</span>
-</code></pre></div>
-<p><strong>How to Use</strong></p>
-<div class="highlight"><pre><span></span><code><span class="c1"># Safely verify sandbox scaffolding</span>
-python<span class="w"> </span>tools/cornerstone.py<span class="w"> </span><span class="nb">eval</span><span class="w"> </span>--dry-run<span class="w"> </span>--model<span class="w"> </span>gemini
-
-<span class="c1"># Execute full Swarm evaluation</span>
-python<span class="w"> </span>tools/cornerstone.py<span class="w"> </span><span class="nb">eval</span><span class="w"> </span>--model<span class="w"> </span>gemini
-</code></pre></div>
-<p><strong>When to Use</strong></p>
-<ul>
-<li>When proposing profound changes to <code>.agents/skills</code> or core template architecture.</li>
-<li>Evaluates the "butterfly effect" of prompt changes on the Swarm's collaborative output by dropping the AIs inside a polyglot test maze.</li>
-</ul>
-<hr />
 <h2 id="domain-softwarediscovery-codebase-analysis">Domain: <code>software/discovery</code> — Codebase Analysis</h2>
 <blockquote>
 <p>All tools in this domain are invoked by the <code>software-archeologist</code> and
@@ -4469,7 +4437,7 @@ CLI or the HTTP API. It is documented separately in
 </tr>
 <tr>
 <td>CLI</td>
-<td><code>tools/cornerstone.py status</code></td>
+<td><code>cornerstone status</code></td>
 <td>System health check and diagnostic tool</td>
 </tr>
 <tr>
@@ -4480,8 +4448,8 @@ CLI or the HTTP API. It is documented separately in
 </tbody>
 </table>
 <hr />
-<h3 id="cornerstonepy-status"><code>cornerstone.py status</code></h3>
-<div class="highlight"><pre><span></span><code><span class="nt">path</span><span class="p">:</span><span class="w">         </span><span class="s">&quot;{{cookiecutter.project_slug}}/tools/cornerstone.py&quot;</span>
+<h3 id="cornerstone-status"><code>cornerstone status</code></h3>
+<div class="highlight"><pre><span></span><code><span class="nt">path</span><span class="p">:</span><span class="w">         </span><span class="s">&quot;cornerstone</span><span class="nv"> </span><span class="s">status&quot;</span>
 <span class="nt">domain</span><span class="p">:</span><span class="w">       </span><span class="l l-Scalar l-Scalar-Plain">observability</span>
 <span class="nt">status</span><span class="p">:</span><span class="w">       </span><span class="l l-Scalar l-Scalar-Plain">stable</span>
 <span class="nt">output</span><span class="p">:</span><span class="w">       </span><span class="l l-Scalar l-Scalar-Plain">text-stdout | json-stdout</span>
@@ -4489,8 +4457,8 @@ CLI or the HTTP API. It is documented separately in
 <span class="nt">invoked_by</span><span class="p">:</span><span class="w">   </span><span class="p p-Indicator">[</span><span class="nv">manual</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">CI</span><span class="p p-Indicator">]</span>
 </code></pre></div>
 <p><strong>How to Use</strong></p>
-<div class="highlight"><pre><span></span><code>python<span class="w"> </span>tools/cornerstone.py<span class="w"> </span>status
-python<span class="w"> </span>tools/cornerstone.py<span class="w"> </span>status<span class="w"> </span>--json
+<div class="highlight"><pre><span></span><code>cornerstone<span class="w"> </span>status
+cornerstone<span class="w"> </span>status<span class="w"> </span>--json
 </code></pre></div>
 <p><strong>When to Use</strong></p>
 <ul>
