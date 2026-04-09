@@ -42,3 +42,4 @@
 | [ADR-0040](ADR-0040-pipeline-starter.md) | Pipeline Starter — Kedro + FastMCP | Accepted | 2026-04-05 |
 | [ADR-0041](ADR-0041-cookiecutter-creator-skill.md) | cookiecutter-creator Skill — Governed Starter Authoring | Accepted | 2026-04-05 |
 | [ADR-0042](ADR-0042-mcp-server-security-standards.md) | MCP Server Security Standards | Accepted | 2026-04-06 |
+| [ADR-0043](ADR-0043-removal-of-deprecated-artifacts.md) | Removal of Deprecated Artifacts | Accepted | 2026-04-09 |
