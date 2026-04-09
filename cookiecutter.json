@@ -16,6 +16,7 @@
   "_copy_without_render": [
     "tools/check_adr_gate.py",
     ".github/workflows/ci.yml",
+    ".github/workflows/build.yml",
     ".agents"
   ]
 }

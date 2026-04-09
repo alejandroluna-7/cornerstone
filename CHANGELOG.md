@@ -7,8 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
-<<<<<<< Updated upstream
-=======
+## [0.27.0] — 2026-04-09
+
+- `feat(init)`: automatically create AGENTS.md if missing during cornerstone init
+
 ## [0.26.5] — 2026-04-03
 
 - `test(coverage)`: raise test coverage from 73% to 97% across cornerstone modules
@@ -41,7 +43,6 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 - `feat(scaffold)`: enforce entrypoint and adapter isolation in generated cli and mcp projects
 
->>>>>>> Stashed changes
 ## [0.23.1] — 2026-03-29
 
 - `fix(quality)`: address sonarqube/pylint findings and improve test coverage
