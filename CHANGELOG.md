@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.29.0] — 2026-04-09
+
+- `feat(hooks)`: add Bootstrap agent context loader to SessionStart for Claude and Gemini
+
 ## [0.28.1] — 2026-04-09
 
 - `fix(hooks)`: change invalid 'bash' hook type to 'command' in Claude settings
