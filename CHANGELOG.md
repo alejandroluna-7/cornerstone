@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.28.1] — 2026-04-09
+
+- `fix(hooks)`: change invalid 'bash' hook type to 'command' in Claude settings
+
 ## [0.28.0] — 2026-04-09
 
 - `feat(cli)`: add 'upgrade' command to check and auto-install CLI updates
