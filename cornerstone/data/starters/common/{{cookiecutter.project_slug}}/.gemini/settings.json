@@ -18,6 +18,10 @@
           {
             "type": "command",
             "command": "if [ ! -d \".venv\" ]; then python3 -m venv .venv && source .venv/bin/activate && pip install -e \".[dev]\" && cornerstone --mode runtime init && cornerstone --mode runtime sync; fi"
+          },
+          {
+            "type": "command",
+            "command": "cornerstone upgrade --check"
           }
         ]
       }

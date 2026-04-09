@@ -92,28 +92,43 @@ def _apply_update(branch: str, remote_version: str) -> int:
     return 0
 
 
-def run_upgrade(branch: str = "master") -> int:
+def _process_upgrade_check(branch: str, check_only: bool, remote_version: str) -> int:
+    if not check_only:
+        print(f"Latest available version   : {remote_version}")
+
+    local_tuple = _parse_version(__version__)
+    remote_tuple = _parse_version(remote_version)
+
+    if remote_tuple <= local_tuple:
+        if not check_only:
+            print("\n✓ You are already up to date!")
+        return 0
+
+    if check_only:
+        print(
+            f"\n[cornerstone] A new CLI version ({remote_version}) is available. "
+            "Run 'cornerstone upgrade' to install.\n"
+        )
+        return 0
+
+    _print_changelog(branch, local_tuple)
+    return _apply_update(branch, remote_version)
+
+
+def run_upgrade(branch: str = "master", check_only: bool = False) -> int:
     """Check for updates, display changelog, and optionally run pip install."""
-    print(f"Current Cornerstone CLI version: {__version__}")
-    print("Checking for updates from origin...")
+    if not check_only:
+        print(f"Current Cornerstone CLI version: {__version__}")
+        print("Checking for updates from origin...")
 
     try:
         remote_version = _fetch_remote_version(branch)
         if not remote_version:
-            print("[!] Could not parse remote version from GitHub.")
+            if not check_only:
+                print("[!] Could not parse remote version from GitHub.")
             return 1
 
-        print(f"Latest available version   : {remote_version}")
-
-        local_tuple = _parse_version(__version__)
-        remote_tuple = _parse_version(remote_version)
-
-        if remote_tuple <= local_tuple:
-            print("\n✓ You are already up to date!")
-            return 0
-
-        _print_changelog(branch, local_tuple)
-        return _apply_update(branch, remote_version)
+        return _process_upgrade_check(branch, check_only, remote_version)
 
     except subprocess.CalledProcessError as e:
         print("\n[!] Failed to check for updates via GitHub API.")

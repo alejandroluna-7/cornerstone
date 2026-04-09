@@ -175,6 +175,12 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Branch to upgrade from (default: staging for now)",
     )
 
+    upgrade_p.add_argument(
+        "--check",
+        action="store_true",
+        help="Only check for updates and print a warning if available",
+    )
+
     update_p = subparsers.add_parser(
         "update", help="Update project to latest template version"
     )
@@ -397,7 +403,10 @@ def _run_runtime_core(command: str, args: argparse.Namespace) -> int | None:  # 
     if command == "upgrade":
         from cornerstone.runtime.self_update import run_upgrade  # noqa: PLC0415
 
-        return run_upgrade(branch=getattr(args, "branch", "staging"))
+        return run_upgrade(
+            branch=getattr(args, "branch", "staging"),
+            check_only=getattr(args, "check", False),
+        )
     if command == "update":
         from cornerstone.runtime.update import run_update  # noqa: PLC0415
 
