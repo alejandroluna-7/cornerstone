@@ -311,9 +311,7 @@ def test_list_subagents_reads_manifest_yml(tmp_path, monkeypatch):
     subagent_dir = root / ".agents" / "subagents" / "arch"
     subagent_dir.mkdir(parents=True)
     (subagent_dir / "manifest.yml").write_text(
-        "name: arch\n"
-        "role: Architectural reviewer\n"
-        "trigger: when new ADR is proposed\n"
+        "name: arch\nrole: Architectural reviewer\ntrigger: when new ADR is proposed\n"
     )
 
     result = list_subagents()

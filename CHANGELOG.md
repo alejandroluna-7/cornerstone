@@ -7,6 +7,18 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.27.0] — 2026-04-09
+
+- `feat(init)`: automatically create AGENTS.md if missing during cornerstone init
+
+## [0.26.5] — 2026-04-03
+
+- `test(coverage)`: raise test coverage from 73% to 97% across cornerstone modules
+
+## [0.26.4] — 2026-04-01
+
+- `fix(lint)`: zero flake8/pylint errors — E203 excluded, templates excluded, W0621 fixed
+
 ## [0.26.3] — 2026-04-01
 
 - `test(runtime)`: achieve 100% coverage on mcp.py, booster.py, memory.py

@@ -38,3 +38,7 @@
 | [ADR-0035](ADR-0035-common-template-inheritance.md) | Common template inheritance | Accepted | 2026-03-29 |
 | [ADR-0036](ADR-0036-github-branch-strategy.md) | GitHub branch strategy | Accepted | 2026-03-29 |
 | [ADR-0038](ADR-0038-ruflo-integration.md) | Ruflo-Inspired Agentic Infrastructure Integration | Accepted | 2026-04-01 |
+| [ADR-0039](ADR-0039-tdd-bdd-dream-team-and-archaeology-starter.md) | TDD+BDD Dream Team Skills and Archaeology Starter | Accepted | 2026-04-01 |
+| [ADR-0040](ADR-0040-pipeline-starter.md) | Pipeline Starter — Kedro + FastMCP | Accepted | 2026-04-05 |
+| [ADR-0041](ADR-0041-cookiecutter-creator-skill.md) | cookiecutter-creator Skill — Governed Starter Authoring | Accepted | 2026-04-05 |
+| [ADR-0042](ADR-0042-mcp-server-security-standards.md) | MCP Server Security Standards | Accepted | 2026-04-06 |

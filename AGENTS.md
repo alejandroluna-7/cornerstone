@@ -1,17 +1,28 @@
 # AGENTS.md — Cornerstone (Core CLI)
 **READ THIS FIRST. Every agent, every session, no exceptions.**
 
-## 1. Project Mandate
+## 1. Automatic Initialization (Agentic Bootstrapping)
+
+**CRITICAL: UPON FIRST ENTERING THIS REPOSITORY**, you MUST autonomously verify if the environment is initialized. Check if the `.venv` directory exists in the project root. If it does NOT exist, you MUST run the following commands immediately before proceeding with the user's request:
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev]"
+cornerstone --mode runtime init
+cornerstone --mode runtime sync
+```
+
+## 2. Project Mandate
 * **Repository:** `github.com/deagentic/cornerstone`
 * **Description:** Cornerstone — the CLI factory and runtime infrastructure for DeAcero Agentic CI.
 * **Core Objective:** Evolve and maintain the Cornerstone framework, CLI, and reference archetypes.
 
-## 2. Universal Rules
+## 3. Universal Rules
 - **ADR-First:** Write an ADR before changing any core logic or template structure. CI enforces this.
 - **Dogfooding:** Use `PYTHONPATH=. python3 -m cornerstone.cli` to test CLI changes locally before committing.
 - **Quality Gate:** Every starter MUST have 100% test coverage and pass the live generation test.
 
-## 3. Context Routing (ADR-0029)
+## 4. Context Routing (ADR-0029)
 
 ### Domains & Capabilities
 | Working in...              | Load before acting                         |
@@ -40,7 +51,7 @@
 | Complex feature development           | `sparc-methodology`                         |
 | Multi-agent coordination / anti-drift | `swarm-anti-drift`                          |
 
-## 3a. Universal Agent Runtime Rules (ADR-0038)
+## 5. Universal Agent Runtime Rules (ADR-0038)
 
 These rules apply to **every agent, every session**.
 
@@ -63,13 +74,5 @@ One message = ALL related independent operations. Batch all parallel agent spawn
 ### Anti-Drift Rule
 When 2+ agents work in parallel: use `swarm-anti-drift` skill. Checkpoint every 10 sub-tasks. Max 6 concurrent agents.
 
-## 4. Initialization & Setup
-Run the dogfooding setup:
-```bash
-pip install -e ".[dev]"
-cornerstone init --mode runtime
-cornerstone sync
-```
-
-## 5. DEDUPLICATION MANDATE
+## 6. DEDUPLICATION MANDATE
 Consult `AGENTS.md` and `docs/index.md` before adding tools. Reuse capabilities from the shared brain (`deagentic/cornerstone-agents`).
