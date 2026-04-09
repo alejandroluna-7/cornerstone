@@ -1,0 +1,6619 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://cornerstone.kronosb.com/staging/adr/ADR-0026-cornerstone-cli-implementation-plan/">
+      
+      
+        <link rel="prev" href="../ADR-0025-cornerstone-pip-first-dual-mode-cli/">
+      
+      
+        <link rel="next" href="../ADR-0027-sonarqube-self-hosted-quality-gate/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>ADR-0026: Cornerstone cli implementation plan - Cornerstone Agentic CI</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0026-cornerstone-cli-implementation-plan-and-contract-specifications" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Cornerstone Agentic CI" class="md-header__button md-logo" aria-label="Cornerstone Agentic CI" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Cornerstone Agentic CI
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0026: Cornerstone cli implementation plan
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cli_reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  CLI Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../CORNERSTONE_CLI_MIGRATION_PLAN/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration Plan
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../mcp_guide/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  MCP Guide
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../general_architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../future/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Roadmap
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../archeology/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Software Archeology
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../findings/FINDINGS/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Findings Ledger
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Architecture Decision Records
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../knowledge/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Knowledge Base
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../tools/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Tools
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Cornerstone Agentic CI" class="md-nav__button md-logo" aria-label="Cornerstone Agentic CI" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Cornerstone Agentic CI
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cli_reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CORNERSTONE_CLI_MIGRATION_PLAN/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration Plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mcp_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../general_architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../future/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../archeology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software Archeology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../findings/FINDINGS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Findings Ledger
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Decision Records
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture Decision Records
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0001-observability-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0001: Observability system
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0002-postgresql-jsonb-event-schema/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0002: Postgresql jsonb event schema
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0003-opt-in-telemetry-via-env-var/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0003: Opt in telemetry via env var
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0004-project-level-claude-settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0004: Project level claude settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0005-session-start-skill-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0005: Session start skill sync
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0006-env-scaffold-and-secrets-at-generation-time/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0006: Env scaffold and secrets at generation time
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0007-owasp-cicd-security-posture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0007: Owasp cicd security posture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0008-stitch-skills-replace-ux-expert/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0008: Stitch skills replace ux expert
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0009-problem-intake-skill/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0009: Problem intake skill
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0010-graph-service-centralized-mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0010: Graph service centralized mcp
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0011-cornerstone-builder-spec-driven-pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0011: Cornerstone builder spec driven pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0012-characterization-tester-skill/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0012: Characterization tester skill
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0013-hexagonal-architecture-standard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0013: Hexagonal architecture standard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0014-atomic-commit-policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0014: Atomic commit policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0015-kubernetes-ecosystem-environments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0015: Kubernetes ecosystem environments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0016-cornerstone-status-command/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0016: Cornerstone status command
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0017-root-pyproject-toml-dependency-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0017: Root pyproject toml dependency management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0018-mkdocs-and-technical-writer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0018: Mkdocs and technical writer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0019-swarm-e2e-evaluations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0019: Swarm e2e evaluations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0020-agentic-semantic-versioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0020: Agentic semantic versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0021-skill-files-as-executable-prompt-logic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0021: Skill files as executable prompt logic
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0022-cognitive-complexity-gate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0022: Cognitive complexity gate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0023-services-as-reference-implementations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0023: Services as reference implementations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0024-cornerstone-starters-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0024: Cornerstone starters system
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0025-cornerstone-pip-first-dual-mode-cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0025: Cornerstone pip first dual mode cli
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0026: Cornerstone cli implementation plan
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0026: Cornerstone cli implementation plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Decision">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-pre-conditions-defects-that-block-migration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Pre-conditions: defects that block migration
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Pre-conditions: defects that block migration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-broken-mcp-starter-hook" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Broken MCP starter hook
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-duplicate-adr-numbers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Duplicate ADR numbers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-missing-cornerstone-marker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Missing .cornerstone marker
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-hand-rolled-yaml-parser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 Hand-rolled YAML parser
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-_repo_root-path-hack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 _REPO_ROOT path hack
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-agentslast_sync-never-written" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6 .agents/.last_sync never written
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#17-servicesobservabilityrequirementstxt-violates-adr-0017" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.7 services/observability/requirements.txt violates ADR-0017
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-package-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Package structure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-context-detection-specification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Context detection specification
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Context detection specification">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-contextmode-enum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 ContextMode enum
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-detect_context-algorithm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 detect_context() algorithm
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-decision-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Decision table
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-mode-flag-contract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 --mode flag contract
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-mcpjson-must-specify-mode-runtime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 .mcp.json must specify --mode runtime
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-find_project_root-for-runtime-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6 find_project_root() for Runtime mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-find_factory_root-for-factory-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7 find_factory_root() for Factory mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-factory-mcp-contract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Factory MCP contract
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Factory MCP contract">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-mcp-server-identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 MCP server identity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Tools
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-error-response-convention" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Error response convention
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-starters-resolution-in-pip-installed-context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Starters resolution in pip-installed context
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-runtime-mcp-contract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Runtime MCP contract
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Runtime MCP contract">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-mcp-server-identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 MCP server identity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-project_root-resolution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 project_root resolution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Tools
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-filesystem-paths-by-tool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Filesystem paths by tool
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-error-cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 Error cases
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-package-data-strategy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Package data strategy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Package data strategy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-importlibresourcesas_file-pattern" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 importlib.resources.as_file() pattern
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-manifestin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 MANIFEST.in
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-ruff-and-pre-commit-exclusions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Ruff and pre-commit exclusions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-windows-path-consideration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 Windows path consideration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-credential-strategy-for-squit_api_key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Credential strategy for SQUIT_API_KEY
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Credential strategy for SQUIT_API_KEY">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-problem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Problem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Decision
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-implementation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 Implementation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-import-isolation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Import isolation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Import isolation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 Rule
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-enforcement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 Enforcement
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-thin-shim-strategy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Thin shim strategy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10-migration-covenant-for-existing-projects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Migration covenant for existing projects
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Migration covenant for existing projects">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#101-cornerstone-init-command" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1 cornerstone init command
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#102-commit-requirement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2 Commit requirement
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#11-version-skew-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Version skew policy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Version skew policy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#111-definitions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.1 Definitions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#112-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.2 Policy
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-ci-test-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. CI test requirements
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. CI test requirements">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#121-roundtrip-generation-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.1 Roundtrip generation tests
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#122-import-isolation-in-ci" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.2 Import isolation in CI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#123-context-detection-unit-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.3 Context detection unit tests
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#consequences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consequences
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Consequences">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#positive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Positive
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#negative-risks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Negative / Risks
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0027-sonarqube-self-hosted-quality-gate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0027: Sonarqube self hosted quality gate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0028-cornerstone-eval-command/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0028: Cornerstone eval command
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0029-composable-capability-agents-repo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0029: Composable capability agents repo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0030-agentic-skill-evolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0030: Agentic skill evolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0031-composable-capabilities-cli-migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0031: Composable capabilities cli migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0032-adr-management-workflow-tool/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0032: Adr management workflow tool
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0033-cornerstone-doctor-and-update/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0033: Cornerstone doctor and update
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0035-common-template-inheritance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0035: Common template inheritance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0036-github-branch-strategy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0036: Github branch strategy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0038-ruflo-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0038: Ruflo integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0039-tdd-bdd-dream-team-and-archaeology-starter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0039: Tdd bdd dream team and archaeology starter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0040-pipeline-starter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0040: Pipeline starter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0041-cookiecutter-creator-skill/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0041: Cookiecutter creator skill
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0042-mcp-server-security-standards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0042: Mcp server security standards
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0001-observability-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0001: Observability system
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0002-postgresql-jsonb-event-schema/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0002: Postgresql jsonb event schema
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0003-opt-in-telemetry-via-env-var/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0003: Opt in telemetry via env var
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0004-project-level-claude-settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0004: Project level claude settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0005-session-start-skill-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0005: Session start skill sync
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0006-env-scaffold-and-secrets-at-generation-time/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0006: Env scaffold and secrets at generation time
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0007-owasp-cicd-security-posture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0007: Owasp cicd security posture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0008-stitch-skills-replace-ux-expert/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0008: Stitch skills replace ux expert
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0009-problem-intake-skill/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0009: Problem intake skill
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0010-graph-service-centralized-mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0010: Graph service centralized mcp
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0011-cornerstone-builder-spec-driven-pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0011: Cornerstone builder spec driven pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0012-characterization-tester-skill/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0012: Characterization tester skill
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0013-hexagonal-architecture-standard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0013: Hexagonal architecture standard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0014-atomic-commit-policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0014: Atomic commit policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0015-kubernetes-ecosystem-environments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0015: Kubernetes ecosystem environments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0016-cornerstone-status-command/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0016: Cornerstone status command
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0017-root-pyproject-toml-dependency-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0017: Root pyproject toml dependency management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0018-mkdocs-and-technical-writer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0018: Mkdocs and technical writer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0019-swarm-e2e-evaluations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0019: Swarm e2e evaluations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0020-agentic-semantic-versioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0020: Agentic semantic versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0021-skill-files-as-executable-prompt-logic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0021: Skill files as executable prompt logic
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0022-cognitive-complexity-gate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0022: Cognitive complexity gate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0023-services-as-reference-implementations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0023: Services as reference implementations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0024-cornerstone-starters-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0024: Cornerstone starters system
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0025-cornerstone-pip-first-dual-mode-cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0025: Cornerstone pip first dual mode cli
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0026: Cornerstone cli implementation plan
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0026: Cornerstone cli implementation plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Decision">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-pre-conditions-defects-that-block-migration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Pre-conditions: defects that block migration
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Pre-conditions: defects that block migration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-broken-mcp-starter-hook" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Broken MCP starter hook
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-duplicate-adr-numbers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Duplicate ADR numbers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-missing-cornerstone-marker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Missing .cornerstone marker
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-hand-rolled-yaml-parser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 Hand-rolled YAML parser
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-_repo_root-path-hack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 _REPO_ROOT path hack
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-agentslast_sync-never-written" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6 .agents/.last_sync never written
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#17-servicesobservabilityrequirementstxt-violates-adr-0017" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.7 services/observability/requirements.txt violates ADR-0017
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-package-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Package structure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-context-detection-specification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Context detection specification
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Context detection specification">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-contextmode-enum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 ContextMode enum
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-detect_context-algorithm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 detect_context() algorithm
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-decision-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Decision table
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-mode-flag-contract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 --mode flag contract
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-mcpjson-must-specify-mode-runtime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 .mcp.json must specify --mode runtime
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-find_project_root-for-runtime-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6 find_project_root() for Runtime mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-find_factory_root-for-factory-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7 find_factory_root() for Factory mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-factory-mcp-contract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Factory MCP contract
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Factory MCP contract">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-mcp-server-identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 MCP server identity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Tools
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-error-response-convention" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Error response convention
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-starters-resolution-in-pip-installed-context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Starters resolution in pip-installed context
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-runtime-mcp-contract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Runtime MCP contract
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Runtime MCP contract">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-mcp-server-identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 MCP server identity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-project_root-resolution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 project_root resolution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Tools
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-filesystem-paths-by-tool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Filesystem paths by tool
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-error-cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 Error cases
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-package-data-strategy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Package data strategy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Package data strategy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-importlibresourcesas_file-pattern" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 importlib.resources.as_file() pattern
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-manifestin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 MANIFEST.in
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-ruff-and-pre-commit-exclusions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Ruff and pre-commit exclusions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-windows-path-consideration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 Windows path consideration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-credential-strategy-for-squit_api_key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Credential strategy for SQUIT_API_KEY
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Credential strategy for SQUIT_API_KEY">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-problem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Problem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Decision
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-implementation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 Implementation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-import-isolation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Import isolation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Import isolation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 Rule
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-enforcement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 Enforcement
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-thin-shim-strategy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Thin shim strategy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10-migration-covenant-for-existing-projects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Migration covenant for existing projects
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Migration covenant for existing projects">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#101-cornerstone-init-command" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1 cornerstone init command
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#102-commit-requirement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2 Commit requirement
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#11-version-skew-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Version skew policy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Version skew policy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#111-definitions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.1 Definitions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#112-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.2 Policy
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-ci-test-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. CI test requirements
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. CI test requirements">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#121-roundtrip-generation-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.1 Roundtrip generation tests
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#122-import-isolation-in-ci" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.2 Import isolation in CI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#123-context-detection-unit-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.3 Context detection unit tests
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#consequences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consequences
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Consequences">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#positive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Positive
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#negative-risks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Negative / Risks
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0027-sonarqube-self-hosted-quality-gate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0027: Sonarqube self hosted quality gate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0028-cornerstone-eval-command/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0028: Cornerstone eval command
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0029-composable-capability-agents-repo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0029: Composable capability agents repo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0030-agentic-skill-evolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0030: Agentic skill evolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0031-composable-capabilities-cli-migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0031: Composable capabilities cli migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0032-adr-management-workflow-tool/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0032: Adr management workflow tool
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0033-cornerstone-doctor-and-update/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0033: Cornerstone doctor and update
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0035-common-template-inheritance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0035: Common template inheritance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0036-github-branch-strategy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0036: Github branch strategy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0038-ruflo-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0038: Ruflo integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0039-tdd-bdd-dream-team-and-archaeology-starter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0039: Tdd bdd dream team and archaeology starter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0040-pipeline-starter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0040: Pipeline starter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0041-cookiecutter-creator-skill/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0041: Cookiecutter creator skill
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0042-mcp-server-security-standards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0042: Mcp server security standards
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../knowledge/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Knowledge Base
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Knowledge Base
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../knowledge/agentic-skill-evolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agentic Skill Evolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../knowledge/atomic-commit-gate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atomic Commit Gate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../knowledge/collaboration-mandate-injection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collaboration Mandate Injection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../knowledge/cornerstone-cli-status-command/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Status Command
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../knowledge/hexagonal-architecture-stub-generator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hexagonal Architecture Stub Generator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../knowledge/knowledge-bridge-protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Knowledge Bridge Protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../knowledge/learning_log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learning Log
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../knowledge/sql-stored-procedure-naming-convention/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SQL Stored Procedure Naming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../knowledge/tdd-bdd-pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TDD+BDD Pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../knowledge/windows-developer-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows Developer Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tools/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tools
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Decision">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-pre-conditions-defects-that-block-migration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Pre-conditions: defects that block migration
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Pre-conditions: defects that block migration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-broken-mcp-starter-hook" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Broken MCP starter hook
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-duplicate-adr-numbers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Duplicate ADR numbers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-missing-cornerstone-marker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Missing .cornerstone marker
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-hand-rolled-yaml-parser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 Hand-rolled YAML parser
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-_repo_root-path-hack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 _REPO_ROOT path hack
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-agentslast_sync-never-written" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6 .agents/.last_sync never written
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#17-servicesobservabilityrequirementstxt-violates-adr-0017" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.7 services/observability/requirements.txt violates ADR-0017
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-package-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Package structure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-context-detection-specification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Context detection specification
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Context detection specification">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-contextmode-enum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 ContextMode enum
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-detect_context-algorithm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 detect_context() algorithm
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-decision-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Decision table
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-mode-flag-contract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 --mode flag contract
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-mcpjson-must-specify-mode-runtime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 .mcp.json must specify --mode runtime
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-find_project_root-for-runtime-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6 find_project_root() for Runtime mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-find_factory_root-for-factory-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7 find_factory_root() for Factory mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-factory-mcp-contract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Factory MCP contract
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Factory MCP contract">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-mcp-server-identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 MCP server identity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Tools
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-error-response-convention" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Error response convention
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-starters-resolution-in-pip-installed-context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Starters resolution in pip-installed context
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-runtime-mcp-contract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Runtime MCP contract
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Runtime MCP contract">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-mcp-server-identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 MCP server identity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-project_root-resolution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 project_root resolution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Tools
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-filesystem-paths-by-tool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Filesystem paths by tool
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-error-cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 Error cases
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-package-data-strategy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Package data strategy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Package data strategy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-importlibresourcesas_file-pattern" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 importlib.resources.as_file() pattern
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-manifestin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 MANIFEST.in
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-ruff-and-pre-commit-exclusions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Ruff and pre-commit exclusions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-windows-path-consideration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 Windows path consideration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-credential-strategy-for-squit_api_key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Credential strategy for SQUIT_API_KEY
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Credential strategy for SQUIT_API_KEY">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-problem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Problem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Decision
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-implementation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 Implementation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-import-isolation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Import isolation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Import isolation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 Rule
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-enforcement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 Enforcement
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-thin-shim-strategy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Thin shim strategy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10-migration-covenant-for-existing-projects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Migration covenant for existing projects
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Migration covenant for existing projects">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#101-cornerstone-init-command" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1 cornerstone init command
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#102-commit-requirement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2 Commit requirement
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#11-version-skew-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Version skew policy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Version skew policy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#111-definitions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.1 Definitions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#112-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.2 Policy
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-ci-test-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. CI test requirements
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. CI test requirements">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#121-roundtrip-generation-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.1 Roundtrip generation tests
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#122-import-isolation-in-ci" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.2 Import isolation in CI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#123-context-detection-unit-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.3 Context detection unit tests
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#consequences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consequences
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Consequences">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#positive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Positive
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#negative-risks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Negative / Risks
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0026-cornerstone-cli-implementation-plan-and-contract-specifications">ADR-0026: Cornerstone CLI — Implementation Plan and Contract Specifications</h1>
+<p><strong>Date:</strong> 2026-03-27
+<strong>Status:</strong> Accepted
+<strong>Deciders:</strong> DeAcero Agentic CI team
+<strong>Supersedes / extends:</strong> ADR-0025 (Cornerstone pip-first dual-mode CLI)</p>
+<hr />
+<h2 id="context">Context</h2>
+<p>ADR-0025 established the architectural vision: <code>cornerstone</code> becomes a pip-installable,
+context-aware CLI that operates as a scaffold factory outside projects and as a runtime
+toolkit and agent knowledge server inside generated projects. This ADR captures the
+precise implementation contracts, invariants, and pre-conditions that must be satisfied
+before and during execution of that vision.</p>
+<p>Three concurrent analyses revealed that the current codebase has defects that would
+cause the migration to fail silently if not addressed first, ambiguities in the context
+detection algorithm that would produce non-deterministic behaviour, and missing
+specifications for credential handling, import isolation, and version skew. This ADR
+resolves all of those gaps.</p>
+<hr />
+<h2 id="decision">Decision</h2>
+<h3 id="1-pre-conditions-defects-that-block-migration">1. Pre-conditions: defects that block migration</h3>
+<p>The following defects MUST be remediated before any package restructure begins.
+Attempting migration before these are fixed will produce broken CI, broken starters,
+and a broken dual-mode detection foundation.</p>
+<h4 id="11-broken-mcp-starter-hook">1.1 Broken MCP starter hook</h4>
+<p><code>starters/mcp/hooks/post_gen_project.py</code> is a verbatim copy of the builder hook. It
+references <code>{{ cookiecutter.archetype }}</code> at line 16, which does not exist in
+<code>starters/mcp/cookiecutter.json</code>. Every generation of the MCP starter today crashes the
+post-gen hook with a Jinja rendering error.</p>
+<p>Fix: replace the entire file with a purpose-built hook that:
+- Does NOT reference <code>archetype</code> at all
+- Calls <code>cleanup_archetype()</code> with no arguments (the MCP starter has no sub-archetype)
+- Calls <code>copy_features()</code> if <code>features_path</code> is set
+- Calls <code>patch_files()</code> for CI workflow substitutions
+- Calls <code>install_git_hooks()</code>
+- Calls <code>write_cornerstone_marker("mcp")</code>  (see section 3)
+- Calls <code>emit_event()</code></p>
+<h4 id="12-duplicate-adr-numbers">1.2 Duplicate ADR numbers</h4>
+<p>Two ADRs shared the number 0020 and two shared 0021. They have been renumbered:
+- <code>ADR-0020-agentic-semantic-versioning.md</code> (canonical ADR-0020)
+- <code>ADR-0027-sonarqube-self-hosted-quality-gate.md</code> (renumbered from ADR-0020)
+- <code>ADR-0021-skill-files-as-executable-prompt-logic.md</code> (canonical ADR-0021)
+- <code>ADR-0028-cornerstone-eval-command.md</code> (renumbered from ADR-0021)</p>
+<p>Cross-references in other ADRs and <code>docs/adr/index.md</code> have been updated accordingly.</p>
+<h4 id="13-missing-cornerstone-marker">1.3 Missing <code>.cornerstone</code> marker</h4>
+<p>The <code>.cornerstone</code> marker file is the foundation of dual-mode context detection. As of
+today, no hook writes it. The three starter hooks (<code>base</code>, <code>mcp</code>, <code>api</code>) must all be
+updated to write it as the final step of project generation. Without it,
+<code>context.py</code>'s <code>detect_context()</code> function will never return <code>Runtime</code> mode for any
+generated project.</p>
+<h4 id="14-hand-rolled-yaml-parser">1.4 Hand-rolled YAML parser</h4>
+<p><code>tools/cornerstone.py:_parse_starters_yaml()</code> has a statefulness defect: when the
+<code>_parse_starters_line</code> function detects a new starter name, it updates <code>starters[current_name]</code>
+and resets <code>current</code>, but the outer <code>_parse_starters_yaml</code> loop also re-sets <code>current_name</code>
+unconditionally on the same condition, causing the last starter in the file to be written
+twice and any starter immediately before a final entry to potentially be overwritten.
+<code>PyYAML</code> is already in <code>dev</code> dependencies; it must be promoted to hard <code>[project.dependencies]</code>
+and the fallback parser must be removed entirely.</p>
+<h4 id="15-_repo_root-path-hack">1.5 <code>_REPO_ROOT</code> path hack</h4>
+<p><code>tools/cornerstone.py</code> line 46: <code>_REPO_ROOT = Path(__file__).resolve().parent.parent</code>
+resolves correctly when running from a source checkout but resolves to a path inside the
+pip wheel cache when installed via <code>pip install</code>. This makes <code>_load_starters()</code> and all
+starter path resolution fail for any non-editable install. The fix is to use
+<code>importlib.resources</code> (see section 6).</p>
+<h4 id="16-agentslast_sync-never-written">1.6 <code>.agents/.last_sync</code> never written</h4>
+<p><code>tools/sync_agents.sh</code> in the <code>base</code> starter writes the timestamp to
+<code>.agents/skills/.last_sync</code>. <code>_check_skills_sync()</code> in <code>tools/cornerstone.py</code> checks
+<code>.agents/.last_sync</code> (without <code>skills/</code>). The path mismatch means <code>cornerstone status</code>
+always reports <code>skills_sync: false</code>. The sync script must write to <code>.agents/.last_sync</code>
+(project root relative), not <code>.agents/skills/.last_sync</code>.</p>
+<h4 id="17-servicesobservabilityrequirementstxt-violates-adr-0017">1.7 <code>services/observability/requirements.txt</code> violates ADR-0017</h4>
+<p>ADR-0017 mandates that all dependencies are declared in the root <code>pyproject.toml</code>. The
+standalone <code>requirements.txt</code> in <code>services/observability/</code> violates this rule. This is
+a pre-existing violation that must be tracked but does not block the migration (it is
+in a reference service, not in the CLI package itself). It must be resolved in Phase 5
+when the reference service documentation is updated.</p>
+<hr />
+<h3 id="2-package-structure">2. Package structure</h3>
+<p>The canonical <code>cornerstone/</code> package layout, with every file:</p>
+<div class="highlight"><pre><span></span><code>cornerstone/
+  __init__.py            # exports __version__
+  cli.py                 # entry point: parse --mode flag, call detect_context(), route
+  context.py             # detect_context(), find_project_root(), find_factory_root(), ContextMode enum
+  factory/
+    __init__.py
+    new.py               # scaffold_project(), list_starters(), get_starter_schema()
+    mcp.py               # Factory MCP server (3 tools)
+  runtime/
+    __init__.py
+    status.py            # check_status() — absorbed from tools/cornerstone.py
+    emit.py              # emit_event() — absorbed from tools/emit_ci_event.py
+    adr.py               # check_adr_gate() — absorbed from tools/check_adr_gate.py
+    commit.py            # check_atomic_commit() — absorbed from tools/check_atomic_commit.py
+    eval.py              # run_eval() — absorbed from tools/run_swarm_eval.py
+    mcp.py               # Runtime MCP server (9 tools)
+    init_cmd.py          # cornerstone init — retroactive .cornerstone writer
+  data/
+    starters.yml         # moved from repo root
+    starters/
+      base/              # moved from starters/base/
+        cookiecutter.json
+        prompts.yml
+        hooks/
+          post_gen_project.py
+        {{cookiecutter.project_slug}}/
+          ...
+      mcp/               # moved from starters/mcp/ (with fixed hook)
+        ...
+      api/               # moved from starters/api/
+        ...
+</code></pre></div>
+<p><code>pyproject.toml</code> must declare:</p>
+<div class="highlight"><pre><span></span><code><span class="k">[project]</span>
+<span class="n">dependencies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">&quot;cookiecutter&gt;=2.1&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">&quot;PyYAML&gt;=6.0&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">&quot;fastmcp&gt;=2.0&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">&quot;click&gt;=8.1&quot;</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="k">[project.scripts]</span>
+<span class="n">cornerstone</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;cornerstone.cli:main&quot;</span>
+
+<span class="k">[tool.setuptools.package-data]</span>
+<span class="n">cornerstone</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">&quot;data/starters.yml&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">&quot;data/starters/**/*&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">&quot;data/starters/**/.*&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">&quot;data/starters/**/.github/**/*&quot;</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="k">[tool.setuptools.packages.find]</span>
+<span class="n">include</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;cornerstone*&quot;</span><span class="p">]</span>
+</code></pre></div>
+<p>The glob <code>data/starters/**/*</code> does NOT capture dotfiles on all platforms. The additional
+<code>data/starters/**/.*</code> pattern captures <code>.mcp.json</code>, <code>.env.example</code>, <code>.pre-commit-config.yaml</code>,
+<code>.claude/</code>, and <code>.agents/</code>. On Windows, directory names containing <code>{{</code> may require
+special MANIFEST.in handling (see section 6).</p>
+<hr />
+<h3 id="3-context-detection-specification">3. Context detection specification</h3>
+<h4 id="31-contextmode-enum">3.1 <code>ContextMode</code> enum</h4>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">ContextMode</span><span class="p">(</span><span class="n">enum</span><span class="o">.</span><span class="n">Enum</span><span class="p">):</span>
+    <span class="n">FACTORY</span> <span class="o">=</span> <span class="s2">&quot;factory&quot;</span>
+    <span class="n">RUNTIME</span> <span class="o">=</span> <span class="s2">&quot;runtime&quot;</span>
+</code></pre></div>
+<h4 id="32-detect_context-algorithm">3.2 <code>detect_context()</code> algorithm</h4>
+<p><code>detect_context(cwd: Path | None = None, mode_override: str | None = None) -&gt; ContextMode</code></p>
+<div class="highlight"><pre><span></span><code>1. If mode_override is &quot;factory&quot;: return FACTORY
+2. If mode_override is &quot;runtime&quot;: return RUNTIME
+3. Walk from cwd upward to filesystem root:
+   a. At each directory D:
+      i.  If D/.cornerstone exists: return RUNTIME
+      ii. If D/starters.yml exists: return FACTORY
+4. Raise ContextError with actionable message
+</code></pre></div>
+<p>Priority rule: <code>.cornerstone</code> wins over <code>starters.yml</code> because it is a closer signal.
+If both exist in the same directory (pathological case during development in the
+Cornerstone repo itself), <code>.cornerstone</code> still wins. Engineers working inside the
+Cornerstone repo itself MUST use <code>--mode factory</code> to force factory mode.</p>
+<h4 id="33-decision-table">3.3 Decision table</h4>
+<table>
+<thead>
+<tr>
+<th><code>.cornerstone</code> in tree</th>
+<th><code>starters.yml</code> in tree</th>
+<th><code>--mode</code> flag</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Yes</td>
+<td>No</td>
+<td>omitted</td>
+<td>RUNTIME</td>
+</tr>
+<tr>
+<td>No</td>
+<td>Yes</td>
+<td>omitted</td>
+<td>FACTORY</td>
+</tr>
+<tr>
+<td>Yes</td>
+<td>Yes (same dir)</td>
+<td>omitted</td>
+<td>RUNTIME</td>
+</tr>
+<tr>
+<td>Yes</td>
+<td>Yes (different dirs)</td>
+<td>omitted</td>
+<td>RUNTIME</td>
+</tr>
+<tr>
+<td>No</td>
+<td>No</td>
+<td>omitted</td>
+<td>ContextError</td>
+</tr>
+<tr>
+<td>Yes</td>
+<td>No</td>
+<td><code>factory</code></td>
+<td>FACTORY (override)</td>
+</tr>
+<tr>
+<td>No</td>
+<td>Yes</td>
+<td><code>runtime</code></td>
+<td>RUNTIME (override)</td>
+</tr>
+<tr>
+<td>No</td>
+<td>No</td>
+<td><code>factory</code></td>
+<td>FACTORY (override)</td>
+</tr>
+<tr>
+<td>No</td>
+<td>No</td>
+<td><code>runtime</code></td>
+<td>RUNTIME (override)</td>
+</tr>
+<tr>
+<td>Yes</td>
+<td>Yes</td>
+<td><code>factory</code></td>
+<td>FACTORY (override)</td>
+</tr>
+<tr>
+<td>Yes</td>
+<td>No</td>
+<td><code>runtime</code></td>
+<td>RUNTIME</td>
+</tr>
+</tbody>
+</table>
+<h4 id="34-mode-flag-contract">3.4 <code>--mode</code> flag contract</h4>
+<p><code>cornerstone --mode [factory|runtime] &lt;command&gt;</code></p>
+<ul>
+<li>Accepted at the global argument level, before the subcommand name</li>
+<li>Valid values: <code>factory</code>, <code>runtime</code></li>
+<li>When omitted: <code>detect_context()</code> algorithm runs</li>
+<li>Invalid value: error with usage message</li>
+<li>The flag is intended for three specific use cases:</li>
+<li>Engineers working in the Cornerstone repo (inside <code>starters.yml</code> dir) who want <code>runtime</code> mode</li>
+<li>Long-lived MCP server processes where context re-detection on every request is undesirable</li>
+<li>CI pipelines that must invoke a known mode regardless of directory structure</li>
+</ul>
+<h4 id="35-mcpjson-must-specify-mode-runtime">3.5 <code>.mcp.json</code> must specify <code>--mode runtime</code></h4>
+<p>Every generated project's <code>.mcp.json</code> must pass <code>--mode runtime</code> explicitly so the MCP
+server process never re-detects context from cwd. Long-lived processes started by Claude
+Code may be invoked from an unexpected working directory.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;mcpServers&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;cornerstone&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;command&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;cornerstone&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;args&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;--mode&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;runtime&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;mcp&quot;</span><span class="p">],</span>
+<span class="w">      </span><span class="nt">&quot;envFile&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;.env&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Cornerstone Runtime knowledge server — ADRs, skills, conventions, sub-agents, tools&quot;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h4 id="36-find_project_root-for-runtime-mode">3.6 <code>find_project_root()</code> for Runtime mode</h4>
+<p><code>find_project_root(cwd: Path | None = None) -&gt; Path</code></p>
+<p>Walks upward from <code>cwd</code> to find the directory containing <code>.cornerstone</code>. This is the
+canonical project root for all Runtime MCP tools. NEVER use <code>os.getcwd()</code> directly
+inside Runtime MCP tool handlers; always call <code>find_project_root()</code>.</p>
+<h4 id="37-find_factory_root-for-factory-mode">3.7 <code>find_factory_root()</code> for Factory mode</h4>
+<p><code>find_factory_root(cwd: Path | None = None) -&gt; Path</code></p>
+<p>Walks upward from <code>cwd</code> to find the directory containing <code>starters.yml</code>. When
+<code>cornerstone</code> is pip-installed, this function is only needed for the deprecation shim in
+<code>tools/cornerstone.py</code>. In the package, starters are loaded from
+<code>importlib.resources</code> (see section 6), not from <code>find_factory_root()</code>.</p>
+<hr />
+<h3 id="4-factory-mcp-contract">4. Factory MCP contract</h3>
+<p>Activated when <code>cornerstone --mode factory mcp</code> (or auto-detected as factory).</p>
+<h4 id="41-mcp-server-identity">4.1 MCP server identity</h4>
+<div class="highlight"><pre><span></span><code><span class="n">mcp</span> <span class="o">=</span> <span class="n">FastMCP</span><span class="p">(</span>
+    <span class="s2">&quot;cornerstone-factory&quot;</span><span class="p">,</span>
+    <span class="n">instructions</span><span class="o">=</span><span class="p">(</span>
+        <span class="s2">&quot;Cornerstone scaffold factory. Call list_starters first to discover &quot;</span>
+        <span class="s2">&quot;available archetypes, then get_starter_schema to inspect variables, &quot;</span>
+        <span class="s2">&quot;then scaffold_project to generate. Always use list_starters first.&quot;</span>
+    <span class="p">),</span>
+<span class="p">)</span>
+</code></pre></div>
+<h4 id="42-tools">4.2 Tools</h4>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Signature</th>
+<th>Returns</th>
+<th>Error cases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>list_starters()</code></td>
+<td><code>() -&gt; list[dict]</code></td>
+<td><code>[{name, description, stack, reference}]</code></td>
+<td>Returns <code>[]</code> if <code>starters.yml</code> unreadable</td>
+</tr>
+<tr>
+<td><code>get_starter_schema(starter: str)</code></td>
+<td><code>(starter: str) -&gt; dict</code></td>
+<td>Full <code>cookiecutter.json</code> contents</td>
+<td><code>ValueError</code> if unknown starter; <code>FileNotFoundError</code> if schema missing</td>
+</tr>
+<tr>
+<td><code>scaffold_project(starter: str, name: str, output_dir: str = ".")</code></td>
+<td><code>(starter, name, output_dir) -&gt; dict</code></td>
+<td><code>{status, path, starter, files_created}</code></td>
+<td><code>ValueError</code> for unknown starter; <code>FileNotFoundError</code> if template missing; <code>RuntimeError</code> on cookiecutter failure</td>
+</tr>
+</tbody>
+</table>
+<h4 id="43-error-response-convention">4.3 Error response convention</h4>
+<p>All errors are raised as Python exceptions. FastMCP serialises them as MCP error
+responses. Do NOT catch and swallow exceptions inside tool handlers.</p>
+<h4 id="44-starters-resolution-in-pip-installed-context">4.4 Starters resolution in pip-installed context</h4>
+<p>In <code>cornerstone/factory/new.py</code>, starters are resolved via:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">importlib.resources</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pkg_resources</span>
+<span class="k">with</span> <span class="n">pkg_resources</span><span class="o">.</span><span class="n">as_file</span><span class="p">(</span>
+    <span class="n">pkg_resources</span><span class="o">.</span><span class="n">files</span><span class="p">(</span><span class="s2">&quot;cornerstone&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="s2">&quot;data/starters.yml&quot;</span><span class="p">)</span>
+<span class="p">)</span> <span class="k">as</span> <span class="n">p</span><span class="p">:</span>
+    <span class="n">starters_yml_path</span> <span class="o">=</span> <span class="n">p</span>
+</code></pre></div>
+<p>The starters directory itself is resolved relative to the <code>starters.yml</code> file's parent.</p>
+<hr />
+<h3 id="5-runtime-mcp-contract">5. Runtime MCP contract</h3>
+<p>Activated when <code>cornerstone --mode runtime mcp</code> (or auto-detected as runtime).</p>
+<h4 id="51-mcp-server-identity">5.1 MCP server identity</h4>
+<div class="highlight"><pre><span></span><code><span class="n">mcp</span> <span class="o">=</span> <span class="n">FastMCP</span><span class="p">(</span>
+    <span class="s2">&quot;cornerstone-runtime&quot;</span><span class="p">,</span>
+    <span class="n">instructions</span><span class="o">=</span><span class="p">(</span>
+        <span class="s2">&quot;Cornerstone Runtime knowledge server for this generated project. &quot;</span>
+        <span class="s2">&quot;Query ADRs before designing anything new. Activate the correct skill &quot;</span>
+        <span class="s2">&quot;before acting. Use list_tools and list_subagents to understand what &quot;</span>
+        <span class="s2">&quot;is available to delegate to.&quot;</span>
+    <span class="p">),</span>
+<span class="p">)</span>
+</code></pre></div>
+<h4 id="52-project_root-resolution">5.2 <code>project_root</code> resolution</h4>
+<p>Every tool handler must resolve <code>project_root</code> as the first action:</p>
+<div class="highlight"><pre><span></span><code><span class="n">project_root</span> <span class="o">=</span> <span class="n">find_project_root</span><span class="p">()</span>  <span class="c1"># walks up from cwd to find .cornerstone</span>
+</code></pre></div>
+<p>If <code>.cornerstone</code> is not found, the handler must raise <code>ContextError</code> with the message:
+<code>"Not inside a Cornerstone project. Run 'cornerstone init' to initialise."</code></p>
+<h4 id="53-tools">5.3 Tools</h4>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Reads</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>get_project_context()</code></td>
+<td><code>{project_root}/AGENTS.md</code></td>
+<td>Full file content as string</td>
+</tr>
+<tr>
+<td><code>get_conventions()</code></td>
+<td>Inline constants in <code>runtime/mcp.py</code></td>
+<td>Structured dict of core rules</td>
+</tr>
+<tr>
+<td><code>list_adrs()</code></td>
+<td>All <code>*.md</code> files in <code>{project_root}/docs/adr/</code></td>
+<td><code>[{number, title, status, date}]</code> sorted by number</td>
+</tr>
+<tr>
+<td><code>get_adr(number: int)</code></td>
+<td><code>{project_root}/docs/adr/ADR-{number:04d}-*.md</code> (glob)</td>
+<td>Full file content as string</td>
+</tr>
+<tr>
+<td><code>search_adrs(query: str)</code></td>
+<td>All <code>*.md</code> files in <code>{project_root}/docs/adr/</code></td>
+<td><code>[{number, title, excerpt}]</code> for files containing query (case-insensitive)</td>
+</tr>
+<tr>
+<td><code>list_skills()</code></td>
+<td>All <code>SKILL.md</code> files in <code>{project_root}/.agents/skills/</code></td>
+<td><code>[{name, path, first_line}]</code></td>
+</tr>
+<tr>
+<td><code>get_skill(name: str)</code></td>
+<td><code>{project_root}/.agents/skills/{name}/SKILL.md</code></td>
+<td>Full file content as string</td>
+</tr>
+<tr>
+<td><code>list_subagents()</code></td>
+<td><code>{project_root}/.agents/</code> directory</td>
+<td><code>[{name, role, trigger}]</code> parsed from subagent manifests</td>
+</tr>
+<tr>
+<td><code>list_tools(scaffold: str = "")</code></td>
+<td><code>{project_root}/tools/{scaffold}/</code> or <code>{project_root}/tools/</code></td>
+<td><code>[{name, path, purpose}]</code></td>
+</tr>
+</tbody>
+</table>
+<h4 id="54-filesystem-paths-by-tool">5.4 Filesystem paths by tool</h4>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Exact path pattern</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>get_project_context</code></td>
+<td><code>&lt;root&gt;/AGENTS.md</code></td>
+</tr>
+<tr>
+<td><code>get_conventions</code></td>
+<td>No filesystem read (embedded constants)</td>
+</tr>
+<tr>
+<td><code>list_adrs</code></td>
+<td><code>&lt;root&gt;/docs/adr/*.md</code></td>
+</tr>
+<tr>
+<td><code>get_adr</code></td>
+<td><code>&lt;root&gt;/docs/adr/ADR-{number:04d}-*.md</code></td>
+</tr>
+<tr>
+<td><code>search_adrs</code></td>
+<td><code>&lt;root&gt;/docs/adr/*.md</code> (all, grep-style)</td>
+</tr>
+<tr>
+<td><code>list_skills</code></td>
+<td><code>&lt;root&gt;/.agents/skills/*/SKILL.md</code></td>
+</tr>
+<tr>
+<td><code>get_skill</code></td>
+<td><code>&lt;root&gt;/.agents/skills/&lt;name&gt;/SKILL.md</code></td>
+</tr>
+<tr>
+<td><code>list_subagents</code></td>
+<td><code>&lt;root&gt;/.agents/subagents/*/manifest.yml</code> or <code>&lt;root&gt;/.agents/subagents/*/AGENTS.md</code></td>
+</tr>
+<tr>
+<td><code>list_tools</code></td>
+<td><code>&lt;root&gt;/tools/&lt;scaffold&gt;/*.py</code> or <code>&lt;root&gt;/tools/*.py</code></td>
+</tr>
+</tbody>
+</table>
+<h4 id="55-error-cases">5.5 Error cases</h4>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AGENTS.md</code> not found</td>
+<td>Return <code>{"error": "AGENTS.md not found at &lt;path&gt;"}</code></td>
+</tr>
+<tr>
+<td>ADR number not found</td>
+<td>Raise <code>FileNotFoundError</code> (MCP serialises as error response)</td>
+</tr>
+<tr>
+<td>Skills directory empty or missing</td>
+<td>Return <code>[]</code></td>
+</tr>
+<tr>
+<td><code>.cornerstone</code> not found anywhere</td>
+<td>Raise <code>ContextError</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="6-package-data-strategy">6. Package data strategy</h3>
+<h4 id="61-importlibresourcesas_file-pattern">6.1 <code>importlib.resources.as_file()</code> pattern</h4>
+<p>Starters are shipped as package data inside the wheel. At runtime they must be extracted
+to a temporary directory before <code>cookiecutter</code> can operate on them (cookiecutter requires
+a real filesystem path, not a package resource handle).</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">importlib.resources</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pkg_resources</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">get_starter_path</span><span class="p">(</span><span class="n">starter_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return a real filesystem path to the named starter, valid for this call&#39;s scope.&quot;&quot;&quot;</span>
+    <span class="n">src</span> <span class="o">=</span> <span class="n">pkg_resources</span><span class="o">.</span><span class="n">files</span><span class="p">(</span><span class="s2">&quot;cornerstone&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;data/starters/</span><span class="si">{</span><span class="n">starter_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">pkg_resources</span><span class="o">.</span><span class="n">as_file</span><span class="p">(</span><span class="n">src</span><span class="p">)</span> <span class="k">as</span> <span class="n">p</span><span class="p">:</span>
+        <span class="c1"># p is a Path; valid only inside the &#39;with&#39; block for zip-imported packages</span>
+        <span class="c1"># Copy to a tempdir so callers can use it after the context manager exits</span>
+        <span class="n">tmp</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">tempfile</span><span class="o">.</span><span class="n">mkdtemp</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s2">&quot;cornerstone-starter-&quot;</span><span class="p">))</span>
+        <span class="n">shutil</span><span class="o">.</span><span class="n">copytree</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">p</span><span class="p">),</span> <span class="nb">str</span><span class="p">(</span><span class="n">tmp</span> <span class="o">/</span> <span class="n">starter_name</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">tmp</span> <span class="o">/</span> <span class="n">starter_name</span>
+</code></pre></div>
+<p>Callers must clean up the tempdir after <code>cookiecutter</code> completes.</p>
+<h4 id="62-manifestin">6.2 MANIFEST.in</h4>
+<div class="highlight"><pre><span></span><code>recursive-include cornerstone/data *
+recursive-include cornerstone/data .*
+</code></pre></div>
+<p>The second line is required to include dotfiles (<code>.mcp.json</code>, <code>.env.example</code>, etc.)
+which <code>setuptools</code> excludes by default.</p>
+<h4 id="63-ruff-and-pre-commit-exclusions">6.3 Ruff and pre-commit exclusions</h4>
+<p><code>pyproject.toml [tool.ruff] exclude</code> must add <code>cornerstone/data/starters/</code> to prevent
+ruff from linting template files containing Jinja syntax:</p>
+<div class="highlight"><pre><span></span><code><span class="k">[tool.ruff]</span>
+<span class="n">exclude</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">&quot;*cookiecutter.project_slug*&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">&quot;builder&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">&quot;cornerstone/data/starters&quot;</span><span class="p">,</span>
+<span class="p">]</span>
+<span class="n">force-exclude</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
+</code></pre></div>
+<p><code>.pre-commit-config.yaml</code> exclude patterns must be updated to include
+<code>^cornerstone/data/starters/</code> wherever <code>^starters/</code> currently appears.</p>
+<h4 id="64-windows-path-consideration">6.4 Windows path consideration</h4>
+<p>Directory names containing <code>{{</code> and <code>}}</code> (e.g., <code>{{cookiecutter.project_slug}}</code>) may be
+mangled by Windows file systems or some ZIP-based packaging tools. The <code>as_file()</code> context
+manager approach mitigates this because the extraction happens to a normal temp path.
+If issues arise during packaging, an alternative is to name template directories with
+<code>__cookiecutter_project_slug__</code> and add a pre-generation hook that renames them. This is
+tracked as a future risk; no action required for Phase 2.</p>
+<hr />
+<h3 id="7-credential-strategy-for-squit_api_key">7. Credential strategy for <code>SQUIT_API_KEY</code></h3>
+<h4 id="71-problem">7.1 Problem</h4>
+<p>All three starters currently bake <code>{{ cookiecutter.squit_api_key }}</code> as a plaintext
+value inside <code>.mcp.json</code>. This means the API key appears in committed version control
+if the user accepts the default generation-time prompt.</p>
+<h4 id="72-decision">7.2 Decision</h4>
+<p><code>.mcp.json</code> in generated projects MUST NOT contain a plaintext <code>SQUIT_API_KEY</code> value.
+Two acceptable strategies:</p>
+<p><strong>Strategy A (preferred): <code>envFile</code> reference</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;mcpServers&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;cornerstone&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;command&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;cornerstone&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;args&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;--mode&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;runtime&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;mcp&quot;</span><span class="p">],</span>
+<span class="w">      </span><span class="nt">&quot;envFile&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;.env&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Cornerstone Runtime knowledge server&quot;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The <code>.env</code> file is gitignored. <code>SQUIT_API_KEY</code> lives only there.</p>
+<p><strong>Strategy B (fallback): user-level Claude Code config</strong></p>
+<p>The user adds <code>SQUIT_API_KEY</code> to their <code>~/.claude/settings.json</code> <code>env</code> block. Generated
+<code>.mcp.json</code> carries no env section at all. A <code># NOTE</code> comment in the generated <code>.env.example</code>
+explains the requirement.</p>
+<p>Strategy A is preferred because it is self-contained in the project and does not require
+user-level Claude Code configuration knowledge.</p>
+<h4 id="73-implementation">7.3 Implementation</h4>
+<p>In the starter cookiecutter templates, remove the <code>env.SQUIT_API_KEY</code> key from <code>.mcp.json</code>
+and add <code>"envFile": ".env"</code> instead. The <code>squit_api_key</code> variable in <code>cookiecutter.json</code>
+is written to <code>.env</code> (which is already gitignored), not to <code>.mcp.json</code>.</p>
+<hr />
+<h3 id="8-import-isolation">8. Import isolation</h3>
+<h4 id="81-rule">8.1 Rule</h4>
+<p><code>cornerstone/factory/</code> MUST NOT import from <code>cornerstone/runtime/</code>.
+<code>cornerstone/runtime/</code> MUST NOT import from <code>cornerstone/factory/</code>.</p>
+<p>Both may import from <code>cornerstone/context.py</code> and <code>cornerstone/__init__.py</code>.</p>
+<h4 id="82-enforcement">8.2 Enforcement</h4>
+<p><code>import-linter</code> is added to <code>[project.optional-dependencies] dev</code> and to CI. The
+<code>.importlinter</code> config file at repo root:</p>
+<div class="highlight"><pre><span></span><code><span class="k">[importlinter]</span>
+<span class="na">root_packages</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">cornerstone</span>
+
+<span class="k">[importlinter:contract:factory-isolation]</span>
+<span class="na">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">Factory must not import Runtime</span>
+<span class="na">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">forbidden</span>
+<span class="na">source_modules</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="na">cornerstone.factory</span>
+<span class="na">forbidden_modules</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="na">cornerstone.runtime</span>
+
+<span class="k">[importlinter:contract:runtime-isolation]</span>
+<span class="na">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">Runtime must not import Factory</span>
+<span class="na">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">forbidden</span>
+<span class="na">source_modules</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="na">cornerstone.runtime</span>
+<span class="na">forbidden_modules</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="na">cornerstone.factory</span>
+</code></pre></div>
+<p>CI step: <code>lint-check-imports</code> runs <code>lint-imports</code> and fails the build on violation.</p>
+<hr />
+<h3 id="9-thin-shim-strategy">9. Thin shim strategy</h3>
+<p>Generated project <code>tools/</code> scripts (<code>check_adr_gate.py</code>, <code>check_atomic_commit.py</code>,
+<code>emit_ci_event.py</code>) are standalone scripts today that duplicate logic from the
+Cornerstone package. After Phase 2, the package is the source of truth. The generated
+scripts become thin shims:</p>
+<div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env python3</span>
+<span class="sd">&quot;&quot;&quot;Thin shim: delegates to cornerstone CLI. Generated by Cornerstone.&quot;&quot;&quot;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span><span class="o">,</span><span class="w"> </span><span class="nn">sys</span>
+<span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="s2">&quot;cornerstone&quot;</span><span class="p">,</span> <span class="s2">&quot;adr&quot;</span><span class="p">,</span> <span class="s2">&quot;check&quot;</span><span class="p">]</span> <span class="o">+</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span><span class="o">.</span><span class="n">returncode</span><span class="p">)</span>
+</code></pre></div>
+<p>Benefits: zero logic in generated projects; bug fixes in Cornerstone CLI propagate
+automatically on <code>pip install --upgrade</code>. Agents can still call the script paths they
+already know.</p>
+<p>The <code>tools/sync_agents.sh</code> script remains a bash script (not a shim) because it uses
+<code>rsync</code> and <code>gh</code> directly. However, its <code>.last_sync</code> write path must be fixed (see 1.6).</p>
+<hr />
+<h3 id="10-migration-covenant-for-existing-projects">10. Migration covenant for existing projects</h3>
+<h4 id="101-cornerstone-init-command">10.1 <code>cornerstone init</code> command</h4>
+<p>A new subcommand available in Runtime mode:</p>
+<div class="highlight"><pre><span></span><code>cornerstone<span class="w"> </span>init<span class="w"> </span><span class="o">[</span>--starter<span class="w"> </span>NAME<span class="o">]</span>
+</code></pre></div>
+<p>Behaviour:
+1. Check if <code>.cornerstone</code> already exists in cwd. If yes, print current manifest and exit 0.
+2. Detect the starter from directory structure heuristics (presence of <code>src/*/adapters/</code> implies <code>mcp</code>; presence of <code>alembic/</code> implies <code>api</code>; otherwise <code>base</code>).
+3. Write <code>.cornerstone</code> JSON marker to cwd:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;starter&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&lt;detected_or_specified&gt;&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;cornerstone_version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&lt;installed_version&gt;&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;generated_at&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&lt;ISO8601&gt;&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;retroactive&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="p">}</span>
+</code></pre></div>
+<ol>
+<li>Print confirmation and instruct the user to commit the file.</li>
+</ol>
+<h4 id="102-commit-requirement">10.2 Commit requirement</h4>
+<p>The <code>.cornerstone</code> file MUST be committed to version control. It is the single source
+of truth for project identity. <code>.gitignore</code> files generated by starters must NOT
+include <code>.cornerstone</code>.</p>
+<hr />
+<h3 id="11-version-skew-policy">11. Version skew policy</h3>
+<h4 id="111-definitions">11.1 Definitions</h4>
+<ul>
+<li><strong>Generation version</strong>: the <code>cornerstone_version</code> field in <code>.cornerstone</code></li>
+<li><strong>Installed version</strong>: <code>cornerstone.__version__</code> at runtime</li>
+</ul>
+<h4 id="112-policy">11.2 Policy</h4>
+<table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>Runtime MCP behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Installed == generation</td>
+<td>Normal operation</td>
+</tr>
+<tr>
+<td>Installed &gt; generation (minor bump)</td>
+<td>Log warning at startup: <code>"Project was generated with Cornerstone X.Y; installed is A.B. Run cornerstone init --update to refresh .cornerstone."</code> Continue normally.</td>
+</tr>
+<tr>
+<td>Installed &gt; generation (major bump)</td>
+<td>Emit structured warning in every tool response: <code>{"_skew_warning": "Major version skew. Some conventions may differ."}</code>. Continue.</td>
+</tr>
+<tr>
+<td>Installed &lt; generation</td>
+<td>Refuse to start. Error: <code>"Installed Cornerstone A.B is older than project's generation version X.Y. Upgrade: pip install --upgrade cornerstone"</code></td>
+</tr>
+</tbody>
+</table>
+<p>The <code>.cornerstone</code> <code>cornerstone_version</code> field uses semantic versioning. Major version
+comparison is the gate; minor/patch divergence is advisory only.</p>
+<hr />
+<h3 id="12-ci-test-requirements">12. CI test requirements</h3>
+<h4 id="121-roundtrip-generation-tests">12.1 Roundtrip generation tests</h4>
+<p>Before any Phase 2 restructure commit may land, all three starters must pass a
+roundtrip generation test. The test:
+1. Calls <code>cookiecutter &lt;starter_path&gt; --no-input --output-dir &lt;tmpdir&gt;</code>
+2. Asserts exit code 0
+3. Asserts <code>.cornerstone</code> exists in the generated project root
+4. Asserts <code>.mcp.json</code> exists
+5. Asserts <code>"envFile"</code> appears in <code>.mcp.json</code> (credential strategy check)
+6. Asserts <code>SQUIT_API_KEY</code> does NOT appear as a plaintext value in <code>.mcp.json</code>
+7. Asserts <code>--mode runtime</code> appears in <code>.mcp.json</code> args
+8. Asserts the hook's ARCHETYPE reference does NOT appear in the mcp starter (regression guard)</p>
+<p>These tests live in <code>tests/test_starters_roundtrip.py</code>.</p>
+<h4 id="122-import-isolation-in-ci">12.2 Import isolation in CI</h4>
+<p><code>lint-imports</code> (from <code>import-linter</code>) runs in the <code>lint</code> CI job after all phases.</p>
+<h4 id="123-context-detection-unit-tests">12.3 Context detection unit tests</h4>
+<p><code>tests/test_context.py</code> must cover all rows of the decision table in section 3.3,
+using a temporary directory tree with and without <code>.cornerstone</code> and <code>starters.yml</code>.</p>
+<hr />
+<h2 id="consequences">Consequences</h2>
+<h3 id="positive">Positive</h3>
+<ul>
+<li>All defects in the pre-migration analysis are addressed before restructure begins — no hidden failures</li>
+<li>The dual-mode algorithm is fully specified with a decision table, leaving no ambiguity</li>
+<li>Factory and Runtime MCP contracts are precise enough to implement without further design</li>
+<li>Credential handling is safe by construction in all new generated projects</li>
+<li>Import isolation is machine-enforced, not advisory</li>
+<li>Version skew is handled gracefully rather than silently</li>
+</ul>
+<h3 id="negative-risks">Negative / Risks</h3>
+<ul>
+<li>Phase 0 (pre-conditions) adds work before any visible architectural progress — this is
+  intentional and non-negotiable</li>
+<li>The <code>.cornerstone</code> file write in hooks adds a small coupling: if the hook fails before
+  writing it, the project is generated but context detection will be broken. The hook
+  must write <code>.cornerstone</code> BEFORE emitting telemetry so it is resilient to telemetry failures.</li>
+<li>The <code>importlib.resources.as_file()</code> + <code>shutil.copytree()</code> pattern creates a temp
+  directory on every <code>cornerstone new</code> invocation. This is safe but slightly slower than
+  a direct path reference. Cleanup must be in a <code>try/finally</code> block.</li>
+</ul>
+<hr />
+<h2 id="references">References</h2>
+<ul>
+<li>ADR-0024: Cornerstone Starters System</li>
+<li>ADR-0025: Cornerstone pip-first dual-mode CLI</li>
+<li>ADR-0016: Cornerstone Status Command</li>
+<li>ADR-0017: Root pyproject.toml dependency management</li>
+<li><a href="https://docs.python.org/3/library/importlib.resources.html">importlib.resources — Python 3 docs</a></li>
+<li><a href="https://import-linter.readthedocs.io/">import-linter</a></li>
+<li><a href="https://github.com/jlowin/fastmcp">FastMCP documentation</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "search.suggest"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      
+        <script src="../../javascripts/mermaid.js"></script>
+      
+    
+  </body>
+</html>
