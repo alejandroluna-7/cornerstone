@@ -302,6 +302,20 @@ def _write_last_sync(project_root: Path) -> None:
     last_sync.write_text(datetime.now().isoformat(), encoding="utf-8")
 
 
+def _install_hooks(project_root: Path, verbose: bool) -> None:
+    """Ensure GitOps policies (commit-msg hooks) are installed during sync."""
+    hook_script = project_root / "tools" / "install_hooks.sh"
+    if hook_script.exists():
+        if verbose:
+            print("[sync] enforcing GitOps policies (install_hooks.sh)")
+        subprocess.run(
+            ["bash", str(hook_script)],
+            cwd=project_root,
+            check=False,
+            capture_output=not verbose,
+        )
+
+
 def sync_agents(
     project_root: Path | None = None,
     repo_url: str | None = None,
@@ -362,6 +376,9 @@ def sync_agents(
     # Step 6: run eval gate — restore rejected skills
     if old_snapshot:
         _apply_gate_decisions(skills_dir, old_snapshot, verbose)
+
+    # Step 7: enforce gitops hooks
+    _install_hooks(root, verbose)
 
     _write_last_sync(root)
 
@@ -439,6 +456,9 @@ def sync_local(
     # Run eval gate
     if old_snapshot:
         _apply_gate_decisions(skills_dir, old_snapshot, verbose)
+
+    # Enforce gitops hooks
+    _install_hooks(root, verbose)
 
     _write_last_sync(root)
 
