@@ -8,8 +8,8 @@ Check if `.venv` exists. If not, run:
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -e ".[dev]"
-.venv/bin/cornerstone --mode runtime init
-.venv/bin/cornerstone --mode runtime sync
+cornerstone --mode runtime init
+cornerstone --mode runtime sync
 ```
 
 **Step 3 — Load context file**

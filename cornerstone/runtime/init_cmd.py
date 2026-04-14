@@ -28,7 +28,10 @@ DEFAULT_AGENTS_MD = """# AGENTS.md — Cornerstone Project
 - **Memory-first:** Before acting, check `output/` and `context/` for prior session state.
 - **3-tier model routing:** Trivial tasks (formatting, search) → no LLM; Simple tasks → Haiku; Complex (architecture, review) → Sonnet/Opus.
 - **Concurrency mandate:** Run independent sub-tasks in parallel whenever possible.
-- **Anti-drift:** After every 10 sub-tasks, verify you are still aligned with the original story goal.
+## 5. GitOps & Commit Policies
+- **Gitflow:** Follow Gitflow (main/staging).
+- **Semantic Versioning:** Adhere to Semantic Versioning.
+- **Commits:** Use Atomic and Conventional Commits.
 """
 
 
