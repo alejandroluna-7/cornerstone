@@ -43,3 +43,5 @@
 | [ADR-0041](ADR-0041-cookiecutter-creator-skill.md) | cookiecutter-creator Skill — Governed Starter Authoring | Accepted | 2026-04-05 |
 | [ADR-0042](ADR-0042-mcp-server-security-standards.md) | MCP Server Security Standards | Accepted | 2026-04-06 |
 | [ADR-0043](ADR-0043-removal-of-deprecated-artifacts.md) | Removal of Deprecated Artifacts | Accepted | 2026-04-09 |
+| [ADR-0044](ADR-0044-doctor-hooks-check.md) | Doctor hooks check | Accepted | 2026-04-14 |
+| [ADR-0045](ADR-0045-externalize-reference-implementations.md) | Externalize Reference Implementations via Git Submodules | Accepted | 2026-04-14 |
