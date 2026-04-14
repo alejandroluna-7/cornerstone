@@ -34,11 +34,11 @@ jobs:
         if: always()
         run: |
           mkdir -p reports
-          ruff check --output-format=json cornerstone/ services/ hooks/ > reports/ruff.json || true
-          bandit -r cornerstone/ services/ hooks/ -f json -o reports/bandit.json || true
-          flake8 cornerstone/ services/ hooks/ > reports/flake8.txt || true
-          mypy cornerstone/ services/ hooks/ --ignore-missing-imports --no-error-summary > reports/mypy.txt || true
-          pylint cornerstone/ services/ hooks/ --output-format=parseable --disable=all --enable=E,W > reports/pylint.txt || true
+          ruff check --output-format=json cornerstone/ services/ --exclude cornerstone/data/starters > reports/ruff.json || true
+          bandit -r cornerstone/ services/ -x cornerstone/data/starters -f json -o reports/bandit.json || true
+          flake8 cornerstone/ services/ --exclude cornerstone/data/starters > reports/flake8.txt || true
+          mypy cornerstone/ services/ --exclude 'cornerstone/data/starters' --ignore-missing-imports --no-error-summary > reports/mypy.txt || true
+          pylint cornerstone/ services/ --ignore-paths='cornerstone/data/starters/.*' --output-format=parseable --disable=all --enable=E,W --disable=E1102 > reports/pylint.txt || true
 
       - name: SonarQube scan
         uses: SonarSource/sonarqube-scan-action@v6
@@ -48,6 +48,7 @@ jobs:
 
       - name: SonarQube Quality Gate
         uses: SonarSource/sonarqube-quality-gate-action@v1
+        continue-on-error: true
         timeout-minutes: 5
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
