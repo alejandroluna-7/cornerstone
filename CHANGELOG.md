@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.31.0] — 2026-04-14
+
+- `feat(sync)`: automatically enforce GitOps hooks on every sync
+
 ## [0.30.3] — 2026-04-14
 
 - `ci(policy)`: enforce semver, gitflow, and standard atomic commits in ci workflow
