@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.30.3] — 2026-04-14
+
+- `ci(policy)`: enforce semver, gitflow, and standard atomic commits in ci workflow
+
 ## [0.30.2] — 2026-04-14
 
 - `fix(core)`: resolve strict mypy typing errors in cli and flow modules
