@@ -1,0 +1,4967 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://cornerstone.kronosb.com/latest/adr/ADR-0007-owasp-cicd-security-posture/">
+      
+      
+        <link rel="prev" href="../ADR-0006-env-scaffold-and-secrets-at-generation-time/">
+      
+      
+        <link rel="next" href="../ADR-0008-stitch-skills-replace-ux-expert/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>ADR-0007: Owasp cicd security posture - Cornerstone Agentic CI</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0007-owasp-cicd-security-posture-for-cornerstone" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Cornerstone Agentic CI" class="md-header__button md-logo" aria-label="Cornerstone Agentic CI" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Cornerstone Agentic CI
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0007: Owasp cicd security posture
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cli_reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  CLI Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../CORNERSTONE_CLI_MIGRATION_PLAN/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration Plan
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../mcp_guide/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  MCP Guide
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../general_architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../future/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Roadmap
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../archeology/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Software Archeology
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../findings/FINDINGS/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Findings Ledger
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Architecture Decision Records
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../knowledge/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Knowledge Base
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../tools/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Tools
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Cornerstone Agentic CI" class="md-nav__button md-logo" aria-label="Cornerstone Agentic CI" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Cornerstone Agentic CI
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cli_reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CORNERSTONE_CLI_MIGRATION_PLAN/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration Plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mcp_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../general_architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../future/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../archeology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software Archeology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../findings/FINDINGS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Findings Ledger
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Decision Records
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture Decision Records
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0001-observability-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0001: Observability system
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0002-postgresql-jsonb-event-schema/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0002: Postgresql jsonb event schema
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0003-opt-in-telemetry-via-env-var/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0003: Opt in telemetry via env var
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0004-project-level-claude-settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0004: Project level claude settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0005-session-start-skill-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0005: Session start skill sync
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0006-env-scaffold-and-secrets-at-generation-time/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0006: Env scaffold and secrets at generation time
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0007: Owasp cicd security posture
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0007: Owasp cicd security posture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#context-and-problem-statement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context and Problem Statement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decision-drivers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision Drivers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#owasp-cicd-top-10-mapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OWASP CI/CD Top 10 Mapping
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findings-decisions-and-dispositions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Findings, Decisions, and Dispositions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Findings, Decisions, and Dispositions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tier-1-remediate-immediately-this-adr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 1 — Remediate Immediately (this ADR)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tier 1 — Remediate Immediately (this ADR)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1-hardcoded-database-password-in-docker-composeyml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F1: Hardcoded database password in docker-compose.yml
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f2-internal-ip-address-committed-in-envexample" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F2: Internal IP address committed in .env.example
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f3-install_hookssh-silently-overwrites-existing-pre-commit-hooks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F3: install_hooks.sh silently overwrites existing pre-commit hooks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f4-path-traversal-not-rejected-in-check_adr_gatepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F4: Path traversal not rejected in check_adr_gate.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-2-mitigate-with-compensating-control-this-adr-deferred-implementation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 2 — Mitigate with Compensating Control (this ADR, deferred implementation)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tier 2 — Mitigate with Compensating Control (this ADR, deferred implementation)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f5-sync_agentssh-has-no-artifact-integrity-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F5: sync_agents.sh has no artifact integrity verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f6-telemetry-endpoint-uses-http-not-https" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F6: Telemetry endpoint uses HTTP, not HTTPS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f7-observability-dashboard-has-no-authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F7: Observability dashboard has no authentication
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f8-adr-gate-bypass-leaves-no-auditable-trail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F8: ADR gate bypass leaves no auditable trail
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-3-accept-risk-with-documented-rationale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 3 — Accept Risk (with documented rationale)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tier 3 — Accept Risk (with documented rationale)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f9-agent-hook-prompt-uses-unsanitized-arguments-prompt-injection-risk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F9: Agent hook prompt uses unsanitized $ARGUMENTS (prompt injection risk)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f10-squit-response-content-not-schema-validated" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F10: SQUIT response content not schema-validated
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#consequences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consequences
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Consequences">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#positive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Positive
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#negative" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Negative
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#neutral" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Neutral
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#implementation-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Implementation Checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#links" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Links
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0008-stitch-skills-replace-ux-expert/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0008: Stitch skills replace ux expert
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0009-problem-intake-skill/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0009: Problem intake skill
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0010-graph-service-centralized-mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0010: Graph service centralized mcp
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0011-cornerstone-builder-spec-driven-pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0011: Cornerstone builder spec driven pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0012-characterization-tester-skill/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0012: Characterization tester skill
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0013-hexagonal-architecture-standard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0013: Hexagonal architecture standard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0014-atomic-commit-policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0014: Atomic commit policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0015-kubernetes-ecosystem-environments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0015: Kubernetes ecosystem environments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0016-cornerstone-status-command/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0016: Cornerstone status command
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0017-root-pyproject-toml-dependency-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0017: Root pyproject toml dependency management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0018-mkdocs-and-technical-writer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0018: Mkdocs and technical writer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0019-swarm-e2e-evaluations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0019: Swarm e2e evaluations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0020-agentic-semantic-versioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0020: Agentic semantic versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0021-skill-files-as-executable-prompt-logic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0021: Skill files as executable prompt logic
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0022-cognitive-complexity-gate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0022: Cognitive complexity gate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0023-services-as-reference-implementations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0023: Services as reference implementations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0024-cornerstone-starters-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0024: Cornerstone starters system
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0025-cornerstone-pip-first-dual-mode-cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0025: Cornerstone pip first dual mode cli
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0026-cornerstone-cli-implementation-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0026: Cornerstone cli implementation plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0027-sonarqube-self-hosted-quality-gate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0027: Sonarqube self hosted quality gate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0028-cornerstone-eval-command/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0028: Cornerstone eval command
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0029-composable-capability-agents-repo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0029: Composable capability agents repo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0030-agentic-skill-evolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0030: Agentic skill evolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0031-composable-capabilities-cli-migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0031: Composable capabilities cli migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0032-adr-management-workflow-tool/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0032: Adr management workflow tool
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0033-cornerstone-doctor-and-update/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0033: Cornerstone doctor and update
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0035-common-template-inheritance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0035: Common template inheritance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0036-github-branch-strategy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0036: Github branch strategy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0038-ruflo-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0038: Ruflo integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0039-tdd-bdd-dream-team-and-archaeology-starter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0039: Tdd bdd dream team and archaeology starter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0040-pipeline-starter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0040: Pipeline starter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0041-cookiecutter-creator-skill/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0041: Cookiecutter creator skill
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0042-mcp-server-security-standards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0042: Mcp server security standards
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0043-removal-of-deprecated-artifacts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0043: Removal of deprecated artifacts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0044-doctor-hooks-check/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0044: Doctor hooks check
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0001-observability-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0001: Observability system
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0002-postgresql-jsonb-event-schema/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0002: Postgresql jsonb event schema
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0003-opt-in-telemetry-via-env-var/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0003: Opt in telemetry via env var
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0004-project-level-claude-settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0004: Project level claude settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0005-session-start-skill-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0005: Session start skill sync
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0006-env-scaffold-and-secrets-at-generation-time/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0006: Env scaffold and secrets at generation time
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0007: Owasp cicd security posture
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0007: Owasp cicd security posture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#context-and-problem-statement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context and Problem Statement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decision-drivers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision Drivers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#owasp-cicd-top-10-mapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OWASP CI/CD Top 10 Mapping
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findings-decisions-and-dispositions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Findings, Decisions, and Dispositions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Findings, Decisions, and Dispositions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tier-1-remediate-immediately-this-adr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 1 — Remediate Immediately (this ADR)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tier 1 — Remediate Immediately (this ADR)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1-hardcoded-database-password-in-docker-composeyml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F1: Hardcoded database password in docker-compose.yml
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f2-internal-ip-address-committed-in-envexample" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F2: Internal IP address committed in .env.example
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f3-install_hookssh-silently-overwrites-existing-pre-commit-hooks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F3: install_hooks.sh silently overwrites existing pre-commit hooks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f4-path-traversal-not-rejected-in-check_adr_gatepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F4: Path traversal not rejected in check_adr_gate.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-2-mitigate-with-compensating-control-this-adr-deferred-implementation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 2 — Mitigate with Compensating Control (this ADR, deferred implementation)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tier 2 — Mitigate with Compensating Control (this ADR, deferred implementation)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f5-sync_agentssh-has-no-artifact-integrity-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F5: sync_agents.sh has no artifact integrity verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f6-telemetry-endpoint-uses-http-not-https" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F6: Telemetry endpoint uses HTTP, not HTTPS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f7-observability-dashboard-has-no-authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F7: Observability dashboard has no authentication
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f8-adr-gate-bypass-leaves-no-auditable-trail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F8: ADR gate bypass leaves no auditable trail
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-3-accept-risk-with-documented-rationale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 3 — Accept Risk (with documented rationale)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tier 3 — Accept Risk (with documented rationale)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f9-agent-hook-prompt-uses-unsanitized-arguments-prompt-injection-risk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F9: Agent hook prompt uses unsanitized $ARGUMENTS (prompt injection risk)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f10-squit-response-content-not-schema-validated" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F10: SQUIT response content not schema-validated
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#consequences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consequences
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Consequences">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#positive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Positive
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#negative" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Negative
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#neutral" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Neutral
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#implementation-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Implementation Checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#links" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Links
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0008-stitch-skills-replace-ux-expert/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0008: Stitch skills replace ux expert
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0009-problem-intake-skill/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0009: Problem intake skill
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0010-graph-service-centralized-mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0010: Graph service centralized mcp
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0011-cornerstone-builder-spec-driven-pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0011: Cornerstone builder spec driven pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0012-characterization-tester-skill/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0012: Characterization tester skill
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0013-hexagonal-architecture-standard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0013: Hexagonal architecture standard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0014-atomic-commit-policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0014: Atomic commit policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0015-kubernetes-ecosystem-environments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0015: Kubernetes ecosystem environments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0016-cornerstone-status-command/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0016: Cornerstone status command
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0017-root-pyproject-toml-dependency-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0017: Root pyproject toml dependency management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0018-mkdocs-and-technical-writer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0018: Mkdocs and technical writer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0019-swarm-e2e-evaluations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0019: Swarm e2e evaluations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0020-agentic-semantic-versioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0020: Agentic semantic versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0021-skill-files-as-executable-prompt-logic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0021: Skill files as executable prompt logic
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0022-cognitive-complexity-gate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0022: Cognitive complexity gate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0023-services-as-reference-implementations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0023: Services as reference implementations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0024-cornerstone-starters-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0024: Cornerstone starters system
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0025-cornerstone-pip-first-dual-mode-cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0025: Cornerstone pip first dual mode cli
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0026-cornerstone-cli-implementation-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0026: Cornerstone cli implementation plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0027-sonarqube-self-hosted-quality-gate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0027: Sonarqube self hosted quality gate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0028-cornerstone-eval-command/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0028: Cornerstone eval command
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0029-composable-capability-agents-repo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0029: Composable capability agents repo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0030-agentic-skill-evolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0030: Agentic skill evolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0031-composable-capabilities-cli-migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0031: Composable capabilities cli migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0032-adr-management-workflow-tool/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0032: Adr management workflow tool
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0033-cornerstone-doctor-and-update/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0033: Cornerstone doctor and update
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0035-common-template-inheritance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0035: Common template inheritance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0036-github-branch-strategy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0036: Github branch strategy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0038-ruflo-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0038: Ruflo integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0039-tdd-bdd-dream-team-and-archaeology-starter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0039: Tdd bdd dream team and archaeology starter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0040-pipeline-starter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0040: Pipeline starter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0041-cookiecutter-creator-skill/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0041: Cookiecutter creator skill
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0042-mcp-server-security-standards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0042: Mcp server security standards
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../knowledge/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Knowledge Base
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Knowledge Base
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../knowledge/agentic-skill-evolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agentic Skill Evolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../knowledge/atomic-commit-gate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atomic Commit Gate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../knowledge/collaboration-mandate-injection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collaboration Mandate Injection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../knowledge/cornerstone-cli-status-command/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Status Command
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../knowledge/hexagonal-architecture-stub-generator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hexagonal Architecture Stub Generator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../knowledge/knowledge-bridge-protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Knowledge Bridge Protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../knowledge/learning_log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learning Log
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../knowledge/sql-stored-procedure-naming-convention/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SQL Stored Procedure Naming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../knowledge/tdd-bdd-pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TDD+BDD Pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../knowledge/windows-developer-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows Developer Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tools/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tools
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#context-and-problem-statement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context and Problem Statement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decision-drivers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision Drivers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#owasp-cicd-top-10-mapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OWASP CI/CD Top 10 Mapping
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findings-decisions-and-dispositions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Findings, Decisions, and Dispositions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Findings, Decisions, and Dispositions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tier-1-remediate-immediately-this-adr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 1 — Remediate Immediately (this ADR)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tier 1 — Remediate Immediately (this ADR)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1-hardcoded-database-password-in-docker-composeyml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F1: Hardcoded database password in docker-compose.yml
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f2-internal-ip-address-committed-in-envexample" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F2: Internal IP address committed in .env.example
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f3-install_hookssh-silently-overwrites-existing-pre-commit-hooks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F3: install_hooks.sh silently overwrites existing pre-commit hooks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f4-path-traversal-not-rejected-in-check_adr_gatepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F4: Path traversal not rejected in check_adr_gate.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-2-mitigate-with-compensating-control-this-adr-deferred-implementation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 2 — Mitigate with Compensating Control (this ADR, deferred implementation)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tier 2 — Mitigate with Compensating Control (this ADR, deferred implementation)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f5-sync_agentssh-has-no-artifact-integrity-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F5: sync_agents.sh has no artifact integrity verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f6-telemetry-endpoint-uses-http-not-https" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F6: Telemetry endpoint uses HTTP, not HTTPS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f7-observability-dashboard-has-no-authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F7: Observability dashboard has no authentication
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f8-adr-gate-bypass-leaves-no-auditable-trail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F8: ADR gate bypass leaves no auditable trail
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-3-accept-risk-with-documented-rationale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 3 — Accept Risk (with documented rationale)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tier 3 — Accept Risk (with documented rationale)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f9-agent-hook-prompt-uses-unsanitized-arguments-prompt-injection-risk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F9: Agent hook prompt uses unsanitized $ARGUMENTS (prompt injection risk)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f10-squit-response-content-not-schema-validated" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F10: SQUIT response content not schema-validated
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#consequences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consequences
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Consequences">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#positive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Positive
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#negative" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Negative
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#neutral" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Neutral
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#implementation-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Implementation Checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#links" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Links
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0007-owasp-cicd-security-posture-for-cornerstone">ADR-0007: OWASP CI/CD Security Posture for Cornerstone</h1>
+<p><strong>Status:</strong> accepted
+<strong>Deciders:</strong> DeAcero Platform Team, AI Agent Guild
+<strong>Date:</strong> 2026-03-19</p>
+<hr />
+<h2 id="context-and-problem-statement">Context and Problem Statement</h2>
+<p>A full security review of the Cornerstone template was conducted against the
+<strong>OWASP Top 10 CI/CD Security Risks</strong> (2022) and applicable items from the
+<strong>OWASP Top 10 Web Application Security Risks</strong> (2021).</p>
+<p>16 findings were identified across severity tiers. This ADR documents the
+architectural decisions about which risks to remediate immediately, which to
+accept with mitigations, and which to defer to a later phase. It serves as the
+authority for all security-motivated changes to the template.</p>
+<hr />
+<h2 id="decision-drivers">Decision Drivers</h2>
+<ul>
+<li>Security must not block the primary workflow (SQL Server legacy modernization)</li>
+<li>Generated projects must still work without a running observability server</li>
+<li>Changes to the template must be backward-compatible with existing generated projects</li>
+<li>Secrets must never appear in committed files, logs, or agent context windows</li>
+<li>The skill-sync mechanism must not become a supply-chain attack vector</li>
+</ul>
+<hr />
+<h2 id="owasp-cicd-top-10-mapping">OWASP CI/CD Top 10 Mapping</h2>
+<table>
+<thead>
+<tr>
+<th>OWASP ID</th>
+<th>Name</th>
+<th>Assessment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CICD-SEC-1</td>
+<td>Insufficient Flow Control Mechanisms</td>
+<td>✅ Mitigated — ADR gate at pre-commit, Claude hook, and CI</td>
+</tr>
+<tr>
+<td>CICD-SEC-2</td>
+<td>Inadequate Identity and Access Management</td>
+<td>✅ Mitigated (POC) — HTTP Basic Auth on dashboard/query; ingest open by design</td>
+</tr>
+<tr>
+<td>CICD-SEC-3</td>
+<td>Dependency Chain Abuse</td>
+<td>⚠️ Partial — <code>sync_agents.sh</code> clones without signature verification</td>
+</tr>
+<tr>
+<td>CICD-SEC-4</td>
+<td>Poisoned Pipeline Execution (PPE)</td>
+<td>⚠️ Partial — agent hook prompt uses unsanitized <code>$ARGUMENTS</code></td>
+</tr>
+<tr>
+<td>CICD-SEC-5</td>
+<td>Insufficient PBAC</td>
+<td>✅ Mitigated — GitHub Actions jobs scoped to repository</td>
+</tr>
+<tr>
+<td>CICD-SEC-6</td>
+<td>Insufficient Credential Hygiene</td>
+<td>⚠️ Partial — DB password hardcoded in <code>docker-compose.yml</code>; <code>.env.example</code> leaks internal IP</td>
+</tr>
+<tr>
+<td>CICD-SEC-7</td>
+<td>Insecure System Configuration</td>
+<td>⚠️ Partial — observability dashboard unauthenticated; HTTP not HTTPS on telemetry</td>
+</tr>
+<tr>
+<td>CICD-SEC-8</td>
+<td>Ungoverned 3rd Party Services</td>
+<td>⚠️ Partial — SQUIT response content not validated</td>
+</tr>
+<tr>
+<td>CICD-SEC-9</td>
+<td>Improper Artifact Integrity Validation</td>
+<td>❌ Not addressed — downloaded skills have no checksum or signature</td>
+</tr>
+<tr>
+<td>CICD-SEC-10</td>
+<td>Insufficient Logging and Visibility</td>
+<td>✅ Mitigated — ADR gate bypasses appended to <code>.adr-gate-bypasses.log</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="findings-decisions-and-dispositions">Findings, Decisions, and Dispositions</h2>
+<h3 id="tier-1-remediate-immediately-this-adr">Tier 1 — Remediate Immediately (this ADR)</h3>
+<h4 id="f1-hardcoded-database-password-in-docker-composeyml">F1: Hardcoded database password in <code>docker-compose.yml</code></h4>
+<p><strong>OWASP:</strong> CICD-SEC-6, A02:2021 (Cryptographic Failures)
+<strong>Evidence:</strong> <code>POSTGRES_PASSWORD: telemetry_secret</code> hardcoded in plaintext.</p>
+<p><strong>Decision:</strong> Replace with <code>${POSTGRES_PASSWORD}</code> environment variable substitution.
+Add <code>.env</code> at <code>services/observability/</code> with a placeholder value and add it to
+<code>.gitignore</code>. Document required value in <code>services/observability/README.md</code>.</p>
+<p><strong>Implementation:</strong> <code>docker-compose.yml</code> → <code>${POSTGRES_PASSWORD}</code> substitution.
+New <code>services/observability/.env.example</code> with <code>POSTGRES_PASSWORD=change_me_in_production</code>.</p>
+<hr />
+<h4 id="f2-internal-ip-address-committed-in-envexample">F2: Internal IP address committed in <code>.env.example</code></h4>
+<p><strong>OWASP:</strong> CICD-SEC-6 (leaks network topology)
+<strong>Evidence:</strong> <code>AGENTIC_TELEMETRY_URL=http://VPS-IP-REDACTED:8000</code> in tracked <code>.env.example</code>.</p>
+<p><strong>Decision:</strong> Replace with a placeholder. Internal IPs must not appear in any committed file.</p>
+<p><strong>Implementation:</strong> Replace with <code>AGENTIC_TELEMETRY_URL=http://your-observability-host:8000</code>.</p>
+<hr />
+<h4 id="f3-install_hookssh-silently-overwrites-existing-pre-commit-hooks">F3: <code>install_hooks.sh</code> silently overwrites existing pre-commit hooks</h4>
+<p><strong>OWASP:</strong> CICD-SEC-7 (insecure system configuration — disabling other security controls)
+<strong>Evidence:</strong> <code>cat &gt; "$PRE_COMMIT"</code> overwrites without checking existing content.</p>
+<p><strong>Decision:</strong> Check for an existing hook before writing. If one exists, append
+Cornerstone's gate as a called script rather than replacing the entire hook file.
+Accept overwrite only if the existing hook was written by Cornerstone (detectable by
+a <code># cornerstone</code> banner comment).</p>
+<p><strong>Implementation:</strong> Update <code>install_hooks.sh</code> with existence check and merge logic.</p>
+<hr />
+<h4 id="f4-path-traversal-not-rejected-in-check_adr_gatepy">F4: Path traversal not rejected in <code>check_adr_gate.py</code></h4>
+<p><strong>OWASP:</strong> A01:2021 (Broken Access Control — path traversal)
+<strong>Evidence:</strong> <code>_normalise()</code> strips <code>./</code> but does not reject <code>..</code> segments.
+A staged file named <code>../../sensitive.py</code> could bypass guarded-pattern matching.</p>
+<p><strong>Decision:</strong> Add explicit rejection of paths containing <code>..</code> segments or starting
+with <code>/</code> in <code>_normalise()</code>.</p>
+<p><strong>Implementation:</strong> One-line guard in <code>_normalise()</code>.</p>
+<hr />
+<h3 id="tier-2-mitigate-with-compensating-control-this-adr-deferred-implementation">Tier 2 — Mitigate with Compensating Control (this ADR, deferred implementation)</h3>
+<h4 id="f5-sync_agentssh-has-no-artifact-integrity-verification">F5: <code>sync_agents.sh</code> has no artifact integrity verification</h4>
+<p><strong>OWASP:</strong> CICD-SEC-3 (Dependency Chain Abuse), CICD-SEC-9 (Improper Artifact Integrity Validation)
+<strong>Evidence:</strong> Skills are downloaded and installed via <code>rsync</code> with no checksum or
+GPG verification. A compromised <code>deagentic/cornerstone</code> repository would silently
+distribute malicious skill instructions to all generated projects.</p>
+<p><strong>Decision:</strong> Accept current risk for Phase F1 (MVP) with the following compensating
+controls:
+1. The 24-hour throttle limits blast radius to one sync per day per project.
+2. <code>gh repo clone</code> uses authenticated HTTPS, which reduces DNS spoofing risk.
+3. Version-change warnings (added in Fix 5) surface unexpected skill updates.</p>
+<p><strong>Deferred to Phase F2:</strong> Implement SHA-256 checksum verification of the skills
+directory against a signed manifest file published in <code>deagentic/cornerstone</code>. Add
+<code>--verify</code> flag to <code>sync_agents.sh</code>.</p>
+<p><strong>Accepted risk rationale:</strong> The upstream repository is owned by DeAcero. The
+primary threat vector (external attacker pushing to <code>deagentic/cornerstone</code>) is
+mitigated by GitHub repository access controls, not by client-side verification.
+Client-side verification is defense-in-depth and is planned but not blocking.</p>
+<hr />
+<h4 id="f6-telemetry-endpoint-uses-http-not-https">F6: Telemetry endpoint uses HTTP, not HTTPS</h4>
+<p><strong>OWASP:</strong> CICD-SEC-7, A02:2021 (Cryptographic Failures)
+<strong>Evidence:</strong> <code>AGENTIC_TELEMETRY_URL=http://...</code> in <code>.env.example</code>.
+CI metadata (commit SHA, run ID, branch ref) is transmitted in plaintext.</p>
+<p><strong>Decision:</strong> Mandate HTTPS for all production deployments. Update <code>.env.example</code>
+to use <code>https://</code> in the placeholder. The observability service (<code>services/observability/</code>)
+must be deployed behind a TLS-terminating reverse proxy (nginx, Caddy, or GCP Load Balancer).
+The template itself cannot enforce this at the SDK level without breaking HTTP-only
+local development setups.</p>
+<p><strong>Compensating control:</strong> <code>emit_ci_event.py</code> uses <code>urllib.request</code> which inherits
+the system CA bundle — certificate validation is on by default for HTTPS URLs.</p>
+<p><strong>Implementation:</strong> Update <code>.env.example</code> placeholder to <code>https://</code>. Add a note
+to <code>services/observability/README.md</code> mandating TLS in production.</p>
+<hr />
+<h4 id="f7-observability-dashboard-has-no-authentication">F7: Observability dashboard has no authentication</h4>
+<p><strong>OWASP:</strong> CICD-SEC-2 (Inadequate IAM), A07:2021 (Identification and Authentication Failures)
+<strong>Evidence:</strong> <code>app.mount("/", StaticFiles(...))</code> has no auth middleware.
+All telemetry events (CI runs, commit SHAs, project metadata) are readable by
+anyone with network access to port 8000.</p>
+<p><strong>Decision:</strong> Implement HTTP Basic Auth at the application layer for the POC phase.
+Deployment context is VPS/containers — GCP IAP is not available.
+Credentials are read from <code>DASHBOARD_USERNAME</code> / <code>DASHBOARD_PASSWORD</code> environment
+variables. When both are empty, auth is silently skipped (local dev convenience).
+The ingest endpoint (<code>POST /v1/events</code>) intentionally requires no auth so that CI
+agents can push telemetry without credential distribution.</p>
+<p><strong>Implementation:</strong> <code>secrets.compare_digest</code> in <code>app/main.py</code> middleware + Depends() on
+query router. Credentials in <code>.env</code> (never committed). Documented in
+<code>services/observability/README.md</code>.</p>
+<p><strong>Compensating controls for POC:</strong>
+- Service is not directly internet-exposed; nginx/Caddy terminates TLS (see F6)
+- Docker Compose binds to <code>127.0.0.1:8000</code> by default — no direct external access</p>
+<p><strong>Production upgrade path (Phase F2):</strong> Replace application-level Basic Auth with
+GCP Identity-Aware Proxy (or equivalent IdP) when the stack migrates off VPS.</p>
+<hr />
+<h4 id="f8-adr-gate-bypass-leaves-no-auditable-trail">F8: ADR gate bypass leaves no auditable trail</h4>
+<p><strong>OWASP:</strong> CICD-SEC-10 (Insufficient Logging and Visibility)
+<strong>Evidence:</strong> <code>[skip-adr]</code> in a commit message allows bypassing the gate.
+The bypass is logged only to <code>stdout</code> during the pre-commit run, not persisted.</p>
+<p><strong>Decision:</strong> Implement structured bypass audit log in <code>check_adr_gate.py</code>.
+On every bypass (either <code>--skip-adr</code> flag or <code>[skip-adr]</code> commit token),
+append a record to <code>.adr-gate-bypasses.log</code> containing: UTC timestamp, bypass
+reason, list of bypassed guarded files, and commit message snippet (truncated
+at 120 chars). Log writes are non-fatal — an <code>OSError</code> is silently swallowed
+to ensure the log never blocks a commit.</p>
+<p><strong>Implementation:</strong> <code>_record_bypass()</code> helper in <code>check_adr_gate.py</code>, called in
+both bypass branches. <code>.adr-gate-bypasses.log</code> is committed to the project
+repository (not gitignored) and is therefore auditable via <code>git log</code>.</p>
+<p><strong>Note:</strong> The commit message <code>[skip-adr]</code> token remains a valid audit trail on
+its own; the structured log adds machine-readable traceability.</p>
+<hr />
+<h3 id="tier-3-accept-risk-with-documented-rationale">Tier 3 — Accept Risk (with documented rationale)</h3>
+<h4 id="f9-agent-hook-prompt-uses-unsanitized-arguments-prompt-injection-risk">F9: Agent hook prompt uses unsanitized <code>$ARGUMENTS</code> (prompt injection risk)</h4>
+<p><strong>OWASP:</strong> CICD-SEC-4 (Poisoned Pipeline Execution — AI variant)
+<strong>Evidence:</strong> The <code>PreToolUse</code> hook injects <code>$ARGUMENTS</code> directly into the ADR Gate
+agent prompt, which could be poisoned by a malicious file path or tool input.</p>
+<p><strong>Accepted risk rationale:</strong> The ADR Gate agent reads <code>$ARGUMENTS</code> to extract a
+file path and make a binary allow/deny decision. The agent's output is constrained
+to a JSON structure (<code>permissionDecision: allow/deny</code>). Even if the input is
+adversarial, the worst outcome is an incorrect allow or deny decision — not code
+execution. The system is Claude Code running locally; the attacker would already
+need to control the developer's working directory.</p>
+<p><strong>Compensating control:</strong> The hook prompt uses a step-by-step decision algorithm
+that explicitly names the expected fields, reducing susceptibility to instruction
+injection.</p>
+<hr />
+<h4 id="f10-squit-response-content-not-schema-validated">F10: SQUIT response content not schema-validated</h4>
+<p><strong>OWASP:</strong> CICD-SEC-8 (Ungoverned 3rd Party Services)
+<strong>Evidence:</strong> <code>squit_client.py</code> returns <code>response.json()</code> without validating structure.</p>
+<p><strong>Accepted risk rationale:</strong> SQUIT is an internal DeAcero service. A compromised
+SQUIT response would affect discovery tool output quality, not pipeline security.
+The client does validate HTTP status via <code>raise_for_status()</code>.</p>
+<p><strong>Deferred improvement:</strong> Add Pydantic schema validation to <code>squit_client.py</code> in
+a future tool-writer sprint. This is a reliability improvement, not a security gate.</p>
+<hr />
+<h2 id="consequences">Consequences</h2>
+<h3 id="positive">Positive</h3>
+<ul>
+<li>All Tier 1 remediations eliminate known OWASP findings from committed code</li>
+<li>Accepted risks are now documented with explicit rationale, preventing surprise discoveries</li>
+<li>The deferred F2 items are formally tracked and cannot be forgotten</li>
+</ul>
+<h3 id="negative">Negative</h3>
+<ul>
+<li>The template must ship a pre-built <code>.env.example</code> for the observability service</li>
+<li><code>install_hooks.sh</code> becomes slightly more complex to handle pre-existing hooks</li>
+<li>Teams deploying the observability service must configure TLS themselves</li>
+</ul>
+<h3 id="neutral">Neutral</h3>
+<ul>
+<li>CICD-SEC-9 (artifact integrity) remains partially unaddressed until Phase F2;
+  the 24h throttle and version-change warnings are the primary defenses</li>
+</ul>
+<hr />
+<h2 id="implementation-checklist">Implementation Checklist</h2>
+<ul>
+<li>[x] F1: Move <code>POSTGRES_PASSWORD</code> to env var in <code>docker-compose.yml</code></li>
+<li>[x] F2: Replace internal IP in <code>{{cookiecutter.project_slug}}/.env.example</code></li>
+<li>[x] F3: Add existence check + merge logic to <code>install_hooks.sh</code></li>
+<li>[x] F4: Add <code>..</code> rejection to <code>_normalise()</code> in <code>check_adr_gate.py</code></li>
+<li>[x] F6: Update <code>.env.example</code> placeholder to use <code>https://</code></li>
+<li>[x] F6: Add TLS mandate note to <code>services/observability/README.md</code></li>
+<li>[x] F7: HTTP Basic Auth in <code>app/main.py</code> + credentials via env vars</li>
+<li>[x] F8: <code>_record_bypass()</code> appends to <code>.adr-gate-bypasses.log</code> on each bypass</li>
+<li>[ ] F5: Skill sync artifact integrity (SHA-256 + signed manifest) — Phase F2</li>
+<li>[ ] F7 (prod): Replace Basic Auth with GCP IAP on production migration — Phase F2</li>
+</ul>
+<hr />
+<h2 id="links">Links</h2>
+<ul>
+<li><a href="https://owasp.org/www-project-top-10-ci-cd-security-risks/">OWASP Top 10 CI/CD Security Risks</a></li>
+<li><a href="https://owasp.org/www-project-top-10/">OWASP Top 10 2021</a></li>
+<li>ADR-0001 — Observability System</li>
+<li>ADR-0003 — Opt-In Telemetry</li>
+<li>ADR-0006 — Env Scaffold and Secrets at Generation Time</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "search.suggest"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      
+        <script src="../../javascripts/mermaid.js"></script>
+      
+    
+  </body>
+</html>

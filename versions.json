@@ -3,5 +3,10 @@
     "version": "staging",
     "title": "staging",
     "aliases": []
+  },
+  {
+    "version": "latest",
+    "title": "latest",
+    "aliases": []
   }
 ]

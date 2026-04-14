@@ -1,0 +1,4946 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://cornerstone.kronosb.com/latest/general_architecture/">
+      
+      
+        <link rel="prev" href="../mcp_guide/">
+      
+      
+        <link rel="next" href="../future/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Architecture - Cornerstone Agentic CI</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#arquitectura-general-cornerstone" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Cornerstone Agentic CI" class="md-header__button md-logo" aria-label="Cornerstone Agentic CI" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Cornerstone Agentic CI
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Architecture
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../cli_reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  CLI Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../CORNERSTONE_CLI_MIGRATION_PLAN/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration Plan
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../mcp_guide/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  MCP Guide
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../future/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Roadmap
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../archeology/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Software Archeology
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../findings/FINDINGS/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Findings Ledger
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../adr/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Architecture Decision Records
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../knowledge/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Knowledge Base
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../tools/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Tools
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Cornerstone Agentic CI" class="md-nav__button md-logo" aria-label="Cornerstone Agentic CI" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Cornerstone Agentic CI
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli_reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CORNERSTONE_CLI_MIGRATION_PLAN/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration Plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mcp_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#posicion-en-el-ecosistema-deacero" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Posición en el ecosistema DeAcero
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#los-7-pilares-de-cornerstone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Los 7 Pilares de Cornerstone
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diagrama-de-componentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagrama de componentes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#los-5-core-pipelines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Los 5 Core Pipelines
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#knowledge-bridge-arqueologia-forward-tdd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Knowledge Bridge — Arqueología ↔ Forward-TDD
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#componentes-en-detalle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Componentes en detalle
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Componentes en detalle">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cornerstone-cli-factory-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cornerstone CLI (Factory Mode)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#los-5-starters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Los 5 Starters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#instrucciones-de-agente-multi-plataforma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instrucciones de agente (multi-plataforma)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#skills-cornerstone-agents-42-skills-en-taxonomia-de-3-capas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Skills (cornerstone-agents) — 42 skills en taxonomía de 3 capas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tools-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tools (tools/)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sdk-de-telemetria-telemetry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SDK de Telemetría (.telemetry/)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cicd-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CI/CD Pipeline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#observability-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observability Service
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#squit-mcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SQUIT MCP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sync-de-skills" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sync de Skills
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#evolucion-agentic-de-skills-adr-0030" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Evolución Agentic de Skills (ADR-0030)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#variables-de-entorno" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Variables de entorno
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#flujos-de-datos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Flujos de datos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#soporte-multi-plataforma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Soporte multi-plataforma
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mcps-disponibles-en-deacero" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCPs disponibles en DeAcero
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../future/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../archeology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software Archeology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../findings/FINDINGS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Findings Ledger
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../adr/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Decision Records
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture Decision Records
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0001-observability-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0001: Observability system
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0002-postgresql-jsonb-event-schema/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0002: Postgresql jsonb event schema
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0003-opt-in-telemetry-via-env-var/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0003: Opt in telemetry via env var
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0004-project-level-claude-settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0004: Project level claude settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0005-session-start-skill-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0005: Session start skill sync
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0006-env-scaffold-and-secrets-at-generation-time/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0006: Env scaffold and secrets at generation time
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0007-owasp-cicd-security-posture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0007: Owasp cicd security posture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0008-stitch-skills-replace-ux-expert/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0008: Stitch skills replace ux expert
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0009-problem-intake-skill/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0009: Problem intake skill
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0010-graph-service-centralized-mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0010: Graph service centralized mcp
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0011-cornerstone-builder-spec-driven-pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0011: Cornerstone builder spec driven pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0012-characterization-tester-skill/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0012: Characterization tester skill
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0013-hexagonal-architecture-standard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0013: Hexagonal architecture standard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0014-atomic-commit-policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0014: Atomic commit policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0015-kubernetes-ecosystem-environments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0015: Kubernetes ecosystem environments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0016-cornerstone-status-command/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0016: Cornerstone status command
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0017-root-pyproject-toml-dependency-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0017: Root pyproject toml dependency management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0018-mkdocs-and-technical-writer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0018: Mkdocs and technical writer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0019-swarm-e2e-evaluations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0019: Swarm e2e evaluations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0020-agentic-semantic-versioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0020: Agentic semantic versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0021-skill-files-as-executable-prompt-logic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0021: Skill files as executable prompt logic
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0022-cognitive-complexity-gate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0022: Cognitive complexity gate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0023-services-as-reference-implementations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0023: Services as reference implementations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0024-cornerstone-starters-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0024: Cornerstone starters system
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0025-cornerstone-pip-first-dual-mode-cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0025: Cornerstone pip first dual mode cli
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0026-cornerstone-cli-implementation-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0026: Cornerstone cli implementation plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0027-sonarqube-self-hosted-quality-gate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0027: Sonarqube self hosted quality gate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0028-cornerstone-eval-command/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0028: Cornerstone eval command
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0029-composable-capability-agents-repo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0029: Composable capability agents repo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0030-agentic-skill-evolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0030: Agentic skill evolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0031-composable-capabilities-cli-migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0031: Composable capabilities cli migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0032-adr-management-workflow-tool/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0032: Adr management workflow tool
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0033-cornerstone-doctor-and-update/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0033: Cornerstone doctor and update
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0035-common-template-inheritance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0035: Common template inheritance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0036-github-branch-strategy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0036: Github branch strategy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0038-ruflo-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0038: Ruflo integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0039-tdd-bdd-dream-team-and-archaeology-starter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0039: Tdd bdd dream team and archaeology starter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0040-pipeline-starter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0040: Pipeline starter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0041-cookiecutter-creator-skill/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0041: Cookiecutter creator skill
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0042-mcp-server-security-standards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0042: Mcp server security standards
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0043-removal-of-deprecated-artifacts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0043: Removal of deprecated artifacts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0044-doctor-hooks-check/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0044: Doctor hooks check
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0001-observability-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0001: Observability system
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0002-postgresql-jsonb-event-schema/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0002: Postgresql jsonb event schema
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0003-opt-in-telemetry-via-env-var/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0003: Opt in telemetry via env var
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0004-project-level-claude-settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0004: Project level claude settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0005-session-start-skill-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0005: Session start skill sync
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0006-env-scaffold-and-secrets-at-generation-time/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0006: Env scaffold and secrets at generation time
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0007-owasp-cicd-security-posture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0007: Owasp cicd security posture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0008-stitch-skills-replace-ux-expert/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0008: Stitch skills replace ux expert
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0009-problem-intake-skill/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0009: Problem intake skill
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0010-graph-service-centralized-mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0010: Graph service centralized mcp
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0011-cornerstone-builder-spec-driven-pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0011: Cornerstone builder spec driven pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0012-characterization-tester-skill/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0012: Characterization tester skill
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0013-hexagonal-architecture-standard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0013: Hexagonal architecture standard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0014-atomic-commit-policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0014: Atomic commit policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0015-kubernetes-ecosystem-environments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0015: Kubernetes ecosystem environments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0016-cornerstone-status-command/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0016: Cornerstone status command
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0017-root-pyproject-toml-dependency-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0017: Root pyproject toml dependency management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0018-mkdocs-and-technical-writer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0018: Mkdocs and technical writer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0019-swarm-e2e-evaluations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0019: Swarm e2e evaluations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0020-agentic-semantic-versioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0020: Agentic semantic versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0021-skill-files-as-executable-prompt-logic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0021: Skill files as executable prompt logic
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0022-cognitive-complexity-gate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0022: Cognitive complexity gate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0023-services-as-reference-implementations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0023: Services as reference implementations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0024-cornerstone-starters-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0024: Cornerstone starters system
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0025-cornerstone-pip-first-dual-mode-cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0025: Cornerstone pip first dual mode cli
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0026-cornerstone-cli-implementation-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0026: Cornerstone cli implementation plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0027-sonarqube-self-hosted-quality-gate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0027: Sonarqube self hosted quality gate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0028-cornerstone-eval-command/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0028: Cornerstone eval command
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0029-composable-capability-agents-repo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0029: Composable capability agents repo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0030-agentic-skill-evolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0030: Agentic skill evolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0031-composable-capabilities-cli-migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0031: Composable capabilities cli migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0032-adr-management-workflow-tool/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0032: Adr management workflow tool
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0033-cornerstone-doctor-and-update/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0033: Cornerstone doctor and update
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0035-common-template-inheritance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0035: Common template inheritance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0036-github-branch-strategy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0036: Github branch strategy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0038-ruflo-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0038: Ruflo integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0039-tdd-bdd-dream-team-and-archaeology-starter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0039: Tdd bdd dream team and archaeology starter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0040-pipeline-starter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0040: Pipeline starter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0041-cookiecutter-creator-skill/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0041: Cookiecutter creator skill
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0042-mcp-server-security-standards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0042: Mcp server security standards
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../knowledge/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Knowledge Base
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Knowledge Base
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../knowledge/agentic-skill-evolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agentic Skill Evolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../knowledge/atomic-commit-gate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atomic Commit Gate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../knowledge/collaboration-mandate-injection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collaboration Mandate Injection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../knowledge/cornerstone-cli-status-command/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Status Command
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../knowledge/hexagonal-architecture-stub-generator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hexagonal Architecture Stub Generator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../knowledge/knowledge-bridge-protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Knowledge Bridge Protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../knowledge/learning_log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learning Log
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../knowledge/sql-stored-procedure-naming-convention/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SQL Stored Procedure Naming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../knowledge/tdd-bdd-pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TDD+BDD Pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../knowledge/windows-developer-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows Developer Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../tools/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tools
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#posicion-en-el-ecosistema-deacero" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Posición en el ecosistema DeAcero
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#los-7-pilares-de-cornerstone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Los 7 Pilares de Cornerstone
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diagrama-de-componentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagrama de componentes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#los-5-core-pipelines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Los 5 Core Pipelines
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#knowledge-bridge-arqueologia-forward-tdd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Knowledge Bridge — Arqueología ↔ Forward-TDD
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#componentes-en-detalle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Componentes en detalle
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Componentes en detalle">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cornerstone-cli-factory-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cornerstone CLI (Factory Mode)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#los-5-starters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Los 5 Starters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#instrucciones-de-agente-multi-plataforma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instrucciones de agente (multi-plataforma)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#skills-cornerstone-agents-42-skills-en-taxonomia-de-3-capas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Skills (cornerstone-agents) — 42 skills en taxonomía de 3 capas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tools-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tools (tools/)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sdk-de-telemetria-telemetry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SDK de Telemetría (.telemetry/)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cicd-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CI/CD Pipeline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#observability-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observability Service
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#squit-mcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SQUIT MCP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sync-de-skills" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sync de Skills
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#evolucion-agentic-de-skills-adr-0030" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Evolución Agentic de Skills (ADR-0030)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#variables-de-entorno" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Variables de entorno
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#flujos-de-datos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Flujos de datos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#soporte-multi-plataforma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Soporte multi-plataforma
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mcps-disponibles-en-deacero" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCPs disponibles en DeAcero
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="arquitectura-general-cornerstone">Arquitectura General — Cornerstone</h1>
+<blockquote>
+<p>Cornerstone es el scaffold de infraestructura agentic de DeAcero. Este documento describe sus componentes, cómo encajan entre sí, y cómo se integran con la Plataforma de Datos y Analítica del grupo.</p>
+<p>Para la visión futura y el roadmap ver <a href="../future/">future.md</a>.</p>
+</blockquote>
+<hr />
+<h2 id="posicion-en-el-ecosistema-deacero">Posición en el ecosistema DeAcero</h2>
+<pre class="mermaid"><code>graph TB
+    subgraph deacero["Plataforma de Datos y Analítica — DeAcero"]
+        direction TB
+        subgraph legacy["Sistemas Legacy"]
+            SQL["250+ instancias SQL Server\n2005-2019"]
+            APPS["65 sistemas\n~13M líneas C#/VB.NET"]
+            BB["645 repos Bitbucket\n47 proyectos"]
+        end
+
+        subgraph modern["Plataforma Moderna (GCP)"]
+            BQ["BigQuery\nDWH central"]
+            DBT["dbt\nSilver/Gold"]
+            ALDB["AlloyDB ODS\n769 tablas"]
+            COMP["Cloud Composer 2\nOrquestación"]
+        end
+
+        subgraph agents["Capa Agentic (F3 target)"]
+            CS["⬡ Cornerstone\nScaffold + Skills + Telemetría"]
+            SQUIT_SVC["SQUIT MCP\n5.7M objetos SQL"]
+            OBS["Observability Service\nFastAPI + PostgreSQL"]
+        end
+    end
+
+    legacy --&gt;|Archaeology Pipeline| CS
+    CS --&gt;|modernización guiada| modern
+    CS --&gt;|telemetría de agentes| OBS
+    CS --&gt;|búsqueda semántica| SQUIT_SVC</code></pre>
+<hr />
+<h2 id="los-7-pilares-de-cornerstone">Los 7 Pilares de Cornerstone</h2>
+<p>La arquitectura de Cornerstone se fundamenta en siete pilares estratégicos que garantizan la escalabilidad, gobernanza y eficiencia de la ingeniería agentic en DeAcero:</p>
+<ol>
+<li><strong>La Herramienta Central: Dual-Mode CLI y Servidores MCP</strong>: Operación dual como generador de proyectos (Factory Mode) y herramienta de runtime, con integración nativa al ecosistema Model Context Protocol (<strong>ADR-0025</strong>, <strong>ADR-0024</strong>).</li>
+<li><strong>Estructura del Código: Arquitectura Hexagonal</strong>: Adopción de patrones de diseño que separan la lógica de negocio de los agentes y la infraestructura, facilitando la mantenibilidad y evolución tecnológica (<strong>ADR-0013</strong>).</li>
+<li><strong>Gobernanza y "Quality Gates"</strong>: Aplicación rigurosa de controles de calidad (ADR Gate, Atomic Commits, SemVer Agentic) para asegurar la integridad del ciclo de vida del software (<strong>ADR-0007</strong>, <strong>ADR-0021</strong>, <strong>ADR-0014</strong>, <strong>ADR-0020</strong>, <strong>ADR-0022</strong>).</li>
+<li><strong>Inteligencia Artificial como Código (Prompts as Code)</strong>: Tratamiento de prompts y skills como activos de software versionables, testeables y documentados (<strong>ADR-0021</strong>, <strong>ADR-0018</strong>).</li>
+<li><strong>Telemetría y Observabilidad Centralizada</strong>: Visibilidad total sobre el comportamiento, costos y efectividad de los agentes mediante instrumentación "fire-and-forget" (<strong>ADR-0001</strong> a <strong>ADR-0003</strong>).</li>
+<li><strong>El Oráculo Central: graph-service MCP</strong>: Centralización del descubrimiento de servicios y conocimiento distribuido a través de una interfaz MCP unificada (<strong>ADR-0010</strong>).</li>
+<li><strong>TDD+BDD Dream Team</strong>: El equipo de desarrollo agentic que garantiza calidad desde el inicio. Workflow mandatorio: tech-lead → bdd-writer → tdd-developer → code-reviewer → qa-validator (ADR-0039).</li>
+</ol>
+<hr />
+<h2 id="diagrama-de-componentes">Diagrama de componentes</h2>
+<pre class="mermaid"><code>graph TB
+    subgraph template["cornerstone CLI (Factory Mode)"]
+        CJ["cornerstone new\nselección de starter"]
+        HOOK["post_gen_project.py\n.cornerstone marker"]
+    end
+
+    subgraph project["Proyecto generado (por equipo)"]
+        INSTR["Instrucciones multi-plataforma\nAGENTS.md (router) · CLAUDE.md · GEMINI.md"]
+        FRAGS[".agents/AGENTS.*.md\nFragmentos por capacidad"]
+        SKILLS[".agents/skills/\nCopiado desde shared brain via sparse-checkout"]
+        TOOLS["tools/\nADR gate · discovery · emit_ci"]
+        TEL[".telemetry/\nSDK fire-and-forget"]
+        CI[".github/workflows/ci.yml\nADR gate → tests → telemetría"]
+        ENV[".env\nSQUIT_API_KEY · AGENTIC_TELEMETRY_URL"]
+        RMCP[".mcp.json\nRuntime MCP Server"]
+    end
+
+    subgraph services["Servicios centrales"]
+        OBS["Observability Service\nFastAPI + PostgreSQL\nVPS-IP-REDACTED:8000"]
+        SQUIT["SQUIT MCP\nsquit-mcp.deacero.us\n5.7M objetos SQL legacy"]
+        ATL["Atlassian MCP\nJira + Confluence\n117 espacios"]
+    end
+
+    subgraph sync["Sincronización automática"]
+        SYNCH["sync_agents.sh\nUserPromptSubmit hook · 24h throttle\nRequiere: gh auth login"]
+    end
+
+    CJ --&gt; HOOK
+    HOOK --&gt;|genera| project
+    SYNCH --&gt;|gh CLI pull · rsync| SKILLS
+    SYNCH -.-&gt;|fuente| template
+
+    TEL --&gt;|AGENTIC_TELEMETRY_URL set| OBS
+    CI  --&gt;|ci.run event| OBS
+    TOOLS --&gt;|SQUIT_API_KEY| SQUIT
+
+    CLI["cornerstone CLI (Runtime Mode)\nstatus · emit · eval · mcp"]
+    OBS --&gt;|GET /v1/summary| CLI</code></pre>
+<hr />
+<h2 id="los-5-core-pipelines">Los 5 Core Pipelines</h2>
+<p>Cornerstone está estructurado alrededor de los 5 pipelines de agentic engineering de DeAcero:</p>
+<pre class="mermaid"><code>graph TB
+    subgraph arch["Team Arqueología"]
+        direction LR
+        L["Sistema\nLegacy"] --&gt; A["1. ARCHAEOLOGY\nsoftware-archeologist\nretro-engineer\nSQUIT MCP"]
+        A --&gt; BW["2. BDD SPECS\nbdd-writer\ncharacterization-tester"]
+        BW --&gt; KB["docs/knowledge/\nKNOWLEDGE_BRIDGE.md"]
+    end
+
+    subgraph forward["Team Forward-TDD"]
+        direction LR
+        TL["3. TECH LEAD\nStory intake\nAC definition"] --&gt; TD["4. TDD DEVELOPER\nRED → GREEN\nREFACTOR"]
+        TD --&gt; CR["5. CODE REVIEW\ncode-reviewer\nqa-validator"]
+        CR --&gt; M["Sistema\nModerno\n(GCP)"]
+    end
+
+    KB --&gt;|"handoff:\n.feature files\ndomain knowledge"| TL
+    A --&gt;|"aprende de"| KB
+    CR --&gt;|"discrepancias"| KB</code></pre>
+<table>
+<thead>
+<tr>
+<th>Pipeline</th>
+<th>Skill(s) activos</th>
+<th>Herramientas</th>
+<th>Artefactos de salida</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Archaeology</strong></td>
+<td>software-archeologist, retro-engineer</td>
+<td>squit_client, sql_topology, call_tree, decompiler_manager</td>
+<td>executions-graph.dot, FINDINGS.md, BDD stubs</td>
+</tr>
+<tr>
+<td><strong>Docs</strong></td>
+<td>adr-writer, decision-logger, learning-protocol</td>
+<td>sql_logic_parser, decision_extractor</td>
+<td>ADRs, docs/knowledge/, learning_log.md</td>
+</tr>
+<tr>
+<td><strong>Architecture</strong></td>
+<td>architect, bdd-writer, code-reviewer</td>
+<td>-</td>
+<td>ADRs, .feature files, review reports</td>
+</tr>
+<tr>
+<td><strong>Re-implementation</strong></td>
+<td>tool-writer, database-expert, gitops-expert</td>
+<td>kedro_lineage_builder, api_mapper</td>
+<td>código, tests, pipelines dbt/Kedro</td>
+</tr>
+<tr>
+<td><strong>TDD+BDD</strong></td>
+<td>tech-lead, tdd-developer, qa-validator, bdd-writer, code-reviewer</td>
+<td>-</td>
+<td>AC verificados, test coverage ≥ 100%, qa-validator sign-off</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="knowledge-bridge-arqueologia-forward-tdd">Knowledge Bridge — Arqueología ↔ Forward-TDD</h2>
+<p>El starter <code>archaeology</code> y los starters de implementación comparten conocimiento a través de un protocolo formal:</p>
+<table>
+<thead>
+<tr>
+<th>Artefacto</th>
+<th>Produce</th>
+<th>Consume</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.feature</code> files</td>
+<td>Team arqueología (bdd-writer)</td>
+<td>Team forward (tdd-developer — RED phase)</td>
+</tr>
+<tr>
+<td><code>docs/knowledge/glossary.md</code></td>
+<td>Ambos teams</td>
+<td>Ambos teams</td>
+</tr>
+<tr>
+<td><code>docs/knowledge/data-models.md</code></td>
+<td>Arqueología</td>
+<td>architect, tdd-developer</td>
+</tr>
+<tr>
+<td><code>docs/adr/</code> (legacy)</td>
+<td>Arqueología</td>
+<td>adr-writer (forward team)</td>
+</tr>
+<tr>
+<td><code>docs/knowledge/discrepancies.md</code></td>
+<td>Forward team</td>
+<td>bdd-writer (rewrite specs)</td>
+</tr>
+</tbody>
+</table>
+<p>El mecanismo de sincronización es el skill <code>learning-protocol</code>. Ver <code>KNOWLEDGE_BRIDGE.md</code> en cada proyecto de arqueología generado.</p>
+<hr />
+<h2 id="componentes-en-detalle">Componentes en detalle</h2>
+<h3 id="cornerstone-cli-factory-mode">Cornerstone CLI (Factory Mode)</h3>
+<p>Fuente de verdad del ecosistema distribuido como paquete pip. Un equipo corre <code>cornerstone new</code> una sola vez para generar su proyecto con una arquitectura de modo dual guiada por el contexto (ADR-0025).</p>
+<ul>
+<li><strong><code>cornerstone/data/starters/</code></strong> — Catálogo de starters ocultando a cookiecutter como motor interno.</li>
+<li><strong><code>hooks/post_gen_project.py</code></strong> — post-generación: escribe el marker <code>.cornerstone</code>, parchea placeholders en <code>_copy_without_render</code> y genera el <code>.mcp.json</code> que conecta al agente con el Runtime MCP.</li>
+</ul>
+<h3 id="los-5-starters">Los 5 Starters</h3>
+<table>
+<thead>
+<tr>
+<th>Starter</th>
+<th>Propósito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>base</code></td>
+<td>Proyecto genérico agentic con telemetría, ADR gate y skills comunes</td>
+</tr>
+<tr>
+<td><code>cli</code></td>
+<td>CLI dual-mode (Factory + Runtime) con entrypoint y adaptadores aislados</td>
+</tr>
+<tr>
+<td><code>mcp</code></td>
+<td>Servidor MCP con herramientas, recursos y prompts pre-configurados</td>
+</tr>
+<tr>
+<td><code>api</code></td>
+<td>API REST (FastAPI) con arquitectura hexagonal y skills de backend</td>
+</tr>
+<tr>
+<td><code>archaeology</code></td>
+<td>Proyecto de arqueología legacy: retro-engineer, cobol-analyst, software-archeologist, KNOWLEDGE_BRIDGE.md y output/handoff/ pre-configurados</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code>cornerstone<span class="w"> </span>new<span class="w"> </span>--starter<span class="w"> </span>archaeology<span class="w"> </span>--name<span class="w"> </span>my-legacy-system
+</code></pre></div>
+<h3 id="instrucciones-de-agente-multi-plataforma">Instrucciones de agente (multi-plataforma)</h3>
+<p>Cada archivo delega a <code>AGENTS.md</code> como fuente única de verdad:</p>
+<table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Plataforma</th>
+<th>Costo en tokens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CLAUDE.md</code></td>
+<td>Claude Code CLI</td>
+<td>Lean — importa AGENTS.md</td>
+</tr>
+<tr>
+<td><code>AGENTS.md</code></td>
+<td>Todos los agentes</td>
+<td>Fuente de verdad completa</td>
+</tr>
+<tr>
+<td><code>GEMINI.md</code></td>
+<td>Gemini CLI</td>
+<td>Lean — importa AGENTS.md</td>
+</tr>
+<tr>
+<td><code>.cursorrules</code></td>
+<td>Cursor IDE</td>
+<td>Lean — importa AGENTS.md</td>
+</tr>
+</tbody>
+</table>
+<h3 id="skills-cornerstone-agents-42-skills-en-taxonomia-de-3-capas">Skills (<code>cornerstone-agents</code>) — 42 skills en taxonomía de 3 capas</h3>
+<p>Las skills viven en el repositorio compartido <code>deagentic/cornerstone-agents</code> y se sincronizan a <code>.agents/skills/</code> via <code>cornerstone sync</code>. La taxonomía tiene tres capas (ADR-0029):</p>
+<div class="highlight"><pre><span></span><code>cornerstone-agents/
+├── common/                    ← siempre incluido en todos los proyectos
+│   ├── adr-writer/
+│   ├── architect/
+│   ├── bdd-writer/
+│   ├── code-reviewer/
+│   ├── tech-lead/
+│   ├── tdd-developer/
+│   ├── qa-validator/
+│   └── ... (16 skills)
+│
+├── capabilities/
+│   ├── archaeology/           ← análisis de código legacy
+│   │   ├── cobol-analyst/
+│   │   ├── retro-engineer/
+│   │   └── ... (6 skills)
+│   ├── server/                ← backends, APIs, MCP servers
+│   ├── frontend/              ← stitch/* skills de UI
+│   ├── hardware/              ← embedded, serial, USB-HID, NFC...
+│   └── pipeline/              ← Kedro, dbt, SQUIT-data (4 skills)
+│
+└── integrations/
+    ├── server+pipeline/       ← emergente: Kedro MCP adapter
+    └── archaeology+pipeline/  ← emergente: pipeline desde arqueología
+</code></pre></div>
+<p>Un proyecto declara sus capacidades en <code>.cornerstone</code>:
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;capabilities&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;server&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;archaeology&quot;</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">&quot;agents_ref&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;main&quot;</span>
+<span class="p">}</span>
+</code></pre></div></p>
+<p><code>cornerstone sync</code> resuelve automáticamente las integraciones aplicables y copia solo los skills relevantes.</p>
+<p>Cada skill tiene tres artefactos:
+<div class="highlight"><pre><span></span><code>.agents/skills/&lt;nombre&gt;/
+├── SKILL.md      ← implementación: cómo se comporta (puede cambiar)
+├── soul.md       ← especificación: qué debe ser siempre (requiere ADR para cambiar)
+└── evals/
+    └── evals.json ← casos de prueba que definen el comportamiento esperado
+</code></pre></div></p>
+<h3 id="tools-tools">Tools (<code>tools/</code>)</h3>
+<div class="highlight"><pre><span></span><code>tools/
+├── check_adr_gate.py       ← ADR gate (CI enforcement)
+├── emit_ci_event.py        ← emite ci.run al Observability Service
+├── sync_agents.sh          ← sincroniza skills desde deagentic/cornerstone
+└── software/discovery/     ← 17 herramientas de análisis legacy
+    ├── squit_client.py     ← cliente SQUIT MCP (búsqueda semántica SQL)
+    ├── sql_topology.py     ← grafo de dependencias entre SPs
+    ├── call_tree.py        ← árbol de llamadas desde entry points
+    ├── sql_logic_parser.py ← extrae lógica de negocio de stored procedures
+    ├── structure_mapper.py ← mapa de módulos y dependencias Python
+    ├── api_mapper.py       ← inventario de llamadas a APIs externas
+    ├── decompiler_manager.py ← gestiona ILSpy/CFR para .NET y Java
+    └── ...
+</code></pre></div>
+<h3 id="sdk-de-telemetria-telemetry">SDK de Telemetría (<code>.telemetry/</code>)</h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># fire-and-forget — nunca bloquea, nunca lanza excepciones</span>
+<span class="c1"># no-op completo si AGENTIC_TELEMETRY_URL no está configurado</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.telemetry</span><span class="w"> </span><span class="kn">import</span> <span class="n">send_event</span><span class="p">,</span> <span class="n">skill_span</span><span class="p">,</span> <span class="n">tool_span</span><span class="p">,</span> <span class="n">track_knowledge_created</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Módulo</th>
+<th>Propósito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>client.py</code></td>
+<td><code>send_event()</code>, <code>is_telemetry_enabled()</code></td>
+</tr>
+<tr>
+<td><code>decorators.py</code></td>
+<td><code>@skill_span</code>, <code>@tool_span</code> — instrumentación con una línea</td>
+</tr>
+<tr>
+<td><code>schema.py</code></td>
+<td>Definiciones de los 6 tipos de evento</td>
+</tr>
+<tr>
+<td><code>cost_rates.py</code></td>
+<td>Tabla de precios Claude + Gemini → USD estimado</td>
+</tr>
+<tr>
+<td><code>otel.py</code></td>
+<td>Bridge OpenTelemetry/OpenLLMetry (opcional)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="cicd-pipeline">CI/CD Pipeline</h3>
+<pre class="mermaid"><code>graph LR
+    PR["Push / PR"] --&gt; ADR{"ADR gate\ncheck_adr_gate.py"}
+    ADR --&gt;|"library/*.py\nsin ADR nuevo"| BLOCK["❌ merge\nbloqueado"]
+    ADR --&gt;|"pasa\no [skip-adr]"| TEST["Tests + Lint\npytest · ruff · mypy"]
+    TEST --&gt; EMIT["emit_ci_event.py\nci.run → Observability"]
+    EMIT --&gt; DONE["✅"]</code></pre>
+<h3 id="observability-service">Observability Service</h3>
+<p>Microservicio central para visibilidad cross-team del uso de agentes IA en DeAcero.</p>
+<p><strong>Deployment:</strong> <code>VPS-IP-REDACTED:8000</code> (Docker Compose — mismo servidor que code-server)</p>
+<p><strong>6 tipos de evento y su semántica:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Evento</th>
+<th>Cuándo</th>
+<th>Datos clave</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>project.generated</code></td>
+<td><code>cornerstone new</code></td>
+<td>project_slug, python_version</td>
+</tr>
+<tr>
+<td><code>skill.invoked</code></td>
+<td>Agente activa un skill</td>
+<td>skill_name, model, tokens, costo_usd</td>
+</tr>
+<tr>
+<td><code>tool.executed</code></td>
+<td>Se ejecuta una tool</td>
+<td>tool_name, tool_path, duration_ms</td>
+</tr>
+<tr>
+<td><code>ci.run</code></td>
+<td>Finaliza un run de CI</td>
+<td>adr_gate_passed, tests_passed, ref</td>
+</tr>
+<tr>
+<td><code>knowledge.created</code></td>
+<td>Se crea ADR, skill, o doc</td>
+<td>kind, path</td>
+</tr>
+<tr>
+<td><code>knowledge.used</code></td>
+<td>Se lee un artifact de conocimiento</td>
+<td>kind, path</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Schema:</strong> Tabla única <code>events</code> con payload <code>JSONB</code> (ADR-0002). Vista materializada <code>mv_summary</code> para dashboards.</p>
+<p><strong>Multi-tenant:</strong> Una instancia central. Cada proyecto se identifica por su <code>project_slug</code> único.</p>
+<p><strong>CLI:</strong>
+<div class="highlight"><pre><span></span><code>cornerstone<span class="w"> </span>report<span class="w"> </span>summary<span class="w">  </span>--url<span class="w"> </span><span class="nv">$AGENTIC_TELEMETRY_URL</span>
+cornerstone<span class="w"> </span>report<span class="w"> </span>cost<span class="w">     </span>--url<span class="w"> </span><span class="nv">$AGENTIC_TELEMETRY_URL</span><span class="w"> </span>--group-by<span class="w"> </span>model
+cornerstone<span class="w"> </span>report<span class="w"> </span>events<span class="w">   </span>--url<span class="w"> </span><span class="nv">$AGENTIC_TELEMETRY_URL</span><span class="w"> </span>--event-type<span class="w"> </span>skill.invoked
+</code></pre></div></p>
+<h3 id="squit-mcp">SQUIT MCP</h3>
+<p>Búsqueda semántica sobre <strong>5.7 millones de objetos SQL legacy de DeAcero</strong> (stored procedures, vistas, funciones, tablas de 250+ instancias SQL Server).</p>
+<table>
+<thead>
+<tr>
+<th>Atributo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>URL</td>
+<td><code>https://squit-mcp.deacero.us/mcp</code></td>
+</tr>
+<tr>
+<td>Auth</td>
+<td><code>SQUIT_API_KEY</code> (header <code>X-API-Key</code>)</td>
+</tr>
+<tr>
+<td>Tools</td>
+<td><code>squit_search</code>, <code>squit_get_code</code>, <code>squit_dependencies</code></td>
+</tr>
+<tr>
+<td>Cliente</td>
+<td><code>tools/software/discovery/squit_client.py</code></td>
+</tr>
+<tr>
+<td>Infraestructura</td>
+<td>Docker en <code>VPS-IP-REDACTED</code>, GCP credentials</td>
+</tr>
+</tbody>
+</table>
+<p>SQUIT es el habilitador del <strong>Archaeology Pipeline</strong>: permite encontrar stored procedures por significado de negocio ("cálculo de precio mínimo", "ajuste de inventario") sin conocer el nombre del objeto.</p>
+<h3 id="sync-de-skills">Sync de Skills</h3>
+<p>El sync es automático al inicio de sesión MCP y también puede invocarse manualmente con <code>cornerstone sync</code>. Incluye un <strong>eval gate</strong> que protege los skills locales de regresiones (ADR-0029, ADR-0030):</p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant A as Agente / MCP startup
+    participant S as cornerstone sync
+    participant R as cornerstone-agents repo
+    participant G as eval_gate.py
+
+    A-&gt;&gt;S: cornerstone sync
+    S-&gt;&gt;R: git ls-remote (check HEAD, ~50ms)
+    alt cache ya está en la última versión
+        S--&gt;&gt;A: no-op silencioso
+    else hay commits nuevos
+        S-&gt;&gt;R: git fetch --depth=1 + sparse-checkout
+        R--&gt;&gt;S: SKILL.md actualizados
+        loop por cada skill modificado
+            S-&gt;&gt;G: run_eval_gate(skill, old_version, new_version)
+            alt nuevo gana en todos los evals
+                G--&gt;&gt;S: ACCEPT → overwrite local
+            else nuevo viola soul.md o regresa en evals
+                G--&gt;&gt;S: REJECT → restaurar versión anterior
+            else nuevo tiene behaviors nuevos no cubiertos
+                G-&gt;&gt;G: cornerstone new agent --eval-only
+                G--&gt;&gt;S: SPECIATE → crear dos sub-agentes especializados
+            end
+        end
+    end</code></pre>
+<p><strong>Selección de skills por capacidad:</strong>
+<div class="highlight"><pre><span></span><code><span class="c1"># Solo descarga common/ + capabilities/server/ + integrations/server+pipeline/</span>
+cornerstone<span class="w"> </span>sync<span class="w"> </span>--capabilities<span class="w"> </span>server,pipeline
+</code></pre></div></p>
+<h3 id="evolucion-agentic-de-skills-adr-0030">Evolución Agentic de Skills (ADR-0030)</h3>
+<p>Cornerstone trata los skills como organismos que evolucionan, no como archivos estáticos. El ciclo completo:</p>
+<pre class="mermaid"><code>graph TB
+    CREATE["cornerstone new agent &amp;lt;nombre&amp;gt;\ncrea SKILL.md + soul.md + evals"] --&gt; PUSH
+    PUSH["PR a cornerstone-agents"] --&gt; SYNC
+    SYNC["cornerstone sync\n(session start o manual)"] --&gt; GATE
+
+    GATE{"eval_gate.py\n¿El nuevo skill es mejor?"}
+
+    GATE --&gt;|"nuevo gana todos los evals"| ACCEPT["ACCEPT\noverwrite local"]
+    GATE --&gt;|"soul violation\no regresión sin behaviors nuevos"| REJECT["REJECT\nrestaurar versión anterior"]
+    GATE --&gt;|"old gana evals existentes\n+ new tiene behaviors nuevos"| SPECIATE
+
+    SPECIATE["SPECIATE\ncornerstone new agent --evolve"]
+    SPECIATE --&gt; OLD_SUB["bdd-writer\n(behaviors A+B+C hardened)"]
+    SPECIATE --&gt; NEW_SUB["bdd-writer-extended\n(behaviors A+B+D)"]</code></pre>
+<p><strong>Los tres artefactos de un skill:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Artefacto</th>
+<th>Rol</th>
+<th>Quién lo cambia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SKILL.md</code></td>
+<td>Implementación — instrucciones al agente</td>
+<td><code>cornerstone new agent</code> ó PR humano</td>
+</tr>
+<tr>
+<td><code>soul.md</code></td>
+<td>Especificación — invariantes no negociables</td>
+<td>Solo con ADR aprobado</td>
+</tr>
+<tr>
+<td><code>evals/evals.json</code></td>
+<td>Contrato — casos de prueba</td>
+<td><code>cornerstone new agent --eval-only</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>El modelo de especiación</strong> evita que un skill generalista degrade con el tiempo. Cuando un candidato introduce behaviors genuinamente nuevos pero regresa en los existentes, se crean dos sub-agentes especializados — cada uno optimizado para su dominio — en lugar de elegir un ganador.</p>
+<p>Ver el artículo completo: <a href="../knowledge/agentic-skill-evolution/">Agentic Skill Evolution</a>.</p>
+<hr />
+<h2 id="variables-de-entorno">Variables de entorno</h2>
+<p>Todas centralizadas en <code>.env</code>. El archivo se genera pre-llenado con los valores del cookiecutter.</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Requerida</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SQUIT_API_KEY</code></td>
+<td>Para SQUIT</td>
+<td>API key de búsqueda semántica SQL legacy</td>
+</tr>
+<tr>
+<td><code>AGENTIC_TELEMETRY_URL</code></td>
+<td>Para observabilidad</td>
+<td>URL del Observability Service (<code>http://VPS-IP-REDACTED:8000</code>)</td>
+</tr>
+<tr>
+<td><code>AGENTIC_TELEMETRY_DEBUG</code></td>
+<td>Opcional</td>
+<td><code>1</code> para logs de telemetría en stderr</td>
+</tr>
+<tr>
+<td><code>OTEL_EXPORTER_OTLP_ENDPOINT</code></td>
+<td>Opcional</td>
+<td>Override del endpoint OTLP (si se usa el bridge OTel)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="flujos-de-datos">Flujos de datos</h2>
+<pre class="mermaid"><code>flowchart LR
+    DEV["Developer\n+ AI Agent"] --&gt;|cookiecutter| GEN["Proyecto\ngenerado"]
+    DEV --&gt;|activa skill| SK["skill.invoked"]
+    DEV --&gt;|corre tool| TL["tool.executed"]
+    DEV --&gt;|crea ADR| KN["knowledge.created"]
+    DEV --&gt;|push/PR| CI["ci.run"]
+    DEV --&gt;|busca SPs| SQ["SQUIT MCP\n5.7M objetos"]
+
+    SK &amp; TL &amp; KN &amp; CI --&gt;|fire-and-forget\nsi URL set| OBS[("Observability\nService\nVPS-IP-REDACTED")]
+
+    OBS --&gt;|cornerstone report| DASH["CLI + Dashboard\ncosto por modelo\ntop skills\nCI pass rate"]</code></pre>
+<hr />
+<h2 id="soporte-multi-plataforma">Soporte multi-plataforma</h2>
+<table>
+<thead>
+<tr>
+<th>Plataforma</th>
+<th>Archivo</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Code</td>
+<td><code>CLAUDE.md</code> → <code>AGENTS.md</code></td>
+<td>✅ Primario</td>
+</tr>
+<tr>
+<td>Gemini CLI</td>
+<td><code>GEMINI.md</code> → <code>AGENTS.md</code></td>
+<td>✅ Soportado</td>
+</tr>
+<tr>
+<td>Cursor</td>
+<td><code>.cursorrules</code> → <code>AGENTS.md</code></td>
+<td>✅ Soportado</td>
+</tr>
+<tr>
+<td>Cualquier agente</td>
+<td><code>AGENTS.md</code></td>
+<td>✅ Agnóstico</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="mcps-disponibles-en-deacero">MCPs disponibles en DeAcero</h2>
+<table>
+<thead>
+<tr>
+<th>MCP</th>
+<th>Estado</th>
+<th>Propósito en proyectos Cornerstone</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SQUIT</td>
+<td>✅ Producción</td>
+<td>Archaeology de SQL legacy</td>
+</tr>
+<tr>
+<td>Atlassian (Jira + Confluence)</td>
+<td>✅ Producción</td>
+<td>Contexto de decisiones, tickets, 117 espacios</td>
+</tr>
+<tr>
+<td>AlloyDB (postgres-mcp)</td>
+<td>✅ Producción (WPC/CPFR)</td>
+<td>Consulta ODS en tiempo real</td>
+</tr>
+<tr>
+<td>BigQuery</td>
+<td>🔧 Por configurar</td>
+<td>Acceso a DWH desde agentes</td>
+</tr>
+<tr>
+<td>dbt</td>
+<td>🔧 Por configurar</td>
+<td>Lineaje y operación de transformaciones</td>
+</tr>
+<tr>
+<td>SQL Server</td>
+<td>🔧 Por configurar</td>
+<td>Complemento a SQUIT para análisis directo</td>
+</tr>
+<tr>
+<td>Airflow / Cloud Composer 2</td>
+<td>🔧 Por configurar</td>
+<td>Orquestación de pipelines</td>
+</tr>
+<tr>
+<td>Dataplex</td>
+<td>🔧 Por configurar</td>
+<td>Governance y catálogo de datos</td>
+</tr>
+<tr>
+<td>gcloud</td>
+<td>🔧 Por configurar</td>
+<td>Operaciones GCP desde agentes</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.indexes", "search.suggest"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      
+        <script src="../javascripts/mermaid.js"></script>
+      
+    
+  </body>
+</html>
