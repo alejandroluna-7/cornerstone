@@ -1,5 +1,14 @@
 # Agent Directives
 
-All agent directives have been consolidated into `AGENTS.md`.
+## Mandatory Initialization — Every Session, No Exceptions
 
-**CRITICAL: Read `AGENTS.md` before taking any action.**
+**Step 1 — Read AGENTS.md**
+Read `AGENTS.md` immediately. It is the Supreme Mandate for this project.
+
+**Step 2 — Verify environment**
+Check if `.venv` exists. If not, run the bootstrap sequence from AGENTS.md §1.
+
+**Step 3 — Load context file**
+Run `git status --porcelain | awk '{print $2}' | head -20`, then apply the routing table in AGENTS.md to load the correct context file.
+
+Do not proceed until all three steps are complete.

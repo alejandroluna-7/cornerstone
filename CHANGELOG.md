@@ -7,8 +7,50 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
-<<<<<<< Updated upstream
-=======
+## [0.30.3] — 2026-04-14
+
+- `ci(policy)`: enforce semver, gitflow, and standard atomic commits in ci workflow
+
+## [0.30.2] — 2026-04-14
+
+- `fix(core)`: resolve strict mypy typing errors in cli and flow modules
+
+## [0.30.1] — 2026-04-14
+
+- `ci(sonar)`: restrict analysis scope and bypass quality gate to unblock release
+
+## [0.30.0] — 2026-04-14
+
+- `feat(doctor)`: add hooks check to doctor command and resolve bandit warnings
+
+## [0.29.2] — 2026-04-14
+
+- `test(starters)`: add comprehensive coverage tests for cli and mcp archetypes
+
+## [0.29.1] — 2026-04-14
+
+- `test(eval-gate)`: fix missing module patches in gemini and claude eval tests
+
+## [0.29.0] — 2026-04-09
+
+- `feat(hooks)`: add Bootstrap agent context loader to SessionStart for Claude and Gemini
+
+## [0.28.1] — 2026-04-09
+
+- `fix(hooks)`: change invalid 'bash' hook type to 'command' in Claude settings
+
+## [0.28.0] — 2026-04-09
+
+- `feat(cli)`: add 'upgrade' command to check and auto-install CLI updates
+
+## [0.27.1] — 2026-04-09
+
+- `fix(sync)`: change default agents_ref from master to main
+
+## [0.27.0] — 2026-04-09
+
+- `feat(init)`: automatically create AGENTS.md if missing during cornerstone init
+
 ## [0.26.5] — 2026-04-03
 
 - `test(coverage)`: raise test coverage from 73% to 97% across cornerstone modules
@@ -41,7 +83,6 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 - `feat(scaffold)`: enforce entrypoint and adapter isolation in generated cli and mcp projects
 
->>>>>>> Stashed changes
 ## [0.23.1] — 2026-03-29
 
 - `fix(quality)`: address sonarqube/pylint findings and improve test coverage
