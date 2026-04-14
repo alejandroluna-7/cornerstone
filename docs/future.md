@@ -347,11 +347,44 @@ gantt
 
 ### Recursos estimados
 
+> Modelo detallado: `papers/eval-resource-estimation.xlsx` (5 hojas con sensibilidad y cash flow)
+
+#### Costo API por corrida de eval
+
+| Experimento | Modelo primario | Llamadas API × Runs | Tokens input (M) | Tokens output (M) | Costo USD |
+|---|---|---|---|---|---|
+| **EXP-01** Baseline | claude-sonnet-4-6 | 15 × 3 = 45 | 0.360 | 0.090 | **$2.43** |
+| **EXP-02** MCTS Selection | claude-sonnet-4-6 + haiku | 625 × 5 = 3,125 | ~32.0 | ~4.0 | **$23.12** ¹ |
+| **EXP-03** Value Agent | claude-opus-4-6 | 90 × 3 = 270 | 4.500 | 0.720 | **$74.70** ¹ |
+| **EXP-04** Meta Agent Search | claude-opus-4-6 | 375 × 3 = 1,125 | 6.000 | 0.900 | **$242.55** ¹ |
+| **EXP-05** DAG Benchmark | sonnet + gpt-4o + gpt-4o-mini | 150 × 1 = 150 | 2.400 | 0.600 | **$9.64** ¹ |
+| **EXP-06** JIT Instantiation | claude-sonnet-4-6 | 500 × 5 = 2,500 | 12.000 | 1.500 | **$91.50** ¹ |
+| **EXP-07** Knowledge Loop | claude-sonnet-4-6 | 60 × 1 = 60 | 0.720 | 0.180 | **$4.86** |
+| | | | | **TOTAL API** | **~$449** |
+
+¹ Costo multi-modelo (incluye orchestrator, evaluator, reflector roles). Ver xlsx para desglose.
+
+#### Esfuerzo humano
+
+| Experimento | Setup | Coding | Anotación | Análisis | Total (person-days) |
+|---|---|---|---|---|---|
+| EXP-01 | 2 | 3 | 0 | 2 | **7** |
+| EXP-02 | 3 | 8 | 0 | 3 | **14** |
+| EXP-03 | 2 | 5 | 3 | 3 | **13** |
+| EXP-04 | 3 | 10 | 0 | 4 | **17** |
+| EXP-05 | 2 | 5 | 10 | 5 | **22** |
+| EXP-06 | 2 | 5 | 0 | 3 | **10** |
+| EXP-07 | 1 | 3 | 0 | 5 | **9** |
+| **TOTAL** | **15** | **39** | **13** | **25** | **92 (~18.4 pw)** |
+
+#### Resumen ejecutivo de costos (escenario base)
+
 | Recurso | Estimación | Notas |
 |---|---|---|
-| Tokens API (Claude + GPT-4) | ~800-1200 USD total | EXP-04 es el más costoso (~200 USD) |
-| Tiempo de ingeniería | ~12 person-weeks | 2-3 ingenieros × 4 meses |
-| Anotación manual (EXP-05) | ~2 person-weeks | 50 gold standard workflows |
+| Tokens API (Claude + GPT-4) | ~$449 USD (base), ~$809 (pesimista) | EXP-04 es el más costoso (~$243 USD) |
+| Tiempo de ingeniería | ~18.4 person-weeks (92 person-days) | 2-3 ingenieros × 4 meses |
+| Anotación manual (EXP-05) | ~2 person-weeks (10 person-days) | 50 gold standard workflows |
+| CI compute | ~112 horas (~$56 USD) | GitHub Actions |
 | Co-autor académico | 1 persona | Recomendado para framing teórico |
 
 ### Conferencias alternativas (paralelas a ICLR 2027)

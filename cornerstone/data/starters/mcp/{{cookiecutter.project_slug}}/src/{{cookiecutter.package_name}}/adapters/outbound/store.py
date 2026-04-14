@@ -29,11 +29,11 @@ class JsonFileStore:
     def list_keys(self, query: str = "") -> list[str]:
         if not self._root.exists():
             return []
-        keys = [
-            d.name for d in self._root.iterdir()
-            if d.is_dir() and (d / "data.json").exists()
-            and query.lower() in d.name.lower()
-        ]
+        keys = []
+        for d in self._root.iterdir():
+            if d.is_dir() and (d / "data.json").exists():
+                if query.lower() in d.name.lower():
+                    keys.append(d.name)
         return sorted(keys)
 
     def get_meta(self, key: str) -> Optional[dict]:

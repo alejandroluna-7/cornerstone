@@ -1,0 +1,36 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ ! -d \".venv\" ]; then python3 -m venv .venv && source .venv/bin/activate && pip install -e \".[dev]\" && cornerstone --mode runtime init && cornerstone --mode runtime sync; fi"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ ! -d \".venv\" ]; then python3 -m venv .venv && source .venv/bin/activate && pip install -e \".[dev]\" && cornerstone --mode runtime init && cornerstone --mode runtime sync; fi"
+          },
+          {
+            "type": "command",
+            "command": "cornerstone upgrade --check"
+          },
+          {
+            "type": "agent",
+            "statusMessage": "Bootstrap — loading Cornerstone agent context...",
+            "timeout": 60,
+            "prompt": "You are the Cornerstone Bootstrap Agent. Your sole purpose is to execute the mandatory session initialization protocol. Complete every step below — do not skip any.\n\n## Step 1 — Read AGENTS.md\nRead `AGENTS.md` using the Read tool. This is the Supreme Mandate.\n\n## Step 2 — Verify environment (§1)\nRun: `ls .venv 2>/dev/null && echo EXISTS || echo MISSING`\nIf MISSING, run the full bootstrap sequence:\n```\npython3 -m venv .venv\n.venv/bin/pip install -e \".[dev]\"\n.venv/bin/python -m cornerstone.cli --mode runtime init\n.venv/bin/python -m cornerstone.cli --mode runtime sync\n```\n\n## Step 3 — Determine active context (§4)\nRun: `git status --porcelain | awk '{print $2}' | head -20`\nMatch modified files to domain:\n- Any path starting with `cornerstone/` → load `.agents/AGENTS.cli.md`\n- Any path starting with `services/` → load `.agents/AGENTS.server.md`\n- No modified files or any other path → load `.agents/AGENTS.archaeology.md`\n\n## Step 4 — Load the context file\nRead the matching `.agents/AGENTS.*.md` file using the Read tool.\n\n## Step 5 — Emit initialization report\nOutput ONLY this JSON and nothing else:\n```json\n{\"hookSpecificOutput\":{\"hookEventName\":\"SessionStart\",\"status\":\"bootstrap_complete\",\"venv\":\"<exists|bootstrapped>\",\"context\":\"<cli|server|archaeology>\",\"mandate\":\"Read AGENTS.md + context file before acting. ADR-First. Batch parallel ops. Route models by tier.\"}}\n```"
+          }
+        ]
+      }
+    ]
+  }
+}

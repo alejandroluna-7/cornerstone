@@ -4,3 +4,6 @@
 2026-03-27 [skip-semver] bypassed: docs(readme): update SonarQube badge to point to live server [skip-semver]
 2026-03-27 [skip-semver] bypassed: docs: update architecture and base docs for ADR-0025 [skip-semver]
 2026-03-27 [skip-semver] bypassed: docs: add the 6 core pillars of Cornerstone architecture [skip-semver]
+2026-03-30 [skip-semver] bypassed: chore: release 0.25.0 [skip-semver]
+2026-04-01 [skip-semver] bypassed: chore: bump version to 0.26.0 [skip-semver]
+2026-04-14 [skip-semver] bypassed: chore(release): bump version to 0.30.3 [skip-semver]
