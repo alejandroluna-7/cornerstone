@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.33.0] — 2026-04-14
+
+- `feat(mcp)`: register cornerstone-runtime and cornerstone-factory MCP servers
+
 ## [0.32.1] — 2026-04-14
 
 - `fix(skills)`: remove 7 duplicate skill dirs and update gitops-expert from sync
