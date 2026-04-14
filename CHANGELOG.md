@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.29.2] — 2026-04-14
+
+- `test(starters)`: add comprehensive coverage tests for cli and mcp archetypes
+
 ## [0.29.1] — 2026-04-14
 
 - `test(eval-gate)`: fix missing module patches in gemini and claude eval tests
