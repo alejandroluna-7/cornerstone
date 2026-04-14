@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.30.0] — 2026-04-14
+
+- `feat(doctor)`: add hooks check to doctor command and resolve bandit warnings
+
 ## [0.29.2] — 2026-04-14
 
 - `test(starters)`: add comprehensive coverage tests for cli and mcp archetypes
