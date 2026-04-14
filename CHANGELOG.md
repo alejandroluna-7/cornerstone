@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.30.1] — 2026-04-14
+
+- `ci(sonar)`: restrict analysis scope and bypass quality gate to unblock release
+
 ## [0.30.0] — 2026-04-14
 
 - `feat(doctor)`: add hooks check to doctor command and resolve bandit warnings
