@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.32.1] — 2026-04-14
+
+- `fix(skills)`: remove 7 duplicate skill dirs and update gitops-expert from sync
+
 ## [0.32.0] — 2026-04-14
 
 - `feat(sync)`: automatically enforce GitOps hooks on every sync
