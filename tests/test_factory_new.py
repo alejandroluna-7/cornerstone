@@ -24,7 +24,7 @@ def test_list_starters_returns_all_three():
     assert isinstance(starters, list)
     assert len(starters) >= 3
     names = {s["name"] for s in starters}
-    assert names == {"base", "mcp", "api", "cli"}
+    assert {"base", "mcp", "api", "cli"}.issubset(names)
 
 
 def test_list_starters_each_has_name_and_description():
@@ -86,3 +86,54 @@ def test_scaffold_project_generates_base_starter(tmp_path):
     generated_dir = tmp_path / result["path"].split("/")[-1]
     assert generated_dir.exists()
     assert (generated_dir / ".cornerstone").exists()
+
+
+# ---------------------------------------------------------------------------
+# list_starters_data — exception path
+# ---------------------------------------------------------------------------
+
+
+def test_list_starters_exception_returns_empty():
+    from unittest.mock import patch
+
+    with patch(
+        "cornerstone.factory.new.get_starters_yml_path",
+        side_effect=RuntimeError("fail"),
+    ):
+        result = list_starters_data()
+    assert result == []
+
+
+# ---------------------------------------------------------------------------
+# get_starter_schema — FileNotFoundError when no cookiecutter.json
+# ---------------------------------------------------------------------------
+
+
+def test_get_starter_schema_missing_json(tmp_path):
+    from unittest.mock import patch
+
+    # Patch get_starter_path to return a directory without cookiecutter.json
+    tmp_path.mkdir(exist_ok=True)
+    with patch("cornerstone.factory.new.get_starter_path", return_value=tmp_path):
+        with pytest.raises(FileNotFoundError, match="cookiecutter.json"):
+            get_starter_schema("base")
+
+
+# ---------------------------------------------------------------------------
+# scaffold_project — starter not found / template dir missing
+# ---------------------------------------------------------------------------
+
+
+def test_scaffold_project_unknown_starter():
+    with pytest.raises(ValueError, match="Unknown starter"):
+        scaffold_project("nonexistent-starter", "myproj")
+
+
+def test_scaffold_project_template_dir_missing(tmp_path):
+    from unittest.mock import patch
+
+    # Return a path that doesn't exist
+    missing = tmp_path / "nonexistent"
+    with patch("cornerstone.factory.new.get_starter_path", return_value=missing):
+        with pytest.raises(FileNotFoundError, match="not found"):
+            scaffold_project("base", "myproj")

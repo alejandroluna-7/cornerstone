@@ -44,8 +44,15 @@ jobs:
         run: cornerstone adr-gate
         continue-on-error: false
 
-      - name: Generate coverage report
-        run: pytest tests/ --cov=src --cov-report=xml --quiet
+      - name: Full suite with 100% coverage (non-negotiable)
+        run: |
+          pytest tests/ \
+            --cov=src \
+            --cov-branch \
+            --cov-fail-under=100 \
+            --cov-report=xml \
+            --cov-report=term-missing \
+            -q
 
   sonar:
     name: SonarQube Quality Gate

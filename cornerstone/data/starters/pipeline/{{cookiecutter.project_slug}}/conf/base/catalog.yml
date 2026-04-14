@@ -1,0 +1,29 @@
+# DataCatalog — all I/O lives here. Nodes never open files or call APIs directly.
+# See docs/adr/ADR-0001 for catalog strategy decisions.
+
+# ── Example datasets (replace with your domain) ───────────────────────────────
+
+raw_data:
+  type: pandas.CSVDataset
+  filepath: data/01_raw/raw.csv
+
+processed_data:
+  type: pandas.ParquetDataset
+  filepath: data/02_intermediate/processed.parquet
+  save_args:
+    compression: snappy
+
+# ── BigQuery datasets (DeAcero stack — uncomment and configure) ───────────────
+
+# bigquery_source:
+#   type: kedro_datasets.pandas.GBQTableDataset
+#   dataset: "{{cookiecutter.bigquery_project}}.your_dataset.your_table"
+#   project: "{{cookiecutter.bigquery_project}}"
+#   credentials: gcp_credentials
+
+# ── Versioned outputs (automatic run-by-run versioning) ───────────────────────
+
+# model:
+#   type: pickle.PickleDataset
+#   filepath: data/06_models/model.pkl
+#   versioned: true
