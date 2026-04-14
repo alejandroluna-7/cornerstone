@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.30.2] — 2026-04-14
+
+- `fix(core)`: resolve strict mypy typing errors in cli and flow modules
+
 ## [0.30.1] — 2026-04-14
 
 - `ci(sonar)`: restrict analysis scope and bypass quality gate to unblock release
