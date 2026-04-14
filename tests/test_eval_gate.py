@@ -519,7 +519,11 @@ def test_call_gemini_missing_api_key(monkeypatch):
 
     monkeypatch.delenv("GOOGLE_API_KEY", raising=False)
     mock_genai = MagicMock()
-    with patch.dict("sys.modules", {"google.generativeai": mock_genai}):
+    mock_google = MagicMock()
+    mock_google.generativeai = mock_genai
+    with patch.dict(
+        "sys.modules", {"google": mock_google, "google.generativeai": mock_genai}
+    ):
         with pytest.raises(RuntimeError, match="GOOGLE_API_KEY"):
             _call_gemini("sys", "prompt", "model")
 
@@ -753,6 +757,12 @@ def test_run_eval_gate_reject_critical_fails(tmp_path):
     new_skill = tmp_path / "new_SKILL.md"
     new_skill.write_text("# New")
     # New skill gets 0.0 on critical eval 1
-    with patch("cornerstone.runtime.eval_gate.score_skill", side_effect=[[0.9], [0.0]]):
+    with (
+        patch(
+            "cornerstone.runtime.eval_gate.check_soul_invariants",
+            return_value={"satisfied": True, "violations": []},
+        ),
+        patch("cornerstone.runtime.eval_gate.score_skill", side_effect=[[0.9], [0.0]]),
+    ):
         result = run_eval_gate("test-skill", tmp_path, new_skill, verbose=True)
     assert result == REJECT
