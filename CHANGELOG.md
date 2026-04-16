@@ -7,6 +7,18 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.40.1] — 2026-04-16
+
+- `fix(hooks)`: replace agent-based ADR gate with deterministic command hook
+
+## [0.40.0] — 2026-04-15
+
+- `feat(starters)`: consolidate universal skills into common/ + add archetype agents (ADR-0052)
+
+## [0.39.1] — 2026-04-15
+
+- `fix(ci)`: skip auto-generated merge commits in commit gate + fix 3-tuple unpacking
+
 ## [0.39.0] — 2026-04-15
 
 - `feat(lint)`: extend hexagonal structure checker to scan cookiecutter templates
