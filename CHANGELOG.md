@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.41.0] — 2026-04-16
+
+- `feat(dogfood)`: sync Cornerstone to cli starter v0.40.1 — apply own agentic toolkit
+
 ## [0.40.1] — 2026-04-16
 
 - `fix(hooks)`: replace agent-based ADR gate with deterministic command hook
