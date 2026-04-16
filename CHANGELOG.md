@@ -7,10 +7,6 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
-## [0.39.0] — 2026-04-15
-
-- `feat(lint)`: extend hexagonal structure checker to scan cookiecutter templates
-
 ## [0.38.0] — 2026-04-15
 
 - `feat(qa)`: ADR compliance fixes, gitops-gate CLI, and ADR coverage gate
