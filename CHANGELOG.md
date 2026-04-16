@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.40.1] — 2026-04-16
+
+- `fix(hooks)`: replace agent-based ADR gate with deterministic command hook
+
 ## [0.40.0] — 2026-04-15
 
 - `feat(starters)`: consolidate universal skills into common/ + add archetype agents (ADR-0052)
