@@ -9,6 +9,7 @@
   "adr_path": "docs/adr",
   "dashboard_title": "{{ cookiecutter.project_name }} Dashboard",
   "agentic_telemetry_url": "",
+  "cognitive_complexity_threshold": "11",
   "enable_dashboard_auth": ["no", "yes"],
   "_copy_without_render": [
     ".github/workflows/ci.yml"

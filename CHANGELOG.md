@@ -7,6 +7,30 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.39.0] — 2026-04-15
+
+- `feat(lint)`: extend hexagonal structure checker to scan cookiecutter templates
+
+## [0.38.0] — 2026-04-15
+
+- `feat(qa)`: ADR compliance fixes, gitops-gate CLI, and ADR coverage gate
+
+## [0.37.0] — 2026-04-14
+
+- `feat(cli)`: add cornerstone config command with provider fallback support
+
+## [0.36.0] — 2026-04-14
+
+- `feat(llm)`: add configurable agent provider via .cornerstone (ADR-0053)
+
+## [0.35.0] — 2026-04-14
+
+- `feat(sync)`: add cross-platform client skill mirroring via fallback symlinks
+
+## [0.34.0] — 2026-04-14
+
+- `feat(security)`: implement agent-level GitOps gate and fix Gemini hook storm
+
 ## [0.33.1] — 2026-04-14
 
 - `fix(status)`: align optional checks with doctor behavior (ADR-0046)

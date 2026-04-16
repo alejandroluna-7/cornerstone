@@ -29,6 +29,8 @@ logs/*
 # Agentic CI local sync
 .agents/_repo/
 .agents/.last_sync
+.claude/agents/
+.gemini/agents/
 
 # Test artifacts
 fake_legacy/

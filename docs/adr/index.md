@@ -46,3 +46,10 @@
 | [ADR-0043](ADR-0043-removal-of-deprecated-artifacts.md) | Removal of Deprecated Artifacts | Accepted | 2026-04-09 |
 | [ADR-0044](ADR-0044-doctor-hooks-check.md) | Doctor hooks check | Accepted | 2026-04-14 |
 | [ADR-0045](ADR-0045-externalize-reference-implementations.md) | Externalize Reference Implementations via Git Submodules | Accepted | 2026-04-14 |
+| [ADR-0046](ADR-0046-status-doctor-alignment.md) | Align status optional-check behavior with doctor | Accepted | 2026-04-14 |
+| [ADR-0047](ADR-0047-agent-gitops-gate.md) | Agent-Level GitOps Gate: Bash Hook for Forbidden Git Operations | Proposed | 2026-04-14 |
+| [ADR-0048](ADR-0048-gemini-hook-storm.md) | Fix Gemini BeforeTool Hook Storm | Proposed | 2026-04-14 |
+| [ADR-0049](ADR-0049-templates-as-governance-delivery-vehicle.md) | Templates as Governance Delivery Vehicle | Accepted | 2026-04-14 |
+| [ADR-0050](ADR-0050-policy-gate-parity-across-starters.md) | Policy-Gate Parity Across All Starter Templates | Accepted | 2026-04-14 |
+| [ADR-0051](ADR-0051-sonarqube-multi-tool-standard-for-starters.md) | SonarQube Multi-Tool Configuration Standard for Starters | Accepted | 2026-04-14 |
+| [ADR-0052](ADR-0052-agentic-toolkit-parity-across-starters.md) | Agentic Toolkit Parity Across All Starter Templates | Accepted | 2026-04-14 |
