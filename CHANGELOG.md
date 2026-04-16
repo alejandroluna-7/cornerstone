@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.39.1] — 2026-04-15
+
+- `fix(ci)`: skip auto-generated merge commits in commit gate + fix 3-tuple unpacking
+
 ## [0.39.0] — 2026-04-15
 
 - `feat(lint)`: extend hexagonal structure checker to scan cookiecutter templates
