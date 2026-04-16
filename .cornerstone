@@ -8,7 +8,7 @@
   ],
   "agents_repo": "https://github.com/deagentic/cornerstone-agents",
   "agents_ref": "master",
-  "cornerstone_version": "0.32.0",
+  "cornerstone_version": "0.40.1",
   "generated_at": "2026-04-14T22:31:39.722315Z",
   "agent_provider": "gemini",
   "agent_model": "gemini-2.0-flash",
