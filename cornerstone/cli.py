@@ -213,6 +213,12 @@ def _build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Only check for updates and print a warning if available",
     )
+    upgrade_p.add_argument(
+        "--yes",
+        "-y",
+        action="store_true",
+        help="Skip confirmation prompt (for non-interactive / CI use)",
+    )
 
     update_p = subparsers.add_parser(
         "update", help="Update project to latest template version"
@@ -505,6 +511,7 @@ def _run_runtime_core(command: str, args: argparse.Namespace) -> int | None:  # 
         return run_upgrade(
             branch=getattr(args, "branch", "staging"),
             check_only=getattr(args, "check", False),
+            yes=getattr(args, "yes", False),
         )
     if command == "update":
         from cornerstone.runtime.update import run_update  # noqa: PLC0415
