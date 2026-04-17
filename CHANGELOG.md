@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.42.0] — 2026-04-16
+
+- `feat(starters)`: add agents starter for Cornerstone-governed skill repositories
+
 ## [0.41.0] — 2026-04-16
 
 - `feat(dogfood)`: sync Cornerstone to cli starter v0.40.1 — apply own agentic toolkit

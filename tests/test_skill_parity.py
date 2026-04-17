@@ -25,7 +25,7 @@ import pytest
 REPO_ROOT = Path(__file__).parent.parent
 STARTERS_ROOT = REPO_ROOT / "cornerstone" / "data" / "starters"
 
-ALL_STARTERS = ["api", "archaeology", "base", "cli", "mcp", "pipeline"]
+ALL_STARTERS = ["agents", "api", "archaeology", "base", "cli", "mcp", "pipeline"]
 
 #: Every generated project must have these skills under .agents/skills/
 CANONICAL_SKILLS: list[str] = [
@@ -90,6 +90,7 @@ ARCHETYPE_SKILLS: dict[str, list[str]] = {
         "software/pipeline/data-quality-checker/SKILL.md",
     ],
     "archaeology": [],  # gets full discovery suite from common
+    "agents": [],  # skill repo archetype — gets common toolkit; no software archetype skills
 }
 
 # ---------------------------------------------------------------------------
