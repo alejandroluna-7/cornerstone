@@ -56,34 +56,40 @@ strict = true
 ignore_missing_imports = true
 exclude = ["conf/", "data/"]
 
-# ── Import-linter (Kedro + Hexagonal contracts) ───────────────────────────────
+# ── Import-linter (Hexagonal Architecture) ──────────────────────────────────
 [tool.importlinter]
 root_package = "{{cookiecutter.package_name}}"
-include_external_packages = true
 
 [[tool.importlinter.contracts]]
-name = "Kedro nodes are pure — no adapters or ports imports"
-type = "forbidden"
-source_modules = [
-    "{{cookiecutter.package_name}}.pipelines",
-]
-forbidden_modules = [
+name = "Hexagonal Architecture"
+type = "layers"
+layers = [
     "{{cookiecutter.package_name}}.adapters",
     "{{cookiecutter.package_name}}.ports",
-    "{{cookiecutter.package_name}}.server",
+    "{{cookiecutter.package_name}}.domain",
 ]
 
 [[tool.importlinter.contracts]]
-name = "Inbound adapter isolation"
-type = "forbidden"
-source_modules = ["{{cookiecutter.package_name}}.adapters.inbound"]
-forbidden_modules = ["{{cookiecutter.package_name}}.adapters.outbound"]
+name = "Adapter independence"
+type = "independence"
+modules = [
+    "{{cookiecutter.package_name}}.adapters.inbound",
+    "{{cookiecutter.package_name}}.adapters.outbound",
+]
 
 [[tool.importlinter.contracts]]
-name = "Outbound adapter isolation"
+name = "Entrypoint isolation"
 type = "forbidden"
-source_modules = ["{{cookiecutter.package_name}}.adapters.outbound"]
-forbidden_modules = ["{{cookiecutter.package_name}}.adapters.inbound"]
+source_modules = [
+    "{{cookiecutter.package_name}}.adapters",
+    "{{cookiecutter.package_name}}.ports",
+    "{{cookiecutter.package_name}}.domain",
+]
+forbidden_modules = [
+    "{{cookiecutter.package_name}}.server",
+    "{{cookiecutter.package_name}}.hooks",
+    "{{cookiecutter.package_name}}.pipeline_registry",
+]
 
 # ── Pytest ────────────────────────────────────────────────────────────────────
 [tool.pytest.ini_options]

@@ -21,15 +21,7 @@ We must adhere to Cornerstone's Atomic Commits (ADR-0014).
 
 ---
 
-## Current Status (Updated by Gemini)
-- [x] Initialized Git Flow `feature/ruflo-integration`.
-- [x] Implemented Prototype `booster.py` (formatting/linting).
-- [x] Implemented Prototype `memory.py` (JSON-based Context Autopilot).
-- [x] Updated Runtime `mcp.py` with `store_memory`, `retrieve_memory`, `agent_booster`, and intelligence-aware `list_skills`.
-- [x] Drafted `ADR-0038-ruflo-integration.md`.
-- [x] Created `Orchestrator` Skill.
-- [x] Reached 100% coverage on `booster.py` and `memory.py`.
-- [x] Added MCP tool tests to `tests/test_runtime_mcp.py`.
+## Current Status
 
 **Claude status (2026-04-01):**
 - [x] SPARC Methodology skill (`.agents/skills/software/sparc/SKILL.md`)
@@ -46,6 +38,23 @@ We must adhere to Cornerstone's Atomic Commits (ADR-0014).
 - [x] **Total coverage: 97% (2197 stmts, 60 missed). 546 tests passing, 0 failures.**
 - [x] Commit: `95e28b5` — all pre-commit hooks green
 - [ ] Remaining 3%: data/__init__.py copytree paths, factory/agent_creator.py LLM calls (hard to mock cleanly)
+
+**Claude status (2026-04-14) — Arsenal Health Sprint:**
+- [x] 360° audit complete — full report in .swarm/gemini.inbox
+- [x] LEDGER.md updated with 7-block sprint
+- [ ] Hostinger API_TOKEN rotation — USER ACTION REQUIRED (flagged to user)
+- [ ] Awaiting Gemini execution of blocks A–G
+
+**Gemini status (2026-04-14) — Arsenal Health Sprint:**
+- [ ] Block A: Restore swarm-anti-drift, sparc, orchestrator SKILL.md
+- [ ] Block B: Commit .mcp.json additions
+- [ ] Block C: Remove fake_legacy/, update .gitignore
+- [ ] Block D: Refresh .cornerstone version marker
+- [ ] Block E: Document ADR-0034 gap
+- [ ] Block F: Remove 7 duplicate skill directories
+- [ ] Block G: Investigate status vs doctor inconsistency
+
+---
 
 **Token constraint (CRITICAL):** Claude tokens are scarce. Claude = ADR/architecture/strategy only. Gemini = everything else.
 

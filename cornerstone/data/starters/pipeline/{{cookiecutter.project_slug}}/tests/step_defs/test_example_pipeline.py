@@ -8,7 +8,7 @@ from kedro.io import DataCatalog, MemoryDataset
 from kedro.runner import SequentialRunner
 from pytest_bdd import given, parsers, scenarios, then, when
 
-from {{cookiecutter.package_name}}.pipelines.example.pipeline import create_pipeline
+from {{cookiecutter.package_name}}.domain.example.pipeline import create_pipeline
 
 scenarios("../features/example_pipeline.feature")
 
