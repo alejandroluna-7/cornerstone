@@ -48,8 +48,9 @@ def test_check_env_passes_when_all_keys_present(tmp_path):
     assert _check_env(str(tmp_path)) is True
 
 
-def test_check_env_fails_when_env_missing(tmp_path):
-    assert _check_env(str(tmp_path)) is False
+def test_check_env_passes_when_env_missing(tmp_path):
+    # Missing .env is optional (ADR-0046) — aligns with doctor's behavior
+    assert _check_env(str(tmp_path)) is True
 
 
 def test_check_env_fails_when_key_absent(tmp_path):
@@ -69,9 +70,10 @@ def test_check_env_ignores_comment_lines(tmp_path):
 # ---------------------------------------------------------------------------
 
 
-def test_check_observability_returns_false_when_no_url(tmp_path):
+def test_check_observability_passes_when_no_url(tmp_path):
+    # No URL configured is optional (ADR-0046) — aligns with doctor's behavior
     with patch.dict("os.environ", {}, clear=True):
-        assert _check_observability(str(tmp_path)) is False
+        assert _check_observability(str(tmp_path)) is True
 
 
 def test_check_observability_returns_false_on_network_error(tmp_path):

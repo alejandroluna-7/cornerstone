@@ -13,8 +13,8 @@ from typing import Any, Generator
 import pytest
 from starlette.testclient import TestClient
 
-from app.db import get_db
-from app.main import app
+from {{cookiecutter.package_name}}.adapters.outbound.db import get_db
+from {{cookiecutter.package_name}}.adapters.inbound.api import app
 
 
 # ---------------------------------------------------------------------------

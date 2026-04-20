@@ -231,7 +231,9 @@ def main(args: argparse.Namespace) -> int:
         print("Error: you must specify a name/version or use --bump", file=sys.stderr)
         return 1
 
-    dispatch = {
+    from typing import Any
+
+    dispatch: dict[str, dict[str, Any]] = {
         "feature": {
             "start": feature_start,
             "finish": feature_finish,
