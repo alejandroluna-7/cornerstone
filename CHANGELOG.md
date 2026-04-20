@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.43.1] — 2026-04-20
+
+- `fix(hooks)`: Gemini CLI full hooks compatibility (ADR-0059)
+
 ## [0.43.0] — 2026-04-20
 
 - `feat(adopt)`: add cornerstone adopt — brownfield migration pipeline (ADR-0055, closes #62)
