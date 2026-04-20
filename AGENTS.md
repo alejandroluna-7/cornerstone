@@ -22,6 +22,15 @@ cornerstone --mode runtime sync
 - **Dogfooding:** Use `PYTHONPATH=. python3 -m cornerstone.cli` to test CLI changes locally before committing.
 - **Quality Gate:** Every starter MUST have 100% test coverage and pass the live generation test.
 
+### Dev Commands
+```bash
+pytest tests/ --cov=cornerstone --cov-report=xml   # full suite
+pytest tests/test_cli.py::test_name -v              # single test
+pytest tests/ -m slow                               # subprocess-heavy tests (skipped by default)
+ruff check cornerstone/ tools/ tests/               # lint
+mkdocs build --strict                               # docs (strict catches broken links)
+```
+
 ## 4. Context Routing (ADR-0029)
 
 ### Domains & Capabilities
@@ -50,6 +59,11 @@ cornerstone --mode runtime sync
 | Creating & Updating Skills            | `skill-creator` (Built-in)                  |
 | Complex feature development           | `sparc-methodology`                         |
 | Multi-agent coordination / anti-drift | `swarm-anti-drift`                          |
+| CLI command / flag / UX design        | `cli-ux-expert`                             |
+| PyPI packaging, entry points, release | `distribution-expert`                       |
+| DB schema, migrations, queries        | `database-expert`                           |
+| Reverse-engineer legacy code          | `software-archeologist`                     |
+| BDD characterization of legacy        | `characterization-tester`                   |
 
 ## 5. Universal Agent Runtime Rules (ADR-0038)
 
