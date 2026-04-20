@@ -2,41 +2,33 @@
 root_packages =
     cornerstone
 
-[importlinter:contract:factory-isolation]
-name = Factory must not import Runtime
+[importlinter:contract:hexagonal-core]
+name = Hexagonal Architecture Core
+type = layers
+layers =
+    cornerstone.adapters
+    cornerstone.ports
+    cornerstone.domain
+
+[importlinter:contract:adapter-isolation]
+name = Inbound and Outbound adapters must be independent
+type = independence
+modules =
+    cornerstone.adapters.inbound
+    cornerstone.adapters.outbound
+
+[importlinter:contract:legacy-isolation]
+name = Legacy code must not import from hexagonal core (to prevent circularity during migration)
 type = forbidden
 source_modules =
     cornerstone.factory
-forbidden_modules =
     cornerstone.runtime
-
-[importlinter:contract:runtime-isolation]
-name = Runtime must not import Factory
-type = forbidden
-source_modules =
-    cornerstone.runtime
-forbidden_modules =
-    cornerstone.factory
-
-[importlinter:contract:context-isolation]
-name = Context must not import CLI, Factory, or Runtime
-type = forbidden
-source_modules =
     cornerstone.context
-forbidden_modules =
-    cornerstone.cli
-    cornerstone.factory
-    cornerstone.runtime
-
-[importlinter:contract:data-isolation]
-name = Data must not import active logic layers
-type = forbidden
-source_modules =
     cornerstone.data
 forbidden_modules =
-    cornerstone.cli
-    cornerstone.factory
-    cornerstone.runtime
+    cornerstone.domain
+    cornerstone.ports
+    cornerstone.adapters
 
 [importlinter:contract:logger-isolation]
 name = Logger must be entirely independent
@@ -48,6 +40,9 @@ forbidden_modules =
     cornerstone.factory
     cornerstone.runtime
     cornerstone.context
+    cornerstone.domain
+    cornerstone.ports
+    cornerstone.adapters
 
 [importlinter:contract:entrypoint-isolation]
 name = Nothing should import CLI (Entrypoint isolation)
@@ -58,5 +53,8 @@ source_modules =
     cornerstone.context
     cornerstone.data
     cornerstone.logger
+    cornerstone.domain
+    cornerstone.ports
+    cornerstone.adapters
 forbidden_modules =
     cornerstone.cli

@@ -40,3 +40,8 @@ in `tests/features/` are the source of truth — do not modify them without tech
 
 ## 4. Environment
 - **ADR gate timeout**: 60s
+
+## Toolkit & Governance
+- **Gates**: GitOps (pre-tool), ADR, SemVer, GitFlow, and Atomic Commits (CI).
+- **Tools**: `.swarm/` for coordination, `tools/gitops_gate.py` for safety.
+- **CLI**: Uses `cornerstone` CLI for gates instead of standalone scripts.

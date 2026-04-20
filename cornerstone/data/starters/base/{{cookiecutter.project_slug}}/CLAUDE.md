@@ -1,13 +1,26 @@
-## Automatic Initialization (Agentic Bootstrapping)
+## Mandatory Initialization — Every Session, No Exceptions
 
-**CRITICAL: UPON FIRST ENTERING THIS REPOSITORY**, you MUST autonomously verify if the environment is initialized. Check if the `.venv` directory exists in the project root. If it does NOT exist, you MUST run the following commands immediately before proceeding with the user's request:
+**Step 1 — Read AGENTS.md**
+Read `AGENTS.md` immediately. It is the Supreme Mandate for this project.
+
+**Step 2 — Verify environment**
+Check if `.venv` exists. If not, run:
 ```bash
 python3 -m venv .venv
-source .venv/bin/activate
-pip install -e ".[dev]"
+.venv/bin/pip install -e ".[dev]"
 cornerstone --mode runtime init
 cornerstone --mode runtime sync
 ```
+
+**Step 3 — Load context file**
+Run `git status --porcelain | awk '{print $2}' | head -20`, then apply the routing table in AGENTS.md to load the correct context file.
+
+**Step 4 — GitOps & Commit Policies**
+- **Gitflow:** Follow Gitflow (main/staging).
+- **Semantic Versioning:** Adhere to Semantic Versioning.
+- **Commits:** Use Atomic and Conventional Commits.
+
+Do not proceed until all four steps are complete.
 
 # Project Context
 {{cookiecutter.description}}
