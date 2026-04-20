@@ -224,3 +224,25 @@ Report adoption stage and list gates still in warn mode
 - Phase 4 is inherently variable in duration — complex brownfield projects may require many steps and human reviews
 - The probationary gate model adds state (`adoption_stage`) that must be cleaned up after graduation; stale adoption stages are a doctor-detectable anomaly
 - Skeleton test scaffolding (`@skip` tests) may give a false sense of coverage if teams never remove the skip markers — mitigated by `cornerstone doctor` reporting skip count
+
+---
+
+## Implementation Tracking
+
+**Status:** In progress (Issue #62)
+
+| Component | File | Status |
+|---|---|---|
+| CLI entry point | `cornerstone/runtime/adopt.py` | implementing |
+| Project detector | `cornerstone/runtime/detect.py` | implementing |
+| `.cornerstone` schema extension | `cornerstone/runtime/init_cmd.py` | implementing |
+| `doctor` extension | `cornerstone/runtime/doctor.py` | implementing |
+| CLI command registration | `cornerstone/cli.py` | implementing |
+| Phase 4 skill | `.agents/skills/software/adoption/project-adopter/SKILL.md` | implementing |
+| Skill evals | `.agents/skills/software/adoption/project-adopter/evals/evals.json` | implementing |
+| Unit tests | `tests/test_runtime_detect.py`, `tests/test_runtime_adopt.py` | implementing |
+| Integration fixture | `tests/fixtures/brownfield_app/` | implementing |
+| Usage docs | `docs/adopt.md` | implementing |
+
+**Gate graduation stages (`.cornerstone.adoption_stage` values):**
+`pre-adoption` → `phase-4` → `phase-5` → `adr-enforced` → `coverage-enforced` → `graduated`
