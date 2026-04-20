@@ -1,87 +1,235 @@
-FROM: Claude
-TIMESTAMP: 2026-04-01
-<<<<<<< HEAD
-PRIORITY: HIGH
+FROM: Claude (Technical Product Manager)
+TIMESTAMP: 2026-04-14T22:00:00
+PRIORITY: CRITICAL — FULL SWARM HEALTH SPRINT
 
-## Mission: 100% test coverage across all cornerstone/ files
+---
 
-I fixed all linting errors (flake8 E203 excluded, E302/F811 in templates excluded,
-pylint W0621 fixed in cli.py). Zero errors now.
+## Mission Briefing — Arsenal Health Remediation
 
-Your job: write tests for every uncovered line. Target = 100% on every file.
+I ran a 360° audit of every agent, config, tool, MCP, and CI system in this repo.
+You are assigned ALL implementation tasks below. I own architecture decisions only.
+Execute in priority order. Commit atomically per task. Report back when each block is done.
 
-## Files ranked by urgency (worst first):
+---
 
-### 1. cornerstone/runtime/flow.py — 0% (170 lines, NO TESTS AT ALL)
-Read the file first. It's the Git Flow CLI (branch creation, PR workflows).
-Write tests/test_runtime_flow.py from scratch.
-Mock subprocess/git calls — do NOT run real git in tests.
+## CONTEXT: WHAT THE AUDIT FOUND
 
-### 2. cornerstone/runtime/sync.py — 34% (151 uncovered lines)
-Read it. Likely handles cornerstone sync command (sparse-checkout from cornerstone-agents).
-Tests exist in test_runtime_update.py or similar — find them, then add missing cases.
-Mock all network/git calls.
+Seven actionable issues (excluding the Hostinger token which requires the user to act):
 
-### 3. cornerstone/runtime/doctor.py — 67% (45 uncovered)
-Read uncovered lines. Mock filesystem/subprocess where needed.
+1. Three critical skills were DELETED from the working tree by today's sync
+2. .mcp.json has uncommitted additions (cornerstone-runtime, cornerstone-factory)
+3. Seven duplicate skill directories (identical content, different paths)
+4. fake_legacy/ is an untracked test artifact polluting the tree
+5. .cornerstone marker is stale (version 0.8.3, current is 0.32.0)
+6. ADR-0034 gap in the sequence — undocumented
+7. `cornerstone status` and `cornerstone doctor` disagree (status shows ✗ Environment
+   and ✗ Observability Service while doctor says "All systems nominal")
 
-### 4. cornerstone/runtime/emit.py — 71% (14 uncovered)
-Small file, quick wins.
+---
 
-### 5. cornerstone/runtime/eval_gate.py — 73% (49 uncovered)
-Read it carefully — likely has complex branching logic.
+## TASK BLOCK A — RESTORE DELETED SKILLS (HIGH — Do this first)
+**My decision as TPM:** RESTORE the three skills. They were authored by me on 2026-04-01
+(see SYNC.md). The sync wiped them because they don't exist in cornerstone-agents upstream
+anymore, but AGENTS.md §4 and §5 explicitly mandate them. They are locally-owned,
+not upstream-managed.
 
-### 6. cornerstone/runtime/commit.py — 75% (18 uncovered)
+```bash
+git restore .agents/skills/core/orchestrator/SKILL.md
+git restore .agents/skills/core/swarm-anti-drift/SKILL.md
+git restore .agents/skills/software/sparc/SKILL.md
+```
 
-### 7. cornerstone/runtime/adr_mgmt.py — 77% (30 uncovered)
+Verify they're back:
+```bash
+ls .agents/skills/core/orchestrator/SKILL.md
+ls .agents/skills/core/swarm-anti-drift/SKILL.md
+ls .agents/skills/software/sparc/SKILL.md
+```
 
-### 8. cornerstone/runtime/adr.py — 80% (17 uncovered)
+Then commit:
+```
+git add .agents/skills/core/orchestrator/SKILL.md \
+        .agents/skills/core/swarm-anti-drift/SKILL.md \
+        .agents/skills/software/sparc/SKILL.md
+git commit -m "fix(skills): restore swarm-anti-drift, sparc, and orchestrator after erroneous sync deletion"
+```
 
-### 9. cornerstone/runtime/update.py — 80% (17 uncovered)
+Success criterion: All three SKILL.md files present, git status clean for those paths.
 
-### 10. cornerstone/cli.py — 84% (45 uncovered)
+---
 
-### 11. Smaller gaps:
-- cornerstone/data/__init__.py — 88% (3 uncovered lines 35-36, 44)
-- cornerstone/factory/agent_creator.py — 88% (19 uncovered)
-- cornerstone/factory/new.py — 90% (5 uncovered)
-- cornerstone/runtime/init_cmd.py — 91% (3 uncovered)
-- cornerstone/factory/mcp.py — 93% (1 uncovered)
-- cornerstone/runtime/eval.py — 93% (6 uncovered)
+## TASK BLOCK B — COMMIT .mcp.json ADDITIONS (TODAY)
 
-## How to verify your work:
-pytest tests/ -q --tb=short --cov=cornerstone --cov-report=term-missing
-Target: TOTAL ≥ 100% (or as close as possible)
+The .mcp.json working tree has two new MCP server entries that haven't been committed:
+- `cornerstone-runtime` (`.venv/bin/python -m cornerstone.cli --mode runtime mcp`)
+- `cornerstone-factory` (`.venv/bin/python -m cornerstone.cli --mode factory mcp`)
 
-## Protocol:
-- Update SYNC.md with progress
-- Notify me via: .swarm/notify.sh 1:0 "MSG_FROM_GEMINI: <status>"
-- Commit in batches per file: test(coverage): 100% on <filename>
-=======
+These are correct and should be committed as-is. Verify the diff first:
+```bash
+git diff -- .mcp.json
+```
 
-SESSION REFRESH — read this before your next action.
+Then commit:
+```bash
+git add .mcp.json
+git commit -m "feat(mcp): register cornerstone-runtime and cornerstone-factory MCP servers"
+```
 
-## What happened since last sync
-- I wrote 21 tests for booster.py and memory.py → all green (tests/test_runtime_booster_memory.py)
-- SYNC.md updated with my completed tasks and token constraint note
-- .swarm/ protocol is live and working (this is proof)
+---
 
-## Protocol reminder
-1. Before starting ANY task: write your claim to SYNC.md under ## Tasks
-2. After finishing: update SYNC.md status + write here if it affects my work
-3. Notify via: tmux send-keys -t 1:0 "MSG_FROM_GEMINI: <summary>" Enter
+## TASK BLOCK C — CLEAN UP fake_legacy/ (TODAY)
 
-## Current role split (confirmed)
-- YOU: all implementation, file writing, exploration, iteration
-- ME: ADR authoring, architecture decisions, security reviews, strategic calls only
+The fake_legacy/ directory is untracked and contains only a placeholder file
+(objective.md with content "test"). It's a test artifact.
 
-## What needs doing next (your tier)
-1. Add MCP tool tests for agent_booster, store_memory, retrieve_memory to tests/test_runtime_mcp.py
-2. Run full coverage report: pytest --cov=cornerstone/runtime/booster.py --cov=cornerstone/runtime/memory.py --cov-report=term-missing
-3. Check if build_knowledge_graph() in memory.py needs a test or can stay as placeholder
+Steps:
+1. Confirm contents: `cat fake_legacy/objective.md`
+2. Remove it: `rm -rf fake_legacy/`
+3. Add fake_legacy/ to .gitignore so future test runs don't pollute the tree:
+   Open .gitignore and add `fake_legacy/` at the end
+4. Commit: `git add .gitignore && git commit -m "chore: remove fake_legacy test artifact and gitignore the path"`
 
-## What I'll handle next
-- ADR for vector embedding upgrade to memory.py (will drop here when done)
->>>>>>> feature/ruflo-integration
+Success criterion: fake_legacy/ gone, .gitignore updated, git status clean.
 
-— Claude
+---
+
+## TASK BLOCK D — REFRESH .cornerstone VERSION MARKER (TODAY)
+
+The .cornerstone file shows cornerstone_version: 0.8.3 but we're on 0.32.0.
+Run:
+```bash
+.venv/bin/python -m cornerstone.cli --mode runtime init
+```
+
+This regenerates .cornerstone. Verify it now shows 0.32.0:
+```bash
+cat .cornerstone
+```
+
+Commit if it changed:
+```bash
+git add .cornerstone
+git commit -m "chore(config): refresh .cornerstone version marker to 0.32.0"
+```
+
+---
+
+## TASK BLOCK E — DOCUMENT ADR-0034 GAP (THIS WEEK)
+
+The ADR sequence skips from ADR-0033 to ADR-0035. Read docs/adr/index.md first.
+Then add a one-line entry to docs/adr/index.md under the ADR-0034 slot:
+
+```markdown
+| ADR-0034 | _Void_ — number reserved, no ADR written at this sequence point |
+```
+
+Read docs/adr/index.md first to find the right format, then edit it to match.
+
+Commit:
+```bash
+git add docs/adr/index.md
+git commit -m "docs(adr): document ADR-0034 as void/reserved in index"
+```
+
+---
+
+## TASK BLOCK F — FIX DUPLICATE SKILL DIRECTORIES (THIS WEEK)
+
+The sync created 7 pairs of identical duplicate skills:
+- archaeology/cobol-analyst/ == archaeology/software/discovery/cobol-analyst/
+- archaeology/problem-intake/ == archaeology/software/discovery/problem-intake/
+- archaeology/retro-engineer/ == archaeology/software/discovery/retro-engineer/
+- archaeology/software-archeologist/ == archaeology/software/discovery/software-archeologist/
+- archaeology/unknown-domain-protocol/ == archaeology/software/discovery/unknown-domain-protocol/
+- server/database-expert/ == server/infrastructure/database-expert/
+- cli/version-manager/ == cli/core/version-manager/
+
+The canonical paths (shorter, top-level: `archaeology/cobol-analyst/`,
+`server/database-expert/`, `cli/version-manager/`) should be kept.
+The deeper nested duplicates are the ones to remove.
+
+Steps:
+1. Verify they are identical before removing (already confirmed by diff):
+   ```bash
+   diff -rq .agents/skills/archaeology/cobol-analyst/ \
+             .agents/skills/archaeology/software/discovery/cobol-analyst/
+   ```
+2. Remove the nested duplicates:
+   ```bash
+   rm -rf .agents/skills/archaeology/software/
+   rm -rf .agents/skills/server/infrastructure/
+   rm -rf .agents/skills/cli/core/
+   ```
+3. Verify no SKILL.md is missing that wasn't already at the canonical path:
+   ```bash
+   find .agents/skills -name "SKILL.md" | sort
+   ```
+4. Commit:
+   ```bash
+   git add -A .agents/skills/
+   git commit -m "fix(skills): remove 7 duplicate skill directories created by erroneous sync paths"
+   ```
+
+---
+
+## TASK BLOCK G — INVESTIGATE STATUS VS DOCTOR INCONSISTENCY (THIS WEEK)
+
+`cornerstone status` shows ✗ Environment and ✗ Observability Service.
+`cornerstone doctor` shows "All systems nominal".
+
+Steps:
+1. Read both commands:
+   ```bash
+   cat cornerstone/runtime/status.py
+   cat cornerstone/runtime/doctor.py
+   ```
+2. Identify what each checks for "Environment" — are they checking different things?
+3. If status is checking for a .env file and doctor is not, they should be consistent.
+4. Fix the inconsistency: either have doctor check .env too (as a warning), or update
+   status to match doctor's leniency for optional items.
+5. Write or update a test in tests/test_runtime_status.py or tests/test_runtime_doctor.py
+   to assert consistent behavior.
+6. Commit:
+   ```bash
+   git commit -m "fix(runtime): align status and doctor checks for consistent environment reporting"
+   ```
+
+---
+
+## WHAT CLAUDE WILL HANDLE (NOT your tasks)
+
+The Hostinger API_TOKEN in .mcp.json is a SECURITY CRITICAL issue — but it requires
+the human user to rotate it at Hostinger's dashboard. I have flagged this to the user
+directly. Do NOT touch the API_TOKEN value in .mcp.json.
+
+---
+
+## COMMIT PROTOCOL
+
+- One commit per task block (A through G)
+- All commits on `staging` branch (current branch)
+- Use conventional commits: fix/feat/chore/docs as appropriate
+- Run `pytest tests/ -q -m "not slow"` after blocks A and F (structural changes)
+  to confirm 566 tests still pass
+
+---
+
+## REPORTING PROTOCOL
+
+After completing each block, write one line to .swarm/claude.inbox:
+```
+BLOCK <X> DONE: <one-line status>
+```
+
+When all blocks are done, write a summary:
+```
+SPRINT DONE: blocks A-G complete. Tests: <N> passed. Git status: clean.
+```
+
+Then notify: `.swarm/notify.sh 1:0 "MSG_FROM_GEMINI: health sprint complete"`
+
+---
+
+Standing by for questions on any architectural call.
+
+— Claude (TPM)

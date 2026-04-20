@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
+import json
 from unittest.mock import patch
 
 import pytest
-from cornerstone.runtime.doctor import run_doctor
+from cornerstone.runtime.doctor import _check_adoption_stage, run_doctor
 
 
 @pytest.fixture
@@ -57,3 +58,27 @@ def test_doctor_prompts_for_api_key(mock_project):
 
         content = env_file.read_text(encoding="utf-8")
         assert "SQUIT_API_KEY=secret_key" in content
+
+
+def test_check_adoption_stage_warn_mode(tmp_path):
+    """A probationary project returns False and surfaces warn-mode gates."""
+    marker = tmp_path / ".cornerstone"
+    marker.write_text(json.dumps({"adoption_stage": "phase-4"}), encoding="utf-8")
+    result = _check_adoption_stage(tmp_path)
+    assert result is False
+
+
+def test_check_adoption_stage_graduated(tmp_path):
+    """A fully graduated project returns True with no WARN gates."""
+    marker = tmp_path / ".cornerstone"
+    marker.write_text(json.dumps({"adoption_stage": "graduated"}), encoding="utf-8")
+    result = _check_adoption_stage(tmp_path)
+    assert result is True
+
+
+def test_check_adoption_stage_not_adopted(tmp_path):
+    """A project with no adoption_stage field returns True quietly."""
+    marker = tmp_path / ".cornerstone"
+    marker.write_text(json.dumps({"project": "test"}), encoding="utf-8")
+    result = _check_adoption_stage(tmp_path)
+    assert result is True

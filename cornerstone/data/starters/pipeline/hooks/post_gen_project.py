@@ -34,7 +34,7 @@ def write_cornerstone_marker() -> None:
         "starter": "pipeline",
         "capabilities": ["common", "pipeline"],
         "agents_repo": "https://github.com/deagentic/cornerstone-agents",
-        "agents_ref": "master",
+        "agents_ref": "main",
         "cornerstone_version": "0.27.0",
         "generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z"),
     }

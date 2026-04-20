@@ -55,7 +55,15 @@ def _init_git_repo(project_dir: Path) -> None:
 
 
 def _get_swarm_command(model: str, objective_file: Path) -> tuple[str, list[str]]:
-    if model == "claude":
+    from cornerstone.context import get_llm_config
+
+    # Explicit model arg overrides config (empty string means "use config")
+    if model:
+        provider = model
+    else:
+        provider, _, _ = get_llm_config()
+
+    if provider == "claude" or not provider:
         cli_str = 'claude -p "$(cat legacy_app/objective.md)" --permission-mode auto'
         cmd = ["claude", "-p", objective_file.read_text(), "--permission-mode", "auto"]
     else:
