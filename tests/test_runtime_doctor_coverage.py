@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from unittest.mock import MagicMock, patch
 
 
@@ -9,11 +10,15 @@ from cornerstone.runtime.doctor import (
     _check_dependencies,
     _check_env,
     _check_gh_auth,
+    _check_hooks,
     _check_marker,
     _check_node_version,
     _check_python_version,
+    _check_settings_file,
     _check_skills_sync,
+    _fix_hooks,
     _fix_missing_deps,
+    _fix_settings_file,
     run_doctor,
 )
 
@@ -253,6 +258,293 @@ def test_run_doctor_all_pass(tmp_path):
         patch("cornerstone.runtime.doctor._check_dependencies", return_value=True),
         patch("cornerstone.runtime.doctor._check_env", return_value=True),
         patch("cornerstone.runtime.doctor._check_skills_sync", return_value=True),
+        patch("cornerstone.runtime.doctor._check_hooks", return_value=True),
     ):
         rc = run_doctor(tmp_path)
     assert rc == 0
+
+
+# ---------------------------------------------------------------------------
+# _check_hooks
+# ---------------------------------------------------------------------------
+
+
+def _write_settings(tmp_path, data: dict, runtime: str = "claude") -> None:
+    d = tmp_path / f".{runtime}"
+    d.mkdir(exist_ok=True)
+    (d / "settings.json").write_text(json.dumps(data), encoding="utf-8")
+
+
+def _valid_settings() -> dict:
+    return {
+        "hooks": {
+            "SessionStart": [
+                {"matcher": "*", "hooks": [{"type": "agent", "prompt": "..."}]}
+            ]
+        }
+    }
+
+
+# ---------------------------------------------------------------------------
+# _check_settings_file (per-file logic)
+# ---------------------------------------------------------------------------
+
+
+def test_check_settings_file_missing_no_fix(tmp_path):
+    r = _check_settings_file(
+        tmp_path / ".claude" / "settings.json", "Claude", fix=False
+    )
+    assert r is False
+
+
+def test_check_settings_file_missing_with_fix(tmp_path):
+    path = tmp_path / ".claude" / "settings.json"
+    r = _check_settings_file(path, "Claude", fix=True)
+    assert r is True
+    data = json.loads(path.read_text())
+    hooks = data["hooks"]["SessionStart"][0]["hooks"]
+    assert any(h["type"] == "agent" for h in hooks)
+
+
+def test_check_settings_file_agent_hook_present(tmp_path):
+    path = tmp_path / ".claude" / "settings.json"
+    _write_settings(tmp_path, _valid_settings(), runtime="claude")
+    r = _check_settings_file(path, "Claude", fix=False)
+    assert r is True
+
+
+def test_check_settings_file_agent_hook_missing_no_fix(tmp_path):
+    _write_settings(
+        tmp_path,
+        {
+            "hooks": {
+                "SessionStart": [
+                    {
+                        "matcher": "*",
+                        "hooks": [{"type": "command", "command": "echo hi"}],
+                    }
+                ]
+            }
+        },
+        runtime="claude",
+    )
+    r = _check_settings_file(
+        tmp_path / ".claude" / "settings.json", "Claude", fix=False
+    )
+    assert r is False
+
+
+def test_check_settings_file_agent_hook_missing_with_fix(tmp_path):
+    _write_settings(
+        tmp_path,
+        {
+            "hooks": {
+                "SessionStart": [
+                    {
+                        "matcher": "*",
+                        "hooks": [{"type": "command", "command": "echo hi"}],
+                    }
+                ]
+            }
+        },
+        runtime="claude",
+    )
+    path = tmp_path / ".claude" / "settings.json"
+    r = _check_settings_file(path, "Claude", fix=True)
+    assert r is True
+    hooks = json.loads(path.read_text())["hooks"]["SessionStart"][0]["hooks"]
+    assert any(h["type"] == "agent" for h in hooks)
+
+
+def test_check_settings_file_bash_type_no_fix(tmp_path):
+    _write_settings(
+        tmp_path,
+        {
+            "hooks": {
+                "SessionStart": [
+                    {"matcher": "*", "hooks": [{"type": "bash", "command": "echo hi"}]}
+                ]
+            }
+        },
+        runtime="claude",
+    )
+    r = _check_settings_file(
+        tmp_path / ".claude" / "settings.json", "Claude", fix=False
+    )
+    assert r is False
+
+
+def test_check_settings_file_bash_type_fixed(tmp_path):
+    _write_settings(
+        tmp_path,
+        {
+            "hooks": {
+                "SessionStart": [
+                    {"matcher": "*", "hooks": [{"type": "bash", "command": "echo hi"}]}
+                ]
+            }
+        },
+        runtime="claude",
+    )
+    path = tmp_path / ".claude" / "settings.json"
+    r = _check_settings_file(path, "Claude", fix=True)
+    assert r is True
+    hooks = json.loads(path.read_text())["hooks"]["SessionStart"][0]["hooks"]
+    assert not any(h["type"] == "bash" for h in hooks)
+
+
+def test_check_settings_file_invalid_json(tmp_path):
+    d = tmp_path / ".claude"
+    d.mkdir()
+    (d / "settings.json").write_text("not json", encoding="utf-8")
+    r = _check_settings_file(
+        tmp_path / ".claude" / "settings.json", "Claude", fix=False
+    )
+    assert r is False
+
+
+# ---------------------------------------------------------------------------
+# _check_hooks — checks both Claude AND Gemini
+# ---------------------------------------------------------------------------
+
+
+def test_check_hooks_both_missing_no_fix(tmp_path):
+    r = _check_hooks(tmp_path, fix=False)
+    assert r is False
+
+
+def test_check_hooks_both_missing_with_fix(tmp_path):
+    r = _check_hooks(tmp_path, fix=True)
+    assert r is True
+    for runtime in ("claude", "gemini"):
+        data = json.loads((tmp_path / f".{runtime}" / "settings.json").read_text())
+        hooks = data["hooks"]["SessionStart"][0]["hooks"]
+        assert any(h["type"] == "agent" for h in hooks)
+
+
+def test_check_hooks_both_present(tmp_path):
+    _write_settings(tmp_path, _valid_settings(), runtime="claude")
+    _write_settings(tmp_path, _valid_settings(), runtime="gemini")
+    r = _check_hooks(tmp_path, fix=False)
+    assert r is True
+
+
+def test_check_hooks_only_claude_present(tmp_path):
+    _write_settings(tmp_path, _valid_settings(), runtime="claude")
+    r = _check_hooks(tmp_path, fix=False)
+    assert r is False  # gemini missing
+
+
+def test_check_hooks_only_gemini_present(tmp_path):
+    _write_settings(tmp_path, _valid_settings(), runtime="gemini")
+    r = _check_hooks(tmp_path, fix=False)
+    assert r is False  # claude missing
+
+
+def test_check_hooks_gemini_broken_claude_ok(tmp_path):
+    _write_settings(tmp_path, _valid_settings(), runtime="claude")
+    _write_settings(
+        tmp_path,
+        {
+            "hooks": {
+                "SessionStart": [
+                    {"matcher": "*", "hooks": [{"type": "command", "command": "echo"}]}
+                ]
+            }
+        },
+        runtime="gemini",
+    )
+    r = _check_hooks(tmp_path, fix=False)
+    assert r is False
+
+
+# ---------------------------------------------------------------------------
+# _fix_settings_file
+# ---------------------------------------------------------------------------
+
+
+def test_fix_settings_file_creates_from_scratch(tmp_path):
+    path = tmp_path / ".claude" / "settings.json"
+    _fix_settings_file(path, settings=None)
+    data = json.loads(path.read_text())
+    hooks = data["hooks"]["SessionStart"][0]["hooks"]
+    assert any(h["type"] == "agent" for h in hooks)
+
+
+def test_fix_settings_file_does_not_duplicate_agent_hook(tmp_path):
+    path = tmp_path / ".claude" / "settings.json"
+    existing = {
+        "hooks": {
+            "SessionStart": [
+                {"matcher": "*", "hooks": [{"type": "agent", "prompt": "x"}]}
+            ]
+        }
+    }
+    _fix_settings_file(path, settings=existing)
+    hooks = json.loads(path.read_text())["hooks"]["SessionStart"][0]["hooks"]
+    assert sum(1 for h in hooks if h["type"] == "agent") == 1
+
+
+def test_fix_settings_file_replaces_bash_with_command(tmp_path):
+    path = tmp_path / ".claude" / "settings.json"
+    existing = {
+        "hooks": {
+            "SessionStart": [
+                {"matcher": "*", "hooks": [{"type": "bash", "command": "echo hi"}]}
+            ]
+        }
+    }
+    _fix_settings_file(path, settings=existing)
+    hooks = json.loads(path.read_text())["hooks"]["SessionStart"][0]["hooks"]
+    assert not any(h["type"] == "bash" for h in hooks)
+    assert any(h.get("command") == "echo hi" for h in hooks)
+
+
+def test_fix_settings_file_works_for_gemini_path(tmp_path):
+    path = tmp_path / ".gemini" / "settings.json"
+    _fix_settings_file(path, settings=None)
+    assert path.exists()
+    data = json.loads(path.read_text())
+    hooks = data["hooks"]["SessionStart"][0]["hooks"]
+    assert any(h["type"] == "agent" for h in hooks)
+
+
+# ---------------------------------------------------------------------------
+# _fix_hooks (backwards-compat wrapper — still targets .claude)
+# ---------------------------------------------------------------------------
+
+
+def test_fix_hooks_creates_from_scratch(tmp_path):
+    _fix_hooks(tmp_path, settings=None)
+    data = json.loads((tmp_path / ".claude" / "settings.json").read_text())
+    hooks = data["hooks"]["SessionStart"][0]["hooks"]
+    assert any(h["type"] == "agent" for h in hooks)
+
+
+def test_fix_hooks_does_not_duplicate_agent_hook(tmp_path):
+    existing = {
+        "hooks": {
+            "SessionStart": [
+                {"matcher": "*", "hooks": [{"type": "agent", "prompt": "existing"}]}
+            ]
+        }
+    }
+    _fix_hooks(tmp_path, settings=existing)
+    data = json.loads((tmp_path / ".claude" / "settings.json").read_text())
+    hooks = data["hooks"]["SessionStart"][0]["hooks"]
+    assert sum(1 for h in hooks if h["type"] == "agent") == 1
+
+
+def test_fix_hooks_replaces_bash_with_command(tmp_path):
+    existing = {
+        "hooks": {
+            "SessionStart": [
+                {"matcher": "*", "hooks": [{"type": "bash", "command": "echo hi"}]}
+            ]
+        }
+    }
+    _fix_hooks(tmp_path, settings=existing)
+    data = json.loads((tmp_path / ".claude" / "settings.json").read_text())
+    hooks = data["hooks"]["SessionStart"][0]["hooks"]
+    assert not any(h["type"] == "bash" for h in hooks)
+    assert any(h.get("command") == "echo hi" for h in hooks)

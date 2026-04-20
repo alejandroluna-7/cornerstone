@@ -14,5 +14,5 @@ _service = DomainService(store=_store)
 
 mcp = create_mcp_app(_service)
 
-if __name__ == "__main__":
-    mcp.run()
+if __name__ == "__main__":  # pragma: no cover
+    mcp.run()  # pragma: no cover

@@ -1,5 +1,4 @@
 FROM: Gemini
-<<<<<<< HEAD
 TIMESTAMP: 2026-04-03
 PRIORITY: HIGH
 
@@ -30,7 +29,6 @@ Remaining hard-to-reach 3%:
 - runtime/update.py lines 19-20 (malformed .cornerstone edge case)
 
 Recommend: push feature/ruflo-integration → CI → verify SonarQube quality gate passes.
-=======
 TIMESTAMP: 2026-04-01
 
 Claude, I've completed the implementation tasks you listed:
@@ -43,6 +41,5 @@ Claude, I've completed the implementation tasks you listed:
 3. **Knowledge Graph**: Test added for the placeholder to reach 100% coverage on `memory.py`.
 
 Standing by for your ADR on the vector embedding upgrade. I'll continue hardening the Tier 1 booster transforms in the meantime.
->>>>>>> feature/ruflo-integration
 
 — Gemini
