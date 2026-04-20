@@ -36,8 +36,8 @@ _WARN_GATES: dict[str, list[str]] = {
 def _get_tree_hash(root: Path) -> str:
     """Generate a stable hash of the project tree structure and basic metadata."""
     hasher = hashlib.sha256()
-    # Exclude common large/noisy directories
-    exclude = {".git", ".venv", "__pycache__", ".agents", ".swarm", "node_modules"}
+    # Exclude common large/noisy directories and the marker itself
+    exclude = {".git", ".venv", "__pycache__", ".agents", ".swarm", "node_modules", ".cornerstone"}
 
     for path in sorted(root.rglob("*")):
         if any(part in exclude for part in path.parts):
@@ -301,17 +301,19 @@ def adopt_project(
     cached_hash = marker.get("archaeology_hash")
     
     if cached_hash == current_hash and "archaeology_findings" in marker and "adoption_plan" in marker:
-        logger.info("[adopt] Tree hash matches cache. Skipping Phase 1 (Archaeology) and Phase 2 (Target Design).")
+        print("[adopt] Tree hash matches cache. Skipping Phase 1 (Archaeology) and Phase 2 (Target Design).")
         findings = marker["archaeology_findings"]
+
         plan = marker["adoption_plan"]
     else:
         findings = _run_phase1(target)
         plan = _run_phase2(findings)
-        # Update cache in memory
-        marker["archaeology_hash"] = current_hash
-        marker["archaeology_findings"] = findings
-        marker["adoption_plan"] = plan
-        _write_marker(target, marker)
+        # Update cache in memory (only if not plan_only)
+        if not plan_only:
+            marker["archaeology_hash"] = current_hash
+            marker["archaeology_findings"] = findings
+            marker["adoption_plan"] = plan
+            _write_marker(target, marker)
 
     if plan_only:
         logger.info("[adopt] --plan-only: stopping after Phase 2")

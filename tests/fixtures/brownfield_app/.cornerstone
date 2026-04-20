@@ -1,0 +1,59 @@
+{
+  "archaeology_hash": "6bd15305bb0e7ed50f71dd6bc4222ea1a5802776977d551b174daf872511d56d",
+  "archaeology_findings": {
+    "language": "python",
+    "frameworks": [],
+    "has_tests": false,
+    "has_ci": false,
+    "has_adr": false,
+    "has_cornerstone": true,
+    "architecture_style": "unknown",
+    "recommended_starter": "base"
+  },
+  "adoption_plan": {
+    "target_starter": "base",
+    "steps": [
+      {
+        "id": "characterization-tests",
+        "description": "Run characterization pipeline: software-archeologist \u2192 bdd-writer \u2192 characterization-tester",
+        "type": "assisted",
+        "risk": "low",
+        "agent": "software-archeologist",
+        "rationale": "No tests found. Green baseline required before any refactoring."
+      },
+      {
+        "id": "hexagonal-refactor",
+        "description": "Refactor from 'unknown' to hexagonal architecture",
+        "type": "assisted",
+        "risk": "high",
+        "agent": "refactor-complexity",
+        "rationale": "Cornerstone starters use hexagonal architecture (ADR-0013)."
+      },
+      {
+        "id": "ci-scaffold",
+        "description": "Scaffold CI pipeline for Cornerstone gates",
+        "type": "auto",
+        "risk": "low",
+        "agent": "gitops-expert",
+        "rationale": "No CI found. Cornerstone requires a CI pipeline with gate enforcement."
+      },
+      {
+        "id": "adr-init",
+        "description": "Initialize ADR directory and document existing architecture decisions",
+        "type": "assisted",
+        "risk": "low",
+        "agent": "technical-writer",
+        "rationale": "ADR-First mandate requires an ADR directory."
+      },
+      {
+        "id": "cornerstone-governance",
+        "description": "Apply Cornerstone governance (cornerstone update)",
+        "type": "auto",
+        "risk": "medium",
+        "agent": "cornerstone",
+        "rationale": "Final step: write .cornerstone marker and graduate gates."
+      }
+    ],
+    "missing_tests": true
+  }
+}

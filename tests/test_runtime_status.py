@@ -131,6 +131,31 @@ def test_check_skills_sync_returns_false_when_stale(tmp_path):
 
 
 # ---------------------------------------------------------------------------
+# _check_rtk
+# ---------------------------------------------------------------------------
+
+
+def test_check_rtk_returns_true_when_rtk_succeeds():
+    with patch("subprocess.run") as mock_run:
+        mock_run.return_value.returncode = 0
+        from cornerstone.runtime.status import _check_rtk
+        assert _check_rtk() is True
+
+
+def test_check_rtk_returns_false_when_rtk_fails():
+    with patch("subprocess.run") as mock_run:
+        mock_run.return_value.returncode = 1
+        from cornerstone.runtime.status import _check_rtk
+        assert _check_rtk() is False
+
+
+def test_check_rtk_returns_false_when_rtk_not_found():
+    with patch("subprocess.run", side_effect=FileNotFoundError()):
+        from cornerstone.runtime.status import _check_rtk
+        assert _check_rtk() is False
+
+
+# ---------------------------------------------------------------------------
 # _sym helper
 # ---------------------------------------------------------------------------
 
@@ -154,6 +179,7 @@ def test_check_status_returns_0_when_all_pass(tmp_path, capsys):
         patch("cornerstone.runtime.status._check_observability", return_value=True),
         patch("cornerstone.runtime.status._check_github_auth", return_value=True),
         patch("cornerstone.runtime.status._check_skills_sync", return_value=True),
+        patch("cornerstone.runtime.status._check_rtk", return_value=True),
     ):
         result = check_status(json_output=False, base_dir=str(tmp_path))
     assert result == 0
@@ -165,6 +191,7 @@ def test_check_status_returns_1_when_any_fail(tmp_path, capsys):
         patch("cornerstone.runtime.status._check_observability", return_value=True),
         patch("cornerstone.runtime.status._check_github_auth", return_value=True),
         patch("cornerstone.runtime.status._check_skills_sync", return_value=True),
+        patch("cornerstone.runtime.status._check_rtk", return_value=True),
     ):
         result = check_status(json_output=False, base_dir=str(tmp_path))
     assert result == 1
@@ -176,6 +203,7 @@ def test_check_status_json_output_structure(tmp_path, capsys):
         patch("cornerstone.runtime.status._check_observability", return_value=True),
         patch("cornerstone.runtime.status._check_github_auth", return_value=True),
         patch("cornerstone.runtime.status._check_skills_sync", return_value=True),
+        patch("cornerstone.runtime.status._check_rtk", return_value=True),
     ):
         check_status(json_output=True, base_dir=str(tmp_path))
     out = capsys.readouterr().out
@@ -186,6 +214,7 @@ def test_check_status_json_output_structure(tmp_path, capsys):
         "observability_service",
         "github_auth",
         "skills_sync",
+        "rtk_proxy",
     }
 
 
@@ -195,6 +224,7 @@ def test_check_status_json_unhealthy_when_fail(tmp_path, capsys):
         patch("cornerstone.runtime.status._check_observability", return_value=False),
         patch("cornerstone.runtime.status._check_github_auth", return_value=False),
         patch("cornerstone.runtime.status._check_skills_sync", return_value=False),
+        patch("cornerstone.runtime.status._check_rtk", return_value=False),
     ):
         check_status(json_output=True, base_dir=str(tmp_path))
     out = capsys.readouterr().out
