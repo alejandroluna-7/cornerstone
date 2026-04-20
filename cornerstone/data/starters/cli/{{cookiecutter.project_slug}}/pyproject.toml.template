@@ -26,12 +26,20 @@ dev = [
 root_package = "{{cookiecutter.package_name}}"
 
 [[tool.importlinter.contracts]]
-name = "Hexagonal architecture layers"
+name = "Hexagonal Architecture"
 type = "layers"
 layers = [
     "{{cookiecutter.package_name}}.adapters",
     "{{cookiecutter.package_name}}.ports",
     "{{cookiecutter.package_name}}.domain",
+]
+
+[[tool.importlinter.contracts]]
+name = "Adapter independence"
+type = "independence"
+modules = [
+    "{{cookiecutter.package_name}}.adapters.inbound",
+    "{{cookiecutter.package_name}}.adapters.outbound",
 ]
 
 [[tool.importlinter.contracts]]
@@ -45,14 +53,6 @@ source_modules = [
 forbidden_modules = [
     "{{cookiecutter.package_name}}.cli",
     "{{cookiecutter.package_name}}.server",
-]
-
-[[tool.importlinter.contracts]]
-name = "Adapter isolation"
-type = "independence"
-modules = [
-    "{{cookiecutter.package_name}}.adapters.inbound",
-    "{{cookiecutter.package_name}}.adapters.outbound",
 ]
 
 [build-system]

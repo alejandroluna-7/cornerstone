@@ -29,7 +29,7 @@ cornerstone --mode runtime sync
 
 | Working in... | Load before acting |
 |---|---|
-| `src/{{cookiecutter.package_name}}/pipelines/` | `.agents/skills/software/quality/` (Kedronic patterns: pure nodes, no I/O) |
+| `src/{{cookiecutter.package_name}}/domain/` | `.agents/skills/software/quality/` (Kedronic patterns: pure nodes, no I/O) |
 | `src/{{cookiecutter.package_name}}/adapters/` | Read kedro-docs-mcp skill for MCP adapter patterns |
 | `conf/` | Catalog/parameters changes — check `docs/adr/` for DataCatalog decisions |
 | `tests/` | `.agents/skills/software/quality/tdd-developer/SKILL.md` |
@@ -130,3 +130,8 @@ Run before every commit:
 pre-commit run --all-files
 pytest tests/ --cov=src --cov-fail-under=100
 ```
+
+## Toolkit & Governance
+- **Gates**: GitOps (pre-tool), ADR, SemVer, GitFlow, and Atomic Commits (CI).
+- **Tools**: `.swarm/` for coordination, `tools/gitops_gate.py` for safety.
+- **CLI**: Uses `cornerstone` CLI for gates instead of standalone scripts.

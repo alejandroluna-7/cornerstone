@@ -48,3 +48,8 @@ but no test evidence predating it is automatically rejected.
 - **Agent Booster:** Local WASM/AST-based optimization for simple code tasks (formatting, linting).
 - **Context Autopilot:** Local session memory store and retrieval to overcome context limits.
 - **Self-Learning Intelligence:** Automated routing based on success-rate telemetry and local logs.
+
+## Toolkit & Governance
+- **Gates**: GitOps (pre-tool), ADR, SemVer, GitFlow, and Atomic Commits (CI).
+- **Tools**: `.swarm/` for coordination, `tools/gitops_gate.py` for safety.
+- **CLI**: Uses `cornerstone` CLI for gates instead of standalone scripts.
