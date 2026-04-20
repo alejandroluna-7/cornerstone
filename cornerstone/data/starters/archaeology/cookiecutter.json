@@ -11,5 +11,6 @@
   "forward_team_repo": "",
   "graph_service_url": "",
   "squit_api_key": "",
-  "agentic_telemetry_url": ""
+  "agentic_telemetry_url": "",
+  "enable_rtk": false
 }

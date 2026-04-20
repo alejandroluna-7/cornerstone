@@ -27,6 +27,7 @@ nav:
   - CLI Reference: cli_reference.md
   - Migration Plan: CORNERSTONE_CLI_MIGRATION_PLAN.md
   - MCP Guide: mcp_guide.md
+  - RTK Integration: rtk.md
   - Architecture: general_architecture.md
   - Roadmap: future.md
   - Software Archeology: archeology/index.md
