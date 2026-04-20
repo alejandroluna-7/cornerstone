@@ -1,63 +1,167 @@
-# cookiecutter-agentic-ci
+# CornerStone
 
-A [cookiecutter](https://cookiecutter.readthedocs.io/) template that scaffolds a Python project
-with a complete **agentic CI/CD infrastructure** and **ADR-first mandate**.
+[![CI](https://github.com/deagentic/cornerstone/actions/workflows/ci.yml/badge.svg)](https://github.com/deagentic/cornerstone/actions/workflows/ci.yml)
+[![Docs](https://github.com/deagentic/cornerstone/actions/workflows/docs.yml/badge.svg)](https://github.com/deagentic/cornerstone/actions/workflows/docs.yml)
+[![Code style: ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
+[![Quality Gate Status](https://snr.kronosb.com/api/project_badges/measure?project=DAGENTIC-CornerStone&metric=alert_status)](https://snr.kronosb.com/dashboard?id=DAGENTIC-CornerStone)
 
-## What you get
+**Cornerstone** es la infraestructura de scaffolding de DeAcero para proyectos Python con Agentic CI/CD. Provee el ecosistema completo de agentes IA — instrucciones, skills, herramientas, observabilidad y mandato ADR-first — preconfigurado y listo para usar desde el día uno.
 
-| Component | Location | Purpose |
-|-----------|----------|---------|
-| `AGENTS.md` | repo root | Single source of truth for all AI agents |
-| `CLAUDE.md` | repo root | Claude Code entry point (imports AGENTS.md) |
-| `.agents/skills/` | repo root | 5 cross-cutting agent skills |
-| `.github/workflows/ci.yml` | workflows | ADR gate + test job |
-| `docs/adr/index.md` | repo | ADR index (start here) |
-| `tools/check_adr_gate.py` | repo | ADR enforcement gate script |
+> **Misión deagentic:** Comprimir el tiempo y costo de modernización de sistemas legacy via Agentic Pipelines — de forma horizontal, entre todos los equipos del grupo.
+
+Cornerstone es el punto de entrada operativo hacia la **Fase F3 "Agents operate"** del roadmap de datos de DeAcero: la fase donde los agentes dejan de ser asistentes y pasan a operar la plataforma de forma autónoma.
+
+---
+
+## Contexto estratégico
+
+DeAcero opera **250+ instancias SQL Server** (versiones 2005-2019), **645 repositorios Bitbucket** en 47 proyectos, **~13 millones de líneas de código** predominantemente en C#/VB.NET, y **65 sistemas legacy** con tickets activos. La Plataforma de Datos y Analítica tiene como meta un **Índice de Madurez Analítica de 4.5 para 2026**.
+
+El camino de modernización está estructurado en **4 fases** (F0-F3). Cornerstone habilita la fase primera, y ultima
+
+| Fase | Periodo | Lema | Rol de Cornerstone |
+|------|---------|------|--------------------|
+| F0 Foundation | Ene-Mar 2026 | "Stop the bleeding" | Scaffolding del proyecto ARE y primeros agentes |
+| F1 Ingesta Managed | Mar-Jun 2026 | "Replace the engines" | MCP Replication Monitor PoC |
+| F2 Transformación | Jul-Sep 2026 | "Make it fast" | Agentes de governance y calidad |
+| **F3 Autonomía** | **Oct-Dic 2026** | **"Agents operate"** | **11 agentes MCP en producción** |
+
+---
 
 ## Quickstart
 
 ```bash
-pip install cookiecutter
-cookiecutter gh:deagentic/cookiecutter-agentic-ci
+# Prerequisitos
+pip install git+https://github.com/deagentic/cornerstone
+gh auth login          # requerido para sync automático de skills
+
+# Generar proyecto
+cornerstone new
 ```
 
-Or from a local copy:
+---
+
+## Qué obtienes
+
+| Componente | Ubicación | Propósito |
+|---|---|---|
+| Instrucciones de agente | `AGENTS.md` (router), `CLAUDE.md`, `GEMINI.md` | Enrutamiento jerárquico por contexto (ADR-0029) |
+| Skills de agentes | `.agents/skills/` | Composed capabilities via sparse-checkout de `deagentic/cornerstone-agents` |
+| Herramientas de discovery | `tools/software/discovery/` | SQUIT client, SQL topology, call tree, decompilers y más |
+| ADR gate | `tools/check_adr_gate.py` | Bloquea merges en cambios de librería sin ADR |
+| CI/CD | `.github/workflows/ci.yml` | ADR gate + tests + emisión de telemetría |
+| SDK de telemetría | `.telemetry/` | Observabilidad cross-team — fire-and-forget, opt-in |
+| Variables de entorno | `.env` / `.env.example` | Todas las vars centralizadas |
+| Setup multiplataforma | `setup/install.sh`, `setup/install.bat` | Linux/Mac y Windows |
+| Sync automático | `cornerstone sync` | Sincroniza solo los skills necesarios para el proyecto |
+| Skills TDD+BDD | `.agents/skills/software/quality/` | `tech-lead`, `tdd-developer`, `qa-validator`: el equipo de desarrollo que garantiza calidad desde el inicio (ADR-0039) |
+
+---
+
+## Variables del template
+
+| Variable | Default | Descripción |
+|---|---|---|
+| `project_name` | My Project | Nombre legible del proyecto |
+| `project_slug` | my-project | Nombre del repo (kebab-case) |
+| `package_name` | my_package | Nombre del paquete Python (snake_case) |
+| `github_username` | myuser | Usuario u org de GitHub |
+| `description` | ... | Descripción de una línea |
+| `author` | Your Name | Nombre del autor |
+| `python_version` | 3.11 | Versión mínima de Python para CI |
+| `library_path` | library | Subdirectorio del paquete Python |
+| `adr_path` | docs/adr | Subdirectorio para ADRs |
+| `squit_api_key` | — | API key de SQUIT (5.7M objetos SQL legacy de DeAcero) |
+| `agentic_telemetry_url` | — | URL del Observability Service central |
+
+---
+
+## Los 5 Starters
+
+| Starter | Propósito |
+|---------|-----------|
+| `base` | Discovery y modernización de propósito general (ADR-first, skills, telemetría) |
+| `cli` | Aplicación dual-mode (CLI + MCP), arquitectura hexagonal (ADR-0025) |
+| `mcp` | Servidor MCP puro, puertos y adaptadores, sin CLI |
+| `api` | Microservicio FastAPI + PostgreSQL con migraciones Alembic |
+| `archaeology` | **Nuevo** — Arqueología de sistemas legacy: reverse-engineer → BDD specs → handoff al equipo TDD |
+
+---
+
+## Los 5 Core Pipelines
+
+Todo proyecto generado con Cornerstone está estructurado para ejecutar los 5 pipelines de agentic engineering definidos en `deagentic/knowledge-base`:
+
+| Pipeline | Skill(s) | Propósito |
+|---|---|---|
+| **Archaeology** | `software-archeologist`, `retro-engineer` | Entender el sistema legacy — generar executions graph, inventario de APIs, BDD specs |
+| **Docs** | `adr-writer`, `decision-logger`, `learning-protocol` | Documentar decisiones, extraer reglas de negocio, persistir conocimiento |
+| **Architecture** | `architect`, `bdd-writer`, `code-reviewer` | Diseñar la arquitectura target, escribir ADRs, revisar código |
+| **Re-implementation** | `tool-writer`, `database-expert`, `gitops-expert` | Implementar la solución moderna con trazabilidad completa |
+| **TDD+BDD** | `tech-lead`, `tdd-developer`, `qa-validator`, `bdd-writer`, `code-reviewer` | Story intake → BDD scenarios → Red→Green→Refactor → QA validation |
+
+---
+
+## Skills disponibles (42)
+
+Los skills se sincronizan bajo demanda desde `deagentic/cornerstone-agents` mediante el comando `cornerstone sync`.
+
+| Capacidad | Descripción |
+|---|---|
+| `common` | Skills universales (ADR, Architect, BDD, etc.) siempre incluidos |
+| `cli` | Manejo de versiones y estándares POSIX |
+| `archaeology` | SQUIT, COBOL, retro-engineering de legacy |
+| `server` | APIs, Hexagonal architecture, FastMCP |
+| `frontend` | Stitch design loop, shadcn-ui, React |
+| `hardware` | Serial, Bluetooth, NFC, USB-HID |
+| `pipeline` | Kedro builder, dbt, data-lineage |
+| `quality` | tech-lead (story gate), tdd-developer (TDD cycle), qa-validator (pre-merge) |
+
+---
+
+## Después de generar
 
 ```bash
-cookiecutter path/to/cookiecutter-agentic-ci
+cd <project_slug>
+
+# 1. Configurar variables de entorno
+cp .env.example .env
+# editar .env: SQUIT_API_KEY y AGENTIC_TELEMETRY_URL
+
+# 2. Instalar dependencias
+pip install -e ".[dev]"    # Instalar herramientas base, testing y linting
+bash setup/install.sh      # Instalar pre-commit hooks (Linux/Mac)
+# setup\install.bat        # Instalar pre-commit hooks (Windows)
+
+# 3. Abrir el índice de ADRs — escribir ADR-0001 antes de cualquier código
+open docs/adr/index.md
 ```
 
-## Template variables
+El sync de skills corre automáticamente en el primer `new` y puede forzarse con `cornerstone sync`.
+Para override de capacidades: `cornerstone sync --capabilities archaeology,server`
 
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `project_name` | My Project | Human-readable project name |
-| `project_slug` | my-project | Repo / directory name (kebab-case) |
-| `package_name` | my_package | Python package name (snake_case) |
-| `github_username` | myuser | GitHub username or org |
-| `description` | ... | One-line project description |
-| `author` | Your Name | Author name |
-| `python_version` | 3.11 | Minimum Python version for CI |
-| `library_path` | library | Subdirectory containing the Python package |
-| `adr_path` | docs/adr | Subdirectory for ADR files |
+---
 
-## After generation
+## El mandato ADR-first
 
-1. `cd {{project_slug}}`
-2. Copy `.agents/skills/*.md` to `~/.claude/.agents/skills/` to install agent skills globally
-3. Open `docs/adr/index.md` -- write ADR-0001 before any code
-4. Push to GitHub -- the ADR gate runs automatically on every PR
+Cualquier cambio en `<library_path>/<package_name>/` requiere un nuevo ADR en `docs/adr/`.
+El CI gate (`tools/check_adr_gate.py`) lo enforcea en cada PR.
+Bypass para fixes triviales: `[skip-adr]` en el commit message.
 
-## The ADR-first mandate
+---
 
-Any change to `library/<package_name>/*.py` requires a new ADR in `docs/adr/`.
-The CI gate (`tools/check_adr_gate.py`) enforces this automatically.
+## Prerequisitos
 
-Bypass for trivial fixes: add `[skip-adr]` to the commit message.
+- Python 3.11+
+- `pip install git+https://github.com/deagentic/cornerstone`
+- [GitHub CLI](https://cli.github.com/) instalado y autenticado (`gh auth login`)
+- Docker (opcional — para Observability Service)
 
-## Claude Code Best Practices
+---
 
-This template is strictly configured following [Claude Code Best Practices](https://code.claude.com/docs/en/best-practices), including:
-- Lean `CLAUDE.md` contexts with direct test commands
-- Sub-agent delegation for specific investigations
-- The "Plan before code" methodology through `.cursorrules` and Agent instructions.
+## Documentación
+
+- [Arquitectura General](docs/general_architecture.md)
+- [Roadmap y Visión](docs/future.md)
+- [ADRs del template](docs/adr/index.md)
+- [knowledge-base deagentic](https://github.com/deagentic/knowledge-base)

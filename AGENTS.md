@@ -1,57 +1,92 @@
-# AGENTS.md — Cookiecutter Agentic CI Template
+# AGENTS.md — Cornerstone (Core CLI)
 **READ THIS FIRST. Every agent, every session, no exceptions.**
 
-## 1. Project Mandate
+## 1. Automatic Initialization (Agentic Bootstrapping)
 
-* **Repository:** `github.com/deagentic/cookiecutter-agentic-ci`
-* **Description:** A Cookiecutter template for scaffolding Python projects with Agentic CI infrastructure.
-* **Core Objective:** Evolve, document, and improve the Agentic CI template, including its core agent skills (`.agents/skills/`) and ADR mandate enforcement.
-
-## 2. Core Routing Directives
-You are operating within the Agentic CI template repository itself. Your behavior must be highly structured and strictly delegated to specialized sub-agents. All agent skills and instructions are located in `.agents/skills/`.
-
-Depending on your platform (Gemini, Claude, Cursor), either use the `/activate_skill` tool OR read the corresponding `SKILL.md` file before proceeding:
-
-1. **Reverse Engineering & Analysis**: If asked to reverse engineer, analyze, GENERATE THE EXECUTIONS GRAPH, or BACKTRACK the template or hooks, you MUST read/activate `.agents/skills/software/discovery/software-archeologist/SKILL.md`.
-2. **Tool Creation**: If you determine a new tool or script is needed, or if instructed to create one, DO NOT write it yourself. You MUST read/activate `.agents/skills/core/tool-writer/SKILL.md` and delegate the task.
-3. **Architecture**: If asked to design a system, review component boundaries, or make structural trade-offs, you MUST read/activate `.agents/skills/software/architecture/architect/SKILL.md`.
-4. **Behavior Driven Development**: If asked to write Gherkin specs or BACKTRACK TO BDD FEATURE FILES, you MUST read/activate `.agents/skills/software/quality/bdd-writer/SKILL.md`.
-5. **Decision Logging**: If analyzing code to extract why a hardcoded value or architectural choice was made, read/activate `.agents/skills/software/architecture/decision-logger/SKILL.md`.
-6. **Architecture Decision Records**: If an architectural decision is made or confirmed, read/activate `.agents/skills/software/architecture/adr-writer/SKILL.md` to document it.
-7. **The Learning Protocol**: If you learn a new domain concept, solve a recurring issue, discover a reusable pattern, or create a new generalized sub-agent, you MUST read/activate `.agents/skills/core/learning-protocol/SKILL.md` and persist the knowledge to the repository.
-8. **Self-Repair Mandate**: If you detect any discrepancies in agent documentation or configurations (e.g., outdated file paths pointing to `skills/` instead of `.agents/skills/`), you must self-repair them by fixing the references across the workspace and committing the fix locally. Furthermore, if the issue stems from a template, you must clone the upstream template repository (`git clone git@github.com:deagentic/cookiecutter-agentic-ci.git` or equivalent), apply the same self-repairing changes there, and submit a Pull Request to fix the issue at the source.
-
-## 3. DEDUPLICATION MANDATE
-Before writing any new tool, script, or proposing a new agent, you MUST consult this `AGENTS.md` and `docs/tools/index.md`. Reuse and refine existing capabilities. If merging two similar tools, keep the CLI contract compatible.
-
-## 4. Initialization & Setup
-
-This repository is a cookiecutter template. No automated setup scripts are present at the root level.
-Ensure you test changes to the template by generating a local project:
-`cookiecutter . --no-input`
-
-## 5. Context & Knowledge Management
-
-```
-Raw discovery
-    |
-docs/findings/FINDINGS.md  <-  append entry
-    |
-context/run_context.md        <-  update confirmed facts
-    |
-docs/knowledge/                    <-  canonical reference docs
-    |
-docs/adr/    <-  open ADR only when a decision is made
+**CRITICAL: UPON FIRST ENTERING THIS REPOSITORY**, you MUST autonomously verify if the environment is initialized. Check if the `.venv` directory exists in the project root. If it does NOT exist, you MUST run the following commands immediately before proceeding with the user's request:
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev]"
+cornerstone --mode runtime init
+cornerstone --mode runtime sync
 ```
 
-## 6. ADR-First Mandate
+## 2. Project Mandate
+* **Repository:** `github.com/deagentic/cornerstone`
+* **Description:** Cornerstone — the CLI factory and runtime infrastructure for DeAcero Agentic CI.
+* **Core Objective:** Evolve and maintain the Cornerstone framework, CLI, and reference archetypes.
 
-**HARD STOP. No exceptions. No bypasses except trivial fixes.**
-> **You must write an ADR before changing any template architecture or core agent skill.**
+## 3. Universal Rules
+- **ADR-First:** Write an ADR before changing any core logic or template structure. CI enforces this.
+- **Dogfooding:** Use `PYTHONPATH=. python3 -m cornerstone.cli` to test CLI changes locally before committing.
+- **Quality Gate:** Every starter MUST have 100% test coverage and pass the live generation test.
 
-1. **Discovery** -- identify the design decision or integration change needed
-2. **Write the ADR** -- create `docs/adr/ADR-NNNN-<decision-title>.md`
-3. **Then write the code** -- commit the ADR and the code change together
+### Dev Commands
+```bash
+pytest tests/ --cov=cornerstone --cov-report=xml   # full suite
+pytest tests/test_cli.py::test_name -v              # single test
+pytest tests/ -m slow                               # subprocess-heavy tests (skipped by default)
+ruff check cornerstone/ tools/ tests/               # lint
+mkdocs build --strict                               # docs (strict catches broken links)
+```
 
+## 4. Context Routing (ADR-0029)
 
-9. **COBOL Analysis**: If asked to parse COBOL copybooks, you MUST read/activate `.agents/skills/software/discovery/cobol-analyst/SKILL.md`.
+### Domains & Capabilities
+| Working in...              | Load before acting                         |
+|----------------------------|--------------------------------------------|
+| `cornerstone/`             | READ `.agents/AGENTS.cli.md`               |
+| `services/`                | READ `.agents/AGENTS.server.md`            |
+| Legacy code / Discovery    | READ `.agents/AGENTS.archaeology.md`       |
+
+### Common Skills
+| Task / Context                        | Use Agent Skill                             |
+|---------------------------------------|---------------------------------------------|
+| Architecture & System Design          | `architect`                                 |
+| Writing ADRs (`docs/adr/`)            | `adr-writer`                                |
+| Documenting Technical Decisions       | `decision-logger`                           |
+| Code Review & Tests (`tests/`)        | `code-reviewer`                             |
+| Characterization Testing              | `characterization-tester`                   |
+| Writing BDD Specs                     | `bdd-writer`                                |
+| Refactoring & Complexity              | `refactor-complexity`                       |
+| Writing Documentation                 | `technical-writer`                          |
+| Security Reviews                      | `security-expert`                           |
+| CI/CD & Infrastructure                | `gitops-expert`                             |
+| Custom Tool Creation (`tools/`)       | `tool-writer`                               |
+| Instrumentation & Telemetry           | `telemetry`                                 |
+| Learning & Pattern Sharing            | `learning-protocol`                         |
+| Creating & Updating Skills            | `skill-creator` (Built-in)                  |
+| Complex feature development           | `sparc-methodology`                         |
+| Multi-agent coordination / anti-drift | `swarm-anti-drift`                          |
+| CLI command / flag / UX design        | `cli-ux-expert`                             |
+| PyPI packaging, entry points, release | `distribution-expert`                       |
+| DB schema, migrations, queries        | `database-expert`                           |
+| Reverse-engineer legacy code          | `software-archeologist`                     |
+| BDD characterization of legacy        | `characterization-tester`                   |
+
+## 5. Universal Agent Runtime Rules (ADR-0038)
+
+These rules apply to **every agent, every session**.
+
+### Memory-First Mandate
+1. **Before starting any task:** `retrieve_memory(query="<task keywords>")` — score ≥ 0.7 means reuse the pattern.
+2. **After completing any significant task:** `store_memory(key="<pattern>", namespace="patterns")` — never let learnings die with the session.
+
+### 3-Tier Model Routing
+Route to the cheapest model capable of the task:
+
+| Tier | Handler | Use When |
+|------|---------|----------|
+| **1 — Trivial** | Direct Edit/Bash (no LLM call) | Format, rename, 1-liner, import fix |
+| **2 — Simple** | Haiku | Isolated function, known pattern, complexity < 30% |
+| **3 — Complex** | Sonnet / Opus | Architecture, security, cross-module reasoning |
+
+### Concurrency Mandate
+One message = ALL related independent operations. Batch all parallel agent spawns, file reads, memory operations, and terminal commands into a single message. Never block on one operation before starting another if they are independent.
+
+### Anti-Drift Rule
+When 2+ agents work in parallel: use `swarm-anti-drift` skill. Checkpoint every 10 sub-tasks. Max 6 concurrent agents.
+
+## 6. DEDUPLICATION MANDATE
+Consult `AGENTS.md` and `docs/index.md` before adding tools. Reuse capabilities from the shared brain (`deagentic/cornerstone-agents`).

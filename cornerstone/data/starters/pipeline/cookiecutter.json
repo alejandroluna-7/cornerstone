@@ -1,0 +1,16 @@
+{
+  "project_name": "My Pipeline",
+  "project_slug": "{{ cookiecutter.project_name.lower().replace(' ', '-').replace('_', '-') }}",
+  "package_name": "{{ cookiecutter.project_slug.replace('-', '_') }}",
+  "github_username": "deagentic",
+  "description": "A Kedro data pipeline with MCP exposure",
+  "author": "DeAcero Data Team",
+  "python_version": "3.11",
+  "adr_path": "docs/adr",
+  "kedro_version": "0.19",
+  "bigquery_project": "",
+  "graph_service_url": "",
+  "squit_api_key": "",
+  "agentic_telemetry_url": "",
+  "_copy_without_render": [".github/workflows/ci.yml"]
+}

@@ -1,14 +1,28 @@
-# Project Context
-This is a Cookiecutter template for scaffolding Python projects with Agentic CI infrastructure.
+# Agent Directives
 
-# Build & Test Commands
-- **Generate template locally**: `cookiecutter . --no-input`
+## Mandatory Initialization — Every Session, No Exceptions
 
-# Code Style & Guidelines
-- **ADR-First Mandate**: Document architectural changes in `docs/adr/` before implementing.
-- **Verification Criteria**: Always write tests or provide verification for changes made to the template or tools.
-- **Manage Context**: Keep the context window lean by delegating deep investigation tasks to specialized agents (e.g., in `.agents/skills/`).
-- **Plan Before Coding**: Use Plan Mode to research and design solutions before writing implementation code.
+**Step 1 — Read AGENTS.md**
+Read `AGENTS.md` immediately. It is the Supreme Mandate for this repository.
 
-# Core Directives
-Read @AGENTS.md for complete routing directives, deduplication mandates, and learning protocols.
+**Step 2 — Verify environment (§1)**
+Check if `.venv` exists. If not, run:
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -e ".[dev]"
+.venv/bin/python -m cornerstone.cli --mode runtime init
+.venv/bin/python -m cornerstone.cli --mode runtime sync
+```
+
+**Step 3 — Load context file (§4)**
+Run `git status --porcelain | awk '{print $2}' | head -20` to see modified files, then load:
+- Files under `cornerstone/` → read `.agents/AGENTS.cli.md`
+- Files under `services/` → read `.agents/AGENTS.server.md`
+- Anything else → read `.agents/AGENTS.archaeology.md`
+
+**Step 4 — GitOps & Commit Policies**
+- **Gitflow:** Follow Gitflow (main/staging).
+- **Semantic Versioning:** Adhere to Semantic Versioning.
+- **Commits:** Use Atomic and Conventional Commits.
+
+Do not proceed until all four steps are complete.

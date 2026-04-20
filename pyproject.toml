@@ -1,0 +1,94 @@
+[project]
+name = "cornerstone-agentic-ci"
+version = "0.42.1"
+description = "Agentic CI template infrastructure for DeAcero"
+requires-python = ">=3.11"
+dependencies = [
+    "PyYAML>=6.0",
+    "cookiecutter>=2.1",
+    "fastmcp>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest-cov",
+    "pytest>=8.0",
+    "pytest-bdd>=7.0",
+    "pre-commit>=3.7",
+    "mkdocs>=1.5",
+    "mkdocs-material>=9.0",
+    "ruff>=0.4.0",
+    "import-linter>=2.0"
+]
+lint = [
+    "pylint",
+    "bandit",
+    "flake8",
+    "flake8-cognitive-complexity",
+    "fastmcp",              # graph-service (mcp-only archetype)
+]
+
+[project.scripts]
+cornerstone = "cornerstone.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["tools*", "cornerstone*"]
+
+[tool.setuptools.package-data]
+cornerstone = [
+    "data/starters.yml",
+    "data/starters/**/*",
+    "data/starters/**/.*",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "slow: marks tests that generate projects and run subprocesses (deselect with '-m not slow')",
+]
+
+[tool.coverage.run]
+source = ["cornerstone"]
+omit = [
+    "cornerstone/data/starters/*",
+    "*/{{cookiecutter.project_slug}}/*",
+]
+
+[tool.pylint.master]
+init-hook='import sys; sys.path.extend(["services/graph-service/src", "cornerstone"])'
+
+[tool.pylint.format]
+max-line-length = 200
+
+[tool.pylint.messages_control]
+disable = [
+    "W0621",    # redefined-outer-name (pytest fixtures)
+    "C0114",    # missing-module-docstring
+    "C0115",    # missing-class-docstring
+    "C0116",    # missing-function-docstring
+    "C0301",    # line-too-long (handled by flake8 max-line-length=200)
+    "C0411",    # wrong-import-order (handled by ruff/isort)
+    "C0415",    # import-outside-toplevel (used in pytest fixtures and lazy imports by design)
+    "R0801",    # duplicate-code (template files share boilerplate intentionally)
+    "R0903",    # too-few-public-methods (port interfaces are small by design)
+    "E1102",    # not-callable (SQLAlchemy func.* false positives)
+]
+
+[tool.bandit]
+exclude_dirs = ["tests", "*/tests/*"]
+skips = ["B603", "B607", "B404", "B108", "B105", "B101"]
+
+[tool.bandit.assert_used]
+skips = ["*_test.py", "test_*.py"]
+
+[tool.ruff]
+exclude = [
+    "*cookiecutter.project_slug*",
+    "builder",
+    "cornerstone/data/starters"
+]
+force-exclude = true

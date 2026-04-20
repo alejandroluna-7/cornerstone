@@ -1,0 +1,46 @@
+default_stages: [pre-commit, manual]
+
+repos:
+    - repo: https://github.com/astral-sh/ruff-pre-commit
+      rev: v0.4.0
+      hooks:
+        - id: ruff
+          name: "ruff"
+          args: ["--fix", "--exit-non-zero-on-fix"]
+          exclude: "^{{cookiecutter.project_slug}}/|^builder/{{cookiecutter.project_slug}}/|^(starters|cornerstone/data/starters)/"
+        - id: ruff-format
+          name: "ruff format"
+          exclude: "^{{cookiecutter.project_slug}}/|^builder/{{cookiecutter.project_slug}}/|^(starters|cornerstone/data/starters)/"
+
+    - repo: https://github.com/pre-commit/pre-commit-hooks
+      rev: v4.6.0
+      hooks:
+          - id: trailing-whitespace
+          - id: end-of-file-fixer
+          - id: check-yaml
+            args: ["--unsafe"]
+            exclude: "^{{cookiecutter.project_slug}}/|^builder/{{cookiecutter.project_slug}}/|^(starters|cornerstone/data/starters)/"
+          - id: check-json
+          - id: check-added-large-files
+          - id: check-case-conflict
+          - id: check-merge-conflict
+          - id: debug-statements
+            exclude: "^{{cookiecutter.project_slug}}/|^builder/{{cookiecutter.project_slug}}/|^(starters|cornerstone/data/starters)/"
+
+    - repo: https://github.com/PyCQA/flake8
+      rev: 7.1.0
+      hooks:
+        - id: flake8
+          name: "Cognitive Complexity (flake8-cognitive-complexity)"
+          additional_dependencies: ["flake8-cognitive-complexity"]
+          args: ["--max-cognitive-complexity=11", "--select=CCR001"]
+          exclude: "^{{cookiecutter.project_slug}}/|^builder/{{cookiecutter.project_slug}}/|^(starters|cornerstone/data/starters)/"
+
+    - repo: local
+      hooks:
+        - id: check-hexagonal-structure
+          name: Check Hexagonal Architecture
+          entry: tools/check_hexagonal_structure.py
+          language: python
+          types: [python]
+          pass_filenames: false

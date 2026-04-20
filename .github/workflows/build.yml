@@ -1,0 +1,54 @@
+name: Build
+
+on:
+  push:
+    branches:
+      - main
+      - staging
+
+jobs:
+  build:
+    name: Build and analyze
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # Required for SonarQube blame data
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          pip install -e ".[dev]" bandit flake8 mypy pylint pytest-cov
+          pip install -e "services/graph-service/.[dev]" || true
+          pip install -e "services/observability/.[dev]" || true
+
+      - name: Run tests with coverage
+        run: pytest tests/ --tb=short --cov=cornerstone --cov-report=xml
+
+      - name: Generate analysis reports
+        if: always()
+        run: |
+          mkdir -p reports
+          ruff check --output-format=json cornerstone/ services/ --exclude cornerstone/data/starters > reports/ruff.json || true
+          bandit -r cornerstone/ services/ -x cornerstone/data/starters -f json -o reports/bandit.json || true
+          flake8 cornerstone/ services/ --exclude cornerstone/data/starters > reports/flake8.txt || true
+          mypy cornerstone/ services/ --exclude 'cornerstone/data/starters' --ignore-missing-imports --no-error-summary > reports/mypy.txt || true
+          pylint cornerstone/ services/ --ignore-paths='cornerstone/data/starters/.*' --output-format=parseable --disable=all --enable=E,W --disable=E1102 > reports/pylint.txt || true
+
+      - name: SonarQube scan
+        uses: SonarSource/sonarqube-scan-action@v6
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+
+      - name: SonarQube Quality Gate
+        uses: SonarSource/sonarqube-quality-gate-action@v1
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}

@@ -1,0 +1,48 @@
+# Generated projects (local cookiecutter output — not committed)
+my-project/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# OS
+.DS_Store
+
+# Explicitly unignore template scaffold dirs so seed files are tracked.
+# The generated project's .gitignore correctly ignores context/ and output/
+# at runtime, but the template sources must be committed here.
+!{{cookiecutter.project_slug}}/context/
+!{{cookiecutter.project_slug}}/output/
+
+# Observability service secrets
+services/observability/.env
+
+claude-desktop-debian
+site/
+logs/*
+!logs/.gitkeep
+
+# Agentic CI local sync
+.agents/_repo/
+.agents/.last_sync
+.claude/agents
+.claude/agents/
+.gemini/agents
+.gemini/agents/
+
+# Test artifacts
+fake_legacy/
+
+# Runtime audit logs (append-only by hooks — local only, not committed)
+.adr-gate-bypasses.log
+.atomic-commit-bypasses.log
+.gitops-gate.log
+.semver-bypasses.log
+
+# Session / scratch files
+last_session.txt
+plan/
+update_starters*.py

@@ -1,0 +1,69 @@
+# AGENTS.md — {{cookiecutter.project_name}} (Archaeology)
+**READ THIS FIRST. Every agent, every session, no exceptions.**
+
+## 1. Project Mandate
+* **Repository:** `github.com/{{cookiecutter.github_username}}/{{cookiecutter.project_slug}}`
+* **Description:** {{cookiecutter.description}}
+* **Core Objective:** Reverse-engineer the legacy system bottom-up, document every behavior as executable Gherkin specs, and hand off a complete behavioral contract to the forward-TDD team.
+{% if cookiecutter.forward_team_repo %}
+* **Forward Team:** `{{cookiecutter.forward_team_repo}}` — receives your `.feature` files and `docs/knowledge/` exports
+{% endif %}
+
+## 2. Universal Rules
+- **ADR-First:** Write an ADR in `docs/adr/` before any architectural conclusion is documented.
+- **Bottom-Up Protocol:** Analysis MUST start from leaf procedures, not entry points.
+- **Traceability Mandate:** Every legacy function excavated must land in `docs/knowledge/`.
+- **Knowledge-First:** Before starting any sub-task, `retrieve_memory` for prior findings on the same domain.
+- **Never Destroy:** Do not modify the original legacy source under analysis. Document, never overwrite.
+
+## 3. Context Routing
+| Working in...                    | Load before acting                                          |
+|----------------------------------|-------------------------------------------------------------|
+| `input/` (legacy binaries/code)  | `.agents/skills/software/discovery/software-archeologist/SKILL.md` |
+| COBOL or mainframe code          | `.agents/skills/software/discovery/cobol-analyst/SKILL.md`  |
+| Unknown/obfuscated domain        | `.agents/skills/software/discovery/unknown-domain-protocol/SKILL.md` |
+| Retro-engineering DLLs or native | `.agents/skills/software/discovery/retro-engineer/SKILL.md` |
+| Writing behavioral specs         | `.agents/skills/software/quality/bdd-writer/SKILL.md`       |
+| Verifying behavior hypotheses    | `.agents/skills/software/quality/characterization-tester/SKILL.md` |
+| Reviewing findings documents     | `.agents/skills/software/quality/code-reviewer/SKILL.md`    |
+| Persisting learnings             | `.agents/skills/core/learning-protocol/SKILL.md`            |
+
+## 3a. Universal Agent Runtime Rules
+- **Memory-first:** Before acting, check `docs/knowledge/` and `output/` for prior session state.
+- **3-tier model routing:** Trivial (search, grep) → no LLM; Simple → Haiku; Complex (architecture, unknown domain) → Sonnet/Opus.
+- **Concurrency mandate:** Run independent sub-tasks in parallel whenever possible.
+- **Anti-drift:** After every 10 sub-tasks, verify alignment with the original excavation goal.
+
+## 4. Archaeology Workflow
+
+```
+Legacy Input
+ ├── 1. software-archeologist   → map entry points, call trees, data flows
+ ├── 2. specialist analysts     → domain-specific deep analysis
+ │    ├── cobol-analyst         (mainframe/COBOL)
+ │    ├── retro-engineer        (native DLLs, compiled binaries)
+ │    └── unknown-domain-protocol (anything else)
+ ├── 3. characterization-tester → verify behavior hypotheses with real system
+ ├── 4. bdd-writer              → convert findings into Gherkin .feature files
+ ├── 5. learning-protocol       → persist all patterns to docs/knowledge/
+ └── 6. HANDOFF                 → export to forward team (see §5)
+```
+
+## 5. Knowledge Handoff to Forward Team
+
+When an excavation is complete, export artifacts to `output/handoff/`:
+
+```
+output/handoff/
+├── features/          ← .feature files ready for forward team to implement
+├── knowledge/         ← domain concepts, data models, decision trees
+├── adr/               ← architectural decisions discovered in legacy code
+└── HANDOFF.md         ← summary + open questions + risk areas
+```
+{% if cookiecutter.forward_team_repo %}
+Sync with forward team at `{{cookiecutter.forward_team_repo}}`:
+- Open an issue with the handoff artifacts as attachments
+- Tag it `archaeology-handoff` so tdd-developer picks it up
+{% endif %}
+
+See `docs/knowledge/KNOWLEDGE_BRIDGE.md` for the shared knowledge protocol.
