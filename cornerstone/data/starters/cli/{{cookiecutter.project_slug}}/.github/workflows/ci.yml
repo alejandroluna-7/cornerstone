@@ -6,6 +6,60 @@ on:
   pull_request:
 
 jobs:
+
+  gitflow-gate:
+    name: Gitflow Gate
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "__PYTHON_VERSION__"
+      - name: Install cornerstone
+        run: pip install git+https://github.com/deagentic/cornerstone.git
+      - name: Run gitflow-gate
+        run: cornerstone gitflow-gate
+
+  semver-gate:
+    name: Semver Gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "__PYTHON_VERSION__"
+      - name: Install cornerstone
+        run: pip install git+https://github.com/deagentic/cornerstone.git
+      - name: Run semver-gate
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          if [ -z "$BASE_SHA" ] || [ "$BASE_SHA" = "0000000000000000000000000000000000000000" ]; then
+            BASE_SHA=$(git rev-parse HEAD~1 2>/dev/null || git rev-parse HEAD)
+          fi
+          export BASE_SHA
+          cornerstone semver-gate
+
+  commit-gate:
+    name: Commit Gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "__PYTHON_VERSION__"
+      - name: Install cornerstone
+        run: pip install git+https://github.com/deagentic/cornerstone.git
+      - name: Run commit-gate
+        run: cornerstone commit-gate --message "${{ github.event.head_commit.message }}"
+
   test:
     runs-on: ubuntu-latest
     steps:
@@ -23,7 +77,7 @@ jobs:
         run: pip install git+https://github.com/deagentic/cornerstone.git
 
       - name: Install dependencies
-        run: pip install -e ".[dev]"
+        run: pip install -e ".[dev]" pytest-cov
 
       - name: Lint
         run: ruff check src/ tests/
@@ -44,8 +98,15 @@ jobs:
         run: cornerstone adr-gate
         continue-on-error: false
 
-      - name: Generate coverage report
-        run: pytest tests/ --cov=src --cov-report=xml --quiet
+      - name: Full suite with 100% coverage (non-negotiable)
+        run: |
+          pytest tests/ \
+            --cov=src \
+            --cov-branch \
+            --cov-fail-under=100 \
+            --cov-report=xml \
+            --cov-report=term-missing \
+            -q
 
   sonar:
     name: SonarQube Quality Gate

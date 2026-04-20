@@ -7,6 +7,14 @@
       "env": {
         "API_TOKEN": "REDACTED"
       }
+    },
+    "cornerstone-runtime": {
+      "command": ".venv/bin/python",
+      "args": ["-m", "cornerstone.cli", "--mode", "runtime", "mcp"]
+    },
+    "cornerstone-factory": {
+      "command": ".venv/bin/python",
+      "args": ["-m", "cornerstone.cli", "--mode", "factory", "mcp"]
     }
   }
 }

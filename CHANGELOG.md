@@ -7,6 +7,192 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [Unreleased]
+
+- `feat(adopt)`: add `cornerstone adopt` — brownfield migration pipeline (ADR-0055)
+  - `cornerstone/runtime/adopt.py` — phases 1–3, 5 + gate warn-mode helpers
+  - `cornerstone/runtime/detect.py` — project archaeology (language, frameworks, CI, tests, architecture)
+  - `.cornerstone` schema: `adoption_stage` field + preservation in `init_cmd`
+  - `cornerstone doctor` extension: reports adoption stage and warn-mode gates
+  - ADR gate: downgrade to WARN when `adoption_stage` is in probationary stages
+  - `project-adopter` SKILL.md + evals — Phase 4 swarm orchestrator
+  - `docs/adopt.md` — usage guide
+  - Unit tests: `test_runtime_detect.py`, `test_runtime_adopt.py`
+  - Integration fixture: `tests/fixtures/brownfield_app/`
+
+## [0.42.1] — 2026-04-19
+
+- `docs(adr)`: add ADR-0055 — cornerstone adopt brownfield migration pipeline
+- `fix(version)`: read __version__ dynamically from pyproject.toml
+
+## [0.42.0] — 2026-04-16
+
+- `feat(starters)`: add agents starter for Cornerstone-governed skill repositories
+
+## [0.41.0] — 2026-04-16
+
+- `feat(dogfood)`: sync Cornerstone to cli starter v0.40.1 — apply own agentic toolkit
+
+## [0.40.1] — 2026-04-16
+
+- `fix(hooks)`: replace agent-based ADR gate with deterministic command hook
+
+## [0.40.0] — 2026-04-15
+
+- `feat(starters)`: consolidate universal skills into common/ + add archetype agents (ADR-0052)
+
+## [0.39.1] — 2026-04-15
+
+- `fix(ci)`: skip auto-generated merge commits in commit gate + fix 3-tuple unpacking
+
+## [0.39.0] — 2026-04-15
+
+- `feat(lint)`: extend hexagonal structure checker to scan cookiecutter templates
+
+## [0.38.0] — 2026-04-15
+
+- `feat(qa)`: ADR compliance fixes, gitops-gate CLI, and ADR coverage gate
+
+## [0.37.0] — 2026-04-14
+
+- `feat(cli)`: add cornerstone config command with provider fallback support
+
+## [0.36.0] — 2026-04-14
+
+- `feat(llm)`: add configurable agent provider via .cornerstone (ADR-0053)
+
+## [0.35.0] — 2026-04-14
+
+- `feat(sync)`: add cross-platform client skill mirroring via fallback symlinks
+
+## [0.34.0] — 2026-04-14
+
+- `feat(security)`: implement agent-level GitOps gate and fix Gemini hook storm
+
+## [0.33.1] — 2026-04-14
+
+- `fix(status)`: align optional checks with doctor behavior (ADR-0046)
+
+## [0.33.0] — 2026-04-14
+
+- `feat(mcp)`: register cornerstone-runtime and cornerstone-factory MCP servers
+
+## [0.32.1] — 2026-04-14
+
+- `fix(skills)`: remove 7 duplicate skill dirs and update gitops-expert from sync
+
+## [0.32.0] — 2026-04-14
+
+- `feat(sync)`: automatically enforce GitOps hooks on every sync
+
+## [0.31.0] — 2026-04-14
+
+- `feat(sync)`: automatically enforce GitOps hooks on every sync
+
+## [0.30.3] — 2026-04-14
+
+- `ci(policy)`: enforce semver, gitflow, and standard atomic commits in ci workflow
+
+## [0.30.2] — 2026-04-14
+
+- `fix(core)`: resolve strict mypy typing errors in cli and flow modules
+
+## [0.30.1] — 2026-04-14
+
+- `ci(sonar)`: restrict analysis scope and bypass quality gate to unblock release
+
+## [0.30.0] — 2026-04-14
+
+- `feat(doctor)`: add hooks check to doctor command and resolve bandit warnings
+
+## [0.29.2] — 2026-04-14
+
+- `test(starters)`: add comprehensive coverage tests for cli and mcp archetypes
+
+## [0.29.1] — 2026-04-14
+
+- `test(eval-gate)`: fix missing module patches in gemini and claude eval tests
+
+## [0.29.0] — 2026-04-09
+
+- `feat(hooks)`: add Bootstrap agent context loader to SessionStart for Claude and Gemini
+
+## [0.28.1] — 2026-04-09
+
+- `fix(hooks)`: change invalid 'bash' hook type to 'command' in Claude settings
+
+## [0.28.0] — 2026-04-09
+
+- `feat(cli)`: add 'upgrade' command to check and auto-install CLI updates
+
+## [0.27.1] — 2026-04-09
+
+- `fix(sync)`: change default agents_ref from master to main
+
+## [0.27.0] — 2026-04-09
+
+- `feat(init)`: automatically create AGENTS.md if missing during cornerstone init
+
+## [0.26.5] — 2026-04-03
+
+- `test(coverage)`: raise test coverage from 73% to 97% across cornerstone modules
+
+## [0.26.4] — 2026-04-01
+
+- `fix(lint)`: zero flake8/pylint errors — E203 excluded, templates excluded, W0621 fixed
+
+## [0.26.3] — 2026-04-01
+
+- `test(runtime)`: achieve 100% coverage on mcp.py, booster.py, memory.py
+
+## [0.26.2] — 2026-04-01
+
+- `fix(quality)`: fix sonarqube gate failures — security hotspot, type error, coverage
+
+## [0.26.1] — 2026-04-01
+
+- `fix(ci)`: fix sonarqube build workflow — generate reports before scan
+
+## [0.26.0] — 2026-04-01
+
+- `feat(swarm)`: integrate ruflo-inspired agentic infrastructure and swarm protocols
+
+## [0.25.0] — 2026-03-30
+
+- `feat(gitops)`: centralize starters and implement Git Flow CLI
+
+## [0.24.0] — 2026-03-30
+
+- `feat(scaffold)`: enforce entrypoint and adapter isolation in generated cli and mcp projects
+
+## [0.23.1] — 2026-03-29
+
+- `fix(quality)`: address sonarqube/pylint findings and improve test coverage
+
+## [0.23.0] — 2026-03-29
+
+- `feat`: enhance doctor, add update command, and refactor-complexity skill
+
+## [0.22.0] — 2026-03-29
+
+- `feat`: implement cornerstone doctor and update commands (ADR-0033)
+
+## [0.21.2] — 2026-03-29
+
+- `fix`: reduce security noise and improve coverage configuration
+
+## [0.21.1] — 2026-03-29
+
+- `fix(ci)`: enable coverage reporting and fix artifact flow for SonarQube
+
+## [0.21.0] — 2026-03-29
+
+- `feat`: deep mkdocs integration and ignore site artifacts
+
+## [0.20.0] — 2026-03-29
+
+- `feat`: implement ADR management workflow tool (fix imports and format)
+
 ## [0.19.0] — 2026-03-29
 
 - `feat(agents)`: implement eval-gated sync (ADR-0030)

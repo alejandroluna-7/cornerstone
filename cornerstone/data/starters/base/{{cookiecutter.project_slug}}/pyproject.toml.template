@@ -11,6 +11,8 @@ dependencies = [
 dev = [
     "pytest>=8.0",
     "pytest-bdd>=7.0",
+    "pytest-cov",
+    "pytest-cov",
     "ruff>=0.4",
     "mypy>=1.8",
     "import-linter>=2.0",
@@ -30,6 +32,28 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts = [
+    "--strict-markers",
+    "--cov=src",
+    "--cov-branch",
+    "--cov-fail-under=100",
+    "--cov-report=xml",
+    "--cov-report=term-missing",
+]
+
+[tool.coverage.run]
+source = ["src"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 100
+show_missing = true
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.:",
+    "@(abc\\.)?abstractmethod",
+    "\\.\\.\\.",
+]
 
 [tool.ruff]
 line-length = 100

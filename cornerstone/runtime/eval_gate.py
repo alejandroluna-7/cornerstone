@@ -1,7 +1,6 @@
 """Runtime: eval-gated sync — soul check, A/B scoring, speciation (ADR-0030 §2).
 
 Orchestrates the three-outcome eval gate for cornerstone sync:
-
   1. Soul invariant check  — LLM reads soul.md + new SKILL.md; violation → REJECT
   2. A/B eval scoring      — LLM scores old and new skill on each existing eval
   3. Outcome dispatch:
@@ -12,6 +11,7 @@ Orchestrates the three-outcome eval gate for cornerstone sync:
 All LLM calls use the same provider dispatch as agent_creator
 (CORNERSTONE_AGENT_PROVIDER=claude|gemini, default: claude).
 """
+# pylint: disable=subprocess-run-check,too-many-arguments,unused-argument,too-many-positional-arguments
 
 from __future__ import annotations
 
@@ -21,9 +21,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-_PROVIDER_ENV = "CORNERSTONE_AGENT_PROVIDER"
-_DEFAULT_PROVIDER = "claude"
-_DEFAULT_MODEL = "claude-opus-4-6"
+from cornerstone.context import get_llm_config
 
 # ---------------------------------------------------------------------------
 # Outcome constants
@@ -97,11 +95,21 @@ def _call_gemini(system: str, prompt: str, model: str) -> dict:
 
 
 def _call_llm(system: str, prompt: str) -> dict:
-    provider = os.environ.get(_PROVIDER_ENV, _DEFAULT_PROVIDER).lower()
-    model = os.environ.get("CORNERSTONE_AGENT_MODEL", "")
-    if provider == "gemini":
-        return _call_gemini(system, prompt, model)
-    return _call_claude(system, prompt, model or _DEFAULT_MODEL)
+    provider, model, fallback = get_llm_config()
+
+    def do_call(p: str, m: str) -> dict:
+        if p == "gemini":
+            return _call_gemini(system, prompt, m)
+        return _call_claude(system, prompt, m)
+
+    try:
+        return do_call(provider, model)
+    except Exception:
+        if fallback:
+            alt_provider = "claude" if provider == "gemini" else "gemini"
+            # print(f"[llm] {provider} failed ({e}), falling back to {alt_provider}...")
+            return do_call(alt_provider, "")
+        raise
 
 
 # ---------------------------------------------------------------------------
@@ -174,7 +182,7 @@ def _score_one_eval(skill_md: str, eval_entry: dict, verbose: bool = False) -> f
                 f"  - Eval #{eval_entry.get('id')}: score={score:.2f} | {result.get('rationale')}"
             )
         return score
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:  # pylint: disable=broad-exception-caught  # noqa: BLE001
         if verbose:
             print(f"  - Eval #{eval_entry.get('id')}: FAILED to score ({exc})")
         return 0.0
@@ -223,7 +231,7 @@ def detect_new_behaviors(
     try:
         result = _call_llm(_BEHAVIOR_SYSTEM, prompt)
         return result.get("new_behaviors", [])
-    except Exception:  # noqa: BLE001
+    except Exception:  # pylint: disable=broad-exception-caught  # noqa: BLE001
         return []
 
 

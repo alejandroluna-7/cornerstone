@@ -1,10 +1,15 @@
 site_name: Cornerstone Agentic CI
+site_url: https://cornerstone.kronosb.com
 theme:
   name: material
   features:
     - navigation.tabs
     - navigation.indexes
     - search.suggest
+extra:
+  version:
+    provider: mike
+    default: latest
 extra_javascript:
   - https://unpkg.com/mermaid@11/dist/mermaid.min.js
   - javascripts/mermaid.js
@@ -20,13 +25,66 @@ nav:
   - Home: index.md
   - Getting Started: getting_started.md
   - CLI Reference: cli_reference.md
+  - Migration Plan: CORNERSTONE_CLI_MIGRATION_PLAN.md
   - MCP Guide: mcp_guide.md
   - Architecture: general_architecture.md
+  - Brownfield Adoption: adopt.md
   - Roadmap: future.md
+  - Software Archeology: archeology/index.md
+  - Findings Ledger: findings/FINDINGS.md
   - Architecture Decision Records:
     - Index: adr/index.md
+    - "ADR-0001: Observability system": adr/ADR-0001-observability-system.md
+    - "ADR-0002: Postgresql jsonb event schema": adr/ADR-0002-postgresql-jsonb-event-schema.md
+    - "ADR-0003: Opt in telemetry via env var": adr/ADR-0003-opt-in-telemetry-via-env-var.md
+    - "ADR-0004: Project level claude settings": adr/ADR-0004-project-level-claude-settings.md
+    - "ADR-0005: Session start skill sync": adr/ADR-0005-session-start-skill-sync.md
+    - "ADR-0006: Env scaffold and secrets at generation time": adr/ADR-0006-env-scaffold-and-secrets-at-generation-time.md
+    - "ADR-0007: Owasp cicd security posture": adr/ADR-0007-owasp-cicd-security-posture.md
+    - "ADR-0008: Stitch skills replace ux expert": adr/ADR-0008-stitch-skills-replace-ux-expert.md
+    - "ADR-0009: Problem intake skill": adr/ADR-0009-problem-intake-skill.md
+    - "ADR-0010: Graph service centralized mcp": adr/ADR-0010-graph-service-centralized-mcp.md
+    - "ADR-0011: Cornerstone builder spec driven pipeline": adr/ADR-0011-cornerstone-builder-spec-driven-pipeline.md
+    - "ADR-0012: Characterization tester skill": adr/ADR-0012-characterization-tester-skill.md
+    - "ADR-0013: Hexagonal architecture standard": adr/ADR-0013-hexagonal-architecture-standard.md
+    - "ADR-0014: Atomic commit policy": adr/ADR-0014-atomic-commit-policy.md
+    - "ADR-0015: Kubernetes ecosystem environments": adr/ADR-0015-kubernetes-ecosystem-environments.md
+    - "ADR-0016: Cornerstone status command": adr/ADR-0016-cornerstone-status-command.md
+    - "ADR-0017: Root pyproject toml dependency management": adr/ADR-0017-root-pyproject-toml-dependency-management.md
+    - "ADR-0018: Mkdocs and technical writer": adr/ADR-0018-mkdocs-and-technical-writer.md
+    - "ADR-0019: Swarm e2e evaluations": adr/ADR-0019-swarm-e2e-evaluations.md
+    - "ADR-0020: Agentic semantic versioning": adr/ADR-0020-agentic-semantic-versioning.md
+    - "ADR-0021: Skill files as executable prompt logic": adr/ADR-0021-skill-files-as-executable-prompt-logic.md
+    - "ADR-0022: Cognitive complexity gate": adr/ADR-0022-cognitive-complexity-gate.md
+    - "ADR-0023: Services as reference implementations": adr/ADR-0023-services-as-reference-implementations.md
+    - "ADR-0024: Cornerstone starters system": adr/ADR-0024-cornerstone-starters-system.md
+    - "ADR-0025: Cornerstone pip first dual mode cli": adr/ADR-0025-cornerstone-pip-first-dual-mode-cli.md
+    - "ADR-0026: Cornerstone cli implementation plan": adr/ADR-0026-cornerstone-cli-implementation-plan.md
+    - "ADR-0027: Sonarqube self hosted quality gate": adr/ADR-0027-sonarqube-self-hosted-quality-gate.md
+    - "ADR-0028: Cornerstone eval command": adr/ADR-0028-cornerstone-eval-command.md
+    - "ADR-0029: Composable capability agents repo": adr/ADR-0029-composable-capability-agents-repo.md
+    - "ADR-0030: Agentic skill evolution": adr/ADR-0030-agentic-skill-evolution.md
+    - "ADR-0031: Composable capabilities cli migration": adr/ADR-0031-composable-capabilities-cli-migration.md
+    - "ADR-0032: Adr management workflow tool": adr/ADR-0032-adr-management-workflow-tool.md
+    - "ADR-0033: Cornerstone doctor and update": adr/ADR-0033-cornerstone-doctor-and-update.md
+    - "ADR-0035: Common template inheritance": adr/ADR-0035-common-template-inheritance.md
+    - "ADR-0036: GitHub branch strategy": adr/ADR-0036-github-branch-strategy.md
+    - "ADR-0038: Ruflo integration": adr/ADR-0038-ruflo-integration.md
+    - "ADR-0039: TDD+BDD dream team and archaeology starter": adr/ADR-0039-tdd-bdd-dream-team-and-archaeology-starter.md
+    - "ADR-0040: Pipeline starter": adr/ADR-0040-pipeline-starter.md
+    - "ADR-0041: cookiecutter-creator skill": adr/ADR-0041-cookiecutter-creator-skill.md
+    - "ADR-0042: MCP server security standards": adr/ADR-0042-mcp-server-security-standards.md
   - Knowledge Base:
     - Index: knowledge/index.md
     - Agentic Skill Evolution: knowledge/agentic-skill-evolution.md
+    - Atomic Commit Gate: knowledge/atomic-commit-gate.md
+    - Collaboration Mandate Injection: knowledge/collaboration-mandate-injection.md
+    - CLI Status Command: knowledge/cornerstone-cli-status-command.md
+    - Hexagonal Architecture Stub Generator: knowledge/hexagonal-architecture-stub-generator.md
+    - Knowledge Bridge Protocol: knowledge/knowledge-bridge-protocol.md
+    - Learning Log: knowledge/learning_log.md
+    - SQL Stored Procedure Naming: knowledge/sql-stored-procedure-naming-convention.md
+    - TDD+BDD Pipeline: knowledge/tdd-bdd-pipeline.md
+    - Windows Developer Guide: knowledge/windows-developer-guide.md
   - Tools:
     - Index: tools/index.md
