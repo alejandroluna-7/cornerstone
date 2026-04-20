@@ -7,6 +7,11 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.42.1] — 2026-04-19
+
+- `docs(adr)`: add ADR-0055 — cornerstone adopt brownfield migration pipeline
+- `fix(version)`: read __version__ dynamically from pyproject.toml
+
 ## [0.42.0] — 2026-04-16
 
 - `feat(starters)`: add agents starter for Cornerstone-governed skill repositories
