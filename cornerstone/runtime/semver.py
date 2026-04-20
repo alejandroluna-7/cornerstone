@@ -12,7 +12,40 @@ VERSION_RE = re.compile(r'^version\s*=\s*"(\d+\.\d+\.\d+)"', re.MULTILINE)
 SKIP_TOKEN = "[skip-semver]"
 
 
-def run_gate() -> int:  # noqa: CCR001
+def _get_base_version(base_sha: str) -> str | None:
+    try:
+        base_toml = subprocess.check_output(
+            ["git", "show", f"{base_sha}:pyproject.toml"],
+            text=True,
+            stderr=subprocess.DEVNULL,
+        )
+        m = VERSION_RE.search(base_toml)
+        if m:
+            return m.group(1)
+        print("[INFO] Could not find version in base pyproject.toml. Skipping.")
+        return None
+    except subprocess.CalledProcessError:
+        print("[INFO] pyproject.toml not found in base branch, skipping check.")
+        return None
+
+
+def _get_head_version() -> str | None:
+    toml_path = Path("pyproject.toml")
+    if not toml_path.exists():
+        print("[INFO] pyproject.toml not found in current directory. Skipping.")
+        return None
+    try:
+        head_toml = toml_path.read_text(encoding="utf-8")
+        m = VERSION_RE.search(head_toml)
+        if m:
+            return m.group(1)
+    except OSError:
+        pass
+    print("[INFO] Could not find version in current pyproject.toml. Skipping.")
+    return None
+
+
+def run_gate() -> int:
     """Evaluate the SemVer gate. Returns 0 for pass, 1 for fail."""
     print("=" * 60)
     print("SEMVER BUMP GATE")
@@ -27,7 +60,6 @@ def run_gate() -> int:  # noqa: CCR001
 
     print(f"\nComparing: {base_sha[:8]}...{head_sha[:8]}")
 
-    # 1. Check for bypass token in commit range
     try:
         log_out = subprocess.check_output(
             ["git", "log", f"{base_sha}..{head_sha}", "--pretty=%B"],
@@ -40,42 +72,12 @@ def run_gate() -> int:  # noqa: CCR001
     except subprocess.CalledProcessError:
         print("[WARN] Could not read git log for bypass check.")
 
-    # 2. Extract base version from pyproject.toml at base_sha
-    base_version = None
-    try:
-        base_toml = subprocess.check_output(
-            ["git", "show", f"{base_sha}:pyproject.toml"],
-            text=True,
-            stderr=subprocess.DEVNULL,
-        )
-        m_base = VERSION_RE.search(base_toml)
-        if m_base:
-            base_version = m_base.group(1)
-    except subprocess.CalledProcessError:
-        print("[INFO] pyproject.toml not found in base branch, skipping check.")
-        return 0
-
+    base_version = _get_base_version(base_sha)
     if not base_version:
-        print("[INFO] Could not find version in base pyproject.toml. Skipping.")
         return 0
 
-    # 3. Extract head version from local pyproject.toml
-    head_version = None
-    toml_path = Path("pyproject.toml")
-    if not toml_path.exists():
-        print("[INFO] pyproject.toml not found in current directory. Skipping.")
-        return 0
-
-    try:
-        head_toml = toml_path.read_text(encoding="utf-8")
-        m_head = VERSION_RE.search(head_toml)
-        if m_head:
-            head_version = m_head.group(1)
-    except OSError:
-        pass
-
+    head_version = _get_head_version()
     if not head_version:
-        print("[INFO] Could not find version in current pyproject.toml. Skipping.")
         return 0
 
     print(f"Base version: {base_version}")

@@ -521,18 +521,17 @@ def _run_runtime_core(command: str, args: argparse.Namespace) -> int | None:  # 
 
 def _run_runtime_gates(command: str, args: argparse.Namespace) -> int | None:
     """Handle gate-related commands."""
-    if command == "adr-gate":
-        return _runtime_adr_gate()
-    if command == "gitflow-gate":
-        return _runtime_gitflow_gate()
-    if command == "semver-gate":
-        return _runtime_semver_gate()
+    _no_arg_gates = {
+        "adr-gate": _runtime_adr_gate,
+        "gitflow-gate": _runtime_gitflow_gate,
+        "semver-gate": _runtime_semver_gate,
+        "gitops-gate": _runtime_gitops_gate,
+        "emit-event": _runtime_emit_event,
+    }
     if command in ("commit-gate", "check-commit"):
         return _runtime_check_commit()
-    if command == "gitops-gate":
-        return _runtime_gitops_gate()
-    if command == "emit-event":
-        return _runtime_emit_event()
+    if command in _no_arg_gates:
+        return _no_arg_gates[command]()
     if command == "adr":
         return _runtime_adr_mgmt(args)
     return None
@@ -569,7 +568,7 @@ def _runtime_config(args: argparse.Namespace) -> int:
     marker = root / ".cornerstone"
     try:
         data = json.loads(marker.read_text(encoding="utf-8"))
-    except Exception as e:
+    except (json.JSONDecodeError, OSError) as e:
         print(f"Error reading .cornerstone: {e}")
         return 1
 
