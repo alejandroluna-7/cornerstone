@@ -133,31 +133,35 @@ def _log_bypass(reason: str, file_path: str, context: str) -> None:
 
 def _allow() -> dict:
     return {
-        "hookSpecificOutput": {
+        "decision": "allow",  # Gemini CLI
+        "hookSpecificOutput": {  # Claude Code
             "hookEventName": "PreToolUse",
             "permissionDecision": "allow",
-        }
+        },
     }
 
 
 def _deny(file_path: str) -> dict:
+    reason = (
+        f"ADR MANDATE BLOCKED\n\n"
+        f"Modifying '{file_path}' requires an Architecture Decision Record.\n\n"
+        f"Steps:\n"
+        f"  1. Read .agents/skills/software/architecture/architect/SKILL.md\n"
+        f"  2. Design the change and its trade-offs\n"
+        f"  3. Read .agents/skills/software/architecture/adr-writer/SKILL.md\n"
+        f"  4. Write {_ADR_PATH}/ADR-NNNN-<title>.md\n"
+        f"     (see {_ADR_PATH}/index.md for the next ADR number)\n"
+        f"  5. Retry this edit\n\n"
+        f"Trivial fix? Include [skip-adr] in your message to bypass."
+    )
     return {
-        "hookSpecificOutput": {
+        "decision": "deny",  # Gemini CLI
+        "reason": reason,  # Gemini CLI
+        "hookSpecificOutput": {  # Claude Code
             "hookEventName": "PreToolUse",
             "permissionDecision": "deny",
-            "permissionDecisionReason": (
-                f"ADR MANDATE BLOCKED\n\n"
-                f"Modifying '{file_path}' requires an Architecture Decision Record.\n\n"
-                f"Steps:\n"
-                f"  1. Read .agents/skills/software/architecture/architect/SKILL.md\n"
-                f"  2. Design the change and its trade-offs\n"
-                f"  3. Read .agents/skills/software/architecture/adr-writer/SKILL.md\n"
-                f"  4. Write {_ADR_PATH}/ADR-NNNN-<title>.md\n"
-                f"     (see {_ADR_PATH}/index.md for the next ADR number)\n"
-                f"  5. Retry this edit\n\n"
-                f"Trivial fix? Include [skip-adr] in your message to bypass."
-            ),
-        }
+            "permissionDecisionReason": reason,
+        },
     }
 
 

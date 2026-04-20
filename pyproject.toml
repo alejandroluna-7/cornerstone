@@ -1,6 +1,6 @@
 [project]
 name = "cornerstone-agentic-ci"
-version = "0.42.0"
+version = "0.43.0"
 description = "Agentic CI template infrastructure for DeAcero"
 requires-python = ">=3.11"
 dependencies = [

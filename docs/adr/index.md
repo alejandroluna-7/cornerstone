@@ -53,3 +53,10 @@
 | [ADR-0050](ADR-0050-policy-gate-parity-across-starters.md) | Policy-Gate Parity Across All Starter Templates | Accepted | 2026-04-14 |
 | [ADR-0051](ADR-0051-sonarqube-multi-tool-standard-for-starters.md) | SonarQube Multi-Tool Configuration Standard for Starters | Accepted | 2026-04-14 |
 | [ADR-0052](ADR-0052-agentic-toolkit-parity-across-starters.md) | Agentic Toolkit Parity Across All Starter Templates | Accepted | 2026-04-14 |
+| [ADR-0053](ADR-0053-configurable-agent-provider.md) | Configurable Agent Provider | Accepted | 2026-04-14 |
+| [ADR-0054](ADR-0054-agents-starter-for-skill-repositories.md) | Agents Starter for Skill Repositories | Accepted | 2026-04-14 |
+| ADR-0055 | _Reserved — adopt pipeline (on feature/adopt branch)_ | — | — |
+| ADR-0056 | _Reserved_ | — | — |
+| ADR-0057 | _Reserved_ | — | — |
+| [ADR-0058](ADR-0058-rtk-integration.md) | RTK Integration | Proposed | 2026-04-20 |
+| [ADR-0059](ADR-0059-gemini-cli-full-hooks-compat.md) | Gemini CLI Full Hooks Compatibility | Accepted | 2026-04-20 |
