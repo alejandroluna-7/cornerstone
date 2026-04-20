@@ -1,0 +1,21 @@
+site_name: {{cookiecutter.project_name}}
+theme:
+  name: material
+  features:
+    - navigation.tabs
+    - search.suggest
+extra_javascript:
+  - https://unpkg.com/mermaid@11/dist/mermaid.min.js
+  - javascripts/mermaid.js
+markdown_extensions:
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+docs_dir: docs
+nav:
+  - Home: index.md
+  - Architecture Decision Records:
+    - Index: adr/index.md
+  - Knowledge Base: knowledge/index.md

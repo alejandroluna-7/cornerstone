@@ -128,6 +128,18 @@ def rename_templates() -> None:
         os.rename("pyproject.toml.template", "pyproject.toml")
 
 
+def try_init_rtk() -> None:
+    import subprocess
+    import shutil
+    if not shutil.which("rtk"):
+        return
+    print("  Initializing RTK...")
+    try:
+        subprocess.run(["rtk", "init"], check=False, capture_output=True)
+    except Exception:
+        pass
+
+
 if __name__ == "__main__":
     print("\nPatching template placeholders...")
     for file_path in FILES_TO_PATCH:
@@ -137,6 +149,7 @@ if __name__ == "__main__":
     emit_project_generated_event()
     install_git_hooks()
     rename_templates()
+    try_init_rtk()
 
     print("\nProject generated successfully!")
     print("  cd {{ cookiecutter.project_slug }}")

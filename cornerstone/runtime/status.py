@@ -84,6 +84,20 @@ def _check_skills_sync(base_dir: str = ".") -> bool:
     return datetime.now() - mtime < timedelta(hours=SYNC_MAX_AGE_HOURS)
 
 
+def _check_rtk() -> bool:
+    """Check if RTK is installed and in PATH."""
+    try:
+        result = subprocess.run(
+            ["rtk", "--version"],
+            capture_output=True,
+            timeout=5,
+            check=False,
+        )
+        return result.returncode == 0
+    except (subprocess.TimeoutExpired, FileNotFoundError):
+        return False
+
+
 def _sym(ok: bool) -> str:
     return "✓" if ok else "✗"
 
@@ -98,6 +112,7 @@ def check_status(json_output: bool, base_dir: str = ".") -> int:
         "observability_service": _check_observability(base_dir),
         "github_auth": _check_github_auth(),
         "skills_sync": _check_skills_sync(base_dir),
+        "rtk_proxy": _check_rtk(),
     }
     all_ok = all(checks.values())
 
@@ -113,5 +128,6 @@ def check_status(json_output: bool, base_dir: str = ".") -> int:
         print(f"{_sym(checks['observability_service'])} Observability Service")
         print(f"{_sym(checks['github_auth'])} GitHub Auth")
         print(f"{_sym(checks['skills_sync'])} Agent Skills Sync")
+        print(f"{_sym(checks['rtk_proxy'])} RTK Proxy")
 
     return 0 if all_ok else 1

@@ -26,6 +26,16 @@
 | Reviewing inbound adapter / MCP layer  | `.agents/skills/security/mcp-security-auditor/SKILL.md` — **MANDATORY** |
 | Running pre-merge security gate        | `tools/red_team_mcp.py` must pass before merging any `src/` change    |
 
+## 3a. Universal Agent Runtime Rules
+- **Memory-first:** Before acting, check session memory.
+- **3-tier model routing:** Trivial tasks → no LLM; Simple tasks → Haiku; Complex → Sonnet/Opus.
+- **Concurrency mandate:** Run independent sub-tasks in parallel.
+
+## 3b. Token Optimization (RTK)
+- **Global Proxy:** Use `rtk` to filter and compress CLI outputs (60-90% reduction).
+- **Mandatory Usage:** All agents MUST run commands through RTK if installed.
+- **Diagnostics:** Run `cornerstone status` to verify RTK health.
+
 ## 3a. TDD+BDD Development Workflow (mandatory for all new features)
 
 ```

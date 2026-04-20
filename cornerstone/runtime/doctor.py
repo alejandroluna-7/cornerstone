@@ -301,6 +301,29 @@ def _check_adoption_stage(project_root: Path) -> bool:
     return True
 
 
+def _check_rtk(fix: bool) -> bool:
+    """Verify RTK (Rust Token Killer) is installed and initialized."""
+    try:
+        shutil.which("rtk")
+        result = subprocess.run(
+            ["rtk", "--version"], capture_output=True, text=True, check=False
+        )
+        has_rtk = result.returncode == 0
+    except (subprocess.SubprocessError, FileNotFoundError):
+        has_rtk = False
+
+    logger.info(f"{'✓' if has_rtk else '✗'} RTK (Rust Token Killer)")
+    if not has_rtk:
+        if fix:
+            logger.info("  -> Fixing: RTK cannot be installed automatically yet.")
+            logger.info("     Please install it from: https://github.com/rtk-ai/rtk")
+            logger.info("     Then run 'cornerstone rtk init --global'")
+        else:
+            logger.warning("  ! Hint: install RTK to reduce token usage by 60-90%.")
+        return False
+    return True
+
+
 def run_doctor(project_root: Path, fix: bool = False) -> int:
     """Run diagnostics and optionally fix issues."""
     logger.info("\n[doctor] Running diagnostics...")
@@ -314,6 +337,7 @@ def run_doctor(project_root: Path, fix: bool = False) -> int:
         _check_env(project_root, fix),
         _check_skills_sync(project_root, fix),
         _check_hooks(project_root, fix),
+        _check_rtk(fix),
         _check_adoption_stage(project_root),
     ]
 

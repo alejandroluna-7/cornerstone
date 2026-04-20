@@ -2,13 +2,16 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
 
 from cornerstone.logger import get_logger
 from cornerstone.runtime.detect import detect_project
+from cornerstone.runtime.patterns import match_pattern
 
 logger = get_logger("cornerstone.adopt")
 
@@ -28,6 +31,26 @@ _WARN_GATES: dict[str, list[str]] = {
     "phase-4": ["adr-gate", "coverage-gate", "gitops-gate"],
     "phase-5": ["coverage-gate", "gitops-gate"],
 }
+
+
+def _get_tree_hash(root: Path) -> str:
+    """Generate a stable hash of the project tree structure and basic metadata."""
+    hasher = hashlib.sha256()
+    # Exclude common large/noisy directories
+    exclude = {".git", ".venv", "__pycache__", ".agents", ".swarm", "node_modules"}
+
+    for path in sorted(root.rglob("*")):
+        if any(part in exclude for part in path.parts):
+            continue
+        # Hash path and basic stats
+        hasher.update(str(path.relative_to(root)).encode())
+        if path.is_file():
+            # Include mtime and size for better change detection without full read
+            stats = path.stat()
+            hasher.update(str(stats.st_mtime).encode())
+            hasher.update(str(stats.st_size).encode())
+
+    return hasher.hexdigest()
 
 
 def _read_marker(root: Path) -> dict:
@@ -88,7 +111,24 @@ def _run_phase1(target: Path) -> dict:
 
 def _run_phase2(findings: dict) -> dict:
     logger.info("[adopt] Phase 2 — Target Design")
+    
+    pattern = match_pattern(findings)
+    if pattern:
+        logger.info(f"  ✓ Matched pattern: {pattern['id']}")
+
     steps: list[dict] = []
+    
+    # Inject pattern-specific steps if available
+    if pattern:
+        for suggested in pattern["target_design"]["suggested_steps"]:
+            steps.append({
+                "id": f"pattern-{pattern['id']}",
+                "description": suggested,
+                "type": "assisted",
+                "risk": "medium",
+                "agent": "project-adopter",
+                "rationale": f"Suggested by matched pattern: {pattern['id']}"
+            })
 
     if not findings["has_tests"]:
         steps.append(
@@ -256,8 +296,22 @@ def adopt_project(
 
     logger.info(f"[adopt] Starting brownfield adoption for: {target}")
 
-    findings = _run_phase1(target)
-    plan = _run_phase2(findings)
+    marker = _read_marker(target)
+    current_hash = _get_tree_hash(target)
+    cached_hash = marker.get("archaeology_hash")
+    
+    if cached_hash == current_hash and "archaeology_findings" in marker and "adoption_plan" in marker:
+        logger.info("[adopt] Tree hash matches cache. Skipping Phase 1 (Archaeology) and Phase 2 (Target Design).")
+        findings = marker["archaeology_findings"]
+        plan = marker["adoption_plan"]
+    else:
+        findings = _run_phase1(target)
+        plan = _run_phase2(findings)
+        # Update cache in memory
+        marker["archaeology_hash"] = current_hash
+        marker["archaeology_findings"] = findings
+        marker["adoption_plan"] = plan
+        _write_marker(target, marker)
 
     if plan_only:
         logger.info("[adopt] --plan-only: stopping after Phase 2")
