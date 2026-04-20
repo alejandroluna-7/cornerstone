@@ -74,6 +74,22 @@ nav:
     - "ADR-0040: Pipeline starter": adr/ADR-0040-pipeline-starter.md
     - "ADR-0041: cookiecutter-creator skill": adr/ADR-0041-cookiecutter-creator-skill.md
     - "ADR-0042: MCP server security standards": adr/ADR-0042-mcp-server-security-standards.md
+    - "ADR-0043: Removal of deprecated artifacts": adr/ADR-0043-removal-of-deprecated-artifacts.md
+    - "ADR-0044: Doctor hooks check": adr/ADR-0044-doctor-hooks-check.md
+    - "ADR-0045: Externalize reference implementations": adr/ADR-0045-externalize-reference-implementations.md
+    - "ADR-0046: Status doctor alignment": adr/ADR-0046-status-doctor-alignment.md
+    - "ADR-0047: Agent GitOps gate": adr/ADR-0047-agent-gitops-gate.md
+    - "ADR-0048: Gemini hook storm fix": adr/ADR-0048-gemini-hook-storm.md
+    - "ADR-0049: Templates as governance delivery vehicle": adr/ADR-0049-templates-as-governance-delivery-vehicle.md
+    - "ADR-0050: Policy-gate parity across starters": adr/ADR-0050-policy-gate-parity-across-starters.md
+    - "ADR-0051: SonarQube multi-tool standard": adr/ADR-0051-sonarqube-multi-tool-standard-for-starters.md
+    - "ADR-0052: Agentic toolkit parity across starters": adr/ADR-0052-agentic-toolkit-parity-across-starters.md
+    - "ADR-0053: Configurable agent provider": adr/ADR-0053-configurable-agent-provider.md
+    - "ADR-0054: Agents starter for skill repositories": adr/ADR-0054-agents-starter-for-skill-repositories.md
+    - "ADR-0058: RTK integration": adr/ADR-0058-rtk-integration.md
+    - "ADR-0059: Gemini CLI full hooks compatibility": adr/ADR-0059-gemini-cli-full-hooks-compat.md
+    - "ADR-0060: Hook output caller detection": adr/ADR-0060-hook-output-caller-detection.md
+    - "ADR-0061: Git submodule branch sync protocol": adr/ADR-0061-submodule-branch-sync-protocol.md
   - Knowledge Base:
     - Index: knowledge/index.md
     - Agentic Skill Evolution: knowledge/agentic-skill-evolution.md

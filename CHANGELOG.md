@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.43.2] — 2026-04-20
+
+- `fix(quality)`: resolve pylint R0911/W0718, register agents starter, sync .cornerstone version
+
 ## [0.43.1] — 2026-04-20
 
 - `fix(hooks)`: Gemini CLI full hooks compatibility (ADR-0059)
