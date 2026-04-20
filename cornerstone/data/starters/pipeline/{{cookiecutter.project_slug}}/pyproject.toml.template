@@ -1,0 +1,130 @@
+[project]
+name = "{{cookiecutter.package_name}}"
+version = "0.1.0"
+description = "{{cookiecutter.description}}"
+requires-python = ">={{cookiecutter.python_version}}"
+dependencies = [
+    "kedro>=0.19,<0.20",
+    "kedro-datasets[pandas,plotly]>=3.0",
+    "fastmcp>=2.0",
+]
+
+[project.optional-dependencies]
+bigquery = [
+    "kedro-datasets[pandas.GBQTableDataset]>=3.0",
+    "google-cloud-bigquery>=3.11",
+    "google-cloud-bigquery-storage>=2.22",
+    "db-dtypes>=1.0",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-bdd>=7.0",
+    "pytest-cov>=5.0",
+    "ruff>=0.4",
+    "mypy>=1.8",
+    "import-linter>=2.0",
+    "pre-commit>=3.7",
+    "pandas-stubs>=2.0",
+]
+
+[project.scripts]
+{{cookiecutter.package_name}}-mcp = "{{cookiecutter.package_name}}.server:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.backends.legacy:build"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# ── Ruff (replaces black + isort + flake8) ────────────────────────────────────
+[tool.ruff]
+line-length = 100
+target-version = "py{{cookiecutter.python_version | replace('.', '')}}"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "ANN", "S", "B", "C90"]
+ignore = ["ANN101", "ANN102", "S101"]  # self/cls annotations, assert in tests
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["ANN", "S"]  # no type annotations required in tests
+
+# ── Mypy ─────────────────────────────────────────────────────────────────────
+[tool.mypy]
+python_version = "{{cookiecutter.python_version}}"
+strict = true
+ignore_missing_imports = true
+exclude = ["conf/", "data/"]
+
+# ── Import-linter (Hexagonal Architecture) ──────────────────────────────────
+[tool.importlinter]
+root_package = "{{cookiecutter.package_name}}"
+
+[[tool.importlinter.contracts]]
+name = "Hexagonal Architecture"
+type = "layers"
+layers = [
+    "{{cookiecutter.package_name}}.adapters",
+    "{{cookiecutter.package_name}}.ports",
+    "{{cookiecutter.package_name}}.domain",
+]
+
+[[tool.importlinter.contracts]]
+name = "Adapter independence"
+type = "independence"
+modules = [
+    "{{cookiecutter.package_name}}.adapters.inbound",
+    "{{cookiecutter.package_name}}.adapters.outbound",
+]
+
+[[tool.importlinter.contracts]]
+name = "Entrypoint isolation"
+type = "forbidden"
+source_modules = [
+    "{{cookiecutter.package_name}}.adapters",
+    "{{cookiecutter.package_name}}.ports",
+    "{{cookiecutter.package_name}}.domain",
+]
+forbidden_modules = [
+    "{{cookiecutter.package_name}}.server",
+    "{{cookiecutter.package_name}}.hooks",
+    "{{cookiecutter.package_name}}.pipeline_registry",
+]
+
+# ── Pytest ────────────────────────────────────────────────────────────────────
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = [
+    "--strict-markers",
+    "--strict-config",
+    "--cov=src",
+    "--cov-branch",
+    "--cov-fail-under=100",
+    "--cov-report=xml",
+    "--cov-report=term-missing",
+]
+markers = [
+    "slow: marks tests that run a full KedroSession (deselect with '-m not slow')",
+    "integration: marks tests that use MemoryDataset pipelines",
+    "unit: marks tests of individual node functions",
+]
+
+# ── Coverage ──────────────────────────────────────────────────────────────────
+[tool.coverage.run]
+source = ["src"]
+branch = true
+omit = [
+    "src/*/settings.py",           # Kedro framework boilerplate
+    "src/*/pipeline_registry.py",  # auto-discovery, tested via integration
+    "src/**/__init__.py",
+]
+
+[tool.coverage.report]
+fail_under = 100
+show_missing = true
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.:",
+    "@(abc\\.)?abstractmethod",
+    "\\.\\.\\.",
+]

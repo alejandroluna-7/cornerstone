@@ -23,6 +23,10 @@ STARTERS_ROOT = REPO_ROOT / "cornerstone" / "data" / "starters"
 # ──────────────────────────────────────────────────────────────────────────────
 STARTERS_UNDER_TEST = [
     (
+        "agents",
+        ["pytest-cov", "bandit", "ruff"],
+    ),
+    (
         "mcp",
         ["fastmcp", "pytest-bdd"],
     ),

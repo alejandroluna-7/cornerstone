@@ -121,6 +121,22 @@ def run_gate(
         print("\n[PASS] Library changes are accompanied by a new ADR. Gate open.")
         return 0
 
+    # Brownfield adoption: if the project is in a probationary stage, WARN not BLOCK.
+    try:
+        from cornerstone.runtime.adopt import is_in_warn_mode  # noqa: PLC0415
+
+        if is_in_warn_mode(Path.cwd()):
+            changed_list = "\n".join(f"  - {f}" for f in guarded_changed)
+            print(
+                f"\n[WARN] ADR gate running in WARN mode (brownfield adoption in progress).\n"
+                f"Changed library files (no ADR found):\n{changed_list}\n"
+                f"Gate will ENFORCE once adoption_stage reaches 'adr-enforced'.\n"
+                f"Run 'cornerstone doctor' to track adoption progress."
+            )
+            return 0
+    except ImportError:
+        pass
+
     changed_list = "\n".join(f"  - {f}" for f in guarded_changed)
     print(
         f"\nADR-GATE FAILED: library source code was changed without a new ADR.\n\n"

@@ -2,6 +2,7 @@
 
 No project imports — stdlib only so this works before pip install.
 """
+# pylint: disable=too-many-arguments
 
 from __future__ import annotations
 

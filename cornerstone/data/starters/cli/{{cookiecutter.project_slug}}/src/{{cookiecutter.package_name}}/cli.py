@@ -39,5 +39,5 @@ def main() -> int:
         parser.print_help()
         return 1
 
-if __name__ == "__main__":
-    sys.exit(main())
+if __name__ == "__main__":  # pragma: no cover
+    sys.exit(main())  # pragma: no cover

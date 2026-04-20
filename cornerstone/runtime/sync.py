@@ -1,12 +1,12 @@
 """Runtime: cornerstone sync — pull declared capabilities from cornerstone-agents repo.
 
 Implements ADR-0029: sparse-checkout-based capability selection.
-
 Each project's .cornerstone file declares which capabilities it needs.
 This module resolves those capabilities to git sparse-checkout paths,
 clones/updates the agents repo into .agents/_repo/, and copies the
 selected skill files into .agents/skills/.
 """
+# pylint: disable=subprocess-run-check,unused-argument,too-many-locals
 
 from __future__ import annotations
 
@@ -14,6 +14,7 @@ import json
 import shutil
 import subprocess
 import tempfile
+from datetime import datetime
 from pathlib import Path
 
 _AGENTS_REPO_DEFAULT = "https://github.com/deagentic/cornerstone-agents"
@@ -222,7 +223,7 @@ def _gate_one_skill(
         proposed_path = Path(f.name)
     try:
         outcome = run_eval_gate(skill_name, skill_dir, proposed_path, verbose=verbose)
-    except Exception:  # noqa: BLE001
+    except Exception:  # pylint: disable=broad-exception-caught  # noqa: BLE001
         outcome = ACCEPT  # gate unavailable — accept and warn
         if verbose:
             print(f"[sync] eval-gate unavailable for {skill_name} — accepting")
@@ -294,6 +295,61 @@ def _apply_gate_decisions(
         _gate_and_apply(rel_path, old_content, skills_dir, old_snapshot, verbose)
 
 
+def _mirror_client_dir(
+    skills_dir: Path, client_dir: Path, root: Path, verbose: bool
+) -> None:
+    import os
+
+    if client_dir.is_symlink():
+        client_dir.unlink()
+    elif client_dir.exists():
+        shutil.rmtree(client_dir)
+
+    if not skills_dir.exists():
+        return
+
+    client_dir.parent.mkdir(parents=True, exist_ok=True)
+    target = Path("..") / ".agents" / "skills"
+    try:
+        os.symlink(target, client_dir, target_is_directory=True)
+        if verbose:
+            print(f"[sync] symlinked skills to {client_dir.relative_to(root)}")
+    except OSError as e:
+        # Fallback to copy if symlink creation is not permitted
+        shutil.copytree(skills_dir, client_dir)
+        if verbose:
+            print(
+                f"[sync] copied skills to {client_dir.relative_to(root)} (symlink failed: {e})"
+            )
+
+
+def _mirror_to_clients(skills_dir: Path, root: Path, verbose: bool) -> None:
+    """Mirror .agents/skills to .claude/agents and .gemini/agents for cross-platform AI CLI support."""
+    for client_dir in [root / ".claude" / "agents", root / ".gemini" / "agents"]:
+        _mirror_client_dir(skills_dir, client_dir, root, verbose)
+
+
+def _write_last_sync(project_root: Path) -> None:
+    """Write timestamp to .agents/.last_sync."""
+    last_sync = project_root / ".agents" / ".last_sync"
+    last_sync.parent.mkdir(parents=True, exist_ok=True)
+    last_sync.write_text(datetime.now().isoformat(), encoding="utf-8")
+
+
+def _install_hooks(project_root: Path, verbose: bool) -> None:
+    """Ensure GitOps policies (commit-msg hooks) are installed during sync."""
+    hook_script = project_root / "tools" / "install_hooks.sh"
+    if hook_script.exists():
+        if verbose:
+            print("[sync] enforcing GitOps policies (install_hooks.sh)")
+        subprocess.run(
+            ["bash", str(hook_script)],
+            cwd=project_root,
+            check=False,
+            capture_output=not verbose,
+        )
+
+
 def sync_agents(
     project_root: Path | None = None,
     repo_url: str | None = None,
@@ -313,7 +369,7 @@ def sync_agents(
 
     effective_caps = capabilities or marker.get("capabilities", ["common"])
     effective_url = repo_url or marker.get("agents_repo", _AGENTS_REPO_DEFAULT)
-    effective_ref = ref or marker.get("agents_ref", "master")
+    effective_ref = ref or marker.get("agents_ref", "main")
 
     cache_dir = root / _AGENTS_CACHE_DIR
     skills_dir = root / _AGENTS_SKILLS_DIR
@@ -354,6 +410,12 @@ def sync_agents(
     # Step 6: run eval gate — restore rejected skills
     if old_snapshot:
         _apply_gate_decisions(skills_dir, old_snapshot, verbose)
+
+    # Step 7: enforce gitops hooks
+    _install_hooks(root, verbose)
+
+    _mirror_to_clients(skills_dir, root, verbose)
+    _write_last_sync(root)
 
     return 0
 
@@ -429,5 +491,11 @@ def sync_local(
     # Run eval gate
     if old_snapshot:
         _apply_gate_decisions(skills_dir, old_snapshot, verbose)
+
+    # Enforce gitops hooks
+    _install_hooks(root, verbose)
+
+    _mirror_to_clients(skills_dir, root, verbose)
+    _write_last_sync(root)
 
     return 0

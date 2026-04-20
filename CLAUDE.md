@@ -1,15 +1,28 @@
-# Cornerstone Agentic CI — Claude Directives
+# Agent Directives
 
-You are operating within **Cornerstone**, the Agentic CI template infrastructure for DeAcero.
+## Mandatory Initialization — Every Session, No Exceptions
 
-## General Project Context
-- **What is Cornerstone?** It is the scaffolding infrastructure and dual-mode CLI (Factory + Runtime) that powers DeAcero's agentic modernization.
-- **Dogfooding & Swarm Model:** This repository builds Cornerstone using Cornerstone. There is no resident "Always-On" swarm of agents. Instead, it uses **Just-In-Time Instantiation** where you (the orchestrator) load specific capability fragments from `.agents/AGENTS.*.md` and skills from `.agents/skills/` depending on the directory you are working in.
-- **Composable Capabilities (ADR-0029):** Agent skills are not hardcoded. They are pulled on demand from a shared repository (`deagentic/cornerstone-agents`) via sparse-checkout using the `cornerstone sync` command.
+**Step 1 — Read AGENTS.md**
+Read `AGENTS.md` immediately. It is the Supreme Mandate for this repository.
 
-## Universal Guidelines
+**Step 2 — Verify environment (§1)**
+Check if `.venv` exists. If not, run:
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -e ".[dev]"
+.venv/bin/python -m cornerstone.cli --mode runtime init
+.venv/bin/python -m cornerstone.cli --mode runtime sync
+```
 
-1. **The Supreme Mandate:** Your highest governing document is `AGENTS.md`. You MUST read and adhere to its routing directives, architectural constraints (like Hexagonal Architecture), and the Just-in-Time instantiation of sub-agents.
-2. **Routing and Skills:** Do not hallucinate capabilities. Always rely on the specialized instructions provided in `.agents/skills/`.
-3. **ADR-First:** No architectural codebase changes or new dependencies may be added without first writing an Architecture Decision Record in `docs/adr/`.
-4. **Knowledge Sharing:** Every "Why" and "How" you deduce from legacy code or modernization challenges must be persisted to the `docs/knowledge/` database or updated via the `learning-protocol`.
+**Step 3 — Load context file (§4)**
+Run `git status --porcelain | awk '{print $2}' | head -20` to see modified files, then load:
+- Files under `cornerstone/` → read `.agents/AGENTS.cli.md`
+- Files under `services/` → read `.agents/AGENTS.server.md`
+- Anything else → read `.agents/AGENTS.archaeology.md`
+
+**Step 4 — GitOps & Commit Policies**
+- **Gitflow:** Follow Gitflow (main/staging).
+- **Semantic Versioning:** Adhere to Semantic Versioning.
+- **Commits:** Use Atomic and Conventional Commits.
+
+Do not proceed until all four steps are complete.
