@@ -18,6 +18,12 @@ check_atomic_commit
     (ADR-0014).  Validates Conventional Commits format and detects bundled
     concerns in the message body.
 
+gitops_gate
+    Pre-tool-use hook that intercepts Bash calls matching forbidden git/gh
+    patterns (ADR-0047).  Emits a WARN permissionDecision with a remediation
+    message; agents may bypass with ``[skip-gitops]``.  Bypass and warn events
+    are appended to ``.gitops-gate.log``.
+
 generate_stubs
     Spec-driven stub generator that reads ``.feature`` files and scaffolds
     Hexagonal Architecture skeletons (domain, ports, inbound adapter,

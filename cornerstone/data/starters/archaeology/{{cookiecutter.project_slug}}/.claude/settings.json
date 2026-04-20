@@ -1,12 +1,46 @@
 {
+  "permissions": {
+    "defaultMode": "default"
+  },
   "hooks": {
     "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "statusMessage": "GitOps Gate — checking for forbidden git operations...",
+            "command": ".venv/bin/cornerstone gitops-gate"
+          }
+        ]
+      },
       {
         "matcher": "*",
         "hooks": [
           {
             "type": "command",
             "command": "if [ ! -d \".venv\" ]; then python3 -m venv .venv && .venv/bin/pip install -e \".[dev]\" && .venv/bin/cornerstone --mode runtime init && .venv/bin/cornerstone --mode runtime sync; fi"
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "statusMessage": "ADR Gate — checking architectural mandate...",
+            "command": "CORNERSTONE_ADR_PATH={{cookiecutter.adr_path}} .venv/bin/python tools/adr_gate.py"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash tools/sync_agents.sh 2>/dev/null || true"
           }
         ]
       }

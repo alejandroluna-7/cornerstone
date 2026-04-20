@@ -65,8 +65,8 @@ jobs:
           if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then
             BASE=$(git rev-parse HEAD~1 2>/dev/null || git rev-parse HEAD)
           fi
-          # Get all commits in the push/PR, pass each to cornerstone check-commit
-          git log "$BASE"..HEAD --format=%s | while read commit_msg; do
+          # Get all commits in the push/PR (exclude auto-generated merge commits)
+          git log "$BASE"..HEAD --no-merges --format=%s | while read commit_msg; do
             if [ -n "$commit_msg" ]; then
               cornerstone check-commit -m "$commit_msg"
             fi
