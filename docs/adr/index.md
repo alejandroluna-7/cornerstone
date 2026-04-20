@@ -60,3 +60,4 @@
 | ADR-0057 | _Reserved_ | — | — |
 | [ADR-0058](ADR-0058-rtk-integration.md) | RTK Integration | Proposed | 2026-04-20 |
 | [ADR-0059](ADR-0059-gemini-cli-full-hooks-compat.md) | Gemini CLI Full Hooks Compatibility | Accepted | 2026-04-20 |
+| [ADR-0060](ADR-0060-hook-output-caller-detection.md) | Hook Output Caller Detection | Accepted | 2026-04-20 |

@@ -199,9 +199,21 @@ def run(raw: str = "") -> dict:
 
 
 def main() -> int:
-    raw = os.environ.get("ARGUMENTS", "")
+    arguments_env = os.environ.get("ARGUMENTS", "")
+    gemini_mode = bool(arguments_env)
+    raw = arguments_env or _read_stdin()
     result = run(raw)
-    print(json.dumps(result))
+    # Each CLI only tolerates its own fields at the root level.
+    # Claude Code rejects unknown keys; Gemini ignores hookSpecificOutput.
+    if gemini_mode:
+        output = {
+            k: v
+            for k, v in result.items()
+            if k in ("decision", "reason", "systemMessage")
+        }
+    else:
+        output = {k: v for k, v in result.items() if k == "hookSpecificOutput"}
+    print(json.dumps(output))
     return 0
 
 
