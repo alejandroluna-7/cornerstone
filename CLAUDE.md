@@ -1,14 +1,28 @@
-# Cornerstone Agentic CI — Claude Directives
+# Agent Directives
 
-You are operating within **Cornerstone**, the Agentic CI template infrastructure for DeAcero.
+## Mandatory Initialization — Every Session, No Exceptions
 
-Cornerstone is fundamentally a set of agents designed for **modernization of legacy systems**. The core philosophy of this ecosystem is **Archaeology with Re-implementation**.
+**Step 1 — Read AGENTS.md**
+Read `AGENTS.md` immediately. It is the Supreme Mandate for this repository.
 
-## Universal Guidelines
+**Step 2 — Verify environment (§1)**
+Check if `.venv` exists. If not, run:
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -e ".[dev]"
+.venv/bin/python -m cornerstone.cli --mode runtime init
+.venv/bin/python -m cornerstone.cli --mode runtime sync
+```
 
-1. **Routing and Skills:** Do not hallucinate capabilities. You are part of an Agentic Swarm. Always rely on the specialized instructions provided in `.agents/skills/`.
-2. **The Supreme Mandate (`AGENTS.md`):** Your highest governing document is `AGENTS.md`. You MUST read and adhere to its routing directives, architectural constraints (like Hexagonal Architecture), and the Just-in-Time instantiation of sub-agents.
-3. **ADR-First:** No architectural codebase changes or new dependencies may be added without first writing an Architecture Decision Record in `docs/adr/`.
-4. **Knowledge Sharing:** Every "Why" and "How" you deduce from legacy code or modernization challenges must be persisted to the `docs/knowledge/` database or updated via the `learning-protocol`.
+**Step 3 — Load context file (§4)**
+Run `git status --porcelain | awk '{print $2}' | head -20` to see modified files, then load:
+- Files under `cornerstone/` → read `.agents/AGENTS.cli.md`
+- Files under `services/` → read `.agents/AGENTS.server.md`
+- Anything else → read `.agents/AGENTS.archaeology.md`
 
-*Note: These instructions apply equally regardless of whether the developer invokes you via Claude Code, Copilot, or standard CLI.*
+**Step 4 — GitOps & Commit Policies**
+- **Gitflow:** Follow Gitflow (main/staging).
+- **Semantic Versioning:** Adhere to Semantic Versioning.
+- **Commits:** Use Atomic and Conventional Commits.
+
+Do not proceed until all four steps are complete.

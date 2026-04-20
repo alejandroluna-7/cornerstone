@@ -240,7 +240,7 @@ class TestListDatabases:
 
 
 class TestBuildGraph:
-    def test_build_persists_graph_and_returns_built(self, svc, store, builder):
+    def test_build_persists_graph_and_returns_built(self, svc, store):
         result = svc.build_graph(db_name="NEW_DB", source_path="/tmp/new_db_src")
         assert result["status"] == "built"
         assert result["node_count"] > 0

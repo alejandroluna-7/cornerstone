@@ -17,6 +17,9 @@ structures — information that is not derivable from the code alone.
 | [Atomic Commit Gate](atomic-commit-gate.md) | Rule-by-rule rationale for the `commit-msg` hook, including why `[skip-atomic]` is audited. |
 | [Hexagonal Architecture Stub Generator](hexagonal-architecture-stub-generator.md) | Spec-first workflow, layer responsibilities, `Protocol` vs ABC, and idempotency design. |
 | [Collaboration Mandate Injection](collaboration-mandate-injection.md) | Why a script is needed instead of a template, the insertion strategy, and how to update the mandate. |
+| [Agentic Skill Evolution](agentic-skill-evolution.md) | How `soul.md`, the eval gate, and the speciation model keep skills growing without regressions. Covers `cornerstone new agent` and `cornerstone sync`. |
+| [TDD+BDD Pipeline](tdd-bdd-pipeline.md) | How the tech-lead, tdd-developer, bdd-writer, code-reviewer, and qa-validator skills work together as a team. The invariants, the handoff points, and how to block a merge. |
+| [Knowledge Bridge Protocol](knowledge-bridge-protocol.md) | How the archaeology team hands off BDD specs and domain knowledge to the forward-TDD team. The shared glossary format, handoff ceremony, and discrepancy feedback loop. |
 
 ---
 

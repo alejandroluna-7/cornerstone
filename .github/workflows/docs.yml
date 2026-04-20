@@ -2,7 +2,7 @@ name: Deploy Docs
 
 on:
   push:
-    branches: [master]
+    branches: [main, staging]
   workflow_dispatch:
 
 env:
@@ -24,7 +24,35 @@ jobs:
           python-version: "3.12"
 
       - name: Install dependencies
-        run: pip install mkdocs>=1.5 mkdocs-material>=9.0
+        run: |
+          pip install "mkdocs>=1.5" "mkdocs-material>=9.0" "mike>=2.0"
+          pip install -e .
 
-      - name: Build & deploy to GitHub Pages
-        run: mkdocs gh-deploy --force --clean
+      - name: Configure git for mike
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Refresh ADR index
+        run: cornerstone adr refresh
+
+      - name: Deploy docs
+        run: |
+          if [ "${{ github.ref_name }}" = "main" ]; then
+            mike deploy --push --update-aliases latest
+            mike set-default --push latest
+          else
+            mike deploy --push staging
+          fi
+
+      - name: Ensure CNAME at gh-pages root
+        if: github.ref_name == 'main'
+        run: |
+          git fetch origin gh-pages
+          git worktree add /tmp/gh-pages gh-pages
+          echo "cornerstone.kronosb.com" > /tmp/gh-pages/CNAME
+          git -C /tmp/gh-pages add CNAME
+          git -C /tmp/gh-pages diff --cached --quiet || \
+            git -C /tmp/gh-pages commit -m "chore: maintain CNAME at gh-pages root [skip ci]"
+          git -C /tmp/gh-pages push origin gh-pages
+          git worktree remove /tmp/gh-pages

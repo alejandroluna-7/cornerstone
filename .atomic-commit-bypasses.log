@@ -1,4 +1,0 @@
-2026-03-21T07:19:52+00:00 | reason=[skip-atomic] | subject='feat: big bang commit [skip-atomic]'
-2026-03-21T12:00:03+00:00 | reason=[skip-atomic] | subject='feat: hexagonal architecture, eval workspaces, graph-service MCP refactor [skip-atomic]'
-2026-03-21T12:00:12+00:00 | reason=[skip-atomic] | subject='feat(policy): enforce one-feature-per-commit via commit-msg hook (ADR-0014)'
-2026-03-21T13:00:11+00:00 | reason=[skip-atomic] | subject='fix(policy): check [skip-atomic] in subject only, not full body'

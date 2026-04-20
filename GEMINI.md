@@ -1,7 +1,28 @@
-# Agentic CI System Rules
+# Agent Directives
 
-This project uses a unified Agentic CI infrastructure governed by `AGENTS.md`.
+## Mandatory Initialization — Every Session, No Exceptions
 
-You MUST read and strictly adhere to the routing directives, learning protocols, and deduplication mandates located in `AGENTS.md` at the root of this project.
+**Step 1 — Read AGENTS.md**
+Read `AGENTS.md` immediately. It is the Supreme Mandate for this repository.
 
-**Action Required:** Proceed immediately to read `AGENTS.md` to understand your available `.agents/skills/` and your operating constraints.
+**Step 2 — Verify environment (§1)**
+Check if `.venv` exists. If not, run:
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -e ".[dev]"
+.venv/bin/python -m cornerstone.cli --mode runtime init
+.venv/bin/python -m cornerstone.cli --mode runtime sync
+```
+
+**Step 3 — Load context file (§4)**
+Run `git status --porcelain | awk '{print $2}' | head -20` to see modified files, then load:
+- Files under `cornerstone/` → read `.agents/AGENTS.cli.md`
+- Files under `services/` → read `.agents/AGENTS.server.md`
+- Anything else → read `.agents/AGENTS.archaeology.md`
+
+**Step 4 — GitOps & Commit Policies**
+- **Gitflow:** Follow Gitflow (main/staging).
+- **Semantic Versioning:** Adhere to Semantic Versioning.
+- **Commits:** Use Atomic and Conventional Commits.
+
+Do not proceed until all four steps are complete.

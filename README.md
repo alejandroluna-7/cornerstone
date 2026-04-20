@@ -1,4 +1,9 @@
-# Cornerstone
+# CornerStone
+
+[![CI](https://github.com/deagentic/cornerstone/actions/workflows/ci.yml/badge.svg)](https://github.com/deagentic/cornerstone/actions/workflows/ci.yml)
+[![Docs](https://github.com/deagentic/cornerstone/actions/workflows/docs.yml/badge.svg)](https://github.com/deagentic/cornerstone/actions/workflows/docs.yml)
+[![Code style: ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
+[![Quality Gate Status](https://snr.kronosb.com/api/project_badges/measure?project=DAGENTIC-CornerStone&metric=alert_status)](https://snr.kronosb.com/dashboard?id=DAGENTIC-CornerStone)
 
 **Cornerstone** es la infraestructura de scaffolding de DeAcero para proyectos Python con Agentic CI/CD. Provee el ecosistema completo de agentes IA — instrucciones, skills, herramientas, observabilidad y mandato ADR-first — preconfigurado y listo para usar desde el día uno.
 
@@ -27,11 +32,11 @@ El camino de modernización está estructurado en **4 fases** (F0-F3). Cornersto
 
 ```bash
 # Prerequisitos
-pip install cookiecutter
+pip install git+https://github.com/deagentic/cornerstone
 gh auth login          # requerido para sync automático de skills
 
 # Generar proyecto
-cookiecutter gh:deagentic/cornerstone
+cornerstone new
 ```
 
 ---
@@ -40,15 +45,16 @@ cookiecutter gh:deagentic/cornerstone
 
 | Componente | Ubicación | Propósito |
 |---|---|---|
-| Instrucciones de agente | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursorrules` | Claude Code, Gemini y Cursor preconfigurados |
-| Skills de agentes | `.agents/skills/` | 21 skills en 7 dominios — sincronizados automáticamente |
+| Instrucciones de agente | `AGENTS.md` (router), `CLAUDE.md`, `GEMINI.md` | Enrutamiento jerárquico por contexto (ADR-0029) |
+| Skills de agentes | `.agents/skills/` | Composed capabilities via sparse-checkout de `deagentic/cornerstone-agents` |
 | Herramientas de discovery | `tools/software/discovery/` | SQUIT client, SQL topology, call tree, decompilers y más |
 | ADR gate | `tools/check_adr_gate.py` | Bloquea merges en cambios de librería sin ADR |
 | CI/CD | `.github/workflows/ci.yml` | ADR gate + tests + emisión de telemetría |
 | SDK de telemetría | `.telemetry/` | Observabilidad cross-team — fire-and-forget, opt-in |
 | Variables de entorno | `.env` / `.env.example` | Todas las vars centralizadas |
 | Setup multiplataforma | `setup/install.sh`, `setup/install.bat` | Linux/Mac y Windows |
-| Sync automático | `tools/sync_agents.sh` | Actualiza skills al inicio de cada sesión |
+| Sync automático | `cornerstone sync` | Sincroniza solo los skills necesarios para el proyecto |
+| Skills TDD+BDD | `.agents/skills/software/quality/` | `tech-lead`, `tdd-developer`, `qa-validator`: el equipo de desarrollo que garantiza calidad desde el inicio (ADR-0039) |
 
 ---
 
@@ -70,9 +76,21 @@ cookiecutter gh:deagentic/cornerstone
 
 ---
 
-## Los 4 Core Pipelines
+## Los 5 Starters
 
-Todo proyecto generado con Cornerstone está estructurado para ejecutar los 4 pipelines de agentic engineering definidos en `deagentic/knowledge-base`:
+| Starter | Propósito |
+|---------|-----------|
+| `base` | Discovery y modernización de propósito general (ADR-first, skills, telemetría) |
+| `cli` | Aplicación dual-mode (CLI + MCP), arquitectura hexagonal (ADR-0025) |
+| `mcp` | Servidor MCP puro, puertos y adaptadores, sin CLI |
+| `api` | Microservicio FastAPI + PostgreSQL con migraciones Alembic |
+| `archaeology` | **Nuevo** — Arqueología de sistemas legacy: reverse-engineer → BDD specs → handoff al equipo TDD |
+
+---
+
+## Los 5 Core Pipelines
+
+Todo proyecto generado con Cornerstone está estructurado para ejecutar los 5 pipelines de agentic engineering definidos en `deagentic/knowledge-base`:
 
 | Pipeline | Skill(s) | Propósito |
 |---|---|---|
@@ -80,23 +98,24 @@ Todo proyecto generado con Cornerstone está estructurado para ejecutar los 4 pi
 | **Docs** | `adr-writer`, `decision-logger`, `learning-protocol` | Documentar decisiones, extraer reglas de negocio, persistir conocimiento |
 | **Architecture** | `architect`, `bdd-writer`, `code-reviewer` | Diseñar la arquitectura target, escribir ADRs, revisar código |
 | **Re-implementation** | `tool-writer`, `database-expert`, `gitops-expert` | Implementar la solución moderna con trazabilidad completa |
+| **TDD+BDD** | `tech-lead`, `tdd-developer`, `qa-validator`, `bdd-writer`, `code-reviewer` | Story intake → BDD scenarios → Red→Green→Refactor → QA validation |
 
 ---
 
-## Skills disponibles (21)
+## Skills disponibles (42)
 
-Los skills se sincronizan automáticamente desde `deagentic/cornerstone` al inicio de cada sesión Claude Code.
+Los skills se sincronizan bajo demanda desde `deagentic/cornerstone-agents` mediante el comando `cornerstone sync`.
 
-| Dominio | Skills |
+| Capacidad | Descripción |
 |---|---|
-| `core` | learning-protocol, tool-writer |
-| `software/architecture` | architect, adr-writer, decision-logger |
-| `software/discovery` | software-archeologist, retro-engineer, unknown-domain-protocol |
-| `software/quality` | bdd-writer, code-reviewer, technical-writer |
-| `infrastructure` | database-expert, gitops-expert |
-| `security` | security-expert |
-| `design/stitch` | stitch-design, enhance-prompt, design-md, stitch-loop, react-components, shadcn-ui, remotion |
-| `hardware` | embedded-specialist, hardware-analyst, smart-card, serial, usb-hid, bluetooth, nfc-rfid |
+| `common` | Skills universales (ADR, Architect, BDD, etc.) siempre incluidos |
+| `cli` | Manejo de versiones y estándares POSIX |
+| `archaeology` | SQUIT, COBOL, retro-engineering de legacy |
+| `server` | APIs, Hexagonal architecture, FastMCP |
+| `frontend` | Stitch design loop, shadcn-ui, React |
+| `hardware` | Serial, Bluetooth, NFC, USB-HID |
+| `pipeline` | Kedro builder, dbt, data-lineage |
+| `quality` | tech-lead (story gate), tdd-developer (TDD cycle), qa-validator (pre-merge) |
 
 ---
 
@@ -118,8 +137,8 @@ bash setup/install.sh      # Instalar pre-commit hooks (Linux/Mac)
 open docs/adr/index.md
 ```
 
-El sync de skills corre automáticamente al abrir el proyecto en Claude Code.
-Para forzar manualmente: `bash tools/sync_agents.sh --force`
+El sync de skills corre automáticamente en el primer `new` y puede forzarse con `cornerstone sync`.
+Para override de capacidades: `cornerstone sync --capabilities archaeology,server`
 
 ---
 
@@ -134,7 +153,7 @@ Bypass para fixes triviales: `[skip-adr]` en el commit message.
 ## Prerequisitos
 
 - Python 3.11+
-- `pip install cookiecutter`
+- `pip install git+https://github.com/deagentic/cornerstone`
 - [GitHub CLI](https://cli.github.com/) instalado y autenticado (`gh auth login`)
 - Docker (opcional — para Observability Service)
 

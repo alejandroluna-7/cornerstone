@@ -148,7 +148,7 @@ class GraphService:
     def build_graph(self, db_name: str, source_path: str) -> dict:
         graph = self._builder.build(source_path)
         meta = {
-            "built_at": datetime.datetime.now(datetime.UTC).isoformat(),
+            "built_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
             "node_count": len(graph.get("nodes", [])),
             "edge_count": len(graph.get("edges", [])),
             "source_path": source_path,
@@ -159,7 +159,7 @@ class GraphService:
     def rebuild_graph(self, db_name: str, source_path: str) -> dict:
         graph = self._builder.build(source_path)
         meta = {
-            "built_at": datetime.datetime.now(datetime.UTC).isoformat(),
+            "built_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
             "node_count": len(graph.get("nodes", [])),
             "edge_count": len(graph.get("edges", [])),
             "source_path": source_path,

@@ -66,7 +66,7 @@ def _write_test_graph(store_path: Path, db_name: str) -> None:
 class _StubGraphBuilder:
     """Returns a canned graph dict — no subprocess, no graph_builder required."""
 
-    def build(self, source_path: str) -> dict:
+    def build(self, source_path: str) -> dict:  # pylint: disable=unused-argument
         return {
             "nodes": [
                 {"id": "sp_stub_a"},
@@ -103,7 +103,7 @@ def _call_safe(app, tool_name: str, context: dict, **kwargs) -> None:
     try:
         context["result"] = _call(app, tool_name, **kwargs)
         context["error"] = None
-    except Exception as exc:
+    except Exception as exc:  # pylint: disable=broad-exception-caught
         context["result"] = None
         context["error"] = exc
 
@@ -158,13 +158,13 @@ def step_graph_previously_built(tmp_store, db_name):
 
 
 @given(parsers.parse('"{sp_name}" only writes to internal tables in "{db_name}"'))
-def step_sp_writes_internal_only(sp_name, db_name):
+def step_sp_writes_internal_only(sp_name, db_name):  # pylint: disable=unused-argument
     # Test graph guarantees sp_calcular_impuesto has no external writes — no action needed.
     pass
 
 
 @given(parsers.parse('"{sp_name}" writes to "{table_name}" in "{db_name}"'))
-def step_sp_writes_external(sp_name, table_name, db_name):
+def step_sp_writes_external(sp_name, table_name, db_name):  # pylint: disable=unused-argument
     # Test graph guarantees sp_enviar_notificacion writes to email_queue — no action needed.
     pass
 
