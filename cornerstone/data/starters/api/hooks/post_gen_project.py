@@ -4,43 +4,33 @@ Post-generation hook: writes .cornerstone marker and emits telemetry.
 
 import datetime
 import json
+from collections import OrderedDict  # noqa: F401
 import os
 import threading
 import urllib.request
 
 
 def write_cornerstone_marker(starter: str) -> None:
-    import datetime, json
+    import datetime
+    import json
+    from collections import OrderedDict  # noqa: F401
 
-    # Capture cookiecutter variables for future updates (ADR-0033)
-    vars_to_save = {
-        "project_name": "{{ cookiecutter.project_name }}",
-        "project_slug": "{{ cookiecutter.project_slug }}",
-        "package_name": "{{ cookiecutter.package_name }}",
-        "github_username": "{{ cookiecutter.github_username }}",
-        "author": "{{ cookiecutter.author }}",
-        "python_version": "{{ cookiecutter.python_version }}",
-    }
-    # Add optional ones if they exist
-    {% if cookiecutter.library_path is defined %}vars_to_save["library_path"] = "{{ cookiecutter.library_path }}"{% endif %}
-    {% if cookiecutter.adr_path is defined %}vars_to_save["adr_path"] = "{{ cookiecutter.adr_path }}"{% endif %}
-    {% if cookiecutter.agentic_telemetry_url is defined %}vars_to_save["agentic_telemetry_url"] = "{{ cookiecutter.agentic_telemetry_url }}"{% endif %}
+    # Capture all cookiecutter variables (ADR-0033)
+    vars_to_save = {{cookiecutter}}  # noqa: F821
 
     marker = {
         "starter": starter,
         "capabilities": ["server"],
         "cookiecutter_vars": vars_to_save,
         "agents_repo": "https://github.com/deagentic/cornerstone-agents",
-        "agents_ref": "master",
+        "agents_ref": "main",
         "cornerstone_version": "0.13.0",
         "template_version": "0.13.0",
-        "generated_at": datetime.datetime.now(datetime.timezone.utc)
-            .isoformat().replace("+00:00", "Z"),
+        "generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z"),
     }
     with open(".cornerstone", "w", encoding="utf-8") as f:
         json.dump(marker, f, indent=2)
     print("  wrote: .cornerstone")
-
 
 
 def emit_project_generated_event() -> None:
@@ -54,9 +44,7 @@ def emit_project_generated_event() -> None:
         "event_type": "project.generated",
         "project_slug": "{{ cookiecutter.project_slug }}",
         "github_username": "{{ cookiecutter.github_username }}",
-        "timestamp": datetime.datetime.now(datetime.timezone.utc)
-        .isoformat()
-        .replace("+00:00", "Z"),
+        "timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z"),
         "schema_version": "1.0",
         "payload": {
             "starter": "api",

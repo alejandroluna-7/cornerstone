@@ -35,3 +35,12 @@ repos:
           additional_dependencies: ["flake8-cognitive-complexity"]
           args: ["--max-cognitive-complexity=11", "--select=CCR001"]
           exclude: "^{{cookiecutter.project_slug}}/|^builder/{{cookiecutter.project_slug}}/|^(starters|cornerstone/data/starters)/"
+
+    - repo: local
+      hooks:
+        - id: check-hexagonal-structure
+          name: Check Hexagonal Architecture
+          entry: tools/check_hexagonal_structure.py
+          language: python
+          types: [python]
+          pass_filenames: false

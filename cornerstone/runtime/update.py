@@ -36,7 +36,9 @@ def run_update(project_root: Path, dry_run: bool = False) -> int:
     from cookiecutter.main import cookiecutter
 
     starter_path = get_starter_path(starter)
-    tmp_parent = starter_path.parent
+    # get_starter_path creates a temp dir and returns Path(tempdir) / starter
+    # We want to clean up that temp dir after use.
+    temp_bundle_dir = starter_path.parent
 
     try:
         with tempfile.TemporaryDirectory() as gen_dir:
@@ -50,7 +52,8 @@ def run_update(project_root: Path, dry_run: bool = False) -> int:
             )
             return _apply_updates(output_path, project_root, dry_run)
     finally:
-        shutil.rmtree(str(tmp_parent), ignore_errors=True)
+        if temp_bundle_dir.name.startswith("cornerstone-starter-"):
+            shutil.rmtree(str(temp_bundle_dir), ignore_errors=True)
 
 
 def _is_infra_file(rel_path: Path) -> bool:
@@ -72,6 +75,7 @@ def _process_file(
 
     if not target_file.exists():
         if not dry_run:
+            # print(f"DEBUG: creating {target_file}")
             target_file.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(source_file, target_file)
         return "new"
