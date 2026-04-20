@@ -1,0 +1,11 @@
+{
+  "starter": "agents",
+  "capabilities": ["common"],
+  "agents_repo": "https://github.com/deagentic/cornerstone-agents",
+  "agents_ref": "main",
+  "cornerstone_version": "{{cookiecutter._cornerstone_version | default('0.41.0')}}",
+  "generated_at": "{{cookiecutter._generated_at | default('now')}}",
+  "agent_provider": "claude",
+  "agent_model": "claude-sonnet-4-6",
+  "agent_fallback_enabled": true
+}
