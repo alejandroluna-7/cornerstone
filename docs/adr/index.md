@@ -35,3 +35,21 @@
 | [ADR-0031](ADR-0031-composable-capabilities-cli-migration.md) | Composable capabilities cli migration | Accepted | 2026-03-29 |
 | [ADR-0032](ADR-0032-adr-management-workflow-tool.md) | Adr management workflow tool | accepted | 2026-03-29 |
 | [ADR-0033](ADR-0033-cornerstone-doctor-and-update.md) | Cornerstone doctor and update | Proposed | 2026-03-29 |
+| ADR-0034 | _Void — number reserved, no ADR written at this sequence point_ | — | — |
+| [ADR-0035](ADR-0035-common-template-inheritance.md) | Common template inheritance | Accepted | 2026-03-29 |
+| [ADR-0036](ADR-0036-github-branch-strategy.md) | GitHub branch strategy | Accepted | 2026-03-29 |
+| [ADR-0038](ADR-0038-ruflo-integration.md) | Ruflo-Inspired Agentic Infrastructure Integration | Accepted | 2026-04-01 |
+| [ADR-0039](ADR-0039-tdd-bdd-dream-team-and-archaeology-starter.md) | TDD+BDD Dream Team Skills and Archaeology Starter | Accepted | 2026-04-01 |
+| [ADR-0040](ADR-0040-pipeline-starter.md) | Pipeline Starter — Kedro + FastMCP | Accepted | 2026-04-05 |
+| [ADR-0041](ADR-0041-cookiecutter-creator-skill.md) | cookiecutter-creator Skill — Governed Starter Authoring | Accepted | 2026-04-05 |
+| [ADR-0042](ADR-0042-mcp-server-security-standards.md) | MCP Server Security Standards | Accepted | 2026-04-06 |
+| [ADR-0043](ADR-0043-removal-of-deprecated-artifacts.md) | Removal of Deprecated Artifacts | Accepted | 2026-04-09 |
+| [ADR-0044](ADR-0044-doctor-hooks-check.md) | Doctor hooks check | Accepted | 2026-04-14 |
+| [ADR-0045](ADR-0045-externalize-reference-implementations.md) | Externalize Reference Implementations via Git Submodules | Accepted | 2026-04-14 |
+| [ADR-0046](ADR-0046-status-doctor-alignment.md) | Align status optional-check behavior with doctor | Accepted | 2026-04-14 |
+| [ADR-0047](ADR-0047-agent-gitops-gate.md) | Agent-Level GitOps Gate: Bash Hook for Forbidden Git Operations | Proposed | 2026-04-14 |
+| [ADR-0048](ADR-0048-gemini-hook-storm.md) | Fix Gemini BeforeTool Hook Storm | Proposed | 2026-04-14 |
+| [ADR-0049](ADR-0049-templates-as-governance-delivery-vehicle.md) | Templates as Governance Delivery Vehicle | Accepted | 2026-04-14 |
+| [ADR-0050](ADR-0050-policy-gate-parity-across-starters.md) | Policy-Gate Parity Across All Starter Templates | Accepted | 2026-04-14 |
+| [ADR-0051](ADR-0051-sonarqube-multi-tool-standard-for-starters.md) | SonarQube Multi-Tool Configuration Standard for Starters | Accepted | 2026-04-14 |
+| [ADR-0052](ADR-0052-agentic-toolkit-parity-across-starters.md) | Agentic Toolkit Parity Across All Starter Templates | Accepted | 2026-04-14 |

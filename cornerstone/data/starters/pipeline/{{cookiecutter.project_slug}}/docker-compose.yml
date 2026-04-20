@@ -1,0 +1,21 @@
+version: "3.9"
+
+services:
+  {{cookiecutter.project_slug}}-mcp:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./.config:/app/.config:ro
+    env_file: .env
+    restart: unless-stopped
+
+  # Uncomment to run a specific pipeline on schedule:
+  # {{cookiecutter.project_slug}}-runner:
+  #   build: .
+  #   command: ["kedro", "run", "--pipeline", "__default__"]
+  #   volumes:
+  #     - ./data:/app/data
+  #     - ./.config:/app/.config:ro
+  #   env_file: .env

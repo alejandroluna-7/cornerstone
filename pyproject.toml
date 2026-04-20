@@ -1,6 +1,6 @@
 [project]
 name = "cornerstone-agentic-ci"
-version = "0.23.1"
+version = "0.42.1"
 description = "Agentic CI template infrastructure for DeAcero"
 requires-python = ">=3.11"
 dependencies = [
@@ -26,11 +26,6 @@ lint = [
     "flake8",
     "flake8-cognitive-complexity",
     "fastmcp",              # graph-service (mcp-only archetype)
-    "fastapi",              # observability (api archetype)
-    "sqlalchemy",           # observability (api archetype)
-    "alembic",              # observability (api archetype)
-    "pydantic",             # observability (api archetype)
-    "pydantic-settings",    # observability (api archetype)
 ]
 
 [project.scripts]
@@ -64,8 +59,7 @@ omit = [
 ]
 
 [tool.pylint.master]
-init-hook='import sys; sys.path.extend(["services/observability", "services/graph-service/src", "cornerstone"])'
-ignore-paths = ["services/observability/alembic/"]
+init-hook='import sys; sys.path.extend(["services/graph-service/src", "cornerstone"])'
 
 [tool.pylint.format]
 max-line-length = 200

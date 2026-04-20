@@ -1,0 +1,13 @@
+{
+  "project_name": "My Skill Library",
+  "project_slug": "{{ cookiecutter.project_name.lower().replace(' ', '-').replace('_', '-') }}",
+  "github_username": "myuser",
+  "description": "A Cornerstone-governed skill repository",
+  "author": "DeAcero",
+  "python_version": "3.11",
+  "adr_path": "docs/adr",
+  "agentic_telemetry_url": "",
+  "_copy_without_render": [
+    ".github/workflows/ci.yml"
+  ]
+}

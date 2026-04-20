@@ -1,7 +1,23 @@
-# Agentic CI System Rules
+## Mandatory Initialization — Every Session, No Exceptions
 
-This project uses a unified Agentic CI infrastructure governed by `AGENTS.md`.
+**Step 1 — Read AGENTS.md**
+Read `AGENTS.md` immediately. It is the Supreme Mandate for this project.
 
-You MUST read and strictly adhere to the routing directives, learning protocols, and deduplication mandates located in `AGENTS.md` at the root of this project.
+**Step 2 — Verify environment**
+Check if `.venv` exists. If not, run:
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -e ".[dev]"
+cornerstone --mode runtime init
+cornerstone --mode runtime sync
+```
 
-**Action Required:** Proceed immediately to read `AGENTS.md` to understand your available `.agents/skills/` and your operating constraints.
+**Step 3 — Load context file**
+Run `git status --porcelain | awk '{print $2}' | head -20`, then apply the routing table in AGENTS.md to load the correct context file.
+
+**Step 4 — GitOps & Commit Policies**
+- **Gitflow:** Follow Gitflow (main/staging).
+- **Semantic Versioning:** Adhere to Semantic Versioning.
+- **Commits:** Use Atomic and Conventional Commits.
+
+Do not proceed until all four steps are complete.

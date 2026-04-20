@@ -202,3 +202,314 @@ def test_main(mock_parser, mock_dispatch):
     with pytest.raises(SystemExit) as e:
         main()
     assert e.value.code == 0
+
+
+# ---------------------------------------------------------------------------
+# Additional coverage: uncovered CLI paths
+# ---------------------------------------------------------------------------
+
+
+def test_factory_new_agent_eval_only():
+    """_factory_new_agent with eval_only=True sets mode='eval-only'."""
+    args = argparse.Namespace(
+        skill_name="test-skill",
+        eval_only=True,
+        evolve=None,
+        skills_root=None,
+        subtype="agent",
+    )
+    with patch("cornerstone.factory.agent_creator.run_agent_creator") as mock_creator:
+        from cornerstone.cli import _factory_new_agent
+
+        rc = _factory_new_agent(args)
+    mock_creator.assert_called_once()
+    assert "eval-only" in str(mock_creator.call_args)
+    assert rc == 0
+
+
+def test_factory_new_agent_evolve_mode():
+    """_factory_new_agent with evolve path sets mode='evolve'."""
+    args = argparse.Namespace(
+        skill_name="test-skill",
+        eval_only=False,
+        evolve="/some/SKILL.md",
+        skills_root=None,
+        subtype="agent",
+    )
+    with patch("cornerstone.factory.agent_creator.run_agent_creator") as mock_creator:
+        from cornerstone.cli import _factory_new_agent
+
+        rc = _factory_new_agent(args)
+    assert rc == 0
+    assert "evolve" in str(mock_creator.call_args)
+
+
+def test_factory_new_agent_exception(capsys):
+    """_factory_new_agent exception returns 1."""
+    args = argparse.Namespace(
+        skill_name="test-skill",
+        eval_only=False,
+        evolve=None,
+        skills_root=None,
+        subtype="agent",
+    )
+    with patch(
+        "cornerstone.factory.agent_creator.run_agent_creator",
+        side_effect=RuntimeError("fail"),
+    ):
+        from cornerstone.cli import _factory_new_agent
+
+        rc = _factory_new_agent(args)
+    assert rc == 1
+    assert "fail" in capsys.readouterr().err
+
+
+def test_factory_new_unknown_starter(capsys):
+    """_factory_new with unknown starter returns 1."""
+    args = argparse.Namespace(
+        subtype=None,
+        list=False,
+        starter="nonexistent",
+        name="myproj",
+        output_dir=".",
+    )
+    with patch(
+        "cornerstone.factory.new.list_starters_data", return_value=[{"name": "base"}]
+    ):
+        from cornerstone.cli import _factory_new
+
+        rc = _factory_new(args)
+    assert rc == 1
+    assert "unknown" in capsys.readouterr().err.lower()
+
+
+def test_factory_new_scaffold_exception(capsys):
+    """_factory_new scaffold exception returns 1."""
+    args = argparse.Namespace(
+        subtype=None,
+        list=False,
+        starter="base",
+        name="myproj",
+        output_dir=".",
+    )
+    with (
+        patch(
+            "cornerstone.factory.new.list_starters_data",
+            return_value=[{"name": "base"}],
+        ),
+        patch(
+            "cornerstone.factory.new.scaffold_project", side_effect=RuntimeError("oops")
+        ),
+    ):
+        from cornerstone.cli import _factory_new
+
+        rc = _factory_new(args)
+    assert rc == 1
+    assert "oops" in capsys.readouterr().err
+
+
+def test_runtime_sync_with_local_path():
+    """_runtime_sync with --local delegates to sync_local."""
+    args = argparse.Namespace(quiet=False, capabilities=None, local="/some/path")
+    with patch("cornerstone.runtime.sync.sync_local", return_value=0) as mock_local:
+        from cornerstone.cli import _runtime_sync
+
+        rc = _runtime_sync(args)
+    mock_local.assert_called_once()
+    assert rc == 0
+
+
+def test_runtime_sync_with_capabilities():
+    """_runtime_sync with --capabilities splits correctly."""
+    args = argparse.Namespace(quiet=False, capabilities="core,bdd", local=None)
+    with patch("cornerstone.runtime.sync.sync_agents", return_value=0) as mock_sa:
+        from cornerstone.cli import _runtime_sync
+
+        rc = _runtime_sync(args)
+    mock_sa.assert_called_once_with(capabilities=["core", "bdd"], verbose=True)
+    assert rc == 0
+
+
+def test_runtime_adr_mgmt_list_empty(tmp_path, monkeypatch):
+    """_runtime_adr_mgmt list with no ADRs prints message."""
+    monkeypatch.chdir(tmp_path)
+    args = argparse.Namespace(adr_command="list")
+    with patch("cornerstone.runtime.adr_mgmt.list_adrs", return_value=[]):
+        from cornerstone.cli import _runtime_adr_mgmt
+
+        rc = _runtime_adr_mgmt(args)
+    assert rc == 0
+
+
+def test_runtime_adr_mgmt_list_with_entries(tmp_path, monkeypatch, capsys):
+    """_runtime_adr_mgmt list with entries prints table."""
+    monkeypatch.chdir(tmp_path)
+    entry = {
+        "number": "0001",
+        "title": "Test",
+        "status": "proposed",
+        "date": "2026-01-01",
+    }
+    args = argparse.Namespace(adr_command="list")
+    with patch("cornerstone.runtime.adr_mgmt.list_adrs", return_value=[entry]):
+        from cornerstone.cli import _runtime_adr_mgmt
+
+        rc = _runtime_adr_mgmt(args)
+    assert rc == 0
+    assert "ADR-0001" in capsys.readouterr().out
+
+
+def test_runtime_adr_mgmt_unknown_command(tmp_path, monkeypatch):
+    """_runtime_adr_mgmt unknown command returns 1."""
+    monkeypatch.chdir(tmp_path)
+    args = argparse.Namespace(adr_command="unknown")
+    from cornerstone.cli import _runtime_adr_mgmt
+
+    rc = _runtime_adr_mgmt(args)
+    assert rc == 1
+
+
+def test_dispatch_detect_context_exception():
+    """_dispatch falls back to RUNTIME if detect_context raises."""
+    args = argparse.Namespace(command="status", mode=None, version=False)
+    with (
+        patch("cornerstone.context.detect_context", side_effect=RuntimeError("fail")),
+        patch("cornerstone.cli._run_runtime", return_value=0) as mock_rt,
+    ):
+        from cornerstone.cli import _dispatch
+
+        rc = _dispatch(args)
+    mock_rt.assert_called_once()
+    assert rc == 0
+
+
+def test_run_factory_unknown_command(capsys):
+    """_run_factory unknown command returns 1."""
+    args = argparse.Namespace(version=False)
+    from cornerstone.cli import _run_factory
+
+    rc = _run_factory("gobbledygook", args)
+    assert rc == 1
+    assert "Unknown" in capsys.readouterr().err
+
+
+def test_run_runtime_flow():
+    """_run_runtime_core dispatches 'flow' correctly."""
+    args = argparse.Namespace(flow_command="init")
+    with patch("cornerstone.runtime.flow.flow_init"):
+        from cornerstone.cli import _run_runtime_core
+
+        rc = _run_runtime_core("flow", args)
+    assert rc == 0
+
+
+def test_run_runtime_unknown(capsys):
+    """_run_runtime unknown command returns 1."""
+    args = argparse.Namespace(version=False)
+    from cornerstone.cli import _run_runtime
+
+    rc = _run_runtime("gobbledygook", args)
+    assert rc == 1
+    assert "Unknown" in capsys.readouterr().err
+
+
+def test_factory_new_prompts_for_name(capsys):
+    """_factory_new with no name prompts input."""
+    args = argparse.Namespace(
+        subtype=None, list=False, starter="base", name=None, output_dir="."
+    )
+    with (
+        patch(
+            "cornerstone.factory.new.list_starters_data",
+            return_value=[{"name": "base"}],
+        ),
+        patch("builtins.input", return_value="prompted-proj"),
+        patch(
+            "cornerstone.factory.new.scaffold_project",
+            return_value={
+                "path": "/tmp/prompted-proj",
+                "files_created": 5,
+                "status": "ok",
+            },
+        ),
+        patch("cornerstone.runtime.sync.sync_agents"),
+    ):
+        from cornerstone.cli import _factory_new
+
+        rc = _factory_new(args)
+    assert rc == 0
+
+
+def test_run_runtime_adr_gate():
+    """_run_runtime_gates handles 'adr-gate' command."""
+    import sys
+
+    orig_argv = sys.argv
+    sys.argv = ["cornerstone", "adr-gate", "--changed-files", "tests/t.py"]
+    try:
+        with patch("cornerstone.runtime.adr.main"):
+            from cornerstone.cli import _run_runtime_gates
+            import argparse
+
+            result = _run_runtime_gates("adr-gate", argparse.Namespace())
+    finally:
+        sys.argv = orig_argv
+    assert result == 0
+
+
+def test_run_runtime_check_commit():
+    """_run_runtime_gates handles 'check-commit' command."""
+    import sys
+
+    orig_argv = sys.argv
+    sys.argv = ["cornerstone", "check-commit", "--message", "feat: x"]
+    try:
+        with patch("cornerstone.runtime.commit.main"):
+            from cornerstone.cli import _run_runtime_gates
+            import argparse
+
+            result = _run_runtime_gates("check-commit", argparse.Namespace())
+    finally:
+        sys.argv = orig_argv
+    assert result == 0
+
+
+def test_run_runtime_emit_event():
+    """_run_runtime_gates handles 'emit-event' command."""
+    import sys
+
+    orig_argv = sys.argv
+    sys.argv = ["cornerstone", "emit-event"]
+    try:
+        with patch("cornerstone.runtime.emit.main"):
+            from cornerstone.cli import _run_runtime_gates
+            import argparse
+
+            result = _run_runtime_gates("emit-event", argparse.Namespace())
+    finally:
+        sys.argv = orig_argv
+    assert result == 0
+
+
+def test_run_runtime_gates_none():
+    """_run_runtime_gates returns None for unknown commands."""
+    from cornerstone.cli import _run_runtime_gates
+    import argparse
+
+    result = _run_runtime_gates("unknown", argparse.Namespace())
+    assert result is None
+
+
+def test_main_version_flag(monkeypatch):
+    """main() --version flag prints and exits 0."""
+    import sys
+    import pytest
+
+    monkeypatch.setattr(sys, "argv", ["cornerstone", "--version"])
+    with patch("cornerstone.cli._print_version") as mock_print:
+        with pytest.raises(SystemExit) as exc_info:
+            from cornerstone.cli import main
+
+            main()
+    assert exc_info.value.code == 0
+    mock_print.assert_called()

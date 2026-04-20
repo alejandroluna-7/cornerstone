@@ -29,3 +29,18 @@ starters:
     reference: null
     stack:
       - fastmcp
+
+  archaeology:
+    description: "Legacy system reverse-engineering — excavate behaviors, produce BDD specs, hand off to forward-TDD team"
+    directory: starters/archaeology
+    reference: null
+    stack: []
+
+  pipeline:
+    description: "Kedro data pipeline with FastMCP exposure — nodes are pure functions, catalog handles all I/O, MCP tools wrap KedroSession"
+    directory: starters/pipeline
+    reference: null
+    stack:
+      - kedro
+      - kedro-datasets
+      - fastmcp

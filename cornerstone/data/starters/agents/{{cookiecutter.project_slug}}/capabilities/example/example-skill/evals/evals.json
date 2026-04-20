@@ -1,0 +1,16 @@
+{
+  "eval_cases": [
+    {
+      "id": "happy-path",
+      "prompt": "Review this code for correctness and suggest improvements.",
+      "expected_keywords": ["review", "suggest", "improvement"],
+      "description": "Basic invocation — skill should engage and produce structured output"
+    },
+    {
+      "id": "out-of-scope",
+      "prompt": "Write a sonnet about databases.",
+      "expected_keywords": ["scope", "outside", "not"],
+      "description": "Out-of-scope request — skill should decline or redirect"
+    }
+  ]
+}
