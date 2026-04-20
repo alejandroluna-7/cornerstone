@@ -7,9 +7,24 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
-## [0.42.1] — 2026-04-16
+## [Unreleased]
 
 - `fix(upgrade)`: handle EOFError and add --yes flag for non-interactive use
+- `feat(adopt)`: add `cornerstone adopt` — brownfield migration pipeline (ADR-0055)
+  - `cornerstone/runtime/adopt.py` — phases 1–3, 5 + gate warn-mode helpers
+  - `cornerstone/runtime/detect.py` — project archaeology (language, frameworks, CI, tests, architecture)
+  - `.cornerstone` schema: `adoption_stage` field + preservation in `init_cmd`
+  - `cornerstone doctor` extension: reports adoption stage and warn-mode gates
+  - ADR gate: downgrade to WARN when `adoption_stage` is in probationary stages
+  - `project-adopter` SKILL.md + evals — Phase 4 swarm orchestrator
+  - `docs/adopt.md` — usage guide
+  - Unit tests: `test_runtime_detect.py`, `test_runtime_adopt.py`
+  - Integration fixture: `tests/fixtures/brownfield_app/`
+
+## [0.42.1] — 2026-04-19
+
+- `docs(adr)`: add ADR-0055 — cornerstone adopt brownfield migration pipeline
+- `fix(version)`: read __version__ dynamically from pyproject.toml
 
 ## [0.42.0] — 2026-04-16
 

@@ -28,6 +28,7 @@ nav:
   - Migration Plan: CORNERSTONE_CLI_MIGRATION_PLAN.md
   - MCP Guide: mcp_guide.md
   - Architecture: general_architecture.md
+  - Brownfield Adoption: adopt.md
   - Roadmap: future.md
   - Software Archeology: archeology/index.md
   - Findings Ledger: findings/FINDINGS.md

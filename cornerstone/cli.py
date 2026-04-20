@@ -47,6 +47,30 @@ def _add_runtime_commands(subparsers: argparse._SubParsersAction) -> None:
     status_p.add_argument("--json", action="store_true")
     subparsers.add_parser("init", help="Initialise .cornerstone marker")
 
+    adopt_p = subparsers.add_parser(
+        "adopt",
+        help="Adopt a brownfield project into Cornerstone governance (ADR-0055)",
+    )
+    adopt_p.add_argument(
+        "path", nargs="?", default=".", help="Path to the project to adopt"
+    )
+    adopt_p.add_argument(
+        "--plan-only",
+        action="store_true",
+        help="Run Phases 1-2 only (archaeology + target design) and print the migration plan",
+    )
+    adopt_p.add_argument(
+        "--yes",
+        "-y",
+        action="store_true",
+        help="Non-interactive: auto-approve checkpoints and apply Phase 5",
+    )
+    adopt_p.add_argument(
+        "--branch",
+        metavar="NAME",
+        help="Git branch name for the adoption (default: adopt/<project-name>)",
+    )
+
     config_p = subparsers.add_parser("config", help="Configure project settings")
     config_p.add_argument(
         "--provider", choices=["claude", "gemini"], help="Set the primary LLM provider"
@@ -517,6 +541,15 @@ def _run_runtime_core(command: str, args: argparse.Namespace) -> int | None:  # 
         from cornerstone.runtime.update import run_update  # noqa: PLC0415
 
         return run_update(Path.cwd(), dry_run=getattr(args, "dry_run", False))
+    if command == "adopt":
+        from cornerstone.runtime.adopt import adopt_project  # noqa: PLC0415
+
+        return adopt_project(
+            Path(getattr(args, "path", ".")),
+            plan_only=getattr(args, "plan_only", False),
+            yes=getattr(args, "yes", False),
+            branch=getattr(args, "branch", None),
+        )
     if command == "eval":
         return _runtime_eval(args)
     if command == "flow":
