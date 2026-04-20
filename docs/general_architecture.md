@@ -40,9 +40,9 @@ graph TB
 
 ---
 
-## Los 6 Pilares de Cornerstone
+## Los 7 Pilares de Cornerstone
 
-La arquitectura de Cornerstone se fundamenta en seis pilares estratégicos que garantizan la escalabilidad, gobernanza y eficiencia de la ingeniería agentic en DeAcero:
+La arquitectura de Cornerstone se fundamenta en siete pilares estratégicos que garantizan la escalabilidad, gobernanza y eficiencia de la ingeniería agentic en DeAcero:
 
 1. **La Herramienta Central: Dual-Mode CLI y Servidores MCP**: Operación dual como generador de proyectos (Factory Mode) y herramienta de runtime, con integración nativa al ecosistema Model Context Protocol (**ADR-0025**, **ADR-0024**).
 2. **Estructura del Código: Arquitectura Hexagonal**: Adopción de patrones de diseño que separan la lógica de negocio de los agentes y la infraestructura, facilitando la mantenibilidad y evolución tecnológica (**ADR-0013**).
@@ -50,6 +50,7 @@ La arquitectura de Cornerstone se fundamenta en seis pilares estratégicos que g
 4. **Inteligencia Artificial como Código (Prompts as Code)**: Tratamiento de prompts y skills como activos de software versionables, testeables y documentados (**ADR-0021**, **ADR-0018**).
 5. **Telemetría y Observabilidad Centralizada**: Visibilidad total sobre el comportamiento, costos y efectividad de los agentes mediante instrumentación "fire-and-forget" (**ADR-0001** a **ADR-0003**).
 6. **El Oráculo Central: graph-service MCP**: Centralización del descubrimiento de servicios y conocimiento distribuido a través de una interfaz MCP unificada (**ADR-0010**).
+7. **TDD+BDD Dream Team**: El equipo de desarrollo agentic que garantiza calidad desde el inicio. Workflow mandatorio: tech-lead → bdd-writer → tdd-developer → code-reviewer → qa-validator (ADR-0039).
 
 ---
 
@@ -98,18 +99,29 @@ graph TB
 
 ---
 
-## Los 4 Core Pipelines
+## Los 5 Core Pipelines
 
-Cornerstone está estructurado alrededor de los 4 pipelines de agentic engineering de DeAcero:
+Cornerstone está estructurado alrededor de los 5 pipelines de agentic engineering de DeAcero:
 
 ```mermaid
-graph LR
-    L["Sistema\nLegacy"] --> A
-    A["1. ARCHAEOLOGY\nEntender el sistema\nsoftware-archeologist\nretro-engineer\nSQUIT MCP"] --> D
-    D["2. DOCS\nDocumentar decisiones\nadr-writer\ndecision-logger\nlearning-protocol"] --> AR
-    AR["3. ARCHITECTURE\nDiseñar solución target\narchitect\nbdd-writer\ncode-reviewer"] --> R
-    R["4. RE-IMPLEMENTATION\nImplementar modernización\ntool-writer\ndatabase-expert\ngitops-expert"] --> M
-    M["Sistema\nModerno\n(GCP)"]
+graph TB
+    subgraph arch["Team Arqueología"]
+        direction LR
+        L["Sistema\nLegacy"] --> A["1. ARCHAEOLOGY\nsoftware-archeologist\nretro-engineer\nSQUIT MCP"]
+        A --> BW["2. BDD SPECS\nbdd-writer\ncharacterization-tester"]
+        BW --> KB["docs/knowledge/\nKNOWLEDGE_BRIDGE.md"]
+    end
+
+    subgraph forward["Team Forward-TDD"]
+        direction LR
+        TL["3. TECH LEAD\nStory intake\nAC definition"] --> TD["4. TDD DEVELOPER\nRED → GREEN\nREFACTOR"]
+        TD --> CR["5. CODE REVIEW\ncode-reviewer\nqa-validator"]
+        CR --> M["Sistema\nModerno\n(GCP)"]
+    end
+
+    KB -->|"handoff:\n.feature files\ndomain knowledge"| TL
+    A -->|"aprende de"| KB
+    CR -->|"discrepancias"| KB
 ```
 
 | Pipeline | Skill(s) activos | Herramientas | Artefactos de salida |
@@ -118,6 +130,23 @@ graph LR
 | **Docs** | adr-writer, decision-logger, learning-protocol | sql_logic_parser, decision_extractor | ADRs, docs/knowledge/, learning_log.md |
 | **Architecture** | architect, bdd-writer, code-reviewer | - | ADRs, .feature files, review reports |
 | **Re-implementation** | tool-writer, database-expert, gitops-expert | kedro_lineage_builder, api_mapper | código, tests, pipelines dbt/Kedro |
+| **TDD+BDD** | tech-lead, tdd-developer, qa-validator, bdd-writer, code-reviewer | - | AC verificados, test coverage ≥ 100%, qa-validator sign-off |
+
+---
+
+## Knowledge Bridge — Arqueología ↔ Forward-TDD
+
+El starter `archaeology` y los starters de implementación comparten conocimiento a través de un protocolo formal:
+
+| Artefacto | Produce | Consume |
+|-----------|---------|---------|
+| `.feature` files | Team arqueología (bdd-writer) | Team forward (tdd-developer — RED phase) |
+| `docs/knowledge/glossary.md` | Ambos teams | Ambos teams |
+| `docs/knowledge/data-models.md` | Arqueología | architect, tdd-developer |
+| `docs/adr/` (legacy) | Arqueología | adr-writer (forward team) |
+| `docs/knowledge/discrepancies.md` | Forward team | bdd-writer (rewrite specs) |
+
+El mecanismo de sincronización es el skill `learning-protocol`. Ver `KNOWLEDGE_BRIDGE.md` en cada proyecto de arqueología generado.
 
 ---
 
@@ -130,6 +159,20 @@ Fuente de verdad del ecosistema distribuido como paquete pip. Un equipo corre `c
 - **`cornerstone/data/starters/`** — Catálogo de starters ocultando a cookiecutter como motor interno.
 - **`hooks/post_gen_project.py`** — post-generación: escribe el marker `.cornerstone`, parchea placeholders en `_copy_without_render` y genera el `.mcp.json` que conecta al agente con el Runtime MCP.
 
+### Los 5 Starters
+
+| Starter | Propósito |
+|---|---|
+| `base` | Proyecto genérico agentic con telemetría, ADR gate y skills comunes |
+| `cli` | CLI dual-mode (Factory + Runtime) con entrypoint y adaptadores aislados |
+| `mcp` | Servidor MCP con herramientas, recursos y prompts pre-configurados |
+| `api` | API REST (FastAPI) con arquitectura hexagonal y skills de backend |
+| `archaeology` | Proyecto de arqueología legacy: retro-engineer, cobol-analyst, software-archeologist, KNOWLEDGE_BRIDGE.md y output/handoff/ pre-configurados |
+
+```bash
+cornerstone new --starter archaeology --name my-legacy-system
+```
+
 ### Instrucciones de agente (multi-plataforma)
 
 Cada archivo delega a `AGENTS.md` como fuente única de verdad:
@@ -141,7 +184,7 @@ Cada archivo delega a `AGENTS.md` como fuente única de verdad:
 | `GEMINI.md` | Gemini CLI | Lean — importa AGENTS.md |
 | `.cursorrules` | Cursor IDE | Lean — importa AGENTS.md |
 
-### Skills (`cornerstone-agents`) — 39 skills en taxonomía de 3 capas
+### Skills (`cornerstone-agents`) — 42 skills en taxonomía de 3 capas
 
 Las skills viven en el repositorio compartido `deagentic/cornerstone-agents` y se sincronizan a `.agents/skills/` via `cornerstone sync`. La taxonomía tiene tres capas (ADR-0029):
 
@@ -152,7 +195,10 @@ cornerstone-agents/
 │   ├── architect/
 │   ├── bdd-writer/
 │   ├── code-reviewer/
-│   └── ... (13 skills)
+│   ├── tech-lead/
+│   ├── tdd-developer/
+│   ├── qa-validator/
+│   └── ... (16 skills)
 │
 ├── capabilities/
 │   ├── archaeology/           ← análisis de código legacy

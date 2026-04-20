@@ -1,0 +1,48 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ ! -d \".venv\" ]; then python3 -m venv .venv && source .venv/bin/activate && pip install -e \".[dev]\" && cornerstone --mode runtime init && cornerstone --mode runtime sync; fi"
+          },
+          {
+            "type": "command",
+            "command": "if [ -f \".venv/bin/python\" ]; then .venv/bin/python -m cornerstone.cli upgrade --check; else cornerstone upgrade --check; fi"
+          },
+          {
+            "type": "agent",
+            "statusMessage": "Bootstrap — loading Cornerstone agent context...",
+            "timeout": 60,
+            "prompt": "You are the Cornerstone Bootstrap Agent. Your sole purpose is to execute the mandatory session initialization protocol. Complete every step below — do not skip any.\n\n## Step 1 — Read AGENTS.md\nRead `AGENTS.md` using the read_file tool. This is the Supreme Mandate.\n\n## Step 2 — Verify environment (§1)\nRun: `ls .venv 2>/dev/null && echo EXISTS || echo MISSING` using run_shell_command.\nIf MISSING, run the full bootstrap sequence:\n```\npython3 -m venv .venv\n.venv/bin/pip install -e \".[dev]\"\n.venv/bin/python -m cornerstone.cli --mode runtime init\n.venv/bin/python -m cornerstone.cli --mode runtime sync\n```\n\n## Step 3 — Determine active context (§4)\nRun: `git status --porcelain | awk '{print $2}' | head -20`\nMatch modified files to domain:\n- Any path starting with `cornerstone/` → load `.agents/AGENTS.cli.md`\n- Any path starting with `services/` → load `.agents/AGENTS.server.md`\n- No modified files or any other path → load `.agents/AGENTS.archaeology.md`\n\n## Step 4 — Load the context file\nRead the matching `.agents/AGENTS.*.md` file using the read_file tool.\n\n## Step 5 — Emit initialization report\nOutput ONLY this JSON and nothing else:\n```json\n{\"hookSpecificOutput\":{\"hookEventName\":\"SessionStart\",\"status\":\"bootstrap_complete\",\"venv\":\"<exists|bootstrapped>\",\"context\":\"<cli|server|archaeology>\",\"mandate\":\"Read AGENTS.md + context file before acting. ADR-First. Batch parallel ops. Route models by tier.\"}}\n```"
+          }
+        ]
+      }
+    ],
+    "BeforeTool": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "statusMessage": "GitOps Gate — checking for forbidden git operations...",
+            "command": "if [ -f \".venv/bin/cornerstone\" ]; then .venv/bin/cornerstone gitops-gate; fi"
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "agent",
+            "statusMessage": "ADR Gate \u2014 checking architectural mandate...",
+            "timeout": 60,
+            "prompt": "You are the ADR Gate, enforcing the Cornerstone ADR-First Mandate.\n\nThe agent is about to use a file-editing tool. Here is the full hook input:\n$ARGUMENTS\n\nYour job is to determine whether this edit requires an Architecture Decision Record (ADR) and, if so, whether one has been written.\n\n## Decision logic\n\n**Step 1 \u2014 Extract the file path.**\nParse `tool_input.file_path` from the JSON above.\n\n**Step 2 \u2014 ALLOW immediately (no ADR needed) if ANY of these are true:**\n- file_path is empty or missing\n- file_path does NOT end in `.py`, `.sh`, `.yml`, or `.yaml`\n- file_path contains `docs/adr/`, `/tests/`, or ends in `.md`\n- file_path contains `{{cookiecutter.` (template variable files \u2014 always allowed)\n\n**Step 3 \u2014 Check for a pending ADR.**\nRun `git status --porcelain docs/adr/` using the Bash tool.\nLook for lines starting with `??` (untracked new file) or `A ` (staged new file).\n\n**Step 4 \u2014 ALLOW if a new ADR file exists.**\n\n**Step 5 \u2014 DENY if no new ADR exists.**\nRead `.agents/skills/software/architecture/architect/SKILL.md` and `.agents/skills/software/architecture/adr-writer/SKILL.md` to understand the correct workflow, then output a deny decision with a precise remediation message citing both skills.\n\n## Output format\n\nFor ALLOW:\n```json\n{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"allow\"}}\n```\n\nFor DENY:\n```json\n{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"ADR MANDATE BLOCKED\\n\\nBefore modifying this file:\\n1. Activate the Architect skill: read .agents/skills/software/architecture/architect/SKILL.md\\n2. Design the decision and its trade-offs\\n3. Activate the ADR Writer skill: read .agents/skills/software/architecture/adr-writer/SKILL.md\\n4. Write docs/adr/ADR-NNNN-<title>.md (see docs/adr/index.md for next number)\\n5. Retry this edit\\n\\nTrivial fix? Add [skip-adr] to your commit message.\"}}\n```\n\nOutput ONLY valid JSON. No explanation text."
+          }
+        ]
+      }
+    ]
+  }
+}

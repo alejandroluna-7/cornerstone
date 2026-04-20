@@ -37,6 +37,24 @@ def test_init_project_generated_at_ends_with_z(tmp_path):
     assert data["generated_at"].endswith("Z")
 
 
+def test_init_project_creates_default_agents_md(tmp_path):
+    result = init_project(tmp_path)
+    assert result == 0
+    agents_md = tmp_path / "AGENTS.md"
+    assert agents_md.exists()
+    content = agents_md.read_text(encoding="utf-8")
+    assert "# AGENTS.md — Cornerstone Project" in content
+    assert "## 1. Project Mandate" in content
+
+
+def test_init_project_preserves_existing_agents_md(tmp_path):
+    agents_md = tmp_path / "AGENTS.md"
+    agents_md.write_text("existing content", encoding="utf-8")
+    result = init_project(tmp_path)
+    assert result == 0
+    assert agents_md.read_text(encoding="utf-8") == "existing content"
+
+
 # ---------------------------------------------------------------------------
 # init_project — existing marker preserves starter
 # ---------------------------------------------------------------------------
@@ -75,3 +93,18 @@ def test_init_project_handles_corrupt_existing_marker(tmp_path):
     assert result == 0
     data = json.loads((tmp_path / ".cornerstone").read_text())
     assert data["starter"] == "unknown"
+
+
+# ---------------------------------------------------------------------------
+# init_project — OSError on write
+# ---------------------------------------------------------------------------
+
+
+def test_init_project_write_failure(tmp_path, capsys):
+    from unittest.mock import patch
+    from cornerstone.runtime.init_cmd import init_project
+
+    with patch("pathlib.Path.write_text", side_effect=OSError("no write")):
+        rc = init_project(tmp_path)
+    assert rc == 1
+    assert "failed" in capsys.readouterr().out

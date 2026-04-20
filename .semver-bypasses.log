@@ -1,6 +1,0 @@
-2026-03-27 [skip-semver] bypassed: fix(agents): correct ADR-0021 scope — generated projects are customer runtime, not Cornerstone [skip-semver]
-2026-03-27 [skip-semver] bypassed: chore(release): release 0.4.3 [skip-semver]
-2026-03-27 [skip-semver] bypassed: docs(readme): add CI, Docs, Ruff and SonarQube badges [skip-semver]
-2026-03-27 [skip-semver] bypassed: docs(readme): update SonarQube badge to point to live server [skip-semver]
-2026-03-27 [skip-semver] bypassed: docs: update architecture and base docs for ADR-0025 [skip-semver]
-2026-03-27 [skip-semver] bypassed: docs: add the 6 core pillars of Cornerstone architecture [skip-semver]

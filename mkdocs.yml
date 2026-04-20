@@ -1,10 +1,15 @@
 site_name: Cornerstone Agentic CI
+site_url: https://cornerstone.kronosb.com
 theme:
   name: material
   features:
     - navigation.tabs
     - navigation.indexes
     - search.suggest
+extra:
+  version:
+    provider: mike
+    default: latest
 extra_javascript:
   - https://unpkg.com/mermaid@11/dist/mermaid.min.js
   - javascripts/mermaid.js
@@ -23,6 +28,7 @@ nav:
   - Migration Plan: CORNERSTONE_CLI_MIGRATION_PLAN.md
   - MCP Guide: mcp_guide.md
   - Architecture: general_architecture.md
+  - Brownfield Adoption: adopt.md
   - Roadmap: future.md
   - Software Archeology: archeology/index.md
   - Findings Ledger: findings/FINDINGS.md
@@ -61,6 +67,13 @@ nav:
     - "ADR-0031: Composable capabilities cli migration": adr/ADR-0031-composable-capabilities-cli-migration.md
     - "ADR-0032: Adr management workflow tool": adr/ADR-0032-adr-management-workflow-tool.md
     - "ADR-0033: Cornerstone doctor and update": adr/ADR-0033-cornerstone-doctor-and-update.md
+    - "ADR-0035: Common template inheritance": adr/ADR-0035-common-template-inheritance.md
+    - "ADR-0036: GitHub branch strategy": adr/ADR-0036-github-branch-strategy.md
+    - "ADR-0038: Ruflo integration": adr/ADR-0038-ruflo-integration.md
+    - "ADR-0039: TDD+BDD dream team and archaeology starter": adr/ADR-0039-tdd-bdd-dream-team-and-archaeology-starter.md
+    - "ADR-0040: Pipeline starter": adr/ADR-0040-pipeline-starter.md
+    - "ADR-0041: cookiecutter-creator skill": adr/ADR-0041-cookiecutter-creator-skill.md
+    - "ADR-0042: MCP server security standards": adr/ADR-0042-mcp-server-security-standards.md
   - Knowledge Base:
     - Index: knowledge/index.md
     - Agentic Skill Evolution: knowledge/agentic-skill-evolution.md
@@ -68,8 +81,10 @@ nav:
     - Collaboration Mandate Injection: knowledge/collaboration-mandate-injection.md
     - CLI Status Command: knowledge/cornerstone-cli-status-command.md
     - Hexagonal Architecture Stub Generator: knowledge/hexagonal-architecture-stub-generator.md
+    - Knowledge Bridge Protocol: knowledge/knowledge-bridge-protocol.md
     - Learning Log: knowledge/learning_log.md
     - SQL Stored Procedure Naming: knowledge/sql-stored-procedure-naming-convention.md
+    - TDD+BDD Pipeline: knowledge/tdd-bdd-pipeline.md
     - Windows Developer Guide: knowledge/windows-developer-guide.md
   - Tools:
     - Index: tools/index.md
