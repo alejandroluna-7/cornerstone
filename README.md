@@ -54,6 +54,7 @@ cornerstone new
 | Variables de entorno | `.env` / `.env.example` | Todas las vars centralizadas |
 | Setup multiplataforma | `setup/install.sh`, `setup/install.bat` | Linux/Mac y Windows |
 | Sync automático | `cornerstone sync` | Sincroniza solo los skills necesarios para el proyecto |
+| Skills TDD+BDD | `.agents/skills/software/quality/` | `tech-lead`, `tdd-developer`, `qa-validator`: el equipo de desarrollo que garantiza calidad desde el inicio (ADR-0039) |
 
 ---
 
@@ -75,9 +76,21 @@ cornerstone new
 
 ---
 
-## Los 4 Core Pipelines
+## Los 5 Starters
 
-Todo proyecto generado con Cornerstone está estructurado para ejecutar los 4 pipelines de agentic engineering definidos en `deagentic/knowledge-base`:
+| Starter | Propósito |
+|---------|-----------|
+| `base` | Discovery y modernización de propósito general (ADR-first, skills, telemetría) |
+| `cli` | Aplicación dual-mode (CLI + MCP), arquitectura hexagonal (ADR-0025) |
+| `mcp` | Servidor MCP puro, puertos y adaptadores, sin CLI |
+| `api` | Microservicio FastAPI + PostgreSQL con migraciones Alembic |
+| `archaeology` | **Nuevo** — Arqueología de sistemas legacy: reverse-engineer → BDD specs → handoff al equipo TDD |
+
+---
+
+## Los 5 Core Pipelines
+
+Todo proyecto generado con Cornerstone está estructurado para ejecutar los 5 pipelines de agentic engineering definidos en `deagentic/knowledge-base`:
 
 | Pipeline | Skill(s) | Propósito |
 |---|---|---|
@@ -85,10 +98,11 @@ Todo proyecto generado con Cornerstone está estructurado para ejecutar los 4 pi
 | **Docs** | `adr-writer`, `decision-logger`, `learning-protocol` | Documentar decisiones, extraer reglas de negocio, persistir conocimiento |
 | **Architecture** | `architect`, `bdd-writer`, `code-reviewer` | Diseñar la arquitectura target, escribir ADRs, revisar código |
 | **Re-implementation** | `tool-writer`, `database-expert`, `gitops-expert` | Implementar la solución moderna con trazabilidad completa |
+| **TDD+BDD** | `tech-lead`, `tdd-developer`, `qa-validator`, `bdd-writer`, `code-reviewer` | Story intake → BDD scenarios → Red→Green→Refactor → QA validation |
 
 ---
 
-## Skills disponibles (39)
+## Skills disponibles (42)
 
 Los skills se sincronizan bajo demanda desde `deagentic/cornerstone-agents` mediante el comando `cornerstone sync`.
 
@@ -101,6 +115,7 @@ Los skills se sincronizan bajo demanda desde `deagentic/cornerstone-agents` medi
 | `frontend` | Stitch design loop, shadcn-ui, React |
 | `hardware` | Serial, Bluetooth, NFC, USB-HID |
 | `pipeline` | Kedro builder, dbt, data-lineage |
+| `quality` | tech-lead (story gate), tdd-developer (TDD cycle), qa-validator (pre-merge) |
 
 ---
 

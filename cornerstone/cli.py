@@ -47,6 +47,41 @@ def _add_runtime_commands(subparsers: argparse._SubParsersAction) -> None:
     status_p.add_argument("--json", action="store_true")
     subparsers.add_parser("init", help="Initialise .cornerstone marker")
 
+    adopt_p = subparsers.add_parser(
+        "adopt",
+        help="Adopt a brownfield project into Cornerstone governance (ADR-0055)",
+    )
+    adopt_p.add_argument(
+        "path", nargs="?", default=".", help="Path to the project to adopt"
+    )
+    adopt_p.add_argument(
+        "--plan-only",
+        action="store_true",
+        help="Run Phases 1-2 only (archaeology + target design) and print the migration plan",
+    )
+    adopt_p.add_argument(
+        "--yes",
+        "-y",
+        action="store_true",
+        help="Non-interactive: auto-approve checkpoints and apply Phase 5",
+    )
+    adopt_p.add_argument(
+        "--branch",
+        metavar="NAME",
+        help="Git branch name for the adoption (default: adopt/<project-name>)",
+    )
+
+    config_p = subparsers.add_parser("config", help="Configure project settings")
+    config_p.add_argument(
+        "--provider", choices=["claude", "gemini"], help="Set the primary LLM provider"
+    )
+    config_p.add_argument("--model", help="Set the primary LLM model")
+    config_p.add_argument(
+        "--fallback",
+        choices=["true", "false"],
+        help="Enable/disable automatic provider fallback",
+    )
+
     sync_p = subparsers.add_parser(
         "sync", help="Sync agent skills from cornerstone-agents repo"
     )
@@ -69,7 +104,12 @@ def _add_runtime_commands(subparsers: argparse._SubParsersAction) -> None:
     adr_p.add_argument("--commit-message", metavar="MSG", default="")
     adr_p.add_argument("--skip-adr", action="store_true", default=False)
 
-    commit_p = subparsers.add_parser("check-commit", help="Check atomic commit gate")
+    subparsers.add_parser("gitflow-gate", help="Run the Gitflow enforcement gate")
+    subparsers.add_parser("semver-gate", help="Run the SemVer bump gate")
+
+    commit_p = subparsers.add_parser(
+        "commit-gate", aliases=["check-commit"], help="Check atomic commit gate"
+    )
     commit_p.add_argument("commit_msg_file", nargs="?")
     commit_p.add_argument("--message", "-m")
 
@@ -82,6 +122,23 @@ def _add_runtime_commands(subparsers: argparse._SubParsersAction) -> None:
     emit_p.add_argument("--commit-sha", default="")
     emit_p.add_argument("--duration-ms", type=int, default=0)
     emit_p.add_argument("--workflow", default="CI")
+
+    eval_p = subparsers.add_parser("eval", help="Run E2E swarm evaluation")
+    eval_p.add_argument(
+        "--legacy-app",
+        default="tests/fixtures/legacy_app",
+        help="Path to legacy app sandbox (relative to repo root)",
+    )
+    eval_p.add_argument(
+        "--dry-run", action="store_true", help="Print swarm command without executing"
+    )
+    eval_p.add_argument(
+        "--model", default="", help="Override LLM model (default: from .cornerstone)"
+    )
+
+    subparsers.add_parser(
+        "gitops-gate", help="Run the GitOps enforcement gate (ADR-0047)"
+    )
 
 
 def _add_adr_mgmt_commands(subparsers: argparse._SubParsersAction) -> None:
@@ -101,6 +158,46 @@ def _add_adr_mgmt_commands(subparsers: argparse._SubParsersAction) -> None:
     adr_sup_p.add_argument("new_id", type=int, help="Number of the new ADR")
 
 
+def _add_flow_commands(subparsers: argparse._SubParsersAction) -> None:
+    flow_p = subparsers.add_parser("flow", help="Git Flow wrapper commands (ADR-0036)")
+    flow_sub = flow_p.add_subparsers(dest="flow_command", required=True)
+
+    flow_sub.add_parser("init", help="Initialize Git Flow base branches")
+
+    for target in ["feature", "release", "hotfix"]:
+        target_p = flow_sub.add_parser(target, help=f"Manage {target} branches")
+        target_sub = target_p.add_subparsers(dest="flow_action", required=True)
+
+        start_p = target_sub.add_parser("start", help=f"Start a new {target}")
+        if target in ["release", "hotfix"]:
+            start_p.add_argument(
+                "name",
+                nargs="?",
+                help=f"Version for the {target} (optional if --bump is used)",
+            )
+            start_p.add_argument(
+                "--bump",
+                choices=["major", "minor", "patch"],
+                help="Automatically bump the latest git tag",
+            )
+        else:
+            start_p.add_argument("name", help=f"Name for the {target}")
+
+        finish_p = target_sub.add_parser("finish", help=f"Finish a {target} locally")
+        finish_p.add_argument("name", help=f"Name/version for the {target}")
+
+        publish_p = target_sub.add_parser(
+            "publish", help=f"Publish a {target} to origin"
+        )
+        publish_p.add_argument("name", help=f"Name/version for the {target}")
+
+    tag_p = flow_sub.add_parser("tag", help="Manage git tags and semantic versions")
+    tag_sub = tag_p.add_subparsers(dest="flow_action", required=True)
+    tag_sub.add_parser("latest", help="Show the latest semantic version tag")
+    bump_p = tag_sub.add_parser("bump", help="Show the next bumped version")
+    bump_p.add_argument("level", choices=["major", "minor", "patch"])
+
+
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="cornerstone")
     parser.add_argument(
@@ -114,6 +211,7 @@ def _build_parser() -> argparse.ArgumentParser:
     _add_factory_commands(subparsers)
     _add_runtime_commands(subparsers)
     _add_adr_mgmt_commands(subparsers)
+    _add_flow_commands(subparsers)
 
     subparsers.add_parser("mcp", help="Start MCP server (factory or runtime)")
     subparsers.add_parser("version", help="Print version")
@@ -123,6 +221,21 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     doctor_p.add_argument(
         "--fix", action="store_true", help="Apply fixes automatically"
+    )
+
+    upgrade_p = subparsers.add_parser(
+        "upgrade", help="Check for CLI updates and upgrade automatically"
+    )
+    upgrade_p.add_argument(
+        "--branch",
+        default="staging",
+        help="Branch to upgrade from (default: staging for now)",
+    )
+
+    upgrade_p.add_argument(
+        "--check",
+        action="store_true",
+        help="Only check for updates and print a warning if available",
     )
 
     update_p = subparsers.add_parser(
@@ -235,27 +348,91 @@ def _runtime_sync(args: argparse.Namespace) -> int:
 
 
 def _runtime_adr_gate() -> int:
-    from cornerstone.runtime.adr import main  # noqa: PLC0415
+    from cornerstone.runtime.adr import main as _adr_main  # noqa: PLC0415
 
-    idx = sys.argv.index("adr-gate")
-    main(sys.argv[idx + 1 :])
+    idx = -1
+    if "adr-gate" in sys.argv:
+        idx = sys.argv.index("adr-gate")
+
+    if idx != -1:
+        _adr_main(sys.argv[idx + 1 :])
+    else:
+        _adr_main([])
+    return 0
+
+
+def _runtime_gitflow_gate() -> int:
+    from cornerstone.runtime.gitflow import main as _gitflow_main  # noqa: PLC0415
+
+    idx = -1
+    if "gitflow-gate" in sys.argv:
+        idx = sys.argv.index("gitflow-gate")
+
+    if idx != -1:
+        _gitflow_main(sys.argv[idx + 1 :])
+    else:
+        _gitflow_main([])
+    return 0
+
+
+def _runtime_semver_gate() -> int:
+    from cornerstone.runtime.semver import main as _semver_main  # noqa: PLC0415
+
+    idx = -1
+    if "semver-gate" in sys.argv:
+        idx = sys.argv.index("semver-gate")
+
+    if idx != -1:
+        _semver_main(sys.argv[idx + 1 :])
+    else:
+        _semver_main([])
     return 0
 
 
 def _runtime_check_commit() -> int:
-    from cornerstone.runtime.commit import main  # noqa: PLC0415
+    from cornerstone.runtime.commit import main as _commit_main  # noqa: PLC0415
 
-    idx = sys.argv.index("check-commit")
-    main(sys.argv[idx + 1 :])
+    idx = -1
+    if "commit-gate" in sys.argv:
+        idx = sys.argv.index("commit-gate")
+    elif "check-commit" in sys.argv:
+        idx = sys.argv.index("check-commit")
+
+    if idx != -1:
+        _commit_main(sys.argv[idx + 1 :])
+    else:
+        _commit_main([])
     return 0
 
 
 def _runtime_emit_event() -> int:
-    from cornerstone.runtime.emit import main  # noqa: PLC0415
+    from cornerstone.runtime.emit import main as _emit_main  # noqa: PLC0415
 
     idx = sys.argv.index("emit-event")
-    main(sys.argv[idx + 1 :])
+    _emit_main(sys.argv[idx + 1 :])
     return 0
+
+
+def _runtime_eval(args: argparse.Namespace) -> int:
+    from cornerstone.runtime.eval import run_evaluation  # noqa: PLC0415
+
+    run_evaluation(
+        legacy_app_path=getattr(args, "legacy_app", "tests/fixtures/legacy_app"),
+        dry_run=getattr(args, "dry_run", False),
+        model=getattr(args, "model", ""),
+    )
+    return 0
+
+
+def _runtime_gitops_gate() -> int:
+    """Proxy to tools/gitops_gate.py — reads $ARGUMENTS from environment."""
+    import subprocess  # noqa: PLC0415
+
+    gate = Path.cwd() / "tools" / "gitops_gate.py"
+    if not gate.exists():
+        gate = Path(__file__).resolve().parent.parent / "tools" / "gitops_gate.py"
+    result = subprocess.run([sys.executable, str(gate)], check=False)
+    return result.returncode
 
 
 def _runtime_adr_mgmt(args: argparse.Namespace) -> int:  # pylint: disable=too-many-return-statements
@@ -336,6 +513,8 @@ def _run_runtime_core(command: str, args: argparse.Namespace) -> int | None:  # 
         return 0
     if command == "status":
         return _runtime_status(args)
+    if command == "config":
+        return _runtime_config(args)
     if command == "init":
         return _runtime_init()
     if command == "sync":
@@ -344,10 +523,32 @@ def _run_runtime_core(command: str, args: argparse.Namespace) -> int | None:  # 
         from cornerstone.runtime.doctor import run_doctor  # noqa: PLC0415
 
         return run_doctor(Path.cwd(), fix=getattr(args, "fix", False))
+    if command == "upgrade":
+        from cornerstone.runtime.self_update import run_upgrade  # noqa: PLC0415
+
+        return run_upgrade(
+            branch=getattr(args, "branch", "staging"),
+            check_only=getattr(args, "check", False),
+        )
     if command == "update":
         from cornerstone.runtime.update import run_update  # noqa: PLC0415
 
         return run_update(Path.cwd(), dry_run=getattr(args, "dry_run", False))
+    if command == "adopt":
+        from cornerstone.runtime.adopt import adopt_project  # noqa: PLC0415
+
+        return adopt_project(
+            Path(getattr(args, "path", ".")),
+            plan_only=getattr(args, "plan_only", False),
+            yes=getattr(args, "yes", False),
+            branch=getattr(args, "branch", None),
+        )
+    if command == "eval":
+        return _runtime_eval(args)
+    if command == "flow":
+        from cornerstone.runtime.flow import main as flow_main  # noqa: PLC0415
+
+        return flow_main(args)
     return None
 
 
@@ -355,8 +556,14 @@ def _run_runtime_gates(command: str, args: argparse.Namespace) -> int | None:
     """Handle gate-related commands."""
     if command == "adr-gate":
         return _runtime_adr_gate()
-    if command == "check-commit":
+    if command == "gitflow-gate":
+        return _runtime_gitflow_gate()
+    if command == "semver-gate":
+        return _runtime_semver_gate()
+    if command in ("commit-gate", "check-commit"):
         return _runtime_check_commit()
+    if command == "gitops-gate":
+        return _runtime_gitops_gate()
     if command == "emit-event":
         return _runtime_emit_event()
     if command == "adr":
@@ -369,6 +576,8 @@ def _run_runtime(command: str | None, args: argparse.Namespace) -> int:
         _print_version()
         return 0
 
+    assert command is not None
+
     res = _run_runtime_core(command, args)
     if res is not None:
         return res
@@ -379,6 +588,48 @@ def _run_runtime(command: str | None, args: argparse.Namespace) -> int:
 
     print(f"Unknown runtime command: {command}", file=sys.stderr)
     return 1
+
+
+def _runtime_config(args: argparse.Namespace) -> int:
+    import json
+    from cornerstone.context import find_project_root
+
+    root = find_project_root()
+    if not root:
+        print("Error: Not inside a Cornerstone project (.cornerstone missing)")
+        return 1
+
+    marker = root / ".cornerstone"
+    try:
+        data = json.loads(marker.read_text(encoding="utf-8"))
+    except Exception as e:
+        print(f"Error reading .cornerstone: {e}")
+        return 1
+
+    updated = False
+    if args.provider is not None:
+        data["agent_provider"] = args.provider
+        updated = True
+        print(f"Set agent_provider = {args.provider}")
+    if args.model is not None:
+        data["agent_model"] = args.model
+        updated = True
+        print(f"Set agent_model = {args.model}")
+    if args.fallback is not None:
+        val = args.fallback == "true"
+        data["agent_fallback_enabled"] = val
+        updated = True
+        print(f"Set agent_fallback_enabled = {val}")
+
+    if updated:
+        marker.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+        print("Updated .cornerstone successfully.")
+    else:
+        print(
+            "No configuration changes requested. Provide --provider, --model, or --fallback."
+        )
+
+    return 0
 
 
 def main() -> None:

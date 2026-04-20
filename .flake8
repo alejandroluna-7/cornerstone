@@ -1,4 +1,10 @@
 [flake8]
 max-line-length = 200
-exclude = .venv,site,cornerstone_agentic_ci.egg-info,builder/input,builder/{{cookiecutter.project_slug}},cornerstone/data/starters/cli/{{cookiecutter.project_slug}},cornerstone/data/starters/mcp/{{cookiecutter.project_slug}},cornerstone/data/starters/api/{{cookiecutter.project_slug}},cornerstone/data/starters/base/{{cookiecutter.project_slug}}
-extend-ignore = CCR
+exclude =
+    .venv,
+    site,
+    cornerstone_agentic_ci.egg-info,
+    builder/input,
+    builder/{{cookiecutter.project_slug}},
+    cornerstone/data/starters
+extend-ignore = CCR,E203

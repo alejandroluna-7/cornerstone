@@ -29,9 +29,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-_PROVIDER_ENV = "CORNERSTONE_AGENT_PROVIDER"
-_DEFAULT_PROVIDER = "claude"
-_DEFAULT_MODEL = "claude-opus-4-6"
+from cornerstone.context import get_llm_config
 
 _SOUL_TEMPLATE = Path(__file__).parent.parent / "data" / "agents" / "soul_template.md"
 
@@ -246,12 +244,23 @@ def _call_gemini(system: str, context: str, model: str) -> dict:
 
 def _call_llm(system: str, context: str) -> dict:
     """Dispatch to the configured LLM provider."""
-    provider = os.environ.get(_PROVIDER_ENV, _DEFAULT_PROVIDER).lower()
-    model = os.environ.get("CORNERSTONE_AGENT_MODEL", "")
+    provider, model, fallback = get_llm_config()
 
-    if provider == "gemini":
-        return _call_gemini(system, context, model)
-    return _call_claude(system, context, model or _DEFAULT_MODEL)
+    def do_call(p: str, m: str) -> dict:
+        if p == "gemini":
+            return _call_gemini(system, context, m)
+        return _call_claude(system, context, m)
+
+    try:
+        return do_call(provider, model)
+    except Exception as e:
+        if fallback:
+            alt_provider = "claude" if provider == "gemini" else "gemini"
+            print(
+                f"[agent-creator] {provider} failed ({e}), falling back to {alt_provider}..."
+            )
+            return do_call(alt_provider, "")
+        raise
 
 
 # ---------------------------------------------------------------------------
@@ -329,11 +338,10 @@ def run_agent_creator(
     evals = _read_safe(evals_path)
 
     if verbose:
+        provider, _, _ = get_llm_config()
         print(f"[agent-creator] mode     : {mode}")
         print(f"[agent-creator] skill    : {skill_name}")
-        print(
-            f"[agent-creator] provider : {os.environ.get(_PROVIDER_ENV, _DEFAULT_PROVIDER)}"
-        )
+        print(f"[agent-creator] provider : {provider}")
 
     system = _SYSTEM_BY_MODE.get(mode, _SYSTEM_CREATE)
     context = _build_context(skill_name, soul, old_skill, new_skill, evals, mode)

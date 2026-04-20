@@ -83,6 +83,9 @@ The objective is to unify AI agent usage horizontally across all DeAcero develop
 - Dashboard: HTML static (Tier 1) + optional Grafana (Tier 2)
 - CLI: `cornerstone report` subcommand
 
+### SDK Testing Strategy
+Python's standard import machinery natively rejects importing directories prefixed with a dot (like `.telemetry`). To allow exhaustive `pytest` coverage of the SDK without moving it or polluting the final generated project's structure, `tests/test_telemetry.py` employs a dynamic module-injection pattern. It uses `importlib.util` and `sys.modules` to manually parse and register the `.telemetry` directory as a proper Python package (`telemetry`) strictly during test execution, preserving relative imports inside the SDK files.
+
 ## Links
 
 - Child decision on schema: [ADR-0002](ADR-0002-postgresql-jsonb-event-schema.md)
