@@ -35,6 +35,16 @@ DEFAULT_AGENTS_MD = """# AGENTS.md — Cornerstone Project
 """
 
 
+def _read_existing_marker(marker_path: Path) -> dict:
+    """Return the parsed .cornerstone dict, or {} if absent or unreadable."""
+    if not marker_path.exists():
+        return {}
+    try:
+        return json.loads(marker_path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return {}
+
+
 def init_project(project_root: Path | None = None) -> int:
     """Write (or overwrite) the .cornerstone marker in project_root.
 
@@ -43,27 +53,16 @@ def init_project(project_root: Path | None = None) -> int:
     root = project_root or Path.cwd()
     marker_path = root / ".cornerstone"
 
-    existing_starter = "unknown"
-    if marker_path.exists():
-        try:
-            existing = json.loads(marker_path.read_text(encoding="utf-8"))
-            existing_starter = existing.get("starter", "unknown")
-        except (json.JSONDecodeError, OSError):
-            pass
+    prev = _read_existing_marker(marker_path)
+    existing_starter = prev.get("starter", "unknown")
+    existing_caps = prev.get("capabilities", ["common"])
+    existing_agents_repo = prev.get(
+        "agents_repo", "https://github.com/deagentic/cornerstone-agents"
+    )
+    existing_agents_ref = prev.get("agents_ref", "main")
+    existing_adoption_stage: str | None = prev.get("adoption_stage")
 
-    existing_caps = ["common"]
-    existing_agents_repo = "https://github.com/deagentic/cornerstone-agents"
-    existing_agents_ref = "main"
-    if marker_path.exists():
-        try:
-            prev = json.loads(marker_path.read_text(encoding="utf-8"))
-            existing_caps = prev.get("capabilities", existing_caps)
-            existing_agents_repo = prev.get("agents_repo", existing_agents_repo)
-            existing_agents_ref = prev.get("agents_ref", existing_agents_ref)
-        except (json.JSONDecodeError, OSError):
-            pass
-
-    marker = {
+    marker: dict = {
         "starter": existing_starter,
         "capabilities": existing_caps,
         "agents_repo": existing_agents_repo,
@@ -73,6 +72,8 @@ def init_project(project_root: Path | None = None) -> int:
         .isoformat()
         .replace("+00:00", "Z"),
     }
+    if existing_adoption_stage is not None:
+        marker["adoption_stage"] = existing_adoption_stage
 
     try:
         marker_path.write_text(json.dumps(marker, indent=2), encoding="utf-8")

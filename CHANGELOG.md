@@ -21,7 +21,6 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ## [Unreleased]
 
-- `fix(hooks)`: Gemini CLI full hooks compatibility — dual-format output, `type: "command"`-only, correct matchers (ADR-0059)
 - `feat(adopt)`: add `cornerstone adopt` — brownfield migration pipeline (ADR-0055)
   - `cornerstone/runtime/adopt.py` — phases 1–3, 5 + gate warn-mode helpers
   - `cornerstone/runtime/detect.py` — project archaeology (language, frameworks, CI, tests, architecture)
