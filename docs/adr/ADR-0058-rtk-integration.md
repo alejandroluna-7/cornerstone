@@ -1,7 +1,7 @@
 # ADR-0058 — RTK (Rust Token Killer) Integration into Cornerstone
 
 **Date:** 2026-04-20
-**Status:** Proposed
+**Status:** Accepted
 **Deciders:** Juan Jose Alban Ortiz
 **Tracks:** https://github.com/deagentic/cornerstone/issues/68
 

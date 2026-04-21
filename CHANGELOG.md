@@ -7,6 +7,14 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.44.0] — 2026-04-21
+
+- `feat(rtk)`: implement RTK integration across CLI, starters, and test suite (ADR-0058) [skip-adr]
+
+## [0.43.3] — 2026-04-21
+
+- `fix(upgrade)`: handle EOFError and add --yes flag for non-interactive use (#64)
+
 ## [0.43.2] — 2026-04-20
 
 - `fix(quality)`: resolve pylint R0911/W0718, register agents starter, sync .cornerstone version

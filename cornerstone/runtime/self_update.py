@@ -69,9 +69,19 @@ def _print_changelog(branch: str, local_tuple: tuple) -> None:
     print("---------------------------------\n")
 
 
-def _apply_update(branch: str, remote_version: str) -> int:
+def _apply_update(branch: str, remote_version: str, yes: bool = False) -> int:
     """Prompt the user and execute the pip upgrade process."""
-    ans = input(f"Do you want to update to {remote_version} now? [y/N]: ").strip()
+    if yes:
+        ans = "y"
+    else:
+        try:
+            ans = input(
+                f"Do you want to update to {remote_version} now? [y/N]: "
+            ).strip()
+        except EOFError:
+            print("\nNon-interactive environment detected. Use --yes to auto-approve.")
+            return 1
+
     if ans.lower() != "y":
         print("Update aborted.")
         return 0
@@ -92,7 +102,9 @@ def _apply_update(branch: str, remote_version: str) -> int:
     return 0
 
 
-def _process_upgrade_check(branch: str, check_only: bool, remote_version: str) -> int:
+def _process_upgrade_check(
+    branch: str, check_only: bool, remote_version: str, yes: bool = False
+) -> int:
     if not check_only:
         print(f"Latest available version   : {remote_version}")
 
@@ -112,10 +124,12 @@ def _process_upgrade_check(branch: str, check_only: bool, remote_version: str) -
         return 0
 
     _print_changelog(branch, local_tuple)
-    return _apply_update(branch, remote_version)
+    return _apply_update(branch, remote_version, yes=yes)
 
 
-def run_upgrade(branch: str = "master", check_only: bool = False) -> int:
+def run_upgrade(
+    branch: str = "master", check_only: bool = False, yes: bool = False
+) -> int:
     """Check for updates, display changelog, and optionally run pip install."""
     if not check_only:
         print(f"Current Cornerstone CLI version: {__version__}")
@@ -128,7 +142,7 @@ def run_upgrade(branch: str = "master", check_only: bool = False) -> int:
                 print("[!] Could not parse remote version from GitHub.")
             return 1
 
-        return _process_upgrade_check(branch, check_only, remote_version)
+        return _process_upgrade_check(branch, check_only, remote_version, yes=yes)
 
     except subprocess.CalledProcessError as e:
         print("\n[!] Failed to check for updates via GitHub API.")

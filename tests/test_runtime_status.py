@@ -186,6 +186,7 @@ def test_check_status_json_output_structure(tmp_path, capsys):
         "observability_service",
         "github_auth",
         "skills_sync",
+        "rtk",
     }
 
 

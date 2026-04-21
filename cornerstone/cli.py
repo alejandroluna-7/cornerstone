@@ -135,10 +135,49 @@ def _add_runtime_commands(subparsers: argparse._SubParsersAction) -> None:
     eval_p.add_argument(
         "--model", default="", help="Override LLM model (default: from .cornerstone)"
     )
+    eval_p.add_argument(
+        "--starter",
+        default="base",
+        help="Starter to evaluate: base|api|cli|mcp|pipeline|archaeology|agents|all (default: base)",
+    )
 
     subparsers.add_parser(
         "gitops-gate", help="Run the GitOps enforcement gate (ADR-0047)"
     )
+
+    rtk_p = subparsers.add_parser(
+        "rtk", help="RTK token-compression integration (ADR-0058)"
+    )
+    rtk_sub = rtk_p.add_subparsers(dest="rtk_command", required=True)
+
+    rtk_install_p = rtk_sub.add_parser("install", help="Install RTK binary")
+    rtk_install_p.add_argument(
+        "--method", choices=["binary", "cargo", "local"], default="cargo"
+    )
+    rtk_install_p.add_argument("--version", default="latest")
+    rtk_install_p.add_argument("--dest", default="")
+    rtk_install_p.add_argument("--verify-sha256", default="")
+    rtk_install_p.add_argument("--offline", action="store_true")
+    rtk_install_p.add_argument("--mirror", default="")
+    rtk_install_p.add_argument(
+        "--source", default="", help="Local binary path (--method local)"
+    )
+
+    rtk_init_p = rtk_sub.add_parser("init", help="Activate RTK for the current session")
+    rtk_init_p.add_argument("--scope", choices=["project", "global"], default="project")
+    rtk_init_p.add_argument("--dry-run", action="store_true")
+    rtk_init_p.add_argument("--shell", default="", help="bash|zsh|fish|powershell")
+    rtk_init_p.add_argument("--yes", "-y", action="store_true")
+
+    rtk_status_p = rtk_sub.add_parser("status", help="Show RTK integration state")
+    rtk_status_p.add_argument("--json", action="store_true")
+
+    rtk_uninstall_p = rtk_sub.add_parser("uninstall", help="Deactivate RTK")
+    rtk_uninstall_p.add_argument(
+        "--scope", choices=["project", "global"], default="project"
+    )
+    rtk_uninstall_p.add_argument("--remove-binary", action="store_true")
+    rtk_uninstall_p.add_argument("--yes", "-y", action="store_true")
 
 
 def _add_adr_mgmt_commands(subparsers: argparse._SubParsersAction) -> None:
@@ -236,6 +275,13 @@ def _build_parser() -> argparse.ArgumentParser:
         "--check",
         action="store_true",
         help="Only check for updates and print a warning if available",
+    )
+
+    upgrade_p.add_argument(
+        "--yes",
+        "-y",
+        action="store_true",
+        help="Auto-approve the update (non-interactive mode)",
     )
 
     update_p = subparsers.add_parser(
@@ -420,8 +466,48 @@ def _runtime_eval(args: argparse.Namespace) -> int:
         legacy_app_path=getattr(args, "legacy_app", "tests/fixtures/legacy_app"),
         dry_run=getattr(args, "dry_run", False),
         model=getattr(args, "model", ""),
+        starter=getattr(args, "starter", "base"),
     )
     return 0
+
+
+def _runtime_rtk(args: argparse.Namespace) -> int:
+    from pathlib import Path  # noqa: PLC0415
+    from cornerstone.runtime.rtk import (  # noqa: PLC0415
+        install_rtk,
+        init_rtk,
+        status_rtk,
+        uninstall_rtk,
+    )
+
+    cmd = getattr(args, "rtk_command", None)
+    if cmd == "install":
+        return install_rtk(
+            method=getattr(args, "method", "binary"),
+            version=getattr(args, "version", "latest"),
+            dest=Path(args.dest) if getattr(args, "dest", "") else None,
+            verify_sha256=getattr(args, "verify_sha256", ""),
+            offline=getattr(args, "offline", False),
+            mirror=getattr(args, "mirror", ""),
+            source=getattr(args, "source", ""),
+        )
+    if cmd == "init":
+        return init_rtk(
+            scope=getattr(args, "scope", "project"),
+            dry_run=getattr(args, "dry_run", False),
+            shell=getattr(args, "shell", ""),
+            yes=getattr(args, "yes", False),
+        )
+    if cmd == "status":
+        return status_rtk(json_output=getattr(args, "json", False))
+    if cmd == "uninstall":
+        return uninstall_rtk(
+            scope=getattr(args, "scope", "project"),
+            remove_binary=getattr(args, "remove_binary", False),
+            yes=getattr(args, "yes", False),
+        )
+    print(f"Unknown rtk subcommand: {cmd}", file=sys.stderr)
+    return 1
 
 
 def _runtime_gitops_gate() -> int:
@@ -511,24 +597,32 @@ def _run_runtime_core(command: str, args: argparse.Namespace) -> int | None:  # 
 
         serve_mcp()
         return 0
-    if command == "status":
-        return _runtime_status(args)
     if command == "config":
         return _runtime_config(args)
     if command == "init":
         return _runtime_init()
-    if command == "sync":
-        return _runtime_sync(args)
     if command == "doctor":
         from cornerstone.runtime.doctor import run_doctor  # noqa: PLC0415
 
         return run_doctor(Path.cwd(), fix=getattr(args, "fix", False))
+    return None
+
+
+def _run_runtime_extended(command: str, args: argparse.Namespace) -> int | None:  # pylint: disable=too-many-return-statements
+    """Handle extended runtime commands."""
+    if command == "status":
+        return _runtime_status(args)
+    if command == "sync":
+        return _runtime_sync(args)
+    if command == "emit-event":
+        return _runtime_emit_event()
     if command == "upgrade":
         from cornerstone.runtime.self_update import run_upgrade  # noqa: PLC0415
 
         return run_upgrade(
             branch=getattr(args, "branch", "staging"),
             check_only=getattr(args, "check", False),
+            yes=getattr(args, "yes", False),
         )
     if command == "update":
         from cornerstone.runtime.update import run_update  # noqa: PLC0415
@@ -545,6 +639,8 @@ def _run_runtime_core(command: str, args: argparse.Namespace) -> int | None:  # 
         )
     if command == "eval":
         return _runtime_eval(args)
+    if command == "rtk":
+        return _runtime_rtk(args)
     if command == "flow":
         from cornerstone.runtime.flow import main as flow_main  # noqa: PLC0415
 
@@ -559,7 +655,6 @@ def _run_runtime_gates(command: str, args: argparse.Namespace) -> int | None:
         "gitflow-gate": _runtime_gitflow_gate,
         "semver-gate": _runtime_semver_gate,
         "gitops-gate": _runtime_gitops_gate,
-        "emit-event": _runtime_emit_event,
     }
     if command in ("commit-gate", "check-commit"):
         return _runtime_check_commit()
@@ -578,6 +673,10 @@ def _run_runtime(command: str | None, args: argparse.Namespace) -> int:
     assert command is not None
 
     res = _run_runtime_core(command, args)
+    if res is not None:
+        return res
+
+    res = _run_runtime_extended(command, args)
     if res is not None:
         return res
 
