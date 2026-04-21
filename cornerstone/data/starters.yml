@@ -44,3 +44,9 @@ starters:
       - kedro
       - kedro-datasets
       - fastmcp
+
+  agents:
+    description: "Cornerstone-governed skill repository — structured agent skills with evals and ADRs (ADR-0054)"
+    directory: starters/agents
+    reference: null
+    stack: []

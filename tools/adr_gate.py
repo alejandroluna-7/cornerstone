@@ -133,31 +133,35 @@ def _log_bypass(reason: str, file_path: str, context: str) -> None:
 
 def _allow() -> dict:
     return {
-        "hookSpecificOutput": {
+        "decision": "allow",  # Gemini CLI
+        "hookSpecificOutput": {  # Claude Code
             "hookEventName": "PreToolUse",
             "permissionDecision": "allow",
-        }
+        },
     }
 
 
 def _deny(file_path: str) -> dict:
+    reason = (
+        f"ADR MANDATE BLOCKED\n\n"
+        f"Modifying '{file_path}' requires an Architecture Decision Record.\n\n"
+        f"Steps:\n"
+        f"  1. Read .agents/skills/software/architecture/architect/SKILL.md\n"
+        f"  2. Design the change and its trade-offs\n"
+        f"  3. Read .agents/skills/software/architecture/adr-writer/SKILL.md\n"
+        f"  4. Write {_ADR_PATH}/ADR-NNNN-<title>.md\n"
+        f"     (see {_ADR_PATH}/index.md for the next ADR number)\n"
+        f"  5. Retry this edit\n\n"
+        f"Trivial fix? Include [skip-adr] in your message to bypass."
+    )
     return {
-        "hookSpecificOutput": {
+        "decision": "deny",  # Gemini CLI
+        "reason": reason,  # Gemini CLI
+        "hookSpecificOutput": {  # Claude Code
             "hookEventName": "PreToolUse",
             "permissionDecision": "deny",
-            "permissionDecisionReason": (
-                f"ADR MANDATE BLOCKED\n\n"
-                f"Modifying '{file_path}' requires an Architecture Decision Record.\n\n"
-                f"Steps:\n"
-                f"  1. Read .agents/skills/software/architecture/architect/SKILL.md\n"
-                f"  2. Design the change and its trade-offs\n"
-                f"  3. Read .agents/skills/software/architecture/adr-writer/SKILL.md\n"
-                f"  4. Write {_ADR_PATH}/ADR-NNNN-<title>.md\n"
-                f"     (see {_ADR_PATH}/index.md for the next ADR number)\n"
-                f"  5. Retry this edit\n\n"
-                f"Trivial fix? Include [skip-adr] in your message to bypass."
-            ),
-        }
+            "permissionDecisionReason": reason,
+        },
     }
 
 
@@ -187,9 +191,17 @@ def run(raw: str = "") -> dict:
 
 
 def main() -> int:
-    raw = os.environ.get("ARGUMENTS", "")
+    arguments_env = os.environ.get("ARGUMENTS", "")
+    gemini_mode = bool(arguments_env)
+    raw = arguments_env or _read_stdin()
     result = run(raw)
-    print(json.dumps(result))
+    # Each CLI only tolerates its own fields at the root level.
+    # Claude Code rejects unknown keys; Gemini ignores hookSpecificOutput.
+    if gemini_mode:
+        output = {k: v for k, v in result.items() if k in ("decision", "reason")}
+    else:
+        output = {k: v for k, v in result.items() if k == "hookSpecificOutput"}
+    print(json.dumps(output))
     return 0
 
 

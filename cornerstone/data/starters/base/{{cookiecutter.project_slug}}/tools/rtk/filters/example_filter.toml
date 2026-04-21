@@ -1,0 +1,64 @@
+# example_filter.toml — Template for custom RTK filters
+#
+# Copy and rename this file (e.g., pytest.toml, mycommand.toml) to define
+# project-specific output compression rules.
+#
+# RTK applies filters in declaration order. The first matching rule wins
+# unless `continue = true` is set, in which case subsequent rules also run.
+#
+# Full specification: https://github.com/rtk-ai/rtk/blob/main/docs/filters.md
+
+# ---------------------------------------------------------------------------
+# Example 1 — Strip progress bars and blank lines from a custom test runner
+# ---------------------------------------------------------------------------
+[[filter]]
+command = "my-test-runner"           # exact command name (no path)
+action  = "strip"
+pattern = "^(\\.|F|E|s){10,}$"      # strip lines of dots/F/E (pytest progress)
+description = "Remove test-runner progress dots"
+
+[[filter]]
+command = "my-test-runner"
+action  = "strip"
+pattern = "^\\s*$"                   # strip blank lines
+description = "Remove blank lines from test output"
+
+# ---------------------------------------------------------------------------
+# Example 2 — Truncate long dependency install output (keep first + last 20 lines)
+# ---------------------------------------------------------------------------
+[[filter]]
+command  = "pip"
+action   = "truncate"
+head     = 20   # keep first N lines
+tail     = 20   # keep last N lines
+ellipsis = "... [pip output truncated by RTK] ..."
+description = "Keep pip install summary, drop middle noise"
+
+# ---------------------------------------------------------------------------
+# Example 3 — Replace long absolute paths with a short token
+# ---------------------------------------------------------------------------
+[[filter]]
+command     = "*"                        # applies to ALL commands
+action      = "replace"
+pattern     = "/home/[^/]+/[^/]+/"      # match any /home/user/project/ prefix
+replacement = "<project>/"
+description = "Shorten absolute home paths in all output"
+
+# ---------------------------------------------------------------------------
+# Example 4 — Redact secrets that may appear in CLI output
+# ---------------------------------------------------------------------------
+[[filter]]
+command     = "*"
+action      = "replace"
+pattern     = "(?i)(api[_-]?key|token|secret|password)\\s*[:=]\\s*\\S+"
+replacement = "<REDACTED>"
+description = "Redact credential-like patterns from all command output"
+
+# ---------------------------------------------------------------------------
+# Example 5 — Strip ANSI colour codes (useful for commands that ignore $NO_COLOR)
+# ---------------------------------------------------------------------------
+[[filter]]
+command = "my-legacy-tool"
+action  = "strip"
+pattern = "\\x1b\\[[0-9;]*m"
+description = "Strip ANSI escape codes from my-legacy-tool output"
