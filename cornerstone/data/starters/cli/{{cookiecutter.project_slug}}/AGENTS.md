@@ -23,6 +23,16 @@
 | Reviewing code             | `.agents/skills/software/quality/code-reviewer/SKILL.md` |
 | Validating before merge    | `.agents/skills/software/quality/qa-validator/SKILL.md` |
 
+## 3a. Universal Agent Runtime Rules
+- **Memory-first:** Before acting, check session memory.
+- **3-tier model routing:** Trivial tasks → no LLM; Simple tasks → Haiku; Complex → Sonnet/Opus.
+- **Concurrency mandate:** Run independent sub-tasks in parallel.
+
+## 3b. Token Optimization (RTK)
+- **Global Proxy:** Use `rtk` to filter and compress CLI outputs (60-90% reduction).
+- **Mandatory Usage:** All agents MUST run commands through RTK if installed.
+- **Diagnostics:** Run `cornerstone status` to verify RTK health.
+
 ## 3a. TDD+BDD Development Workflow (mandatory for all new features)
 
 ```

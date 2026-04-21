@@ -20,6 +20,7 @@ def test_doctor_finds_missing_marker(mock_project):
         patch("cornerstone.runtime.doctor._check_python_version", return_value=True),
         patch("cornerstone.runtime.doctor._check_node_version", return_value=True),
         patch("cornerstone.runtime.doctor._check_gh_auth", return_value=True),
+        patch("cornerstone.runtime.doctor._check_rtk", return_value=True),
     ):
         # .cornerstone doesn't exist
         rc = run_doctor(mock_project)
@@ -34,6 +35,8 @@ def test_doctor_fix_marker(mock_project):
         patch("cornerstone.runtime.doctor._check_env", return_value=True),
         patch("cornerstone.runtime.doctor._check_dependencies", return_value=True),
         patch("cornerstone.runtime.doctor._check_skills_sync", return_value=True),
+        patch("cornerstone.runtime.doctor._check_hooks", return_value=True),
+        patch("cornerstone.runtime.doctor._check_rtk", return_value=True),
         patch("cornerstone.runtime.init_cmd.init_project") as mock_init,
     ):
         run_doctor(mock_project, fix=True)
@@ -51,6 +54,8 @@ def test_doctor_prompts_for_api_key(mock_project):
         patch("cornerstone.runtime.doctor._check_marker", return_value=True),
         patch("cornerstone.runtime.doctor._check_dependencies", return_value=True),
         patch("cornerstone.runtime.doctor._check_skills_sync", return_value=True),
+        patch("cornerstone.runtime.doctor._check_hooks", return_value=True),
+        patch("cornerstone.runtime.doctor._check_rtk", return_value=True),
         patch("builtins.input", return_value="secret_key"),
     ):
         # REQUIRED_ENV_KEYS includes SQUIT_API_KEY
@@ -82,3 +87,17 @@ def test_check_adoption_stage_not_adopted(tmp_path):
     marker.write_text(json.dumps({"project": "test"}), encoding="utf-8")
     result = _check_adoption_stage(tmp_path)
     assert result is True
+
+
+def test_check_rtk_installed():
+    from cornerstone.runtime.doctor import _check_rtk
+    with patch("shutil.which", return_value="/usr/local/bin/rtk"), \
+         patch("subprocess.run") as mock_run:
+        mock_run.return_value.returncode = 0
+        assert _check_rtk(fix=False) is True
+
+
+def test_check_rtk_missing():
+    from cornerstone.runtime.doctor import _check_rtk
+    with patch("shutil.which", return_value=None):
+        assert _check_rtk(fix=False) is False

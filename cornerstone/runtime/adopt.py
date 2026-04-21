@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import subprocess
 import sys
@@ -9,6 +10,7 @@ from pathlib import Path
 
 from cornerstone.logger import get_logger
 from cornerstone.runtime.detect import detect_project
+from cornerstone.runtime.patterns import match_pattern
 
 logger = get_logger("cornerstone.adopt")
 
@@ -28,6 +30,34 @@ _WARN_GATES: dict[str, list[str]] = {
     "phase-4": ["adr-gate", "coverage-gate", "gitops-gate"],
     "phase-5": ["coverage-gate", "gitops-gate"],
 }
+
+
+def _get_tree_hash(root: Path) -> str:
+    """Generate a stable hash of the project tree structure and basic metadata."""
+    hasher = hashlib.sha256()
+    # Exclude common large/noisy directories and the marker itself
+    exclude = {
+        ".git",
+        ".venv",
+        "__pycache__",
+        ".agents",
+        ".swarm",
+        "node_modules",
+        ".cornerstone",
+    }
+
+    for path in sorted(root.rglob("*")):
+        if any(part in exclude for part in path.parts):
+            continue
+        # Hash path and basic stats
+        hasher.update(str(path.relative_to(root)).encode())
+        if path.is_file():
+            # Include mtime and size for better change detection without full read
+            stats = path.stat()
+            hasher.update(str(stats.st_mtime).encode())
+            hasher.update(str(stats.st_size).encode())
+
+    return hasher.hexdigest()
 
 
 def _read_marker(root: Path) -> dict:
@@ -88,7 +118,26 @@ def _run_phase1(target: Path) -> dict:
 
 def _run_phase2(findings: dict) -> dict:
     logger.info("[adopt] Phase 2 — Target Design")
+
+    pattern = match_pattern(findings)
+    if pattern:
+        logger.info(f"  ✓ Matched pattern: {pattern['id']}")
+
     steps: list[dict] = []
+
+    # Inject pattern-specific steps if available
+    if pattern:
+        for idx, suggested in enumerate(pattern["target_design"]["suggested_steps"]):
+            steps.append(
+                {
+                    "id": f"pattern-{pattern['id']}-{idx}",
+                    "description": suggested,
+                    "type": "assisted",
+                    "risk": "medium",
+                    "agent": "project-adopter",
+                    "rationale": f"Suggested by matched pattern: {pattern['id']}",
+                }
+            )
 
     if not findings["has_tests"]:
         steps.append(
@@ -229,6 +278,37 @@ def _run_phase5(target: Path, plan: dict) -> int:
     return 0
 
 
+def _load_or_run_archaeology(target: Path, plan_only: bool) -> tuple[dict, dict]:
+    """Return (findings, plan) from cache or by running phases 1-2."""
+    marker = _read_marker(target)
+    current_hash = _get_tree_hash(target)
+    cached = (
+        marker.get("archaeology_hash") == current_hash
+        and "archaeology_findings" in marker
+        and "adoption_plan" in marker
+    )
+    if cached:
+        print("[adopt] Tree hash matches cache. Skipping Phase 1 and Phase 2.")
+        return marker["archaeology_findings"], marker["adoption_plan"]
+
+    findings = _run_phase1(target)
+    plan = _run_phase2(findings)
+    if not plan_only:
+        marker.update(
+            archaeology_hash=current_hash,
+            archaeology_findings=findings,
+            adoption_plan=plan,
+        )
+        _write_marker(target, marker)
+    return findings, plan
+
+
+def _confirm(yes: bool, prompt: str) -> bool:
+    if yes:
+        return True
+    return input(prompt).strip().lower() in ("y", "yes")
+
+
 def adopt_project(
     target: Path,
     plan_only: bool = False,
@@ -249,36 +329,25 @@ def adopt_project(
         print(f"cornerstone adopt: path is not a directory: {target}", file=sys.stderr)
         return 1
 
-    stage = get_adoption_stage(target)
-    if stage == "graduated":
+    if get_adoption_stage(target) == "graduated":
         logger.info("[adopt] Project is already fully governed. Nothing to do.")
         return 0
 
     logger.info(f"[adopt] Starting brownfield adoption for: {target}")
-
-    findings = _run_phase1(target)
-    plan = _run_phase2(findings)
+    findings, plan = _load_or_run_archaeology(target, plan_only)
 
     if plan_only:
         logger.info("[adopt] --plan-only: stopping after Phase 2")
         _display_checkpoint(findings, plan)
         return 0
 
-    project_name = target.name
-    branch_name = branch or f"adopt/{project_name}"
-
     _display_checkpoint(findings, plan)
 
-    if yes:
-        approved = True
-    else:
-        answer = input("Proceed with adoption? [y/N]: ").strip().lower()
-        approved = answer in ("y", "yes")
-
-    if not approved:
+    if not _confirm(yes, "Proceed with adoption? [y/N]: "):
         logger.info("[adopt] Adoption aborted by user.")
         return 2
 
+    branch_name = branch or f"adopt/{target.name}"
     _create_adopt_branch(target, branch_name)
     set_adoption_stage(target, "pre-adoption")
 
@@ -295,8 +364,7 @@ def adopt_project(
         )
         return _run_phase5(target, plan)
 
-    answer = input("Phase 4 complete? Apply governance now? [y/N]: ").strip().lower()
-    if answer in ("y", "yes"):
+    if _confirm(False, "Phase 4 complete? Apply governance now? [y/N]: "):
         return _run_phase5(target, plan)
 
     logger.info(

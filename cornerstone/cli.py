@@ -14,7 +14,7 @@ from pathlib import Path
 def _add_factory_commands(subparsers: argparse._SubParsersAction) -> None:
     new_p = subparsers.add_parser("new", help="Scaffold a new project or agent skill")
     new_p.add_argument(
-        "subtype", nargs="?", choices=["agent"], help="Subtype to create"
+        "subtype", nargs="?", choices=["agent", "rtk"], help="Subtype to create"
     )
     new_p.add_argument("skill_name", nargs="?", help="Name for the new agent skill")
     new_p.add_argument("--starter", "-s", help="Starter name (e.g. mcp, api)")
@@ -262,6 +262,19 @@ def _build_parser() -> argparse.ArgumentParser:
         "--fix", action="store_true", help="Apply fixes automatically"
     )
 
+    rtk_p = subparsers.add_parser(
+        "rtk", help="Manage RTK (Rust Token Killer) integration (Issue #68)"
+    )
+    rtk_sub = rtk_p.add_subparsers(dest="rtk_command", required=True)
+    rtk_init_p = rtk_sub.add_parser("init", help="Initialize RTK configuration")
+    rtk_init_p.add_argument(
+        "--global",
+        "-g",
+        dest="is_global",
+        action="store_true",
+        help="Initialize global RTK proxy",
+    )
+
     upgrade_p = subparsers.add_parser(
         "upgrade", help="Check for CLI updates and upgrade automatically"
     )
@@ -340,12 +353,18 @@ def _factory_new_agent(args: argparse.Namespace) -> int:
 def _factory_new(args: argparse.Namespace) -> int:
     from cornerstone.factory.new import list_starters_data, scaffold_project  # noqa: PLC0415
 
-    if getattr(args, "subtype", None) == "agent":
+    subtype = getattr(args, "subtype", None)
+    if subtype == "agent":
         return _factory_new_agent(args)
     if getattr(args, "list", False):
         return _factory_starters()
 
-    starter = getattr(args, "starter", "base") or "base"
+    starter = getattr(args, "starter", None)
+    if not starter:
+        if subtype == "rtk":
+            starter = "rtk"
+        else:
+            starter = "base"
     name = getattr(args, "name", None) or input("Project name: ").strip()
     output_dir = getattr(args, "output_dir", ".") or "."
 
@@ -554,6 +573,15 @@ def _runtime_adr_mgmt(args: argparse.Namespace) -> int:  # pylint: disable=too-m
         return 0
     if cmd == "supersede":
         return supersede_adr(root, args.old_id, args.new_id)
+    return 1
+
+
+def _runtime_rtk(args: argparse.Namespace) -> int:
+    """Handle RTK integration commands."""
+    from cornerstone.runtime.rtk import run_rtk_init  # noqa: PLC0415
+
+    if args.rtk_command == "init":
+        return run_rtk_init(is_global=getattr(args, "is_global", False))
     return 1
 
 

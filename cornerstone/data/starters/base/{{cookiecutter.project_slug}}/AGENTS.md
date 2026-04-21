@@ -28,6 +28,11 @@
 - **Concurrency mandate:** Run independent sub-tasks in parallel whenever possible.
 - **Anti-drift:** After every 10 sub-tasks, verify you are still aligned with the original story goal.
 
+## 3c. Token Optimization (RTK)
+- **Global Proxy:** Use `rtk` to filter and compress CLI outputs (60-90% reduction).
+- **Mandatory Usage:** All agents MUST run commands through RTK if installed.
+- **Diagnostics:** Run `cornerstone status` to verify RTK health.
+
 ## 3b. TDD+BDD Development Workflow (mandatory for all new features)
 
 ```
