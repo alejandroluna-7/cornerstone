@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.45.1] — 2026-04-21
+
+- `fix(quality)`: remove duplicate rtk subparser, fix test API mismatches post-merge
+
 ## [0.45.0] — 2026-04-21
 
 - `feat(rtk)`: implement RTK integration across CLI, starters, and test suite (ADR-0058) [skip-adr]
