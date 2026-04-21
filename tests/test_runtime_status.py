@@ -135,27 +135,36 @@ def test_check_skills_sync_returns_false_when_stale(tmp_path):
 # ---------------------------------------------------------------------------
 
 
-def test_check_rtk_returns_true_when_rtk_succeeds():
-    with patch("subprocess.run") as mock_run:
-        mock_run.return_value.returncode = 0
-        from cornerstone.runtime.status import _check_rtk
+def test_check_rtk_returns_true_when_not_configured(tmp_path):
+    from cornerstone.runtime.status import _check_rtk
 
-        assert _check_rtk() is True
+    assert _check_rtk(str(tmp_path)) is True
 
 
-def test_check_rtk_returns_false_when_rtk_fails():
-    with patch("subprocess.run") as mock_run:
-        mock_run.return_value.returncode = 1
-        from cornerstone.runtime.status import _check_rtk
+def test_check_rtk_returns_false_when_enabled_but_binary_missing(tmp_path):
+    import json
+    from cornerstone.runtime.status import _check_rtk
 
-        assert _check_rtk() is False
+    (tmp_path / ".cornerstone").write_text(
+        json.dumps({"rtk": {"enabled": True, "install_dest": str(tmp_path / "rtk")}})
+    )
+    with patch("shutil.which", return_value=None):
+        assert _check_rtk(str(tmp_path)) is False
 
 
-def test_check_rtk_returns_false_when_rtk_not_found():
-    with patch("subprocess.run", side_effect=FileNotFoundError()):
-        from cornerstone.runtime.status import _check_rtk
+def test_check_rtk_returns_true_when_enabled_and_installed(tmp_path):
+    import json
+    from cornerstone.runtime.status import _check_rtk
 
-        assert _check_rtk() is False
+    rtk_bin = tmp_path / "rtk"
+    rtk_bin.write_bytes(b"fake")
+    (tmp_path / ".cornerstone").write_text(
+        json.dumps({"rtk": {"enabled": True, "install_dest": str(rtk_bin)}})
+    )
+    with patch(
+        "cornerstone.runtime.rtk._probe_installed_version", return_value="rtk 1.0.0"
+    ):
+        assert _check_rtk(str(tmp_path)) is True
 
 
 # ---------------------------------------------------------------------------

@@ -262,19 +262,6 @@ def _build_parser() -> argparse.ArgumentParser:
         "--fix", action="store_true", help="Apply fixes automatically"
     )
 
-    rtk_p = subparsers.add_parser(
-        "rtk", help="Manage RTK (Rust Token Killer) integration (Issue #68)"
-    )
-    rtk_sub = rtk_p.add_subparsers(dest="rtk_command", required=True)
-    rtk_init_p = rtk_sub.add_parser("init", help="Initialize RTK configuration")
-    rtk_init_p.add_argument(
-        "--global",
-        "-g",
-        dest="is_global",
-        action="store_true",
-        help="Initialize global RTK proxy",
-    )
-
     upgrade_p = subparsers.add_parser(
         "upgrade", help="Check for CLI updates and upgrade automatically"
     )
@@ -573,15 +560,6 @@ def _runtime_adr_mgmt(args: argparse.Namespace) -> int:  # pylint: disable=too-m
         return 0
     if cmd == "supersede":
         return supersede_adr(root, args.old_id, args.new_id)
-    return 1
-
-
-def _runtime_rtk(args: argparse.Namespace) -> int:
-    """Handle RTK integration commands."""
-    from cornerstone.runtime.rtk import run_rtk_init  # noqa: PLC0415
-
-    if args.rtk_command == "init":
-        return run_rtk_init(is_global=getattr(args, "is_global", False))
     return 1
 
 

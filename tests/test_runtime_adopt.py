@@ -234,9 +234,10 @@ def test_adoption_stages_ordered():
 
 def test_get_tree_hash_is_stable(tmp_path):
     from cornerstone.runtime.adopt import _get_tree_hash
+
     f = tmp_path / "test.py"
     f.write_text("print('hello')")
-    
+
     h1 = _get_tree_hash(tmp_path)
     h2 = _get_tree_hash(tmp_path)
     assert h1 == h2
@@ -244,31 +245,35 @@ def test_get_tree_hash_is_stable(tmp_path):
 
 def test_get_tree_hash_changes_on_file_content(tmp_path):
     from cornerstone.runtime.adopt import _get_tree_hash
+
     f = tmp_path / "test.py"
     f.write_text("v1")
     h1 = _get_tree_hash(tmp_path)
-    
+
     f.write_text("v2")
     h2 = _get_tree_hash(tmp_path)
     assert h1 != h2
 
 
 def test_adopt_project_uses_cache(tmp_path, capsys):
-    from cornerstone.runtime.adopt import adopt_project, _get_tree_hash
+    from cornerstone.runtime.adopt import adopt_project
+
     (tmp_path / "main.py").write_text("x = 1")
-    
+
     # First run: use yes=True so Phase 5 runs and marker is updated
-    with patch("cornerstone.runtime.init_cmd.init_project", return_value=0), \
-         patch("subprocess.run") as mock_run:
+    with (
+        patch("cornerstone.runtime.init_cmd.init_project", return_value=0),
+        patch("subprocess.run") as mock_run,
+    ):
         mock_run.return_value.returncode = 0
         adopt_project(tmp_path, yes=True)
-    
+
     # Clear capsys
     capsys.readouterr()
-    
+
     # Second run (should use cache)
     with patch("builtins.input", return_value="n"):
         adopt_project(tmp_path)
-    
+
     out = capsys.readouterr().out
     assert "Tree hash matches cache" in out

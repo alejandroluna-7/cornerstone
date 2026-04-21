@@ -135,9 +135,9 @@ _ALL_STARTERS = ["base", "api", "cli", "mcp", "pipeline", "archaeology", "agents
 def _run_evaluation_all(legacy_app_path: str, dry_run: bool, model: str) -> None:
     results = {}
     for s in _ALL_STARTERS:
-        print(f"\n{'='*60}")
+        print(f"\n{'=' * 60}")
         print(f"[eval] Starter: {s}")
-        print(f"{'='*60}")
+        print(f"{'=' * 60}")
         try:
             run_evaluation(legacy_app_path, dry_run, model, starter=s)
             results[s] = "pass"

@@ -89,15 +89,18 @@ def test_check_adoption_stage_not_adopted(tmp_path):
     assert result is True
 
 
-def test_check_rtk_installed():
+def test_check_rtk_passes_when_not_configured(tmp_path):
     from cornerstone.runtime.doctor import _check_rtk
-    with patch("shutil.which", return_value="/usr/local/bin/rtk"), \
-         patch("subprocess.run") as mock_run:
-        mock_run.return_value.returncode = 0
-        assert _check_rtk(fix=False) is True
+
+    assert _check_rtk(tmp_path, fix=False) is True
 
 
-def test_check_rtk_missing():
+def test_check_rtk_fails_when_enabled_but_missing(tmp_path):
+    import json
     from cornerstone.runtime.doctor import _check_rtk
+
+    (tmp_path / ".cornerstone").write_text(
+        json.dumps({"rtk": {"enabled": True, "install_dest": str(tmp_path / "rtk")}})
+    )
     with patch("shutil.which", return_value=None):
-        assert _check_rtk(fix=False) is False
+        assert _check_rtk(tmp_path, fix=False) is False
