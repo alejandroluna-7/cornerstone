@@ -6,7 +6,7 @@ from typing import Any
 LEGACY_PATTERNS = [
     {
         "id": "flask-legacy-monolith",
-        "description": "Standard Flask app with direct SQLALchemy usage in routes",
+        "description": "Standard Flask app with direct SQLAlchemy usage in routes",
         "criteria": {
             "language": "python",
             "frameworks": ["flask", "sqlalchemy"],
@@ -18,8 +18,8 @@ LEGACY_PATTERNS = [
                 "Extract domain entities from SQLAlchemy models",
                 "Wrap routes in inbound adapters",
                 "Move raw SQL to outbound repository adapters",
-            ]
-        }
+            ],
+        },
     },
     {
         "id": "fastapi-modern-stub",
@@ -34,32 +34,25 @@ LEGACY_PATTERNS = [
             "suggested_steps": [
                 "Formalize port/adapter interfaces",
                 "Integrate Cornerstone gates",
-            ]
-        }
-    }
+            ],
+        },
+    },
 ]
 
 
+def _criterion_matches(key: str, value: Any, findings: dict[str, Any]) -> bool:
+    if key == "frameworks":
+        return all(f in findings.get("frameworks", []) for f in value)
+    return findings.get(key) == value
+
+
 def match_pattern(findings: dict[str, Any]) -> dict[str, Any] | None:
-    """
-    Attempt to match archaeology findings against known legacy patterns.
-    Returns the pattern if a high-confidence match is found (>= 80%).
-    """
+    """Match archaeology findings against known legacy patterns (>= 80% score)."""
     for pattern in LEGACY_PATTERNS:
         criteria = pattern["criteria"]
-        matches = 0
-        total = len(criteria)
-
-        for key, value in criteria.items():
-            if key == "frameworks":
-                # Check if at least one framework matches
-                if any(f in findings.get("frameworks", []) for f in value):
-                    matches += 1
-            elif findings.get(key) == value:
-                matches += 1
-
-        score = matches / total
-        if score >= 0.8:
+        matches = sum(
+            1 for k, v in criteria.items() if _criterion_matches(k, v, findings)
+        )
+        if matches / len(criteria) >= 0.8:
             return pattern
-
     return None

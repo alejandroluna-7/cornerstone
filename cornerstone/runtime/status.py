@@ -94,7 +94,7 @@ def _check_rtk() -> bool:
             check=False,
         )
         return result.returncode == 0
-    except (subprocess.TimeoutExpired, FileNotFoundError):
+    except (subprocess.TimeoutExpired, OSError):
         return False
 
 

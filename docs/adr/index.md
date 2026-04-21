@@ -53,4 +53,4 @@
 | [ADR-0050](ADR-0050-policy-gate-parity-across-starters.md) | Policy-Gate Parity Across All Starter Templates | Accepted | 2026-04-14 |
 | [ADR-0051](ADR-0051-sonarqube-multi-tool-standard-for-starters.md) | SonarQube Multi-Tool Configuration Standard for Starters | Accepted | 2026-04-14 |
 | [ADR-0052](ADR-0052-agentic-toolkit-parity-across-starters.md) | Agentic Toolkit Parity Across All Starter Templates | Accepted | 2026-04-14 |
-| [ADR-0056](ADR-0056-integrate-rtk-and-archaeology-caching-for-token-optimization.md) | Integrate RTK and Archaeology Caching for Token Optimization | proposed | 2026-04-21 |
+| [ADR-0056](ADR-0056-integrate-rtk-and-archaeology-caching-for-token-optimization.md) | Integrate RTK and Archaeology Caching for Token Optimization | Accepted | 2026-04-20 |

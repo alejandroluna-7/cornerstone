@@ -1,8 +1,6 @@
 """RTK (Rust Token Killer) runtime integration (Issue #68)."""
 
 import subprocess
-import sys
-from pathlib import Path
 
 
 def run_rtk_init(is_global: bool = False) -> int:

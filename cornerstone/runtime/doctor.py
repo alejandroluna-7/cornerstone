@@ -303,14 +303,15 @@ def _check_adoption_stage(project_root: Path) -> bool:
 
 def _check_rtk(fix: bool) -> bool:
     """Verify RTK (Rust Token Killer) is installed and initialized."""
-    try:
-        shutil.which("rtk")
-        result = subprocess.run(
-            ["rtk", "--version"], capture_output=True, text=True, check=False
-        )
-        has_rtk = result.returncode == 0
-    except (subprocess.SubprocessError, FileNotFoundError):
-        has_rtk = False
+    has_rtk = False
+    if shutil.which("rtk"):
+        try:
+            result = subprocess.run(
+                ["rtk", "--version"], capture_output=True, text=True, check=False
+            )
+            has_rtk = result.returncode == 0
+        except OSError:
+            has_rtk = False
 
     logger.info(f"{'✓' if has_rtk else '✗'} RTK (Rust Token Killer)")
     if not has_rtk:
