@@ -22,13 +22,27 @@ services/observability/.env
 
 claude-desktop-debian
 site/
-site/
 logs/*
 !logs/.gitkeep
 
 # Agentic CI local sync
 .agents/_repo/
 .agents/.last_sync
+.claude/agents
+.claude/agents/
+.gemini/agents
+.gemini/agents/
 
 # Test artifacts
 fake_legacy/
+
+# Runtime audit logs (append-only by hooks — local only, not committed)
+.adr-gate-bypasses.log
+.atomic-commit-bypasses.log
+.gitops-gate.log
+.semver-bypasses.log
+
+# Session / scratch files
+last_session.txt
+plan/
+update_starters*.py

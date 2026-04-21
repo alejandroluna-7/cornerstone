@@ -27,6 +27,40 @@ dev = [
     "pytest-bdd>=7.0",
     "httpx>=0.27",
     "ruff>=0.4",
+    "import-linter>=2.0",
+]
+
+[tool.importlinter]
+root_package = "{{ cookiecutter.package_name }}"
+
+[[tool.importlinter.contracts]]
+name = "Hexagonal Architecture"
+type = "layers"
+layers = [
+    "{{ cookiecutter.package_name }}.adapters",
+    "{{ cookiecutter.package_name }}.ports",
+    "{{ cookiecutter.package_name }}.domain",
+]
+
+[[tool.importlinter.contracts]]
+name = "Adapter independence"
+type = "independence"
+modules = [
+    "{{ cookiecutter.package_name }}.adapters.inbound",
+    "{{ cookiecutter.package_name }}.adapters.outbound",
+]
+
+[[tool.importlinter.contracts]]
+name = "Entrypoint isolation"
+type = "forbidden"
+source_modules = [
+    "{{ cookiecutter.package_name }}.adapters",
+    "{{ cookiecutter.package_name }}.ports",
+    "{{ cookiecutter.package_name }}.domain",
+]
+forbidden_modules = [
+    "{{ cookiecutter.package_name }}.main",
+    "{{ cookiecutter.package_name }}.server",
 ]
 
 [tool.pytest.ini_options]
@@ -34,4 +68,4 @@ testpaths = ["tests"]
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["app*", "cli*"]
+include = ["src*", "cli*"]

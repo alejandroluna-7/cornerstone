@@ -20,6 +20,28 @@
           }
         ]
       }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "statusMessage": "GitOps Gate — checking for forbidden git operations...",
+            "command": ".venv/bin/cornerstone gitops-gate"
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "statusMessage": "ADR Gate — checking architectural mandate...",
+            "command": "CORNERSTONE_ADR_PATH={{cookiecutter.adr_path}} .venv/bin/python tools/adr_gate.py"
+          }
+        ]
+      }
     ]
   }
 }

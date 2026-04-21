@@ -278,6 +278,51 @@ def _check_hooks(project_root: Path, fix: bool) -> bool:
     return claude_ok and gemini_ok
 
 
+def _check_adoption_stage(project_root: Path) -> bool:
+    """Report brownfield adoption stage and warn-mode gates (ADR-0055)."""
+    from cornerstone.runtime.adopt import gates_in_warn_mode, get_adoption_stage  # noqa: PLC0415
+
+    stage = get_adoption_stage(project_root)
+    if stage is None:
+        return True  # not an adopted project — nothing to report
+
+    warn_gates = gates_in_warn_mode(project_root)
+    if warn_gates:
+        logger.warning(
+            f"⚠ Adoption stage: {stage!r} — "
+            f"{len(warn_gates)} gate(s) still in WARN mode: {', '.join(warn_gates)}"
+        )
+        logger.info(
+            "  ! Hint: complete Phase 4 and run 'cornerstone adopt <path> --yes' "
+            "to graduate gates to ENFORCE."
+        )
+        return False
+    logger.info(f"✓ Adoption stage: {stage!r} (no gates in WARN mode)")
+    return True
+
+
+def _check_rtk(project_root: Path, fix: bool) -> bool:
+    """RTK optional check (ADR-0058 §3, ADR-0046 pattern)."""
+    from cornerstone.runtime.rtk import (  # noqa: PLC0415
+        _check_rtk_health,
+        _read_rtk_marker,
+        install_rtk,
+    )
+
+    rtk = _read_rtk_marker(project_root)
+    if not rtk.get("enabled", False):
+        return True  # ADR-0046: not configured — skip silently
+
+    ok = _check_rtk_health(project_root)
+    if not ok and fix:
+        logger.info("  -> Fixing: running 'cornerstone rtk install'...")
+        method = rtk.get("install_method", "cargo")
+        version = rtk.get("pinned_version", "latest") or "latest"
+        result = install_rtk(method=method, version=version)
+        return result == 0
+    return ok
+
+
 def run_doctor(project_root: Path, fix: bool = False) -> int:
     """Run diagnostics and optionally fix issues."""
     logger.info("\n[doctor] Running diagnostics...")
@@ -291,6 +336,8 @@ def run_doctor(project_root: Path, fix: bool = False) -> int:
         _check_env(project_root, fix),
         _check_skills_sync(project_root, fix),
         _check_hooks(project_root, fix),
+        _check_adoption_stage(project_root),
+        _check_rtk(project_root, fix),
     ]
 
     issues_found = results.count(False)

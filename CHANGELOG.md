@@ -7,6 +7,96 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.45.1] — 2026-04-21
+
+- `fix(quality)`: remove duplicate rtk subparser, fix test API mismatches post-merge
+
+## [0.45.0] — 2026-04-21
+
+- `feat(rtk)`: implement RTK integration across CLI, starters, and test suite (ADR-0058) [skip-adr]
+
+## [0.44.0] — 2026-04-21
+
+- `feat(rtk)`: implement RTK integration across CLI, starters, and test suite (ADR-0058) [skip-adr]
+
+## [0.43.3] — 2026-04-21
+
+- `fix(upgrade)`: handle EOFError and add --yes flag for non-interactive use (#64)
+
+## [0.43.2] — 2026-04-20
+
+- `fix(quality)`: resolve pylint R0911/W0718, register agents starter, sync .cornerstone version
+
+## [0.43.1] — 2026-04-20
+
+- `fix(hooks)`: Gemini CLI full hooks compatibility (ADR-0059)
+
+## [0.43.0] — 2026-04-20
+
+- `feat(adopt)`: add cornerstone adopt — brownfield migration pipeline (ADR-0055, closes #62)
+
+## [Unreleased]
+
+- `feat(adopt)`: add `cornerstone adopt` — brownfield migration pipeline (ADR-0055)
+  - `cornerstone/runtime/adopt.py` — phases 1–3, 5 + gate warn-mode helpers
+  - `cornerstone/runtime/detect.py` — project archaeology (language, frameworks, CI, tests, architecture)
+  - `.cornerstone` schema: `adoption_stage` field + preservation in `init_cmd`
+  - `cornerstone doctor` extension: reports adoption stage and warn-mode gates
+  - ADR gate: downgrade to WARN when `adoption_stage` is in probationary stages
+  - `project-adopter` SKILL.md + evals — Phase 4 swarm orchestrator
+  - `docs/adopt.md` — usage guide
+  - Unit tests: `test_runtime_detect.py`, `test_runtime_adopt.py`
+  - Integration fixture: `tests/fixtures/brownfield_app/`
+
+## [0.42.1] — 2026-04-19
+
+- `docs(adr)`: add ADR-0055 — cornerstone adopt brownfield migration pipeline
+- `fix(version)`: read __version__ dynamically from pyproject.toml
+
+## [0.42.0] — 2026-04-16
+
+- `feat(starters)`: add agents starter for Cornerstone-governed skill repositories
+
+## [0.41.0] — 2026-04-16
+
+- `feat(dogfood)`: sync Cornerstone to cli starter v0.40.1 — apply own agentic toolkit
+
+## [0.40.1] — 2026-04-16
+
+- `fix(hooks)`: replace agent-based ADR gate with deterministic command hook
+
+## [0.40.0] — 2026-04-15
+
+- `feat(starters)`: consolidate universal skills into common/ + add archetype agents (ADR-0052)
+
+## [0.39.1] — 2026-04-15
+
+- `fix(ci)`: skip auto-generated merge commits in commit gate + fix 3-tuple unpacking
+
+## [0.39.0] — 2026-04-15
+
+- `feat(lint)`: extend hexagonal structure checker to scan cookiecutter templates
+
+## [0.38.0] — 2026-04-15
+
+- `feat(qa)`: ADR compliance fixes, gitops-gate CLI, and ADR coverage gate
+
+## [0.37.0] — 2026-04-14
+
+- `feat(cli)`: add cornerstone config command with provider fallback support
+
+## [0.36.0] — 2026-04-14
+
+- `feat(llm)`: add configurable agent provider via .cornerstone (ADR-0053)
+
+## [0.35.0] — 2026-04-14
+
+- `feat(sync)`: add cross-platform client skill mirroring via fallback symlinks
+
+## [0.34.0] — 2026-04-14
+
+- `feat(security)`: implement agent-level GitOps gate and fix Gemini hook storm
+
 ## [0.33.1] — 2026-04-14
 
 - `fix(status)`: align optional checks with doctor behavior (ADR-0046)

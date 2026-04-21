@@ -46,3 +46,19 @@
 | [ADR-0043](ADR-0043-removal-of-deprecated-artifacts.md) | Removal of Deprecated Artifacts | Accepted | 2026-04-09 |
 | [ADR-0044](ADR-0044-doctor-hooks-check.md) | Doctor hooks check | Accepted | 2026-04-14 |
 | [ADR-0045](ADR-0045-externalize-reference-implementations.md) | Externalize Reference Implementations via Git Submodules | Accepted | 2026-04-14 |
+| [ADR-0046](ADR-0046-status-doctor-alignment.md) | Align status optional-check behavior with doctor | Accepted | 2026-04-14 |
+| [ADR-0047](ADR-0047-agent-gitops-gate.md) | Agent-Level GitOps Gate: Bash Hook for Forbidden Git Operations | Proposed | 2026-04-14 |
+| [ADR-0048](ADR-0048-gemini-hook-storm.md) | Fix Gemini BeforeTool Hook Storm | Proposed | 2026-04-14 |
+| [ADR-0049](ADR-0049-templates-as-governance-delivery-vehicle.md) | Templates as Governance Delivery Vehicle | Accepted | 2026-04-14 |
+| [ADR-0050](ADR-0050-policy-gate-parity-across-starters.md) | Policy-Gate Parity Across All Starter Templates | Accepted | 2026-04-14 |
+| [ADR-0051](ADR-0051-sonarqube-multi-tool-standard-for-starters.md) | SonarQube Multi-Tool Configuration Standard for Starters | Accepted | 2026-04-14 |
+| [ADR-0052](ADR-0052-agentic-toolkit-parity-across-starters.md) | Agentic Toolkit Parity Across All Starter Templates | Accepted | 2026-04-14 |
+| [ADR-0053](ADR-0053-configurable-agent-provider.md) | Configurable Agent Provider | Accepted | 2026-04-14 |
+| [ADR-0054](ADR-0054-agents-starter-for-skill-repositories.md) | Agents Starter for Skill Repositories | Accepted | 2026-04-14 |
+| ADR-0055 | _Reserved — adopt pipeline (on feature/adopt branch)_ | — | — |
+| [ADR-0056](ADR-0056-integrate-rtk-and-archaeology-caching-for-token-optimization.md) | Integrate RTK and Archaeology Caching for Token Optimization | Accepted | 2026-04-20 |
+| ADR-0057 | _Reserved_ | — | — |
+| [ADR-0058](ADR-0058-rtk-integration.md) | RTK Integration | Accepted | 2026-04-20 |
+| [ADR-0059](ADR-0059-gemini-cli-full-hooks-compat.md) | Gemini CLI Full Hooks Compatibility | Accepted | 2026-04-20 |
+| [ADR-0060](ADR-0060-hook-output-caller-detection.md) | Hook Output Caller Detection | Accepted | 2026-04-20 |
+| [ADR-0061](ADR-0061-submodule-branch-sync-protocol.md) | Git Submodule Branch Sync Protocol | Accepted | 2026-04-20 |

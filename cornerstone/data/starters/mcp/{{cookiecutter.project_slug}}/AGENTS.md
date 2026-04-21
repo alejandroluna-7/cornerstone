@@ -26,6 +26,16 @@
 | Reviewing inbound adapter / MCP layer  | `.agents/skills/security/mcp-security-auditor/SKILL.md` — **MANDATORY** |
 | Running pre-merge security gate        | `tools/red_team_mcp.py` must pass before merging any `src/` change    |
 
+## 3a. Universal Agent Runtime Rules
+- **Memory-first:** Before acting, check session memory.
+- **3-tier model routing:** Trivial tasks → no LLM; Simple tasks → Haiku; Complex → Sonnet/Opus.
+- **Concurrency mandate:** Run independent sub-tasks in parallel.
+
+## 3b. Token Optimization (RTK)
+- **Global Proxy:** Use `rtk` to filter and compress CLI outputs (60-90% reduction).
+- **Mandatory Usage:** All agents MUST run commands through RTK if installed.
+- **Diagnostics:** Run `cornerstone status` to verify RTK health.
+
 ## 3a. TDD+BDD Development Workflow (mandatory for all new features)
 
 ```
@@ -51,3 +61,30 @@ in `tests/features/` are the source of truth — do not modify them without tech
 - **SQUIT MCP**: API key configured — semantic search over legacy SQL objects
 {% endif %}
 - **ADR gate timeout**: 60s (configurable in `.claude/settings.json`)
+
+## Toolkit & Governance
+- **Gates**: GitOps (pre-tool), ADR, SemVer, GitFlow, and Atomic Commits (CI).
+- **Tools**: `.swarm/` for coordination, `tools/gitops_gate.py` for safety.
+- **CLI**: Uses `cornerstone` CLI for gates instead of standalone scripts.
+{% if cookiecutter.enable_rtk %}
+
+## Token Optimisation (RTK)
+
+RTK (Rust Token Killer) is enabled for this project. It reduces LLM token consumption
+by 60–90% by filtering verbose command output before it enters the agent context window.
+
+**Activate for this session:**
+```bash
+source activate_rtk.sh   # scope=project (recommended)
+```
+*Or, if globally initialised:* ensure `cornerstone rtk init --scope global` was run.
+
+| Command | Purpose |
+|---------|---------|
+| `cornerstone rtk status` | Check installation, version, and alias state |
+| `cornerstone rtk install --method binary --version <pinned>` | Install / reinstall binary |
+| `cornerstone rtk init --scope project` | (Re-)generate `activate_rtk.sh` |
+| `cornerstone rtk uninstall` | Remove aliases and activation script |
+
+See `cornerstone rtk status --json` for machine-readable health output.
+{% endif %}
