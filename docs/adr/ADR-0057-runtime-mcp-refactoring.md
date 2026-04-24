@@ -47,24 +47,24 @@ graph TD
         CLI["cli.py (Entrypoint)"]
         
         subgraph mcp_server_module [mcp_server/]
-            Init["__init__.py\n(FastMCP Setup)"]
+            Init["__init__.py (FastMCP Setup)"]
             
             subgraph Tools_Domain
-                TK["tools_knowledge.py\n(ADRs, Conventions)"]
-                TA["tools_agents.py\n(Skills, Subagents)"]
-                TW["tools_workspace.py\n(Tools List, Booster, Memory)"]
+                TK["tools_knowledge.py (ADRs, Conventions)"]
+                TA["tools_agents.py (Skills, Subagents)"]
+                TW["tools_workspace.py (Tools List, Booster, Memory)"]
             end
             
             subgraph Background_Workers
-                Sync["Background_Sync\n(threading.Thread)"]
+                Sync["Background_Sync (threading.Thread)"]
             end
             
             subgraph Security_Layer
-                Jail["path_jail.py\n(Path traversal prevention)"]
+                Jail["path_jail.py (Path traversal prevention)"]
             end
             
             subgraph Parsers
-                YAML["frontmatter_parser.py\n(YAML Metadata Extraction)"]
+                YAML["frontmatter_parser.py (YAML Metadata Extraction)"]
             end
         end
         
@@ -75,10 +75,15 @@ graph TD
 
     %% Wiring
     CLI --> Init
-    Init --> TK & TA & TW
+    Init --> TK
+    Init --> TA
+    Init --> TW
     Init -.->|Spawn (Async)| Sync
-    TK & TA & TW --> Jail
-    TK & TA --> YAML
+    TK --> Jail
+    TA --> Jail
+    TW --> Jail
+    TK --> YAML
+    TA --> YAML
     TA --> DB
 ```
 
