@@ -43,48 +43,59 @@ We will abandon the monolithic `mcp.py` file in favor of a well-structured packa
 
 ```mermaid
 graph TD
-    subgraph Cornerstone_Runtime
-        CLI["cli.py (Entrypoint)"]
+    subgraph Cornerstone_Runtime ["cornerstone/runtime/"]
+        CLI["cli.py (Entrypoint · Dual Mode)"]
+        CTX["context.py (find_project_root)"]
         
-        subgraph mcp_server_module [mcp_server/]
-            Init["__init__.py (FastMCP Setup)"]
+        subgraph MCP_Server ["mcp.py (FastMCP · 13 Tools)"]
             
-            subgraph Tools_Domain
-                TK["tools_knowledge.py (ADRs, Conventions)"]
-                TA["tools_agents.py (Skills, Subagents)"]
-                TW["tools_workspace.py (Tools List, Booster, Memory)"]
+            subgraph Tools_Knowledge ["Knowledge Domain"]
+                TK1["get_project_context · get_conventions"]
+                TK2["list_adrs · get_adr · search_adrs"]
             end
             
-            subgraph Background_Workers
-                Sync["Background_Sync (threading.Thread)"]
+            subgraph Tools_Agents ["Agent Domain"]
+                TA1["list_skills · get_skill"]
+                TA2["list_subagents · list_tools"]
             end
             
-            subgraph Security_Layer
-                Jail["path_jail.py (Path traversal prevention)"]
+            subgraph Tools_Workspace ["Workspace Domain"]
+                TW1["agent_booster"]
+                TW2["store_memory · retrieve_memory"]
             end
             
-            subgraph Parsers
-                YAML["frontmatter_parser.py (YAML Metadata Extraction)"]
+            subgraph Internal_Helpers ["Internal Helpers (inline)"]
+                PARSE["_parse_adr_meta · _extract_adr_fields"]
+                JAIL["Path validation (resolve + startswith)"]
             end
         end
         
-        subgraph Telemetry_Integration
-            DB["Local SQLite / Telemetry Cache"]
+        subgraph Sync_Engine ["Sync on Startup"]
+            Sync["sync.py (_sync_on_startup · synchronous)"]
+        end
+        
+        subgraph Support_Modules ["Support Modules"]
+            BOOST["booster.py (ruff/black transforms)"]
+            MEM["memory.py (.cornerstone/memory.json)"]
+        end
+        
+        subgraph Telemetry ["Telemetry"]
+            EMIT["emit.py (HTTP fire-and-forget · threading)"]
         end
     end
 
     %% Wiring
-    CLI --> Init
-    Init --> TK
-    Init --> TA
-    Init --> TW
-    Init -.->|Spawn (Async)| Sync
-    TK --> Jail
-    TA --> Jail
-    TW --> Jail
-    TK --> YAML
-    TA --> YAML
-    TA --> DB
+    CLI --> CTX
+    CTX --> MCP_Server
+    MCP_Server -.->|"_sync_on_startup()"| Sync
+    TK1 --> CTX
+    TK2 --> PARSE
+    TK2 --> JAIL
+    TW1 --> BOOST
+    TW1 --> JAIL
+    TW2 --> MEM
+    CLI -->|"emit-event"| EMIT
+
 ```
 
 ## Explicit Data Flows
