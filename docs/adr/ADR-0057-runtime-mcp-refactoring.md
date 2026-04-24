@@ -37,6 +37,76 @@ Connect the `list_skills()` tool to the local `.cornerstone_memory.db` or local 
   - `tools_workspace.py`: Booster, Memory, Tools listing.
 - Implement a strict `require_safe_path(path_str)` helper that calls `pathlib.Path.resolve()` and asserts `is_relative_to(project_root)`.
 
+## Proposed Architecture
+
+We will abandon the monolithic `mcp.py` file in favor of a well-structured package that enforces security (Path Jailing) and separates responsibilities.
+
+```mermaid
+graph TD
+    subgraph Cornerstone_Runtime
+        CLI["cli.py (Entrypoint)"]
+        
+        subgraph mcp_server_module [mcp_server/]
+            Init["__init__.py\n(FastMCP Setup)"]
+            
+            subgraph Tools_Domain
+                TK["tools_knowledge.py\n(ADRs, Conventions)"]
+                TA["tools_agents.py\n(Skills, Subagents)"]
+                TW["tools_workspace.py\n(Tools List, Booster, Memory)"]
+            end
+            
+            subgraph Background_Workers
+                Sync["Background_Sync\n(threading.Thread)"]
+            end
+            
+            subgraph Security_Layer
+                Jail["path_jail.py\n(Path traversal prevention)"]
+            end
+            
+            subgraph Parsers
+                YAML["frontmatter_parser.py\n(YAML Metadata Extraction)"]
+            end
+        end
+        
+        subgraph Telemetry_Integration
+            DB["Local SQLite / Telemetry Cache"]
+        end
+    end
+
+    %% Wiring
+    CLI --> Init
+    Init --> TK & TA & TW
+    Init -.->|Spawn (Async)| Sync
+    TK & TA & TW --> Jail
+    TK & TA --> YAML
+    TA --> DB
+```
+
+## Explicit Data Flows
+
+The new flow resolves the three main bottlenecks: startup blocking, parsing fragility, and static intelligence.
+
+### A. Zero-Latency Startup Sequence
+1. **MCP Client:** The agent invokes `cornerstone --mode runtime mcp`.
+2. **Initialization (`mcp_server/__init__.py`):** Instantiates FastMCP and delegates synchronization to an asynchronous background thread (`threading.Thread`).
+3. **Immediate Response:** The MCP server starts in milliseconds, immediately accepting connections from the LLM using the local cache in `.agents/skills/`.
+4. **Background Sync:** The sync thread executes `git ls-remote`. If changes exist, it updates the files via sparse-checkout and silently logs the event without interrupting the agent's STDIO stream.
+
+### B. Robust Parsing Flow (Frontmatter)
+When the agent calls `search_adrs()` or `list_skills()`:
+1. The MCP reads the requested Markdown files.
+2. It delegates extraction to `frontmatter_parser.py`.
+3. The parser identifies the `---` YAML block and safely loads the metadata.
+4. **Fallback:** If no YAML is found (e.g., for legacy ADRs), it gracefully degrades to the legacy Regex parser.
+5. It returns reliable, structured metadata to the agent.
+
+### C. Data-Driven Agent Routing
+When the agent calls `list_skills()` to determine task delegation:
+1. The MCP scans `.agents/skills/`.
+2. For each discovered skill (e.g., `bdd-writer`), the MCP queries the local observability database (`.cornerstone_memory.db`).
+3. It retrieves the historical CI pass rate (`ci.run passed=True` vs `False`) for events where `skill.invoked == 'bdd-writer'`.
+4. It computes an empirical `routing_score` and delivers it to the agent, enabling mathematical, trust-based delegation.
+
 ## Consequences
 
 - **Pros:** Zero-latency agent startup, robust metadata extraction resistant to formatting drift, safer file access, and data-driven agentic routing.
