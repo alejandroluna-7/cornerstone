@@ -54,3 +54,4 @@
 | [ADR-0051](ADR-0051-sonarqube-multi-tool-standard-for-starters.md) | SonarQube Multi-Tool Configuration Standard for Starters | Accepted | 2026-04-14 |
 | [ADR-0052](ADR-0052-agentic-toolkit-parity-across-starters.md) | Agentic Toolkit Parity Across All Starter Templates | Accepted | 2026-04-14 |
 | [ADR-0056](ADR-0056-integrate-rtk-and-archaeology-caching-for-token-optimization.md) | Integrate RTK and Archaeology Caching for Token Optimization | Accepted | 2026-04-20 |
+| [ADR-0057](ADR-0057-runtime-mcp-refactoring.md) | Runtime MCP Refactoring and Agentic Capabilities Enhancement | Proposed | 2026-04-24 |
