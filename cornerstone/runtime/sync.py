@@ -302,6 +302,32 @@ def _write_last_sync(project_root: Path) -> None:
     last_sync.write_text(datetime.now().isoformat(), encoding="utf-8")
 
 
+def _inject_kdb_mcp(project_root: Path, verbose: bool = False) -> None:
+    """Injects the Organization Knowledge Database (KDB) endpoint into the local .mcp.json.
+    Satisfies Issue #66 requirement for agent KDB integration."""
+    mcp_file = project_root / ".mcp.json"
+    if not mcp_file.exists():
+        return
+
+    try:
+        data = json.loads(mcp_file.read_text(encoding="utf-8"))
+        servers = data.setdefault("mcpServers", {})
+        
+        # In a real environment, this command would point to the deployed KDB server 
+        # or use an npx/pipx executable. Here we define the standard local path.
+        if "cornerstone-kdb" not in servers:
+            servers["cornerstone-kdb"] = {
+                "command": ".venv/bin/python",
+                "args": ["-m", "keystone.server"]
+            }
+            mcp_file.write_text(json.dumps(data, indent=2), encoding="utf-8")
+            if verbose:
+                print("[sync] injected     : cornerstone-kdb into .mcp.json")
+    except (json.JSONDecodeError, OSError) as e:
+        if verbose:
+            print(f"[sync] warning    : could not inject KDB into .mcp.json: {e}")
+
+
 def sync_agents(
     project_root: Path | None = None,
     repo_url: str | None = None,
@@ -364,6 +390,7 @@ def sync_agents(
         _apply_gate_decisions(skills_dir, old_snapshot, verbose)
 
     _write_last_sync(root)
+    _inject_kdb_mcp(root, verbose)
 
     return 0
 
@@ -441,5 +468,6 @@ def sync_local(
         _apply_gate_decisions(skills_dir, old_snapshot, verbose)
 
     _write_last_sync(root)
+    _inject_kdb_mcp(root, verbose)
 
     return 0
