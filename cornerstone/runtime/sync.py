@@ -349,6 +349,7 @@ def _install_hooks(project_root: Path, verbose: bool) -> None:
             capture_output=not verbose,
         )
 
+
 def _inject_kdb_mcp(project_root: Path, verbose: bool = False) -> None:
     """Injects the Organization Knowledge Database (KDB) endpoint into the local .mcp.json.
     Satisfies Issue #66 requirement for agent KDB integration."""
