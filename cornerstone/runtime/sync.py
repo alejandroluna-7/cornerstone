@@ -387,7 +387,7 @@ def _inject_kdb_mcp(project_root: Path, verbose: bool = False) -> None:
             mcp_file.write_text(json.dumps(data, indent=2), encoding="utf-8")
             if verbose:
                 print("[sync] injected     : cornerstone-kdb into .mcp.json")
-    except (json.JSONDecodeError, OSError) as e:
+    except (json.JSONDecodeError, OSError, UnicodeDecodeError, ValueError) as e:
         if verbose:
             print(f"[sync] warning    : could not inject KDB into .mcp.json: {e}")
 
