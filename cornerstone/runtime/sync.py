@@ -349,6 +349,47 @@ def _install_hooks(project_root: Path, verbose: bool) -> None:
             capture_output=not verbose,
         )
 
+def _inject_kdb_mcp(project_root: Path, verbose: bool = False) -> None:
+    """Injects the Organization Knowledge Database (KDB) endpoint into the local .mcp.json.
+    Satisfies Issue #66 requirement for agent KDB integration."""
+    mcp_file = project_root / ".mcp.json"
+    if not mcp_file.exists():
+        return
+
+    try:
+        data = json.loads(mcp_file.read_text(encoding="utf-8"))
+
+        if not isinstance(data, dict):
+            if verbose:
+                print(
+                    "[sync] warning    : could not inject KDB into .mcp.json: "
+                    "top-level JSON must be an object"
+                )
+            return
+
+        servers = data.get("mcpServers")
+        if servers is None:
+            servers = {}
+            data["mcpServers"] = servers
+        elif not isinstance(servers, dict):
+            if verbose:
+                print(
+                    "[sync] warning    : could not inject KDB into .mcp.json: "
+                    "'mcpServers' must be an object"
+                )
+            return
+
+        # Use the installed KDB server executable so the injected config matches
+        # how downstream projects will actually run the service.
+        if "cornerstone-kdb" not in servers:
+            servers["cornerstone-kdb"] = {"command": "cornerstone-kdb", "args": []}
+            mcp_file.write_text(json.dumps(data, indent=2), encoding="utf-8")
+            if verbose:
+                print("[sync] injected     : cornerstone-kdb into .mcp.json")
+    except (json.JSONDecodeError, OSError) as e:
+        if verbose:
+            print(f"[sync] warning    : could not inject KDB into .mcp.json: {e}")
+
 
 def sync_agents(
     project_root: Path | None = None,

@@ -215,6 +215,6 @@ def output_json_healthy(run_context):
         pytest.fail(
             f"Output is not valid JSON: {exc}\nOutput:\n{run_context['output']}"
         )
-    assert (
-        data.get("status") == "healthy"
-    ), f"Expected status 'healthy', got {data.get('status')!r}"
+    assert data.get("status") == "healthy", (
+        f"Expected status 'healthy', got {data.get('status')!r}"
+    )
