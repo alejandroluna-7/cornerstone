@@ -59,6 +59,11 @@ mkdocs build --strict                               # docs (strict catches broke
 | Creating & Updating Skills            | `skill-creator` (Built-in)                  |
 | Complex feature development           | `sparc-methodology`                         |
 | Multi-agent coordination / anti-drift | `swarm-anti-drift`                          |
+| CLI command / flag / UX design        | `cli-ux-expert`                             |
+| PyPI packaging, entry points, release | `distribution-expert`                       |
+| DB schema, migrations, queries        | `database-expert`                           |
+| Reverse-engineer legacy code          | `software-archeologist`                     |
+| BDD characterization of legacy        | `characterization-tester`                   |
 
 ## 5. Universal Agent Runtime Rules (ADR-0038)
 

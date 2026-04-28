@@ -1,0 +1,7 @@
+{
+  "name": "example",
+  "description": "Example capability — replace with your domain description",
+  "agents_fragment": null,
+  "requires_integrations_with": [],
+  "sparse_paths": ["common/", "capabilities/example/"]
+}

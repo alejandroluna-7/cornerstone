@@ -29,7 +29,7 @@ cornerstone --mode runtime sync
 
 | Working in... | Load before acting |
 |---|---|
-| `src/{{cookiecutter.package_name}}/pipelines/` | `.agents/skills/software/quality/` (Kedronic patterns: pure nodes, no I/O) |
+| `src/{{cookiecutter.package_name}}/domain/` | `.agents/skills/software/quality/` (Kedronic patterns: pure nodes, no I/O) |
 | `src/{{cookiecutter.package_name}}/adapters/` | Read kedro-docs-mcp skill for MCP adapter patterns |
 | `conf/` | Catalog/parameters changes — check `docs/adr/` for DataCatalog decisions |
 | `tests/` | `.agents/skills/software/quality/tdd-developer/SKILL.md` |
@@ -130,3 +130,30 @@ Run before every commit:
 pre-commit run --all-files
 pytest tests/ --cov=src --cov-fail-under=100
 ```
+
+## Toolkit & Governance
+- **Gates**: GitOps (pre-tool), ADR, SemVer, GitFlow, and Atomic Commits (CI).
+- **Tools**: `.swarm/` for coordination, `tools/gitops_gate.py` for safety.
+- **CLI**: Uses `cornerstone` CLI for gates instead of standalone scripts.
+{% if cookiecutter.enable_rtk %}
+
+## Token Optimisation (RTK)
+
+RTK (Rust Token Killer) is enabled for this project. It reduces LLM token consumption
+by 60–90% by filtering verbose command output before it enters the agent context window.
+
+**Activate for this session:**
+```bash
+source activate_rtk.sh   # scope=project (recommended)
+```
+*Or, if globally initialised:* ensure `cornerstone rtk init --scope global` was run.
+
+| Command | Purpose |
+|---------|---------|
+| `cornerstone rtk status` | Check installation, version, and alias state |
+| `cornerstone rtk install --method binary --version <pinned>` | Install / reinstall binary |
+| `cornerstone rtk init --scope project` | (Re-)generate `activate_rtk.sh` |
+| `cornerstone rtk uninstall` | Remove aliases and activation script |
+
+See `cornerstone rtk status --json` for machine-readable health output.
+{% endif %}

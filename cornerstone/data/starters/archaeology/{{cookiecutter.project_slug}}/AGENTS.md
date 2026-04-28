@@ -67,3 +67,25 @@ Sync with forward team at `{{cookiecutter.forward_team_repo}}`:
 {% endif %}
 
 See `docs/knowledge/KNOWLEDGE_BRIDGE.md` for the shared knowledge protocol.
+{% if cookiecutter.enable_rtk %}
+
+## Token Optimisation (RTK)
+
+RTK (Rust Token Killer) is enabled for this project. It reduces LLM token consumption
+by 60–90% by filtering verbose command output before it enters the agent context window.
+
+**Activate for this session:**
+```bash
+source activate_rtk.sh   # scope=project (recommended)
+```
+*Or, if globally initialised:* ensure `cornerstone rtk init --scope global` was run.
+
+| Command | Purpose |
+|---------|---------|
+| `cornerstone rtk status` | Check installation, version, and alias state |
+| `cornerstone rtk install --method binary --version <pinned>` | Install / reinstall binary |
+| `cornerstone rtk init --scope project` | (Re-)generate `activate_rtk.sh` |
+| `cornerstone rtk uninstall` | Remove aliases and activation script |
+
+See `cornerstone rtk status --json` for machine-readable health output.
+{% endif %}

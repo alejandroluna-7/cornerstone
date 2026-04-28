@@ -295,6 +295,40 @@ def _apply_gate_decisions(
         _gate_and_apply(rel_path, old_content, skills_dir, old_snapshot, verbose)
 
 
+def _mirror_client_dir(
+    skills_dir: Path, client_dir: Path, root: Path, verbose: bool
+) -> None:
+    import os
+
+    if client_dir.is_symlink():
+        client_dir.unlink()
+    elif client_dir.exists():
+        shutil.rmtree(client_dir)
+
+    if not skills_dir.exists():
+        return
+
+    client_dir.parent.mkdir(parents=True, exist_ok=True)
+    target = Path("..") / ".agents" / "skills"
+    try:
+        os.symlink(target, client_dir, target_is_directory=True)
+        if verbose:
+            print(f"[sync] symlinked skills to {client_dir.relative_to(root)}")
+    except OSError as e:
+        # Fallback to copy if symlink creation is not permitted
+        shutil.copytree(skills_dir, client_dir)
+        if verbose:
+            print(
+                f"[sync] copied skills to {client_dir.relative_to(root)} (symlink failed: {e})"
+            )
+
+
+def _mirror_to_clients(skills_dir: Path, root: Path, verbose: bool) -> None:
+    """Mirror .agents/skills to .claude/agents and .gemini/agents for cross-platform AI CLI support."""
+    for client_dir in [root / ".claude" / "agents", root / ".gemini" / "agents"]:
+        _mirror_client_dir(skills_dir, client_dir, root, verbose)
+
+
 def _write_last_sync(project_root: Path) -> None:
     """Write timestamp to .agents/.last_sync."""
     last_sync = project_root / ".agents" / ".last_sync"
@@ -302,30 +336,18 @@ def _write_last_sync(project_root: Path) -> None:
     last_sync.write_text(datetime.now().isoformat(), encoding="utf-8")
 
 
-def _inject_kdb_mcp(project_root: Path, verbose: bool = False) -> None:
-    """Injects the Organization Knowledge Database (KDB) endpoint into the local .mcp.json.
-    Satisfies Issue #66 requirement for agent KDB integration."""
-    mcp_file = project_root / ".mcp.json"
-    if not mcp_file.exists():
-        return
-
-    try:
-        data = json.loads(mcp_file.read_text(encoding="utf-8"))
-        servers = data.setdefault("mcpServers", {})
-        
-        # In a real environment, this command would point to the deployed KDB server 
-        # or use an npx/pipx executable. Here we define the standard local path.
-        if "cornerstone-kdb" not in servers:
-            servers["cornerstone-kdb"] = {
-                "command": ".venv/bin/python",
-                "args": ["-m", "keystone.server"]
-            }
-            mcp_file.write_text(json.dumps(data, indent=2), encoding="utf-8")
-            if verbose:
-                print("[sync] injected     : cornerstone-kdb into .mcp.json")
-    except (json.JSONDecodeError, OSError) as e:
+def _install_hooks(project_root: Path, verbose: bool) -> None:
+    """Ensure GitOps policies (commit-msg hooks) are installed during sync."""
+    hook_script = project_root / "tools" / "install_hooks.sh"
+    if hook_script.exists():
         if verbose:
-            print(f"[sync] warning    : could not inject KDB into .mcp.json: {e}")
+            print("[sync] enforcing GitOps policies (install_hooks.sh)")
+        subprocess.run(
+            ["bash", str(hook_script)],
+            cwd=project_root,
+            check=False,
+            capture_output=not verbose,
+        )
 
 
 def sync_agents(
@@ -389,6 +411,10 @@ def sync_agents(
     if old_snapshot:
         _apply_gate_decisions(skills_dir, old_snapshot, verbose)
 
+    # Step 7: enforce gitops hooks
+    _install_hooks(root, verbose)
+
+    _mirror_to_clients(skills_dir, root, verbose)
     _write_last_sync(root)
     _inject_kdb_mcp(root, verbose)
 
@@ -467,6 +493,10 @@ def sync_local(
     if old_snapshot:
         _apply_gate_decisions(skills_dir, old_snapshot, verbose)
 
+    # Enforce gitops hooks
+    _install_hooks(root, verbose)
+
+    _mirror_to_clients(skills_dir, root, verbose)
     _write_last_sync(root)
     _inject_kdb_mcp(root, verbose)
 

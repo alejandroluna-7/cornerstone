@@ -20,4 +20,9 @@ Run `git status --porcelain | awk '{print $2}' | head -20` to see modified files
 - Files under `services/` → read `.agents/AGENTS.server.md`
 - Anything else → read `.agents/AGENTS.archaeology.md`
 
-Do not proceed until all three steps are complete.
+**Step 4 — GitOps & Commit Policies**
+- **Gitflow:** Follow Gitflow (main/staging).
+- **Semantic Versioning:** Adhere to Semantic Versioning.
+- **Commits:** Use Atomic and Conventional Commits.
+
+Do not proceed until all four steps are complete.

@@ -8,14 +8,19 @@ Check if `.venv` exists. If not, run:
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -e ".[dev]"
-.venv/bin/cornerstone --mode runtime init
-.venv/bin/cornerstone --mode runtime sync
+cornerstone --mode runtime init
+cornerstone --mode runtime sync
 ```
 
 **Step 3 — Load context file**
 Run `git status --porcelain | awk '{print $2}' | head -20`, then apply the routing table in AGENTS.md to load the correct context file.
 
-Do not proceed until all three steps are complete.
+**Step 4 — GitOps & Commit Policies**
+- **Gitflow:** Follow Gitflow (main/staging).
+- **Semantic Versioning:** Adhere to Semantic Versioning.
+- **Commits:** Use Atomic and Conventional Commits.
+
+Do not proceed until all four steps are complete.
 
 # Project Context
 {{cookiecutter.description}}
