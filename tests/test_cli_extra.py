@@ -394,12 +394,12 @@ def test_run_factory_unknown_command(capsys):
 
 
 def test_run_runtime_flow():
-    """_run_runtime_core dispatches 'flow' correctly."""
+    """_run_runtime_extended dispatches 'flow' correctly."""
     args = argparse.Namespace(flow_command="init")
     with patch("cornerstone.runtime.flow.flow_init"):
-        from cornerstone.cli import _run_runtime_core
+        from cornerstone.cli import _run_runtime_extended
 
-        rc = _run_runtime_core("flow", args)
+        rc = _run_runtime_extended("flow", args)
     assert rc == 0
 
 
@@ -475,17 +475,17 @@ def test_run_runtime_check_commit():
 
 
 def test_run_runtime_emit_event():
-    """_run_runtime_gates handles 'emit-event' command."""
+    """_run_runtime_extended handles 'emit-event' command."""
     import sys
 
     orig_argv = sys.argv
     sys.argv = ["cornerstone", "emit-event"]
     try:
         with patch("cornerstone.runtime.emit.main"):
-            from cornerstone.cli import _run_runtime_gates
+            from cornerstone.cli import _run_runtime_extended
             import argparse
 
-            result = _run_runtime_gates("emit-event", argparse.Namespace())
+            result = _run_runtime_extended("emit-event", argparse.Namespace())
     finally:
         sys.argv = orig_argv
     assert result == 0

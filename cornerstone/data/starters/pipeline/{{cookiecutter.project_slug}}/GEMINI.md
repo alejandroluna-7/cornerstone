@@ -11,4 +11,9 @@ Check if `.venv` exists. If not, run the bootstrap sequence from AGENTS.md §1.
 **Step 3 — Load context file**
 Run `git status --porcelain | awk '{print $2}' | head -20`, then apply the routing table in AGENTS.md to load the correct context file.
 
-Do not proceed until all three steps are complete.
+**Step 4 — GitOps & Commit Policies**
+- **Gitflow:** Follow Gitflow (main/staging).
+- **Semantic Versioning:** Adhere to Semantic Versioning.
+- **Commits:** Use Atomic and Conventional Commits.
+
+Do not proceed until all four steps are complete.

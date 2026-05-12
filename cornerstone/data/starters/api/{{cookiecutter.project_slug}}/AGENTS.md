@@ -6,13 +6,13 @@
 * **Description:** {{ cookiecutter.description }}
 
 ## 2. Universal Rules
-- **ADR-First:** Write an ADR in `docs/adr/` before changing any source code in `app/`.
+- **ADR-First:** Write an ADR in `docs/adr/` before changing any source code in `src/`.
 - **Reference Implementation:** Compare architectural patterns to `services/observability/` in `deagentic/cornerstone`.
 
 ## 3. Context Routing
 | Working in...              | Load before acting                         |
 |----------------------------|--------------------------------------------|
-| `app/` or `services/`      | READ `.agents/AGENTS.server.md`            |
+| `src/` or `services/`      | READ `.agents/AGENTS.server.md`            |
 | `tests/` or `docs/`        | Use standard `common/` skills              |
 | Starting a new feature     | `.agents/skills/software/quality/tech-lead/SKILL.md` |
 | Writing tests              | `.agents/skills/software/quality/tdd-developer/SKILL.md` |
@@ -38,4 +38,31 @@ in `tests/features/` are the source of truth — do not modify them without tech
 ## 4. Commands
 - `docker compose up -d` — start service + database
 - `alembic upgrade head` — run migrations
-- `uvicorn app.main:app --reload` — dev server
+- `uvicorn {{ cookiecutter.package_name }}.adapters.inbound.api:app --reload` — dev server
+
+## Toolkit & Governance
+- **Gates**: GitOps (pre-tool), ADR, SemVer, GitFlow, and Atomic Commits (CI).
+- **Tools**: `.swarm/` for coordination, `tools/gitops_gate.py` for safety.
+- **CLI**: Uses `cornerstone` CLI for gates instead of standalone scripts.
+{% if cookiecutter.enable_rtk %}
+
+## Token Optimisation (RTK)
+
+RTK (Rust Token Killer) is enabled for this project. It reduces LLM token consumption
+by 60–90% by filtering verbose command output before it enters the agent context window.
+
+**Activate for this session:**
+```bash
+source activate_rtk.sh   # scope=project (recommended)
+```
+*Or, if globally initialised:* ensure `cornerstone rtk init --scope global` was run.
+
+| Command | Purpose |
+|---------|---------|
+| `cornerstone rtk status` | Check installation, version, and alias state |
+| `cornerstone rtk install --method binary --version <pinned>` | Install / reinstall binary |
+| `cornerstone rtk init --scope project` | (Re-)generate `activate_rtk.sh` |
+| `cornerstone rtk uninstall` | Remove aliases and activation script |
+
+See `cornerstone rtk status --json` for machine-readable health output.
+{% endif %}
