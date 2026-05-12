@@ -62,3 +62,4 @@
 | [ADR-0059](ADR-0059-gemini-cli-full-hooks-compat.md) | Gemini CLI Full Hooks Compatibility | Accepted | 2026-04-20 |
 | [ADR-0060](ADR-0060-hook-output-caller-detection.md) | Hook Output Caller Detection | Accepted | 2026-04-20 |
 | [ADR-0061](ADR-0061-submodule-branch-sync-protocol.md) | Git Submodule Branch Sync Protocol | Accepted | 2026-04-20 |
+| [ADR-0062](ADR-0062-mcp-crisol-gateway-registration.md) | MCP Registration Protocol with crisol-gateway | Proposed | 2026-05-12 |
