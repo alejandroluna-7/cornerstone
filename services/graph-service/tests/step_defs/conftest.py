@@ -3,10 +3,11 @@ BDD step definitions — Graph Service
 Covers:
   tests/features/graph_queries.feature
   tests/features/graph_population.feature
+  tests/features/graph_query_tool.feature
 
 Development order: Features → ADRs → Tests (this file) → Code
 Imports from graph_service.domain/adapters/ which are created in the
-implementation phase (graph-service ADR-0002).
+implementation phase (graph-service ADR-0002, ADR-0003).
 """
 
 import asyncio
@@ -411,3 +412,32 @@ def step_assert_no_built_at(context):
     assert (
         "built_at" not in result or result["built_at"] is None
     ), f"Expected no 'built_at' but got: {result.get('built_at')!r}"
+
+
+# ── When / Then: query_graph tool ─────────────────────────────────────────────
+
+
+@when(parsers.parse('I run query_graph on "{db_name}" with sql "{sql}"'))
+def step_call_query_graph(mcp_app, context, db_name, sql):
+    _call_safe(mcp_app, "query_graph", context, db_name=db_name, sql=sql)
+
+
+@then("the query result contains a rows list")
+def step_assert_query_rows_list(context):
+    assert context["error"] is None, f"Unexpected error: {context['error']}"
+    assert "rows" in context["result"]
+    assert isinstance(context["result"]["rows"], list)
+
+
+@then("the query result contains a row_count field")
+def step_assert_query_row_count(context):
+    assert "row_count" in context["result"]
+    assert isinstance(context["result"]["row_count"], int)
+
+
+@then("a ValueError is raised for the query")
+def step_assert_value_error_for_query(context):
+    assert context["error"] is not None, "Expected a ValueError but no error was raised"
+    assert (
+        "SELECT" in str(context["error"]) or "ValueError" in type(context["error"]).__name__
+    ), f"Expected ValueError with SELECT hint, got: {context['error']}"
