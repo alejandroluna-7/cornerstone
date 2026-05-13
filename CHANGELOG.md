@@ -7,9 +7,14 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.47.0] — 2026-05-13
+
+- `feat(community)`: genericize project identity to Open Governance & Modernization Framework
+
 ## [0.46.1] — 2026-05-13
 
 - `fix(community)`: remediate public safety violations (issue #100)
+- `feat(community)`: genericize project identity to Open Governance & Modernization Framework
 
 ## [0.46.0] — 2026-05-13
 
