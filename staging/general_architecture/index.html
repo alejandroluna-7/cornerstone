@@ -790,10 +790,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#los-5-starters" class="md-nav__link">
+  <a href="#los-7-starters" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Los 5 Starters
+        Los 7 Starters
       
     </span>
   </a>
@@ -948,6 +948,61 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#schema-del-marker-cornerstone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schema del marker .cornerstone
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pipeline-starter-kedro-mcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pipeline Starter — Kedro + MCP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#agents-starter-repositorio-de-skills" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agents Starter — Repositorio de Skills
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adopcion-brownfield-cornerstone-adopt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adopción Brownfield — cornerstone adopt
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rtk-optimizacion-de-tokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RTK — Optimización de Tokens
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1075,6 +1130,10 @@
       
         
           
+        
+      
+        
+      
         
       
         
@@ -2856,6 +2915,62 @@
     
   
     ADR-0056: Integrate rtk and archaeology caching for token optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0056-upgrade-non-interactive-flag/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0056: Upgrade non interactive flag
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0057-dynamic-version-from-pyproject/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0057: Dynamic version from pyproject
   
 
     
@@ -5100,10 +5215,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#los-5-starters" class="md-nav__link">
+  <a href="#los-7-starters" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Los 5 Starters
+        Los 7 Starters
       
     </span>
   </a>
@@ -5258,6 +5373,61 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#schema-del-marker-cornerstone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schema del marker .cornerstone
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pipeline-starter-kedro-mcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pipeline Starter — Kedro + MCP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#agents-starter-repositorio-de-skills" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agents Starter — Repositorio de Skills
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adopcion-brownfield-cornerstone-adopt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adopción Brownfield — cornerstone adopt
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rtk-optimizacion-de-tokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RTK — Optimización de Tokens
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -5278,7 +5448,9 @@
 <h1 id="arquitectura-general-cornerstone">Arquitectura General — Cornerstone</h1>
 <blockquote>
 <p>Cornerstone es el scaffold de infraestructura agentic de DeAcero. Este documento describe sus componentes, cómo encajan entre sí, y cómo se integran con la Plataforma de Datos y Analítica del grupo.</p>
-<p>Para la visión futura y el roadmap ver <a href="../future/">future.md</a>.</p>
+<p>Para la visión futura y el roadmap ver <a href="../future/">future.md</a>.
+Para la referencia completa de comandos CLI ver <a href="../cli_reference/">cli_reference.md</a>.
+Para la guía de adopción brownfield ver <a href="../adopt/">adopt.md</a>.</p>
 </blockquote>
 <hr />
 <h2 id="posicion-en-el-ecosistema-deacero">Posición en el ecosistema DeAcero</h2>
@@ -5472,38 +5644,60 @@
 <li><strong><code>cornerstone/data/starters/</code></strong> — Catálogo de starters ocultando a cookiecutter como motor interno.</li>
 <li><strong><code>hooks/post_gen_project.py</code></strong> — post-generación: escribe el marker <code>.cornerstone</code>, parchea placeholders en <code>_copy_without_render</code> y genera el <code>.mcp.json</code> que conecta al agente con el Runtime MCP.</li>
 </ul>
-<h3 id="los-5-starters">Los 5 Starters</h3>
+<h3 id="los-7-starters">Los 7 Starters</h3>
 <table>
 <thead>
 <tr>
 <th>Starter</th>
 <th>Propósito</th>
+<th>Stack</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>base</code></td>
 <td>Proyecto genérico agentic con telemetría, ADR gate y skills comunes</td>
+<td>—</td>
 </tr>
 <tr>
 <td><code>cli</code></td>
 <td>CLI dual-mode (Factory + Runtime) con entrypoint y adaptadores aislados</td>
+<td>fastmcp</td>
 </tr>
 <tr>
 <td><code>mcp</code></td>
-<td>Servidor MCP con herramientas, recursos y prompts pre-configurados</td>
+<td>Servidor MCP puro, puertos y adaptadores, sin CLI</td>
+<td>fastmcp</td>
 </tr>
 <tr>
 <td><code>api</code></td>
-<td>API REST (FastAPI) con arquitectura hexagonal y skills de backend</td>
+<td>API REST (FastAPI) con arquitectura hexagonal, Alembic, dashboard HTML</td>
+<td>FastAPI, SQLAlchemy, Alembic</td>
+</tr>
+<tr>
+<td><code>pipeline</code></td>
+<td>Pipeline de datos Kedro con exposición MCP — nodos son funciones puras, el catálogo maneja todo I/O, herramientas MCP envuelven KedroSession</td>
+<td>Kedro 0.19, kedro-datasets, fastmcp</td>
 </tr>
 <tr>
 <td><code>archaeology</code></td>
-<td>Proyecto de arqueología legacy: retro-engineer, cobol-analyst, software-archeologist, KNOWLEDGE_BRIDGE.md y output/handoff/ pre-configurados</td>
+<td>Arqueología de sistemas legacy: retro-engineer, cobol-analyst, software-archeologist, KNOWLEDGE_BRIDGE.md y output/handoff/ pre-configurados</td>
+<td>SQUIT client</td>
+</tr>
+<tr>
+<td><code>agents</code></td>
+<td>Repositorio de skills gobernado por Cornerstone — estructura <code>SKILL.md</code> + <code>soul.md</code> + <code>evals/evals.json</code> + ADR gate por skill (ADR-0054)</td>
+<td>pytest</td>
 </tr>
 </tbody>
 </table>
+<p>Un starter adicional <code>common/</code> es un overlay que se superpone sobre cada starter para evitar
+configuration drift en infraestructura compartida (telemetría, tools, CI). No es scaffoldeable
+directamente.</p>
+<p><strong>Ejemplos:</strong></p>
 <div class="highlight"><pre><span></span><code>cornerstone<span class="w"> </span>new<span class="w"> </span>--starter<span class="w"> </span>archaeology<span class="w"> </span>--name<span class="w"> </span>my-legacy-system
+cornerstone<span class="w"> </span>new<span class="w"> </span>--starter<span class="w"> </span>pipeline<span class="w">    </span>--name<span class="w"> </span>dbt-pipeline
+cornerstone<span class="w"> </span>new<span class="w"> </span>--starter<span class="w"> </span>agents<span class="w">      </span>--name<span class="w"> </span>my-skill-library
 </code></pre></div>
 <h3 id="instrucciones-de-agente-multi-plataforma">Instrucciones de agente (multi-plataforma)</h3>
 <p>Cada archivo delega a <code>AGENTS.md</code> como fuente única de verdad:</p>
@@ -5935,6 +6129,287 @@ cornerstone<span class="w"> </span>sync<span class="w"> </span>--capabilities<sp
 </tr>
 </tbody>
 </table>
+<hr />
+<h2 id="schema-del-marker-cornerstone">Schema del marker <code>.cornerstone</code></h2>
+<p>El archivo <code>.cornerstone</code> (JSON) en la raíz del proyecto es el marcador de runtime que
+<code>detect_context()</code> busca para determinar el modo de operación del CLI.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;starter&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;api&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;capabilities&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;server&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;archaeology&quot;</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">&quot;agents_repo&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://github.com/deagentic/cornerstone-agents&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;agents_ref&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;main&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;cornerstone_version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0.45.1&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;generated_at&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2026-01-15T10:30:00Z&quot;</span><span class="p">,</span>
+
+<span class="w">  </span><span class="nt">&quot;agent_provider&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;claude&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;agent_model&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;claude-sonnet-4-6&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;agent_fallback_enabled&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+
+<span class="w">  </span><span class="nt">&quot;rtk&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;enabled&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;version&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;scope&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;project&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;install_method&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;install_dest&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;~/.local/bin/rtk&quot;</span>
+<span class="w">  </span><span class="p">},</span>
+
+<span class="w">  </span><span class="nt">&quot;adoption_stage&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;graduated&quot;</span>
+<span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Requerido</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>starter</code></td>
+<td>Sí</td>
+<td>Nombre del starter desde el que se generó el proyecto</td>
+</tr>
+<tr>
+<td><code>capabilities</code></td>
+<td>Sí</td>
+<td>Lista de capacidades para <code>cornerstone sync</code> (e.g., <code>["server", "archaeology"]</code>)</td>
+</tr>
+<tr>
+<td><code>agents_repo</code></td>
+<td>Sí</td>
+<td>URL del repositorio de skills (default: <code>deagentic/cornerstone-agents</code>)</td>
+</tr>
+<tr>
+<td><code>agents_ref</code></td>
+<td>Sí</td>
+<td>Branch o tag del repositorio de skills</td>
+</tr>
+<tr>
+<td><code>cornerstone_version</code></td>
+<td>Sí</td>
+<td>Versión de Cornerstone que generó o actualizó el proyecto</td>
+</tr>
+<tr>
+<td><code>generated_at</code></td>
+<td>Sí</td>
+<td>Timestamp ISO 8601 de la última generación/init</td>
+</tr>
+<tr>
+<td><code>agent_provider</code></td>
+<td>No</td>
+<td>Proveedor LLM activo: <code>claude</code> (default) o <code>gemini</code></td>
+</tr>
+<tr>
+<td><code>agent_model</code></td>
+<td>No</td>
+<td>Modelo LLM activo (default: <code>claude-opus-4-6</code>)</td>
+</tr>
+<tr>
+<td><code>agent_fallback_enabled</code></td>
+<td>No</td>
+<td>Si se habilita el fallback automático entre proveedores</td>
+</tr>
+<tr>
+<td><code>rtk</code></td>
+<td>No</td>
+<td>Configuración de RTK (ver <a href="../rtk/">RTK Integration</a>)</td>
+</tr>
+<tr>
+<td><code>adoption_stage</code></td>
+<td>No</td>
+<td>Solo en proyectos adoptados (brownfield). Valores: <code>pre-adoption</code>, <code>phase-4</code>, <code>phase-5</code>, <code>adr-enforced</code>, <code>coverage-enforced</code>, <code>graduated</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Prioridad de configuración de LLM</strong> (ADR-0053):
+1. Variables de entorno: <code>CORNERSTONE_AGENT_PROVIDER</code>, <code>CORNERSTONE_AGENT_MODEL</code>
+2. Campos en <code>.cornerstone</code>: <code>agent_provider</code>, <code>agent_model</code>
+3. Defaults: <code>claude</code>, <code>claude-opus-4-6</code></p>
+<p>Modificar via CLI (no editar manualmente):
+<div class="highlight"><pre><span></span><code>cornerstone<span class="w"> </span>config<span class="w"> </span>--provider<span class="w"> </span>gemini<span class="w"> </span>--model<span class="w"> </span>gemini-2.5-pro
+cornerstone<span class="w"> </span>config<span class="w"> </span>--fallback<span class="w"> </span><span class="nb">true</span>
+</code></pre></div></p>
+<hr />
+<h2 id="pipeline-starter-kedro-mcp">Pipeline Starter — Kedro + MCP</h2>
+<p>El starter <code>pipeline</code> (ADR-0040) genera un proyecto Kedro con exposición MCP nativa:</p>
+<ul>
+<li><strong><code>domain/</code></strong>: nodos Kedro — funciones puras <code>(inputs: dict) -&gt; dict</code>, sin efectos de borde</li>
+<li><strong><code>adapters/outbound/catalog.py</code></strong>: wrapper sobre <code>KedroDataCatalog</code> — toda I/O pasa por aquí</li>
+<li><strong><code>adapters/outbound/runner.py</code></strong>: invoca <code>KedroSession</code> desde la capa de adaptadores</li>
+<li><strong><code>adapters/inbound/mcp.py</code></strong>: expone <code>run_pipeline</code> y <code>list_datasets</code> como herramientas MCP</li>
+<li><strong><code>pipeline_registry.py</code></strong>: registro de pipelines en el estilo Kedro estándar</li>
+</ul>
+<p><strong>Variables adicionales del template:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Default</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kedro_version</code></td>
+<td><code>0.19</code></td>
+<td>Versión de Kedro a fijar en <code>pyproject.toml</code></td>
+</tr>
+<tr>
+<td><code>bigquery_project</code></td>
+<td><code>""</code></td>
+<td>ID del proyecto BigQuery para datasets GBQ</td>
+</tr>
+<tr>
+<td><code>graph_service_url</code></td>
+<td><code>""</code></td>
+<td>URL del graph-service MCP para descubrimiento</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="agents-starter-repositorio-de-skills">Agents Starter — Repositorio de Skills</h2>
+<p>El starter <code>agents</code> (ADR-0054) genera un repositorio gobernado para almacenar y evolucionar
+skills propios del equipo. Estructura generada:</p>
+<div class="highlight"><pre><span></span><code>&lt;project-slug&gt;/
+├── skills/
+│   └── &lt;skill-name&gt;/
+│       ├── SKILL.md          ← instrucciones de comportamiento del agente
+│       ├── soul.md           ← invariantes no negociables (requiere ADR para cambiar)
+│       └── evals/
+│           └── evals.json    ← casos de prueba del comportamiento esperado
+├── tools/
+│   ├── validate_skill.py     ← valida la estructura SKILL.md + soul.md
+│   ├── validate_evals.py     ← ejecuta los casos de prueba en evals.json
+│   ├── validate_paths.py     ← verifica rutas y referencias entre artefactos
+│   └── adr_gate.py           ← ADR gate adaptado para cambios de soul.md
+├── tests/
+│   ├── test_validate_skill.py
+│   ├── test_validate_evals.py
+│   └── test_validate_paths.py
+├── docs/adr/
+├── AGENTS.md
+└── .cornerstone
+</code></pre></div>
+<p><strong>CI enforcea:</strong>
+- Cada cambio a <code>soul.md</code> requiere un ADR en <code>docs/adr/</code>
+- <code>validate_evals.py</code> corre en cada PR para detectar regresiones de comportamiento
+- Los skills se sincronizan automáticamente a proyectos Cornerstone via <code>cornerstone sync</code></p>
+<hr />
+<h2 id="adopcion-brownfield-cornerstone-adopt">Adopción Brownfield — <code>cornerstone adopt</code></h2>
+<p>El comando <code>cornerstone adopt</code> (ADR-0055) implementa un pipeline de 5 fases para migrar
+proyectos existentes sin romperlos. Ver la documentación completa en <a href="../adopt/">adopt.md</a>.</p>
+<p><strong>Fases del pipeline:</strong></p>
+<div class="highlight"><pre><span></span><code>Phase 1 — ARCHAEOLOGY (automático)
+  detect.py analiza el árbol del proyecto
+  Produce: lenguaje, frameworks, estado de tests, forma del CI, estilo de arquitectura
+
+Phase 2 — TARGET DESIGN (automático)
+  Mapea hallazgos → archetype objetivo (base/cli/api/pipeline/agents/mcp)
+  Genera pasos ordenados y reversibles de migración
+
+Phase 3 — HUMAN CHECKPOINT (interactivo)
+  Muestra diff de estado actual vs. target
+  El usuario aprueba / modifica / cancela
+  Crea rama git: adopt/&lt;project-name&gt;
+
+Phase 4 — PILOTADO + SWARM DE AGENTES (interactivo)
+  Humano pilota paso a paso
+  skill project-adopter orquesta agentes paralelos
+  Gates en modo WARN (CI exitoso pero no bloqueante)
+
+Phase 5 — APLICACIÓN DE GOVERNANCE (automático)
+  Escribe el marker .cornerstone
+  Gates gradúan: warn → enforce
+</code></pre></div>
+<p><strong>Gate Graduation</strong> — estados en <code>.cornerstone.adoption_stage</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Gates en WARN</th>
+<th>Gates en ENFORCE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pre-adoption</code></td>
+<td>adr-gate, coverage-gate, gitops-gate, commit-gate</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>phase-4</code></td>
+<td>adr-gate, coverage-gate, gitops-gate</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>phase-5</code></td>
+<td>coverage-gate, gitops-gate</td>
+<td>adr-gate</td>
+</tr>
+<tr>
+<td><code>adr-enforced</code></td>
+<td>coverage-gate, gitops-gate</td>
+<td>adr-gate</td>
+</tr>
+<tr>
+<td><code>coverage-enforced</code></td>
+<td>gitops-gate</td>
+<td>adr-gate, coverage-gate</td>
+</tr>
+<tr>
+<td><code>graduated</code></td>
+<td>—</td>
+<td>Todos</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="rtk-optimizacion-de-tokens">RTK — Optimización de Tokens</h2>
+<p>RTK (Rust Token Killer, ADR-0058) es un proxy CLI que comprime la salida de herramientas
+comunes antes de que entre al contexto del agente. En entornos DeAcero donde Claude Sonnet
+(Tier-3) es el modelo primario y el token budget es la principal restricción de costo, RTK
+es la optimización de mayor leverage por sesión.</p>
+<p><strong>Reducción típica:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Sin RTK</th>
+<th>Con RTK</th>
+<th>Reducción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git status</code> (100 archivos)</td>
+<td>~4 000 tokens</td>
+<td>~400 tokens</td>
+<td>90%</td>
+</tr>
+<tr>
+<td><code>pytest</code> (200 tests)</td>
+<td>~12 000 tokens</td>
+<td>~1 200 tokens</td>
+<td>90%</td>
+</tr>
+<tr>
+<td><code>ruff check</code> (limpio)</td>
+<td>~300 tokens</td>
+<td>~50 tokens</td>
+<td>83%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Instalación rápida:</strong></p>
+<div class="highlight"><pre><span></span><code>cornerstone<span class="w"> </span>rtk<span class="w"> </span>install<span class="w"> </span>--method<span class="w"> </span>binary
+cornerstone<span class="w"> </span>rtk<span class="w"> </span>init<span class="w"> </span>--scope<span class="w"> </span>project
+<span class="nb">source</span><span class="w"> </span>activate_rtk.sh
+</code></pre></div>
+<p>Ver la guía completa en <a href="../rtk/">rtk.md</a>.</p>
+<p>La configuración RTK vive en el bloque <code>rtk</code> del marker <code>.cornerstone</code>. El starter <code>base</code>
+incluye un prompt <code>enable_rtk</code> durante la generación. En proyectos existentes se puede
+activar añadiendo el bloque <code>rtk</code> manualmente y corriendo <code>cornerstone rtk install &amp;&amp; cornerstone rtk init</code>.</p>
 
 
 
