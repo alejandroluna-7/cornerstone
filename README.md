@@ -5,17 +5,17 @@
 [![Code style: ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 [![Quality Gate Status](https://snr.kronosb.com/api/project_badges/measure?project=DAGENTIC-CornerStone&metric=alert_status)](https://snr.kronosb.com/dashboard?id=DAGENTIC-CornerStone)
 
-**Cornerstone** es la infraestructura de scaffolding de DeAcero para proyectos Python con Agentic CI/CD. Provee el ecosistema completo de agentes IA — instrucciones, skills, herramientas, observabilidad y mandato ADR-first — preconfigurado y listo para usar desde el día uno.
+**Cornerstone** is an Open Governance & Modernization Framework for Agentic Software Engineering. It provides a complete ecosystem for AI agents—instructions, skills, tools, observability, and an ADR-first mandate—preconfigured to accelerate the modernization of complex source systems.
 
-> **Misión deagentic:** Comprimir el tiempo y costo de modernización de sistemas legacy via Agentic Pipelines — de forma horizontal, entre todos los equipos del grupo.
+> **Modernization Mission:** Compress the time and cost of modernizing legacy infrastructure via Agentic Pipelines—decoupling business logic from technical debt through autonomous agent coordination.
 
-Cornerstone es el punto de entrada operativo hacia la **Fase F3 "Agents operate"** del roadmap de datos de DeAcero: la fase donde los agentes dejan de ser asistentes y pasan a operar la plataforma de forma autónoma.
+Cornerstone is the operational entry point for the **"Agents Operate"** phase of digital transformation: where agents move from being assistants to autonomously managing and evolving the platform.
 
 ---
 
-## Contexto estratégico
+## Strategic Context
 
-DeAcero opera cientos de instancias de bases de datos, cientos de repositorios en decenas de proyectos, millones de líneas de código predominantemente en C#/VB.NET, y decenas de sistemas legacy con tickets activos. La Plataforma de Datos y Analítica tiene como meta un alto Índice de Madurez Analítica para 2026.
+Originally developed for the **DeAcero Modernization Roadmap**, Cornerstone has successfully governed the modernization of hundreds of database instances, millions of lines of C#/.NET code, and dozens of legacy business systems. Today, it is an open-source framework for any organization looking to scale their agentic engineering capabilities with high governance and traceability.
 
 El camino de modernización está estructurado en **4 fases** (F0-F3). Cornerstone habilita la fase primera, y ultima
 
@@ -41,20 +41,20 @@ cornerstone new
 
 ---
 
-## Qué obtienes
+## What's Included
 
-| Componente | Ubicación | Propósito |
+| Component | Location | Purpose |
 |---|---|---|
-| Instrucciones de agente | `AGENTS.md` (router), `CLAUDE.md`, `GEMINI.md` | Enrutamiento jerárquico por contexto (ADR-0029) |
-| Skills de agentes | `.agents/skills/` | Composed capabilities via sparse-checkout de `deagentic/cornerstone-agents` |
-| Herramientas de discovery | `tools/software/discovery/` | SQUIT client, SQL topology, call tree, decompilers y más |
-| ADR gate | `tools/check_adr_gate.py` | Bloquea merges en cambios de librería sin ADR |
-| CI/CD | `.github/workflows/ci.yml` | ADR gate + tests + emisión de telemetría |
-| SDK de telemetría | `.telemetry/` | Observabilidad cross-team — fire-and-forget, opt-in |
-| Variables de entorno | `.env` / `.env.example` | Todas las vars centralizadas |
-| Setup multiplataforma | `setup/install.sh`, `setup/install.bat` | Linux/Mac y Windows |
-| Sync automático | `cornerstone sync` | Sincroniza solo los skills necesarios para el proyecto |
-| Skills TDD+BDD | `.agents/skills/software/quality/` | `tech-lead`, `tdd-developer`, `qa-validator`: el equipo de desarrollo que garantiza calidad desde el inicio (ADR-0039) |
+| Agent Instructions | `AGENTS.md` (router), `CLAUDE.md`, `GEMINI.md` | Hierarchical context-based routing (ADR-0029) |
+| Agent Skills | `.agents/skills/` | Composed capabilities via sparse-checkout of `deagentic/cornerstone-agents` |
+| Discovery Tools | `tools/software/discovery/` | SQUIT client, SQL topology, call tree, decompilers, and more |
+| ADR Gate | `tools/check_adr_gate.py` | Enforces documentation-first development for core logic changes |
+| CI/CD Infrastructure | `.github/workflows/ci.yml` | Integrated ADR gate + testing + telemetry emission |
+| Telemetry SDK | `.telemetry/` | Cross-team observability — fire-and-forget, opt-in |
+| Environment Config | `.env` / `.env.example` | Centralized project and secret management |
+| Multi-platform Setup | `setup/install.sh`, `setup/install.bat` | Native installation for Linux/Mac and Windows |
+| Auto-Sync | `cornerstone sync` | Synchronizes only the specific skills required for the project |
+| Quality Skills (TDD+BDD) | `.agents/skills/software/quality/` | `tech-lead`, `tdd-developer`, `qa-validator`: the core engineering team (ADR-0039) |
 
 ---
 

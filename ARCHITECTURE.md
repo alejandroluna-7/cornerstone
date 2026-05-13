@@ -1,16 +1,10 @@
-# ADR-02-001: Cornerstone Unified Architecture & Source of Truth
+# Cornerstone Unified Architecture & Source of Truth
 
 ## 1. Context and Problem Statement
 
-Over its lifecycle, the Cornerstone agentic infrastructure has evolved through 52 independent Architecture Decision Records (ADRs). While these records capture the "why" of individual decisions, the lack of a centralized, unified technical blueprint creates friction for debugging, onboarding, and implementing cross-cutting features.
+Cornerstone is the foundational Open Governance & Modernization Framework designed to accelerate technical modernization through generative AI while standardizing software quality. It is simultaneously a **governance framework** (enforcing CI/CD quality gates) and an **agentic toolkit** (infrastructure enabling multi-agent collaboration).
 
-Cornerstone is the foundational agentic infrastructure scaffolding for the DeAcero group. It accelerates technical modernization through generative AI while standardizing software quality. It is simultaneously a **governance framework** (enforcing CI/CD quality gates) and an **agentic toolkit** (infrastructure enabling multi-agent collaboration).
-
-We need a single, authoritative document that captures the actual implementation, the underlying architectural philosophy, and all operational details required to maintain, debug, and extend Cornerstone.
-
-## 2. Decision Outcome
-
-This document (`ADR-02-001`) is established as the definitive source of truth for the Cornerstone architecture. It synthesizes the system's runtime behavior, repository structure, agentic pipelines, and governance mechanisms.
+This document serves as the definitive technical blueprint, synthesizing the system's runtime behavior, repository structure, agentic pipelines, and governance mechanisms.
 
 The overarching philosophy driving this architecture is **Governance Delivery**: opt-in governance is not governance. Every generated project must enforce the organization's quality, security, and architectural standards from commit zero. Agents are not exempt from these rules; the system is designed to govern both human and AI-generated code.
 
@@ -18,36 +12,36 @@ The overarching philosophy driving this architecture is **Governance Delivery**:
 
 ## 3. System Ecosystem & Position
 
-Cornerstone bridges DeAcero's Legacy Systems (250+ SQL Server instances, 65 C#/.NET applications) to the Modern Platform on GCP (BigQuery, dbt, AlloyDB, Cloud Composer).
+Cornerstone bridges Legacy Source Systems (e.g., SQL Server, C#/.NET, COBOL) to Modern Target Platforms (e.g., GCP, BigQuery, dbt, AlloyDB).
 
 ```mermaid
 graph TB
-    subgraph deacero["Plataforma de Datos y Analítica — DeAcero"]
+    subgraph enterprise["Enterprise Data Ecosystem"]
         direction TB
-        subgraph legacy["Sistemas Legacy"]
-            SQL["Cientos de instancias SQL Server"]
-            APPS["Decenas de sistemas\nMillones de líneas C#/VB.NET"]
-            BB["Cientos de repos Bitbucket\nDecenas de proyectos"]
+        subgraph legacy["Source Systems (Legacy)"]
+            SQL["Database Instances"]
+            APPS["Legacy Applications\nMultiple Languages"]
+            BB["Version Control Repositories"]
         end
 
-        subgraph modern["Plataforma Moderna (GCP)"]
-            BQ["BigQuery\nDWH central"]
-            DBT["dbt\nSilver/Gold"]
-            ALDB["AlloyDB ODS\nHundreds of tables"]
-            COMP["Cloud Composer 2\nOrquestación"]
+        subgraph modern["Target Platform (Modern)"]
+            BQ["Cloud Data Warehouse"]
+            DBT["Modern Data Stack"]
+            ALDB["Operational Data Store"]
+            COMP["Orchestration Engine"]
         end
 
-        subgraph agents["Capa Agentic (F3 target)"]
-            CS["⬡ Cornerstone\nScaffold + Skills + Telemetría"]
-            SQUIT_SVC["SQUIT MCP\nMillions of SQL objects"]
-            OBS["Observability Service\nFastAPI + PostgreSQL"]
+        subgraph agents["Agentic Governance Layer"]
+            CS["⬡ Cornerstone\nScaffold + Skills + Telemetry"]
+            SQUIT_SVC["Discovery MCP\nSemantic Search"]
+            OBS["Observability Service\nCentralized Telemetry"]
         end
     end
 
     legacy -->|Archaeology Pipeline| CS
-    CS -->|modernización guiada| modern
-    CS -->|telemetría de agentes| OBS
-    CS -->|búsqueda semántica| SQUIT_SVC
+    CS -->|Guided Modernization| modern
+    CS -->|Agent Telemetry| OBS
+    CS -->|Semantic Discovery| SQUIT_SVC
 ```
 
 ---

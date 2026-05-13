@@ -1,7 +1,7 @@
 [project]
 name = "cornerstone-agentic-ci"
-version = "0.46.0"
-description = "Agentic CI template infrastructure for DeAcero"
+version = "0.46.1"
+description = "Open Governance & Modernization Framework for Agentic Software Engineering"
 requires-python = ">=3.11"
 dependencies = [
     "PyYAML>=6.0",

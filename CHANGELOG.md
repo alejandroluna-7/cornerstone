@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.46.1] — 2026-05-13
+
+- `fix(community)`: remediate public safety violations (issue #100)
+
 ## [0.46.0] — 2026-05-13
 
 - `feat(community)`: install public safety enforcement for Community Beta V1 (ADR-0066)

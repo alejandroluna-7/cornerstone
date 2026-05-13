@@ -14,8 +14,8 @@ cornerstone --mode runtime sync
 
 ## 2. Project Mandate
 * **Repository:** `github.com/deagentic/cornerstone`
-* **Description:** Cornerstone — the CLI factory and runtime infrastructure for DeAcero Agentic CI.
-* **Core Objective:** Evolve and maintain the Cornerstone framework, CLI, and reference archetypes.
+* **Description:** Cornerstone — the Open Governance & Modernization Framework for Agentic Software Engineering.
+* **Core Objective:** Evolve and maintain the Cornerstone framework, CLI, and universal modernization archetypes.
 
 ## 3. Universal Rules
 - **ADR-First:** Write an ADR before changing any core logic or template structure. CI enforces this.
