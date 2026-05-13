@@ -276,12 +276,11 @@ def _build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Only check for updates and print a warning if available",
     )
-
     upgrade_p.add_argument(
         "--yes",
         "-y",
         action="store_true",
-        help="Auto-approve the update (non-interactive mode)",
+        help="Skip confirmation prompt (for non-interactive / CI use)",
     )
 
     update_p = subparsers.add_parser(

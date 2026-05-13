@@ -79,9 +79,10 @@ def _apply_update(branch: str, remote_version: str, yes: bool = False) -> int:
                 f"Do you want to update to {remote_version} now? [y/N]: "
             ).strip()
         except EOFError:
-            print("\nNon-interactive environment detected. Use --yes to auto-approve.")
+            print(
+                "\nNo TTY detected — run 'cornerstone upgrade --yes' to update non-interactively."
+            )
             return 1
-
     if ans.lower() != "y":
         print("Update aborted.")
         return 0

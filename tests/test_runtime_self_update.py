@@ -32,7 +32,7 @@ def test_apply_update_eof_error(capsys):
         rc = _apply_update("staging", "1.0.0", yes=False)
         assert rc == 1
         out = capsys.readouterr().out
-        assert "Non-interactive environment detected" in out
+        assert "No TTY detected" in out
 
 
 @patch("cornerstone.runtime.self_update._fetch_remote_version")
