@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.46.0] — 2026-05-13
+
+- `feat(community)`: install public safety enforcement for Community Beta V1 (ADR-0066)
+
 ## [0.45.2] — 2026-05-12
 
 - `fix(upgrade)`: handle EOFError and add --yes flag for non-interactive use (ADR-0056)

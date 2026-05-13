@@ -67,7 +67,7 @@ New `services/observability/.env.example` with `POSTGRES_PASSWORD=change_me_in_p
 #### F2: Internal IP address committed in `.env.example`
 
 **OWASP:** CICD-SEC-6 (leaks network topology)
-**Evidence:** `AGENTIC_TELEMETRY_URL=http://VPS-IP-REDACTED:8000` in tracked `.env.example`.
+**Evidence:** `AGENTIC_TELEMETRY_URL=http://<VPS_IP>:8000` in tracked `.env.example`.
 
 **Decision:** Replace with a placeholder. Internal IPs must not appear in any committed file.
 

@@ -459,7 +459,7 @@ python tools/software/discovery/squit_client.py \
 
 **When to Use** — Semantic search over DeAcero's 5.7 M legacy SQL objects when the exact name is unknown. Consult `.agents/skills/squit.md` for full workflow.
 
-**Constraints** — Requires `SQUIT_API_KEY` (see `.env.example`) and network access to `squit-mcp.deacero.us`. Not usable in air-gapped environments.
+**Constraints** — Requires `SQUIT_API_KEY` (see `.env.example`) and network access to `<SQUIT_MCP_URL>`. Not usable in air-gapped environments.
 
 ---
 

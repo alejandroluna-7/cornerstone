@@ -92,7 +92,7 @@ El CLI es la capa de orquestación del ecosistema. Hoy ya existen comandos funci
 
 ```bash
 cornerstone sync     # sync skills/tools desde deagentic/cornerstone (o KDB)
-cornerstone deploy   # levanta services/observability/ en VPS-IP-REDACTED
+cornerstone deploy   # levanta services/observability/ en <VPS_IP>
 cornerstone graph    # genera diagrama Mermaid dinámico del proyecto actual
 ```
 
@@ -108,10 +108,10 @@ cornerstone graph > docs/general_architecture.md
 `services/observability/` está completo. El deployment planificado usa el servidor existente:
 
 ```
-Servidor:  VPS-IP-REDACTED
+Servidor:  <VPS_IP>
 Stack:     Docker Compose (ya instalado, nginx-proxy activo)
 Servicios: postgres:16-alpine + FastAPI + uvicorn
-URL:       http://VPS-IP-REDACTED:8000
+URL:       http://<VPS_IP>:8000
 
 Activación org-wide:
   Configurar AGENTIC_TELEMETRY_URL como GitHub org secret
@@ -191,7 +191,7 @@ graph TB
     MCP_KDB --> consumers
 ```
 
-La KDB unifica el conocimiento distribuido en 117 espacios de Confluence, 645 repos de Bitbucket, y los ADRs de todos los proyectos — haciéndolo consultable semánticamente desde cualquier sesión de agente.
+La KDB unifica el conocimiento distribuido en 117 espacios de Confluence, cientos de repos de Bitbucket, y los ADRs de todos los proyectos — haciéndolo consultable semánticamente desde cualquier sesión de agente.
 
 **Evolución del sync — mismo contrato, diferente backend:**
 
@@ -208,18 +208,18 @@ cornerstone sync                       cornerstone sync
 
 ## Alineación con el Plan de Modernización de DeAcero
 
-Cornerstone es el vehículo técnico que conecta la **misión deagentic** ("comprimir tiempo y costo de modernización via Agentic Pipelines") con el **plan estratégico de la Plataforma D&A** (Índice de Madurez 4.5, $884M MXN en pipeline de proyectos):
+Cornerstone es el vehículo técnico que conecta la **misión deagentic** ("comprimir tiempo y costo de modernización via Agentic Pipelines") con el **plan estratégico de la Plataforma D&A** (alto Índice de Madurez, pipeline de proyectos de alto valor):
 
 ```mermaid
 graph LR
     subgraph vision["Visión estratégica DeAcero"]
         COE["CoE D&A\nMaturity 4.5 — 2026"]
-        ROI["$884M MXN\nen pipeline"]
+        ROI["Alto retorno de inversión\nen pipeline"]
         F3["F3: Agents operate\n11 MCP agents"]
     end
 
     subgraph cornerstone["Cornerstone habilita"]
-        ARCH["Archaeology Pipeline\nEntender 250+ SQL Servers\n13M líneas de código"]
+        ARCH["Archaeology Pipeline\nEntender sistemas legacy\nmillones de líneas de código"]
         INFRA["Infraestructura agentic\nADR-first · Skills · Telemetría"]
         OPS["Operación autónoma\n11 agentes MCP scaffoldeados"]
     end

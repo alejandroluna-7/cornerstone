@@ -702,7 +702,7 @@ python tools/software/discovery/squit_client.py \
 **Constraints**
 
 - Requires `SQUIT_API_KEY` environment variable. If missing, the call fails with an HTTP error — check `.env` and `.env.example`.
-- Requires network access to `squit-mcp.deacero.us`. Not usable in air-gapped environments.
+- Requires network access to `<SQUIT_MCP_URL>`. Not usable in air-gapped environments.
 - `requests` package must be installed (`pip install requests`).
 
 **Example**
