@@ -67,3 +67,4 @@
 | ADR-0064 | _Reserved — crisol-gateway VPS staging deploy_ | — | — |
 | ADR-0065 | _Reserved — ADR Gate cross-repo awareness_ | — | — |
 | [ADR-0066](ADR-0066-community-edition-public-safety.md) | Cornerstone Community Edition — Public Safety Enforcement | Accepted | 2026-05-13 |
+| [ADR-0067](ADR-0067-sonarqube-github-issues-sync.md) | SonarQube → GitHub Issues Bidirectional Sync | Accepted | 2026-05-13 |

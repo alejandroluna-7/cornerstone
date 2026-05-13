@@ -1,0 +1,54 @@
+name: SonarQube → GitHub Issues Sync
+
+on:
+  repository_dispatch:
+    types: [sonarqube-analysis-completed]
+  # Fallback: run daily to catch any missed webhooks
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+    inputs:
+      severity:
+        description: "Severity filter (e.g. BLOCKER,CRITICAL). Leave empty for all."
+        required: false
+        default: ""
+      dry_run:
+        description: "Dry run (true/false)"
+        required: false
+        default: "false"
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # full history needed for git blame
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Sync SonarQube issues to GitHub
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL }}
+          SONAR_PROJECT_KEY: DAGENTIC-CornerStone
+          GH_REPO: deagentic/cornerstone
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          EXTRA_ARGS=""
+          if [ -n "${{ github.event.inputs.severity }}" ]; then
+            EXTRA_ARGS="--severity ${{ github.event.inputs.severity }}"
+          fi
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            EXTRA_ARGS="$EXTRA_ARGS --dry-run"
+          fi
+          python3 tools/sonar_sync.py $EXTRA_ARGS
