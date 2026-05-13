@@ -48,6 +48,9 @@ _EXEMPT_FRAGMENTS = [
     "{{cookiecutter.",  # cookiecutter template variables — never block
 ]
 
+#: Branch prefixes exempt from the ADR mandate (e.g. emergency hotfixes).
+_EXEMPT_BRANCH_PREFIXES = ("hotfix/",)
+
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -97,6 +100,25 @@ def _needs_adr(file_path: str) -> bool:
     return p.suffix in _ADR_REQUIRED_EXTENSIONS
 
 
+def _current_branch() -> str:
+    try:
+        result = subprocess.run(
+            ["git", "symbolic-ref", "--short", "HEAD"],
+            capture_output=True,
+            text=True,
+            timeout=5,
+        )
+        return result.stdout.strip()
+    except Exception:
+        return ""
+
+
+def _on_exempt_branch() -> bool:
+    """True when the current branch is exempt from the ADR mandate (hotfix/*)."""
+    branch = _current_branch()
+    return any(branch.startswith(p) for p in _EXEMPT_BRANCH_PREFIXES)
+
+
 def _has_pending_adr() -> bool:
     """True if a new ADR file is staged or untracked in the ADR directory."""
     try:
@@ -114,6 +136,35 @@ def _has_pending_adr() -> bool:
     except Exception:
         # Fail-open: if git is unavailable, don't block work
         return True
+
+
+def _precommit_check() -> int:
+    """Pre-commit mode: exit 0 if ADR mandate is satisfied, 1 if not."""
+    if _on_exempt_branch():
+        return 0
+    try:
+        result = subprocess.run(
+            ["git", "diff", "--cached", "--name-only", "--diff-filter=ACM"],
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+        staged = result.stdout.splitlines()
+    except Exception:
+        return 0  # fail-open if git unavailable
+    if not any(_needs_adr(f) for f in staged):
+        return 0
+    if _has_pending_adr():
+        return 0
+    branch = _current_branch()
+    print(
+        f"ADR MANDATE: staged files on '{branch}' require an ADR.\n"
+        f"  Write docs/adr/ADR-NNNN-<title>.md and stage it.\n"
+        f"  See docs/adr/index.md for the next ADR number.\n"
+        f"  Exempt branches: hotfix/*",
+        file=sys.stderr,
+    )
+    return 1
 
 
 def _log_bypass(reason: str, file_path: str, context: str) -> None:
@@ -181,6 +232,9 @@ def run(raw: str = "") -> dict:
         _log_bypass(_BYPASS_TOKEN, file_path, raw[:80])
         return _allow()
 
+    if _on_exempt_branch():
+        return _allow()
+
     if not _needs_adr(file_path):
         return _allow()
 
@@ -191,6 +245,8 @@ def run(raw: str = "") -> dict:
 
 
 def main() -> int:
+    if "--pre-commit" in sys.argv:
+        return _precommit_check()
     arguments_env = os.environ.get("ARGUMENTS", "")
     gemini_mode = bool(arguments_env)
     raw = arguments_env or _read_stdin()

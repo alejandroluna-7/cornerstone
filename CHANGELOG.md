@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.48.0] — 2026-05-13
+
+- `feat(tooling)`: SonarQube → GitHub Issues sync pipeline (ADR-0067)
+
 ## [0.47.0] — 2026-05-13
 
 - `feat(community)`: genericize project identity to Open Governance & Modernization Framework
