@@ -58,3 +58,11 @@ repos:
           language: python
           pass_filenames: false
           always_run: true
+
+        - id: pytest
+          name: Unit tests
+          entry: python -m pytest tests/ -q --tb=short --ignore=tests/e2e_swarm
+          language: python
+          pass_filenames: false
+          always_run: true
+          stages: [pre-push]

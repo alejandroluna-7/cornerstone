@@ -69,3 +69,4 @@
 | [ADR-0066](ADR-0066-community-edition-public-safety.md) | Cornerstone Community Edition — Public Safety Enforcement | Accepted | 2026-05-13 |
 | [ADR-0067](ADR-0067-sonarqube-github-issues-sync.md) | SonarQube → GitHub Issues Bidirectional Sync | Accepted | 2026-05-13 |
 | [ADR-0068](ADR-0068-adr-gate-hotfix-exemption-and-precommit-enforcement.md) | ADR Gate — Hotfix Exemption and Pre-Commit Enforcement Layer | Accepted | 2026-05-13 |
+| [ADR-0069](ADR-0069-pytest-pre-push-gate.md) | Pytest Unit-Test Gate at Pre-Push | Accepted | 2026-05-13 |

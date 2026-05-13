@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.48.1] — 2026-05-13
+
+- `fix(adr-gate)`: exempt hotfix/* branches and add pre-commit enforcement layer
+
 ## [0.48.0] — 2026-05-13
 
 - `feat(tooling)`: SonarQube → GitHub Issues sync pipeline (ADR-0067)
