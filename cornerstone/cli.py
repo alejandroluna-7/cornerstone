@@ -283,13 +283,6 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Skip confirmation prompt (for non-interactive / CI use)",
     )
 
-    upgrade_p.add_argument(
-        "--yes",
-        "-y",
-        action="store_true",
-        help="Auto-approve the update (non-interactive mode)",
-    )
-
     update_p = subparsers.add_parser(
         "update", help="Update project to latest template version"
     )
