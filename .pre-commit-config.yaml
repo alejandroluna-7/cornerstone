@@ -44,3 +44,10 @@ repos:
           language: python
           types: [python]
           pass_filenames: false
+
+        - id: check-public-safety
+          name: Public Safety Scan (community edition)
+          entry: python tools/check_public_safety.py --mode staged
+          language: python
+          pass_filenames: false
+          always_run: true
