@@ -301,6 +301,28 @@ def _check_adoption_stage(project_root: Path) -> bool:
     return True
 
 
+def _check_rtk(project_root: Path, fix: bool) -> bool:
+    """RTK optional check (ADR-0058 §3, ADR-0046 pattern)."""
+    from cornerstone.runtime.rtk import (  # noqa: PLC0415
+        _check_rtk_health,
+        _read_rtk_marker,
+        install_rtk,
+    )
+
+    rtk = _read_rtk_marker(project_root)
+    if not rtk.get("enabled", False):
+        return True  # ADR-0046: not configured — skip silently
+
+    ok = _check_rtk_health(project_root)
+    if not ok and fix:
+        logger.info("  -> Fixing: running 'cornerstone rtk install'...")
+        method = rtk.get("install_method", "cargo")
+        version = rtk.get("pinned_version", "latest") or "latest"
+        result = install_rtk(method=method, version=version)
+        return result == 0
+    return ok
+
+
 def run_doctor(project_root: Path, fix: bool = False) -> int:
     """Run diagnostics and optionally fix issues."""
     logger.info("\n[doctor] Running diagnostics...")
@@ -315,6 +337,7 @@ def run_doctor(project_root: Path, fix: bool = False) -> int:
         _check_skills_sync(project_root, fix),
         _check_hooks(project_root, fix),
         _check_adoption_stage(project_root),
+        _check_rtk(project_root, fix),
     ]
 
     issues_found = results.count(False)

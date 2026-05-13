@@ -11,7 +11,7 @@ from cornerstone.runtime.eval import run_evaluation, _get_swarm_command
 def test_run_evaluation_dry_run(mock_copy, mock_scaffold, mock_run, tmp_path):
     mock_run.return_value.returncode = 0
 
-    def fake_copy(src, dst):
+    def fake_copy(src, dst, **kwargs):
         Path(dst).mkdir(parents=True, exist_ok=True)
         (Path(dst) / "objective.md").write_text("test")
 
@@ -32,7 +32,7 @@ def test_run_evaluation_dry_run(mock_copy, mock_scaffold, mock_run, tmp_path):
 def test_run_evaluation_real(mock_copy, mock_scaffold, mock_run, tmp_path):
     mock_run.return_value.returncode = 0
 
-    def fake_copy(src, dst):
+    def fake_copy(src, dst, **kwargs):
         Path(dst).mkdir(parents=True, exist_ok=True)
         (Path(dst) / "objective.md").write_text("test")
 

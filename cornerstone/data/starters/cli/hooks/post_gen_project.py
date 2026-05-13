@@ -128,12 +128,36 @@ def rename_templates() -> None:
         os.rename("pyproject.toml.template", "pyproject.toml")
 
 
+def _write_rtk_block() -> None:
+    """Write RTK block into .cornerstone when enable_rtk is set (ADR-0058 §5c)."""
+    if "{{ cookiecutter.enable_rtk }}" not in ("True", "true", "1"):
+        return
+    try:
+        with open(".cornerstone", "r", encoding="utf-8") as f:
+            marker = json.load(f)
+        marker["rtk"] = {
+            "enabled": False,
+            "pinned_version": None,
+            "scope": "project",
+            "install_method": None,
+            "install_dest": "~/.local/bin/rtk",
+        }
+        with open(".cornerstone", "w", encoding="utf-8") as f:
+            json.dump(marker, f, indent=2)
+        print("  wrote: .cornerstone (+ rtk block)")
+        print("  RTK is configured but disabled by default.")
+        print("  To activate: cornerstone rtk install && cornerstone rtk init --scope project")
+    except (OSError, json.JSONDecodeError) as exc:
+        print(f"  Warning: could not add RTK block to .cornerstone ({exc})")
+
+
 if __name__ == "__main__":
     print("\nPatching template placeholders...")
     for file_path in FILES_TO_PATCH:
         patch_file(file_path)
 
     write_cornerstone_marker("cli")
+    _write_rtk_block()
     emit_project_generated_event()
     install_git_hooks()
     rename_templates()

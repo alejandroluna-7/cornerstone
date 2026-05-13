@@ -12,6 +12,34 @@ Entries are generated automatically by `tools/bump_version.py`.
 - `fix(upgrade)`: handle EOFError and add --yes flag for non-interactive use (ADR-0056)
 - `fix(version)`: read __version__ dynamically from pyproject.toml (ADR-0057)
 
+## [0.45.1] — 2026-04-21
+
+- `fix(quality)`: remove duplicate rtk subparser, fix test API mismatches post-merge
+
+## [0.45.0] — 2026-04-21
+
+- `feat(rtk)`: implement RTK integration across CLI, starters, and test suite (ADR-0058) [skip-adr]
+
+## [0.44.0] — 2026-04-21
+
+- `feat(rtk)`: implement RTK integration across CLI, starters, and test suite (ADR-0058) [skip-adr]
+
+## [0.43.3] — 2026-04-21
+
+- `fix(upgrade)`: handle EOFError and add --yes flag for non-interactive use (#64)
+
+## [0.43.2] — 2026-04-20
+
+- `fix(quality)`: resolve pylint R0911/W0718, register agents starter, sync .cornerstone version
+
+## [0.43.1] — 2026-04-20
+
+- `fix(hooks)`: Gemini CLI full hooks compatibility (ADR-0059)
+
+## [0.43.0] — 2026-04-20
+
+- `feat(adopt)`: add cornerstone adopt — brownfield migration pipeline (ADR-0055, closes #62)
+
 ## [0.42.1] — 2026-04-19
 
 - `docs(adr)`: add ADR-0055 — cornerstone adopt brownfield migration pipeline
