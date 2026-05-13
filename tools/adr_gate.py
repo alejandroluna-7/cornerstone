@@ -74,6 +74,35 @@ def _parse_payload(raw: str) -> tuple[str, bool]:
     return file_path, bypass
 
 
+def _current_repo_root() -> str:
+    """Return the git root of the current working directory, or '' on failure."""
+    try:
+        result = subprocess.run(
+            ["git", "rev-parse", "--show-toplevel"],
+            capture_output=True,
+            text=True,
+            timeout=5,
+        )
+        return result.stdout.strip() if result.returncode == 0 else ""
+    except Exception:
+        return ""
+
+
+def _file_repo_root(file_path: str) -> str:
+    """Return the git root of the directory containing file_path, or '' on failure."""
+    try:
+        file_dir = str(Path(file_path).parent)
+        result = subprocess.run(
+            ["git", "-C", file_dir, "rev-parse", "--show-toplevel"],
+            capture_output=True,
+            text=True,
+            timeout=5,
+        )
+        return result.stdout.strip() if result.returncode == 0 else ""
+    except Exception:
+        return ""
+
+
 def _needs_adr(file_path: str) -> bool:
     """True if this file path is subject to the ADR mandate."""
     if not file_path:
@@ -94,7 +123,17 @@ def _needs_adr(file_path: str) -> bool:
     if p.suffix == ".md":
         return False
 
-    return p.suffix in _ADR_REQUIRED_EXTENSIONS
+    if p.suffix not in _ADR_REQUIRED_EXTENSIONS:
+        return False
+
+    # Cross-repo writes are exempt: the target repo's own gate (if any) governs.
+    # Fail-open: if git is unavailable, don't block.
+    current_root = _current_repo_root()
+    file_root = _file_repo_root(file_path)
+    if current_root and file_root and current_root != file_root:
+        return False
+
+    return True
 
 
 def _has_pending_adr() -> bool:
