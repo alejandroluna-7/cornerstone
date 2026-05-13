@@ -1,12 +1,14 @@
-# ADR-0062: MCP Registration Protocol with crisol-gateway
+# ADR-0063: MCP Registration Protocol with crisol-gateway
 
 | Field | Value |
 |---|---|
-| **Status** | Proposed |
+| **Status** | In Discussion |
 | **Date** | 2026-05-12 |
 | **Deciders** | Juan Jose Alban Ortiz, Architect |
-| **Related** | ADR-0042 (MCP security), ADR-0049 (governance via templates), ADR-0053 (configurable agent provider), ADR-0061 (submodule sync) |
+| **Related** | ADR-0042 (MCP security), ADR-0049 (governance via templates), ADR-0053 (configurable agent provider), ADR-0061 (submodule sync), ADR-0003 (opt-in telemetry) |
 | **Supersedes** | — |
+| **RFC** | [cornerstone Discussion #95](https://github.com/deagentic/cornerstone/discussions/95) |
+| **Gateway-side** | [crisol-gateway #1](https://github.com/deagentic/crisol-gateway/issues/1) |
 
 ---
 
@@ -201,6 +203,19 @@ This means: **no unaudited MCP can be registered in the gateway.** The security 
 | `passed` | `red_team_mcp.py` gate passed | PR opened / updated |
 | `failed` | Security gate failed | PR closed (if open) |
 | `deprecated` | MCP scheduled for removal | PR to remove from gateway catalog |
+
+---
+
+## Open Questions (blocking acceptance)
+
+The following must be resolved before this ADR can be accepted. Tracked in [Discussion #95](https://github.com/deagentic/cornerstone/discussions/95) and [crisol-gateway #1](https://github.com/deagentic/crisol-gateway/issues/1).
+
+| # | Question | Owner |
+|---|---|---|
+| Q1 | Does the crisol-gateway team accept automated PRs to `catalog/`? Today the catalog is manually managed. | crisol-gateway team |
+| Q2 | What operationally constitutes a "passed" security audit — CI green + `red_team_mcp.py`? Or a separate sign-off? | ADR-0042 owner |
+| Q3 | Who owns `cloudRun.project`? Does the generating project declare it, or does the gateway team assign it at PR review? | Both |
+| Q4 | What is the gateway team's SLA for reviewing catalog PRs? Without a defined SLA, `mcp.register_deferred` becomes a permanent state. | crisol-gateway team |
 
 ---
 
