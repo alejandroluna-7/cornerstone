@@ -10,10 +10,10 @@ def test_cli_new_list(capsys):
         assert e.value.code == 0
 
 
-def test_cli_self_update_fail(capsys):
-    with patch("cornerstone.runtime.self_update.self_update", return_value=1):
+def test_cli_upgrade_fail(capsys):
+    with patch("cornerstone.runtime.self_update.run_upgrade", return_value=1):
         with pytest.raises(SystemExit) as e:
-            main(["self-update"])
+            main(["upgrade"])
         assert e.value.code == 1
 
 

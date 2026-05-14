@@ -98,6 +98,8 @@ def _add_runtime_commands(subparsers: argparse._SubParsersAction) -> None:
     )
     sync_p.add_argument("--quiet", action="store_true", help="Suppress progress output")
 
+
+def _add_governance_commands(subparsers: argparse._SubParsersAction) -> None:
     adr_p = subparsers.add_parser("adr-gate", help="Run the ADR gate check")
     adr_p.add_argument("--changed-files", metavar="FILES", default="")
     adr_p.add_argument("--new-files", metavar="FILES", default="")
@@ -258,6 +260,7 @@ def _build_parser() -> argparse.ArgumentParser:
 
     _add_factory_commands(subparsers)
     _add_runtime_commands(subparsers)
+    _add_governance_commands(subparsers)
     _add_adr_mgmt_commands(subparsers)
     _add_flow_commands(subparsers)
 
@@ -744,13 +747,13 @@ def _runtime_config(args: argparse.Namespace) -> int:
     return 0
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
     from cornerstone.logger import setup_logging  # noqa: PLC0415
 
     setup_logging()
 
     parser = _build_parser()
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if getattr(args, "version", False) or args.command == "version":
         _print_version()
         sys.exit(0)
