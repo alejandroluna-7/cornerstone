@@ -311,6 +311,35 @@ def _confirm(yes: bool, prompt: str) -> bool:
     return input(prompt).strip().lower() in ("y", "yes")
 
 
+def _validate_target(target: Path) -> int:
+    """Validate target path exists and is a directory."""
+    if not target.exists() or not target.is_dir():
+        msg = (
+            "path does not exist" if not target.exists() else "path is not a directory"
+        )
+        print(f"cornerstone adopt: {msg}: {target}", file=sys.stderr)
+        return 1
+    if get_adoption_stage(target) == "graduated":
+        logger.info("[adopt] Project is already fully governed. Nothing to do.")
+        return 0
+    return -1
+
+
+def _handle_phase4_5(target: Path, plan: dict, yes: bool) -> int:
+    """Handle the transition from Phase 4 to Phase 5."""
+    if yes or _confirm(False, "Phase 4 complete? Apply governance now? [y/N]: "):
+        if yes:
+            logger.info(
+                "[adopt] --yes flag: skipping interactive Phase 4, applying Phase 5"
+            )
+        return _run_phase5(target, plan)
+
+    logger.info(
+        "[adopt] Phase 5 deferred. Run 'cornerstone adopt <path> --yes' when ready."
+    )
+    return 0
+
+
 def adopt_project(
     target: Path,
     plan_only: bool = False,
@@ -322,18 +351,9 @@ def adopt_project(
     Returns: 0 success, 1 error, 2 user aborted.
     """
     target = target.resolve()
-
-    if not target.exists():
-        print(f"cornerstone adopt: path does not exist: {target}", file=sys.stderr)
-        return 1
-
-    if not target.is_dir():
-        print(f"cornerstone adopt: path is not a directory: {target}", file=sys.stderr)
-        return 1
-
-    if get_adoption_stage(target) == "graduated":
-        logger.info("[adopt] Project is already fully governed. Nothing to do.")
-        return 0
+    rc = _validate_target(target)
+    if rc != -1:
+        return rc
 
     logger.info("[adopt] Starting brownfield adoption for: %s", target)
     findings, plan = _load_or_run_archaeology(target, plan_only)
@@ -360,16 +380,4 @@ def adopt_project(
         "  Then ask your agent: 'Run the project-adopter skill on this project'"
     )
 
-    if yes:
-        logger.info(
-            "[adopt] --yes flag: skipping interactive Phase 4, applying Phase 5"
-        )
-        return _run_phase5(target, plan)
-
-    if _confirm(False, "Phase 4 complete? Apply governance now? [y/N]: "):
-        return _run_phase5(target, plan)
-
-    logger.info(
-        "[adopt] Phase 5 deferred. Run 'cornerstone adopt <path> --yes' when ready."
-    )
-    return 0
+    return _handle_phase4_5(target, plan, yes)

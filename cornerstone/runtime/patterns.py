@@ -3,7 +3,7 @@
 from typing import Any
 
 
-LEGACY_PATTERNS = [
+LEGACY_PATTERNS: list[dict[str, Any]] = [
     {
         "id": "flask-legacy-monolith",
         "description": "Standard Flask app with direct SQLAlchemy usage in routes",

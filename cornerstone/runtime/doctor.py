@@ -365,7 +365,7 @@ def _check_infra_dir(project_root: Path, fix: bool) -> bool:
             content = marker_path.read_text(encoding="utf-8")
             if any(x in content for x in ["api", "mcp", "archaeology", "pipeline"]):
                 is_service = True
-        except Exception:
+        except (OSError, UnicodeDecodeError):
             pass
 
     if not is_service:

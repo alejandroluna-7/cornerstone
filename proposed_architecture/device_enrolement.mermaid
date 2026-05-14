@@ -5,8 +5,8 @@ sequenceDiagram
     participant CS as Instancia CornerStone
     participant Auth as Identity Provider (SSO/LDAP propio)
 
-    U->>CLI: `cornerstone config set-url https://cs.empresa.com`
-    U->>CLI: Ejecuta `cornerstone login`
+    U->>CLI: cornerstone config set-url https://cs.empresa.com
+    U->>CLI: Ejecuta cornerstone login
     CLI->>CS: Solicita Link Dinámico (Device Flow)
     CS-->>CLI: Retorna URL de Login y Device Code
     CLI->>U: Abre el navegador automáticamente con la URL
@@ -25,6 +25,6 @@ sequenceDiagram
         U->>CLI: Pega el API Key en la terminal
     end
 
-    CLI->>CLI: Guarda API Key y URL en `~/.cornerstone/credentials`
+    CLI->>CLI: Guarda API Key y URL en ~/.cornerstone/credentials
     CLI->>CLI: Aplica permisos restrictivos (chmod 600)
     CLI-->>U: "Autenticación exitosa en cs.empresa.com"

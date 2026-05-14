@@ -7,7 +7,7 @@
         "hostinger-api-mcp@latest"
       ],
       "env": {
-        "API_TOKEN": "REDACTED"
+        "API_TOKEN": "${HOSTINGER_API_TOKEN}"
       }
     },
     "cornerstone-runtime": {

@@ -13,15 +13,15 @@ flowchart TD
     %% =========================================================================
 
     %% ─────────────────────────────────────────────────────────────────────────
-    TRIGGER(["🔔 Trigger\n• Agente o usuario\n  `cornerstone sync`\n• `--upgrade` (bump agents_ref)\n• `--local PATH` (offline)\n• Session start hook"])
+    TRIGGER(["🔔 Trigger<br/>• Agente o usuario<br/>  cornerstone sync<br/>• --upgrade (bump agents_ref)<br/>• --local PATH (offline)<br/>• Session start hook"])
 
     %% ─────────────────────────────────────────────────────────────────────────
-    subgraph CONFIG["① CONFIGURACIÓN — `.cornerstone`"]
+    subgraph CONFIG["① CONFIGURACIÓN — .cornerstone"]
         direction LR
-        CS_MARKER["📄 .cornerstone\nstarter · capabilities ·\nagents_repo · agents_ref ·\nagent_provider · cornerstone_version"]
-        CAPS["capabilities: [common, cli,\narchaeology, server, …]"]
-        REPO_URL["agents_repo:\ngithub.com/deagentic/cornerstone-agents\n(comunidad pública)"]
-        REPO_REF["agents_ref:\nmain | <tag> | <sha>"]
+        CS_MARKER["📄 .cornerstone<br/>starter · capabilities ·<br/>agents_repo · agents_ref ·<br/>agent_provider · cornerstone_version"]
+        CAPS["capabilities: &#91;common, cli,<br/>archaeology, server, …&#93;"]
+        REPO_URL["agents_repo:<br/>github.com/deagentic/cornerstone-agents<br/>(comunidad pública)"]
+        REPO_REF["agents_ref:<br/>main &#124; &lt;tag&gt; &#124; &lt;sha&gt;"]
         CS_MARKER --> CAPS
         CS_MARKER --> REPO_URL
         CS_MARKER --> REPO_REF
@@ -30,51 +30,51 @@ flowchart TD
     %% ─────────────────────────────────────────────────────────────────────────
     subgraph FETCH["② FETCH — sparse-checkout (ADR-0031)"]
         direction TB
-        CLONE["git clone --depth=1 --filter=blob:none\n--sparse <agents_repo>\n→ .agents/_repo/"]
-        SPARSE["git sparse-checkout set\n  common/\n  capabilities/<cap>/  (por cada cap)\n  integrations/<a+b>/  (pares declarados)"]
-        INFER["_infer_integrations()\n• escanea integrations/\n• activa los <a+b> cuyos\n  pares estén en capabilities"]
-        FETCH_OUT["📁 .agents/_repo/\n(cache · solo paths declarados)"]
+        CLONE["git clone --depth=1 --filter=blob:none<br/>--sparse &lt;agents_repo&gt;<br/>→ .agents/_repo/"]
+        SPARSE["git sparse-checkout set<br/>  common/<br/>  capabilities/&lt;cap&gt;/  (por cada cap)<br/>  integrations/&lt;a+b&gt;/  (pares declarados)"]
+        INFER["_infer_integrations("")<br/>• escanea integrations/<br/>• activa los &lt;a+b&gt; cuyos<br/>  pares estén en capabilities"]
+        FETCH_OUT["📁 .agents/_repo/<br/>(cache · solo paths declarados)"]
     end
 
     %% ─────────────────────────────────────────────────────────────────────────
     subgraph SCAN["③ SCAN — comparar local vs nuevo"]
         direction LR
-        WALK["walk .agents/_repo/**/SKILL.md\n(skills nuevos)"]
-        LOCAL[".agents/skills/<cap>/<name>/\nSKILL.md (instalado)"]
-        DIFF{"¿Diferencia\n SKILL.md\nlocal vs nuevo?"}
-        FIRST{"¿Es la\nprimera\ninstalación?"}
-        COPY_NEW["📥 copy directo\n(sin gate)"]
+        WALK["walk .agents/_repo/**/SKILL.md<br/>(skills nuevos)"]
+        LOCAL[".agents/skills/&lt;cap&gt;/&lt;name&gt;/<br/>SKILL.md (instalado)"]
+        DIFF{"¿Diferencia<br/> SKILL.md<br/>local vs nuevo?"}
+        FIRST{"¿Es la<br/>primera<br/>instalación?"}
+        COPY_NEW["📥 copy directo<br/>(sin gate)"]
     end
 
     %% ─────────────────────────────────────────────────────────────────────────
-    subgraph EVAL["④ EVAL GATE — `run_eval_gate()` (ADR-0030)"]
+    subgraph EVAL["④ EVAL GATE — run_eval_gate("") (ADR-0030)"]
         direction TB
 
-        LOAD["Carga\n  soul.md     (invariantes)\n  evals.json  (casos test)\n  old SKILL.md\n  new SKILL.md"]
+        LOAD["Carga<br/>  soul.md     (invariantes)<br/>  evals.json  (casos test)<br/>  old SKILL.md<br/>  new SKILL.md"]
 
-        SOUL["check_soul_invariants()\nLLM lee soul.md + new SKILL.md\n¿new viola invariantes?"]
-        SOUL_OUT{"¿soul\nrespetada?"}
+        SOUL["check_soul_invariants("")<br/>LLM lee soul.md + new SKILL.md<br/>¿new viola invariantes?"]
+        SOUL_OUT{"¿soul<br/>respetada?"}
 
-        AB["score_skill() · A/B scoring\nLLM evalúa old y new\nsobre cada caso de evals.json\nretorna score ∈ [0, 1] por eval"]
+        AB["score_skill("") · A/B scoring<br/>LLM evalúa old y new<br/>sobre cada caso de evals.json<br/>retorna score ∈ &#91;0, 1&#93; por eval"]
 
-        CRIT{"¿new falla\nalgún eval\ncrítico?"}
-        AVG{"new_avg ≥\nmin_pass_rate?"}
-        NEW_BEH{"¿new tiene\nbehaviors nuevos\nque old no cubre?"}
+        CRIT{"¿new falla<br/>algún eval<br/>crítico?"}
+        AVG{"new_avg ≥<br/>min_pass_rate?"}
+        NEW_BEH{"¿new tiene<br/>behaviors nuevos<br/>que old no cubre?"}
 
-        ACCEPT["✅ ACCEPT\nsobrescribe local\n· log: 'new score X.XX vs old Y.YY'\n· git commit en .agents/skills/"]
+        ACCEPT["✅ ACCEPT<br/>sobrescribe local<br/>· log: 'new score X.XX vs old Y.YY'<br/>· git commit en .agents/skills/"]
 
-        REJECT["⛔ REJECT\nmantiene old\n· log de razones\n· sugerencia para skill author\n· emite skill.invoked (rejected=true)"]
+        REJECT["⛔ REJECT<br/>mantiene old<br/>· log de razones<br/>· sugerencia para skill author<br/>· emite skill.invoked (rejected=true)"]
 
-        SPECIATE["🌱 SPECIATE\n→ llama agent_creator\n  con --evolve <base>\n  → genera dos sub-agentes\n  · <name>-classic (preserva)\n  · <name>-extended (añade behaviors)\n· abre PR contra agents_repo"]
+        SPECIATE["🌱 SPECIATE<br/>→ llama agent_creator<br/>  con --evolve &lt;base&gt;<br/>  → genera dos sub-agentes<br/>  · &lt;name&gt;-classic (preserva)<br/>  · &lt;name&gt;-extended (añade behaviors)<br/>· abre PR contra agents_repo"]
     end
 
     %% ─────────────────────────────────────────────────────────────────────────
     subgraph PROVIDER["LLM PROVIDER DISPATCH"]
         direction LR
-        DISPATCH{"CORNERSTONE_AGENT_PROVIDER\n(default: gemini)"}
-        CLAUDE["claude CLI\n--output-format json\n--system-prompt · --print @ctx"]
-        GEMINI["google.generativeai\ngenai.GenerativeModel(model)"]
-        FB["fallback_enabled = true\n→ intenta provider alterno\n  si el primario falla"]
+        DISPATCH{"CORNERSTONE_AGENT_PROVIDER<br/>(default: gemini)"}
+        CLAUDE["claude CLI<br/>--output-format json<br/>--system-prompt · --print @ctx"]
+        GEMINI["google.generativeai<br/>genai.GenerativeModel("model")"]
+        FB["fallback_enabled = true<br/>→ intenta provider alterno<br/>  si el primario falla"]
         DISPATCH --> CLAUDE
         DISPATCH --> GEMINI
         CLAUDE -.->|"error"| FB
@@ -85,10 +85,10 @@ flowchart TD
     %% ─────────────────────────────────────────────────────────────────────────
     subgraph OUTPUT["⑤ ESTADO LOCAL FINAL"]
         direction LR
-        LOCAL_OUT["📁 .agents/skills/\nestructura final\nlista para invocación"]
-        AGENT_MD["Actualiza AGENTS.md\nsi hay nuevos skills"]
-        TEL_EVT["📤 Emite eventos\n· skill.invoked\n  (eval-gate run)\n· knowledge.used"]
-        SPEC_PR["📤 PR a agents_repo\n(solo en SPECIATE)\nfeat(agents): speciate <name>"]
+        LOCAL_OUT["📁 .agents/skills/<br/>estructura final<br/>lista para invocación"]
+        AGENT_MD["Actualiza AGENTS.md<br/>si hay nuevos skills"]
+        TEL_EVT["📤 Emite eventos<br/>· skill.invoked<br/>  (eval-gate run)<br/>· knowledge.used"]
+        SPEC_PR["📤 PR a agents_repo<br/>(solo en SPECIATE)<br/>feat("agents"): speciate &lt;name&gt;"]
     end
 
     %% ─── FLUJO PRINCIPAL ─────────────────────────────────────────────────────

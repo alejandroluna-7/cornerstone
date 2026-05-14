@@ -25,18 +25,17 @@ _CI_FILES = (
 
 
 def _detect_language(root: Path) -> str:
-    if list(root.rglob("*.py")):
-        return "python"
-    if list(root.rglob("*.ts")):
-        return "typescript"
-    if list(root.rglob("*.js")):
-        return "javascript"
-    if list(root.rglob("*.go")):
-        return "go"
-    if list(root.rglob("*.java")):
-        return "java"
-    if list(root.rglob("*.rs")):
-        return "rust"
+    patterns = {
+        "*.py": "python",
+        "*.ts": "typescript",
+        "*.js": "javascript",
+        "*.go": "go",
+        "*.java": "java",
+        "*.rs": "rust",
+    }
+    for pattern, lang in patterns.items():
+        if list(root.rglob(pattern)):
+            return lang
     return "unknown"
 
 

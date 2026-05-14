@@ -29,5 +29,5 @@ jobs:
         run: pytest tests/ -v
 
       - name: ADR gate
-        run: python tools/check_adr_gate.py
+        run: python ../../tools/adr_gate.py
         continue-on-error: false
