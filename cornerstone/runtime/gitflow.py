@@ -5,6 +5,9 @@ from __future__ import annotations
 import os
 import sys
 
+_RELEASE_PREFIX = "release/"
+_HOTFIX_PREFIX = "hotfix/"
+
 
 def run_gate() -> int:
     """Evaluate the Gitflow gate. Returns 0 for pass, 1 for fail."""
@@ -32,8 +35,11 @@ def run_gate() -> int:
 
     if base_ref == "main":
         # main only accepts staging, release/*, or hotfix/*
-        valid_prefixes = ("staging", "release/", "hotfix/")
-        if not (head_ref == "staging" or head_ref.startswith(("release/", "hotfix/"))):
+        valid_prefixes = ("staging", _RELEASE_PREFIX, _HOTFIX_PREFIX)
+        if not (
+            head_ref == "staging"
+            or head_ref.startswith((_RELEASE_PREFIX, _HOTFIX_PREFIX))
+        ):
             print(
                 f"\n[FAIL] PR to 'main' must come from 'staging', 'release/*', or 'hotfix/*'.\n"
                 f"  Got: {head_ref!r}"
@@ -42,7 +48,14 @@ def run_gate() -> int:
 
     if base_ref == "staging":
         # staging accepts feature/*, hotfix/*, release/*, and standard maintenance branches
-        valid_prefixes = ("feature/", "hotfix/", "release/", "chore/", "docs/", "fix/")
+        valid_prefixes = (
+            "feature/",
+            _HOTFIX_PREFIX,
+            _RELEASE_PREFIX,
+            "chore/",
+            "docs/",
+            "fix/",
+        )
         if not head_ref.startswith(valid_prefixes):
             print(
                 f"\n[FAIL] PR to 'staging' must come from a standard branch prefix.\n"

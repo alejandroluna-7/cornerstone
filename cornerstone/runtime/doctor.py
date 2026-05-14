@@ -13,6 +13,8 @@ from pathlib import Path
 from cornerstone.logger import get_logger
 from cornerstone.runtime.status import REQUIRED_ENV_KEYS
 
+_SETTINGS_FILENAME = "settings.json"
+
 _BOOTSTRAP_AGENT_HOOK = {
     "type": "agent",
     "statusMessage": "Bootstrap — loading agent context...",
@@ -264,16 +266,16 @@ def _fix_settings_file(settings_path: Path, settings: dict | None) -> None:
 
 def _fix_hooks(project_root: Path, settings: dict | None) -> None:
     """Fix .claude/settings.json (backwards-compat entry point)."""
-    _fix_settings_file(project_root / ".claude" / "settings.json", settings)
+    _fix_settings_file(project_root / ".claude" / _SETTINGS_FILENAME, settings)
 
 
 def _check_hooks(project_root: Path, fix: bool) -> bool:
     """Check both Claude and Gemini settings files for the bootstrap agent hook."""
     claude_ok = _check_settings_file(
-        project_root / ".claude" / "settings.json", "Claude", fix
+        project_root / ".claude" / _SETTINGS_FILENAME, "Claude", fix
     )
     gemini_ok = _check_settings_file(
-        project_root / ".gemini" / "settings.json", "Gemini", fix
+        project_root / ".gemini" / _SETTINGS_FILENAME, "Gemini", fix
     )
     return claude_ok and gemini_ok
 

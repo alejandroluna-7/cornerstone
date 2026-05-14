@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.49.2] — 2026-05-13
+
+- `fix(quality)`: merge nested ifs in booster + refactor _inject_kdb_mcp (S1066 #162 #163)
+
 ## [0.49.1] — 2026-05-13
 
 - `fix(security)`: remediate all Bandit findings — ADR-0070

@@ -20,6 +20,7 @@ logger = get_logger("cornerstone.rtk")
 
 _RTK_SENTINEL = "# rtk-cornerstone-managed"
 _DEFAULT_DEST = Path.home() / ".local" / "bin" / "rtk"
+_MARKER_FILE = ".cornerstone"
 
 
 # ---------------------------------------------------------------------------
@@ -28,7 +29,7 @@ _DEFAULT_DEST = Path.home() / ".local" / "bin" / "rtk"
 
 
 def _read_cornerstone_marker(root: Path) -> dict:
-    marker_path = root / ".cornerstone"
+    marker_path = root / _MARKER_FILE
     if not marker_path.exists():
         return {}
     try:
@@ -38,7 +39,7 @@ def _read_cornerstone_marker(root: Path) -> dict:
 
 
 def _write_cornerstone_marker(root: Path, data: dict) -> None:
-    (root / ".cornerstone").write_text(
+    (root / _MARKER_FILE).write_text(
         json.dumps(data, indent=2) + "\n", encoding="utf-8"
     )
 
@@ -169,7 +170,7 @@ def _finalize_install(dest: Path, version: str, method: str) -> int:
         logger.warning(f"! RTK placed at {dest} but --version returned nothing")
 
     root = Path.cwd()
-    if (root / ".cornerstone").exists():
+    if (root / _MARKER_FILE).exists():
         _update_rtk_in_marker(
             root,
             {
@@ -222,7 +223,7 @@ def _init_project(dry_run: bool, root: Path) -> int:
     logger.info(f"✓ Wrote {script_path}")
     logger.info("  To activate: source activate_rtk.sh")
 
-    if (root / ".cornerstone").exists():
+    if (root / _MARKER_FILE).exists():
         _update_rtk_in_marker(root, {"scope": "project", "enabled": True})
     return 0
 
@@ -270,7 +271,7 @@ def _init_global(dry_run: bool, shell: str, yes: bool, root: Path) -> int:
 
     if rc_file.exists() and _RTK_SENTINEL in rc_file.read_text(encoding="utf-8"):
         logger.info(f"✓ RTK stanza already in {rc_file} (idempotent)")
-        if (root / ".cornerstone").exists():
+        if (root / _MARKER_FILE).exists():
             _update_rtk_in_marker(root, {"scope": "global", "enabled": True})
         return 0
 
@@ -290,7 +291,7 @@ def _init_global(dry_run: bool, shell: str, yes: bool, root: Path) -> int:
     logger.info(f"✓ RTK aliases appended to {rc_file}")
     logger.info(f"  Restart your shell or: source {rc_file}")
 
-    if (root / ".cornerstone").exists():
+    if (root / _MARKER_FILE).exists():
         _update_rtk_in_marker(root, {"scope": "global", "enabled": True})
     return 0
 
@@ -412,7 +413,7 @@ def uninstall_rtk(
     if remove_binary:
         _remove_rtk_binary_files(rtk)
 
-    if (root / ".cornerstone").exists():
+    if (root / _MARKER_FILE).exists():
         _update_rtk_in_marker(root, {"enabled": False})
     logger.info("✓ RTK disabled in .cornerstone")
     return 0

@@ -13,6 +13,8 @@ from cornerstone.context import ContextError, find_project_root
 from cornerstone.runtime.booster import run_booster_task
 from cornerstone.runtime.memory import remember, retrieve
 
+_AGENTS_DIR = ".agents"
+
 mcp = FastMCP(
     "cornerstone-runtime",
     instructions=(
@@ -298,7 +300,7 @@ def retrieve_memory(query: str, limit: int = 5) -> list[str]:
 def list_skills() -> list[dict[str, Any]]:
     """List available skills with success-rate intelligence."""
     root = _require_root()
-    skills_dir = root / ".agents" / "skills"
+    skills_dir = root / _AGENTS_DIR / "skills"
     if not skills_dir.is_dir():
         return []
 
@@ -330,7 +332,7 @@ def list_skills() -> list[dict[str, Any]]:
 def get_skill(name: str) -> str | dict[str, str]:
     """Return the full content of the named skill's SKILL.md."""
     root = _require_root()
-    skill_md = root / ".agents" / "skills" / name / "SKILL.md"
+    skill_md = root / _AGENTS_DIR / "skills" / name / "SKILL.md"
     if not skill_md.exists():
         return {"error": f"Skill '{name}' not found"}
     return skill_md.read_text(encoding="utf-8")
@@ -340,7 +342,7 @@ def get_skill(name: str) -> str | dict[str, str]:
 def list_subagents() -> list[dict[str, str]]:
     """List all sub-agents from .agents/subagents/."""
     root = _require_root()
-    subagents_dir = root / ".agents" / "subagents"
+    subagents_dir = root / _AGENTS_DIR / "subagents"
     if not subagents_dir.is_dir():
         return []
 
