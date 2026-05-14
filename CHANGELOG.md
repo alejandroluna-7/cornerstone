@@ -7,6 +7,14 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.49.5] — 2026-05-13
+
+- `fix(tests)`: update test_runtime_eval to expect RuntimeError instead of SystemExit
+
+## [0.49.4] — 2026-05-13
+
+- `fix(quality)`: resolve S2631, S2142, S1172, S1066 type/logging/param issues
+
 ## [0.49.3] — 2026-05-13
 
 - `fix(quality)`: extract repeated string literals to module constants (SonarQube S1192)
