@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.26.6] — 2026-05-13
+
+- `fix(quality)`: remove unused function parameters (SonarQube S1172)
+
 <<<<<<< Updated upstream
 =======
 ## [0.26.5] — 2026-04-03
