@@ -115,11 +115,13 @@ def test_call_gemini_no_api_key():
         _call_gemini("sys", "ctx", "model")
 
 
-@patch("cornerstone.factory.agent_creator._call_claude")
-def test_call_llm_dispatch(mock_claude):
+@patch("cornerstone.factory.agent_creator._call_gemini")
+def test_call_llm_dispatch(mock_gemini):
     from cornerstone.factory.agent_creator import _call_llm
 
     if "CORNERSTONE_AGENT_PROVIDER" in os.environ:
         del os.environ["CORNERSTONE_AGENT_PROVIDER"]
+
+    mock_gemini.return_value = {"ok": True}
     _call_llm("sys", "ctx")
-    mock_claude.assert_called_once()
+    mock_gemini.assert_called_once()

@@ -2,7 +2,7 @@
 
 ## Qué es SQUIT MCP
 
-SQUIT es un servidor MCP (Model Context Protocol) que permite a asistentes de IA (Claude, Cursor, etc.) buscar y analizar el código SQL legacy de Deacero.
+SQUIT es un servidor MCP (Model Context Protocol) que permite a asistentes de IA (Claude, Cursor, etc.) buscar y analizar el código SQL legacy.
 
 *En términos simples:* Es como darle a tu asistente de IA acceso a una base de datos inteligente con 5.7 millones de objetos SQL (procedures, views, functions, triggers) enriquecidos con información de 280 aplicaciones de negocio.
 
@@ -43,9 +43,9 @@ Se extrajeron objetos SQL de *15+ servidores* de producción:
 
 *Fuentes:*
 
-- Servidores de producción (DEAPUENET01, DEAPATMTYNET01, OPEROFIDB02, etc.)
+- Servidores de producción (SQL-PROD-01, SQL-PROD-02, SQL-PROD-03, etc.)
 - Servidores de desarrollo y QA
-- Bases de datos: Operacion, ARE, CMP, AG, etc.
+- Bases de datos: Operacion, SYS-PRC, SYS-INV, SYS-AGR, etc.
 
 ### Paso 2: Smart Chunking
 
@@ -85,9 +85,9 @@ El *catálogo de 280 aplicaciones* enriquece cada objeto con contexto de negocio
 
 | Sistema | Descripción | Dominio | Proceso E2E |
 |---------|-------------|---------|-------------|
-| ARE | Precios mínimos | ventas | Cotización → Facturación |
-| CMP | Inventarios cíclicos | inventario | Conteo → Ajuste |
-| AG | Agroindustrial | produccion | Siembra → Cosecha |
+| SYS-PRC | Precios mínimos | ventas | Cotización → Facturación |
+| SYS-INV | Inventarios cíclicos | inventario | Conteo → Ajuste |
+| SYS-AGR | Agroindustrial | produccion | Siembra → Cosecha |
 | ... | ... | ... | ... |
 
 Esto permite:
@@ -132,7 +132,7 @@ Análisis de Dependencias:
 ## Arquitectura del Servidor MCP
 
 ┌─────────────────┐     HTTPS + API Key     ┌──────────────────────┐
-│  Claude Code    │ ◄──────────────────────► │  <SQUIT_MCP_URL> │
+│  Claude Code    │ ◄──────────────────────► │  squit-mcp.cornerstone.io │
 │  Cursor         │                          │  (nginx + SSL)        │
 │  Claude Desktop │                          └──────────┬─────────────┘
 └─────────────────┘                                     │
@@ -171,7 +171,7 @@ Resultado: Encuentra procedures relacionados aunque no contengan esas palabras e
 
 Recupera el código SQL completo de un objeto.
 
-Ejemplo: Obtener el código de "ARECalculoPreciosMinimosMx"
+Ejemplo: Obtener el código de "PRCCalculoPreciosMinimos"
 
 *Parámetros:*
 
@@ -223,7 +223,7 @@ json
       "args": [
         "-y",
         "mcp-remote",
-        "https://<SQUIT_MCP_URL>/mcp",
+        "https://squit-mcp.cornerstone.io/mcp",
         "--header",
         "X-API-Key: TU_API_KEY_AQUI"
       ],
@@ -243,7 +243,7 @@ json
     "args": [
       "-y",
       "mcp-remote",
-      "https://<SQUIT_MCP_URL>/mcp",
+      "https://squit-mcp.cornerstone.io/mcp",
       "--header",
       "X-API-Key: TU_API_KEY_AQUI"
     ]
@@ -258,16 +258,16 @@ Cada miembro del equipo tiene asignada una API key única:
 
 | # | Nombre | Asignado a |
 |---|--------|------------|
-| 01 | squit-mcp-key-01 | [Karim] |
-| 02 | squit-mcp-key-02 | [Disponible] |
-| 03 | squit-mcp-key-03 | [Disponible] |
-| 04 | squit-mcp-key-04 | [Disponible] |
-| 05 | squit-mcp-key-05 | [Disponible] |
-| 06 | squit-mcp-key-06 | [Disponible] |
-| 07 | squit-mcp-key-07 | [Disponible] |
-| 08 | squit-mcp-key-08 | [Disponible] |
-| 09 | squit-mcp-key-09 | [Disponible] |
-| 10 | squit-mcp-key-10 | [Disponible] |
+| 01 | squit-mcp-key-01 | [ADMIN] |
+| 02 | squit-mcp-key-02 | [AVAILABLE] |
+| 03 | squit-mcp-key-03 | [AVAILABLE] |
+| 04 | squit-mcp-key-04 | [AVAILABLE] |
+| 05 | squit-mcp-key-05 | [AVAILABLE] |
+| 06 | squit-mcp-key-06 | [AVAILABLE] |
+| 07 | squit-mcp-key-07 | [AVAILABLE] |
+| 08 | squit-mcp-key-08 | [AVAILABLE] |
+| 09 | squit-mcp-key-09 | [AVAILABLE] |
+| 10 | squit-mcp-key-10 | [AVAILABLE] |
 
 *Solicita tu API key al administrador.*
 
@@ -323,12 +323,12 @@ Los objetos SQL están clasificados en dominios:
 ### MCP no conecta
 
 - Verifica tu conexión a internet
-- Prueba: curl <https://<SQUIT_MCP_URL>/health>
+- Prueba: curl <https://squit-mcp.cornerstone.io/health>
 - Debe responder: {"status":"healthy","service":"squit-mcp"}
 
 ## Soporte
 
 - *Servidor:* node-worker-1 (<WORKER_IP>)
-- *URL:* <https://<SQUIT_MCP_URL>>
-- *Health check:* <https://<SQUIT_MCP_URL>/health>
+- *URL:* <https://squit-mcp.cornerstone.io>
+- *Health check:* <https://squit-mcp.cornerstone.io/health>
 - *Contacto:* [Karim]

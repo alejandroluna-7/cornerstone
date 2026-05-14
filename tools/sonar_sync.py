@@ -144,7 +144,7 @@ def fetch_all_open_issues(severity_filter: Optional[list[str]] = None) -> list[d
     while True:
         params: dict = {
             "projectKeys": SONAR_PROJECT,
-            "statuses": "OPEN",
+            "statuses": "OPEN,CONFIRMED",
             "ps": 500,
             "p": page,
         }

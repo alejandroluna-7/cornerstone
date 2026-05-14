@@ -101,7 +101,7 @@ def get_llm_config(cwd: Path | None = None) -> tuple[str, str, bool]:
     except (ContextError, json.JSONDecodeError, OSError):
         pass
 
-    provider = provider_env or provider_proj or "claude"
-    model = model_env or model_proj or "claude-opus-4-6"
+    provider = provider_env or provider_proj or "gemini"
+    model = model_env or model_proj or "gemini-2.0-flash"
 
     return provider.lower(), model, fallback

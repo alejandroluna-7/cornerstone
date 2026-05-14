@@ -195,7 +195,9 @@ def _add_adr_mgmt_commands(subparsers: argparse._SubParsersAction) -> None:
 
 
 def _add_flow_commands(subparsers: argparse._SubParsersAction) -> None:
-    flow_p = subparsers.add_parser("flow", help="Git Flow wrapper commands (ADR-0036)")
+    flow_p = subparsers.add_parser(
+        "flow", help="Gitflow wrapper for the branch strategy in ADR-0036"
+    )
     flow_sub = flow_p.add_subparsers(dest="flow_command", required=True)
 
     flow_sub.add_parser("init", help="Initialize Git Flow base branches")

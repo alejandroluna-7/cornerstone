@@ -1,0 +1,142 @@
+flowchart TB
+
+    %% =========================================================================
+    %% Cornerstone v1.x — Starter Inheritance & Generation
+    %% Source of truth:
+    %%   - cornerstone/data/starters/                        (templates)
+    %%   - cornerstone/factory/new.py                        (orchestrator)
+    %%   - cornerstone/data/starters/<starter>/hooks/post_gen_project.py
+    %%   - ADR-0024 (starters system) · ADR-0035 · ADR-0040 (template inheritance)
+    %% =========================================================================
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    USER(["👤 Usuario / Dev / Agente\n`cornerstone new <starter> <name>`"])
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph FACTORY["① FACTORY — orchestración"]
+        direction TB
+        NEW["cornerstone/factory/new.py\nresuelve starter · cookiecutter.json"]
+        COOKIE["Cookiecutter engine\n(renderiza {{cookiecutter.*}})"]
+        OVERLAY["Overlay engine\n(ADR-0035 / ADR-0040)\n1. render starter base\n2. merge common/ encima"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph COMMON["② COMMON — overlay siempre presente"]
+        direction TB
+        C_AGENTS[".agents/skills/\ncore · infrastructure · security ·\nsoftware (esqueleto)"]
+        C_CLAUDE[".claude/\nsettings.json · agents/ · skills/"]
+        C_GEMINI[".gemini/\nsettings · hooks compat (ADR-0059)"]
+        C_TELEM[".telemetry/\nclient · decorators · schema ·\notel · cost_rates"]
+        C_TOOLS["tools/\nsoftware/ (discovery, …)\nhardware/ (wireless, systems, …)"]
+        C_TESTS["tests/\nfixtures comunes"]
+        C_DOCS["docs/adr/ + index.md\nADR-XXXX templates"]
+        C_CI[".github/workflows/\nci.yml · build.yml · docs.yml"]
+        C_PYPROJ["pyproject.toml\ndependencies · ruff · pytest · sonar"]
+        C_PRE[".pre-commit-config.yaml\nadr-gate · public-safety ·\nhexagonal · ruff · pytest"]
+        C_ENV[".env scaffold\n(ADR-0006: secretos vacíos)"]
+        C_AGMD["AGENTS.md\nCLAUDE.md · GEMINI.md\n.cursorrules"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph ARCHETYPES["③ ARCHETYPES — uno por proyecto"]
+        direction LR
+
+        BASE["📦 base\nesqueleto mínimo hexagonal\ndomain/ports/adapters\nsin runtime específico"]
+
+        CLI_A["⌨️ cli\nTyper / Click entrypoint\nsrc/<pkg>/ · adapters CLI\ntests/{unit,integration,features,step_defs}\ninput/features/ (BDD seeds)"]
+
+        API_A["🌐 api\nFastAPI / Litestar\nadapters HTTP · OpenAPI\nrutas + DI por puertos"]
+
+        MCP_A["🔌 mcp\nMCP server (stdio + HTTP)\nherramientas tipadas\ncatalog/mcp-catalog.yaml\nregistro en gateway (ADR-0063)"]
+
+        PIPE_A["⚙️ pipeline\nbatch / streaming\nKedro · dbt · prefect-like\nsensors · transforms · sinks"]
+
+        ARQ_A["🏺 archaeology\nproblem-intake · retro-engineer ·\nsoftware-archeologist habilitados\nsquit_client preinstalado\ncharacterization_tests/"]
+
+        AGENTS_A["🧠 agents\nrepositorio de skills\nsparse-checkout origen\npara `cornerstone sync`"]
+
+        RTK_A["🎯 rtk\ntoken-compression integration\n(ADR-0058)"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph HOOK["④ POST-GENERATION HOOK"]
+        direction TB
+        POSTGEN["hooks/post_gen_project.py\n(uno por archetype)"]
+        H_MARKER["1. Escribe `.cornerstone`\n  starter · capabilities ·\n  agent_provider · agents_ref"]
+        H_PATCH["2. Parchea placeholders\n  {{project_slug}}, {{package_name}},\n  ADR paths, slugs"]
+        H_MCP["3. Genera `.mcp.json`\n  apunta al Runtime MCP\n  expone tools del proyecto"]
+        H_ENV["4. Crea `.env` (ADR-0006)\n  scaffold sin valores\n  · SQUIT_API_KEY=\n  · AGENTIC_TELEMETRY_URL="]
+        H_SYNC["5. (opcional) primer `cornerstone sync`\n  pulls capability skills\n  (ADR-0031)"]
+        H_GIT["6. git init · primer commit\n  conventional + atomic"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph OUTPUT["⑤ PROYECTO GENERADO"]
+        direction LR
+        PROJ["📁 my-app/\n.cornerstone (marker)\n.agents/skills/ (sync)\n.mcp.json\n.env\nsrc/ · tests/ · docs/adr/\n.github/workflows/\npyproject.toml · pre-commit\nAGENTS.md (delega)"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph CONTRACT["⑥ STARTER CONTRACT — invariantes (ADR-0050 · ADR-0052)"]
+        direction LR
+        I1["✅ Arquitectura hexagonal\n(domain/ports/adapters)\nADR-0013 · check_hexagonal_structure"]
+        I2["✅ Quality gates idénticos\n6 reportes Sonar\n(bandit · flake8 · mypy ·\npylint · ruff · pytest-cov)\nADR-0027 · ADR-0051"]
+        I3["✅ Skills paridad\ntodos los starters reciben el\nagentic toolkit completo\nADR-0052"]
+        I4["✅ Policy gates paridad\nADR-gate · atomic-commit ·\ngitflow · hexagonal · public-safety\nADR-0050"]
+        I5["✅ Telemetría opt-in\n@skill_span / @tool_span listos\nAGENTIC_TELEMETRY_URL\nADR-0003"]
+    end
+
+    %% ─── FLUJO PRINCIPAL ─────────────────────────────────────────────────────
+    USER --> NEW
+    NEW --> COOKIE
+    COOKIE --> OVERLAY
+
+    OVERLAY -->|"paso 1: render base"| BASE
+    OVERLAY --> CLI_A
+    OVERLAY --> API_A
+    OVERLAY --> MCP_A
+    OVERLAY --> PIPE_A
+    OVERLAY --> ARQ_A
+    OVERLAY --> AGENTS_A
+    OVERLAY --> RTK_A
+
+    OVERLAY -->|"paso 2: overlay\ncommon/ encima"| COMMON
+
+    BASE --> POSTGEN
+    CLI_A --> POSTGEN
+    API_A --> POSTGEN
+    MCP_A --> POSTGEN
+    PIPE_A --> POSTGEN
+    ARQ_A --> POSTGEN
+    AGENTS_A --> POSTGEN
+    RTK_A --> POSTGEN
+    COMMON --> POSTGEN
+
+    POSTGEN --> H_MARKER --> H_PATCH --> H_MCP --> H_ENV --> H_SYNC --> H_GIT
+    H_GIT --> PROJ
+
+    %% Contract validation
+    PROJ -.->|"validado por CI\ny hooks pre-commit"| CONTRACT
+    I1 -.-> PROJ
+    I2 -.-> PROJ
+    I3 -.-> PROJ
+    I4 -.-> PROJ
+    I5 -.-> PROJ
+
+    %% MCP specifics
+    MCP_A -.->|"ADR-0063:\nmcp-catalog.yaml\ngenerado por starter"| H_MCP
+
+    %% ─── ESTILOS ─────────────────────────────────────────────────────────────
+    classDef factory    fill:#0d3b6e,color:#d0eaff,stroke:#1e6abf,stroke-width:2px
+    classDef common     fill:#1a3300,color:#c8f0a0,stroke:#4a8800,stroke-width:2px
+    classDef archetype  fill:#1a0d4d,color:#d8c0ff,stroke:#5a3daf,stroke-width:2px
+    classDef hook       fill:#4a2a00,color:#ffe0a0,stroke:#9a5500,stroke-width:2px
+    classDef artifact   fill:#0a3d2b,color:#b8f0d0,stroke:#1a7a50,stroke-width:1px
+    classDef contract   fill:#0a4d20,color:#a0ffb8,stroke:#1a8040,stroke-width:2px
+
+    class NEW,COOKIE,OVERLAY factory
+    class C_AGENTS,C_CLAUDE,C_GEMINI,C_TELEM,C_TOOLS,C_TESTS,C_DOCS,C_CI,C_PYPROJ,C_PRE,C_ENV,C_AGMD common
+    class BASE,CLI_A,API_A,MCP_A,PIPE_A,ARQ_A,AGENTS_A,RTK_A archetype
+    class POSTGEN,H_MARKER,H_PATCH,H_MCP,H_ENV,H_SYNC,H_GIT hook
+    class PROJ artifact
+    class I1,I2,I3,I4,I5 contract

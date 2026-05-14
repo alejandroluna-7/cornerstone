@@ -533,15 +533,15 @@ def test_call_gemini_missing_api_key(monkeypatch):
 # ---------------------------------------------------------------------------
 
 
-def test_call_llm_defaults_to_claude(monkeypatch):
+def test_call_llm_defaults_to_gemini(monkeypatch):
     from cornerstone.runtime.eval_gate import _call_llm
 
     monkeypatch.delenv("CORNERSTONE_AGENT_PROVIDER", raising=False)
     with patch(
-        "cornerstone.runtime.eval_gate._call_claude", return_value={"ok": True}
-    ) as mock_claude:
+        "cornerstone.runtime.eval_gate._call_gemini", return_value={"ok": True}
+    ) as mock_gemini:
         result = _call_llm("sys", "prompt")
-    mock_claude.assert_called_once()
+    mock_gemini.assert_called_once()
     assert result["ok"] is True
 
 

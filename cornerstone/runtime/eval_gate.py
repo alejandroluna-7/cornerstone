@@ -9,8 +9,7 @@ Orchestrates the three-outcome eval gate for cornerstone sync:
        old wins + new bhvs → SPECIATE (call agent_creator to produce two sub-agents)
 
 All LLM calls use the same provider dispatch as agent_creator
-(CORNERSTONE_AGENT_PROVIDER=claude|gemini, default: claude).
-"""
+(CORNERSTONE_AGENT_PROVIDER=claude|gemini, default: gemini)."""
 # pylint: disable=subprocess-run-check,too-many-arguments,unused-argument,too-many-positional-arguments
 
 from __future__ import annotations

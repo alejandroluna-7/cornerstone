@@ -1,0 +1,44 @@
+sequenceDiagram
+    autonumber
+    actor U as Usuario
+    participant CLI as Local (CLI)
+    participant CS as CornerStone Server
+    participant GitOrg as Git de la Organización
+    participant GitComm as Git Community (Público)
+
+    U->>CLI: Ejecuta `cornerstone new --starter archaeology --name my-app`
+    Note over CLI: Detecta FACTORY mode (no .cornerstone)
+    CLI->>CLI: Crea .cornerstone (marker)
+    CLI->>CS: POST /api/v1/projects/init { template: "archaeology", name: "my-app" }
+
+    CS->>CS: Valida Token de Acceso (RBAC)
+
+    par Preparación de Entorno
+        CS->>CS: Obtiene URLs de Skills (Community, Company, RBAC)
+        CS->>CS: Genera archivo de configuración MCPs
+        CS->>CS: Compila variables para el .env
+    and Motor Cookiecutter y Git
+        CS->>GitOrg: GET /repos/{org}/template-archaeology
+        alt Plantilla NO existe en la Organización (Cold Start)
+            CS->>GitComm: Descarga 'archaeology' de la Comunidad Pública
+            CS->>GitOrg: POST /orgs/{org}/repos (Crea template-archaeology)
+            CS->>GitOrg: Pushes código base al nuevo repo
+        end
+
+        CS->>GitOrg: POST /repos/{org}/template-archaeology/generate (Crea 'my-app')
+
+        CS->>GitOrg: GET /repos/{org}/my-app/collaborators/{user}
+        alt Usuario no tiene acceso
+            CS->>GitOrg: PUT /repos/{org}/my-app/collaborators/{user} (Añade permisos)
+        end
+    end
+
+    CS-->>CLI: 200 OK (Payload: URLs de Skills, Secretos, y URL Git 'my-app')
+
+    CLI->>GitOrg: `git clone https://github.com/org/my-app.git`
+    GitOrg-->>CLI: Descarga nuevo repositorio estructurado
+
+    CLI->>CLI: Crea archivo `.env` en la carpeta clonada
+    CLI->>CLI: Crea archivo `mcp_config.json` e inyecta dependencias
+    CLI-->>U: "Proyecto 'my-app' basado en 'archeologist' inicializado."
+."

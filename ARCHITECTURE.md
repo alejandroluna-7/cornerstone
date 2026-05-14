@@ -4,13 +4,29 @@
 
 Cornerstone is the foundational Open Governance & Modernization Framework designed to accelerate technical modernization through generative AI while standardizing software quality. It is simultaneously a **governance framework** (enforcing CI/CD quality gates) and an **agentic toolkit** (infrastructure enabling multi-agent collaboration).
 
-This document serves as the definitive technical blueprint, synthesizing the system's runtime behavior, repository structure, agentic pipelines, and governance mechanisms.
+This document serves as the definitive technical blueprint for version **1.x (Community Edition)**, synthesizing the system's runtime behavior, repository structure, agentic pipelines, and governance mechanisms.
 
 The overarching philosophy driving this architecture is **Governance Delivery**: opt-in governance is not governance. Every generated project must enforce the organization's quality, security, and architectural standards from commit zero. Agents are not exempt from these rules; the system is designed to govern both human and AI-generated code.
 
 ---
 
+## 2. Definitive Diagrams (v1.x Promotion)
+
+The architecture is described across five layers in the `docs/architecture/` directory (promoted from staging in ADR-0073).
+
+### 2.1 Layers & Key Diagrams
+| Layer | Description | Key Diagrams |
+|---|---|---|
+| **L0 — Identity** | Authentication & Onboarding | `device_enrolement.mermaid`, `bootstrap.mermaid` |
+| **L1 — Surface** | CLI & Scaffolding | `cli_dual_mode.mermaid`, `starter_inheritance.mermaid`, `skills_sync_eval_gate.mermaid` |
+| **L2 — Pipelines** | Agent Workflows | `five_pipelines_overview.mermaid`, `archaeology_pipeline.mermaid`, `tdd_bdd_forward.mermaid` |
+| **L3 — Knowledge** | Cross-session learning | `learning_protocol_kdb.mermaid` |
+| **L4 — Integration** | Deployment & Ops | `gitops_deployment.mermaid`, `governance_gates.mermaid`, `telemetry_pipeline.mermaid` |
+
+---
+
 ## 3. System Ecosystem & Position
+...
 
 Cornerstone bridges Legacy Source Systems (e.g., SQL Server, C#/.NET, COBOL) to Modern Target Platforms (e.g., GCP, BigQuery, dbt, AlloyDB).
 

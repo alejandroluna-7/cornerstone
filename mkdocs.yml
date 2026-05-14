@@ -28,7 +28,18 @@ nav:
   - Migration Plan: CORNERSTONE_CLI_MIGRATION_PLAN.md
   - MCP Guide: mcp_guide.md
   - RTK Integration: rtk.md
-  - Architecture: general_architecture.md
+  - Architecture:
+      - Overview: general_architecture.md
+      - Dual-Mode CLI: architecture/cli_dual_mode.mermaid
+      - Governance Gates: architecture/governance_gates.mermaid
+      - GitOps Deployment: architecture/gitops_deployment.mermaid
+      - Telemetry Pipeline: architecture/telemetry_pipeline.mermaid
+      - Archaeology Pipeline: architecture/archaeology_pipeline.mermaid
+      - TDD+BDD Forward: architecture/tdd_bdd_forward.mermaid
+      - Starter Inheritance: architecture/starter_inheritance.mermaid
+      - Skills Sync & Eval: architecture/skills_sync_eval_gate.mermaid
+      - Learning Protocol: architecture/learning_protocol_kdb.mermaid
+      - Crisol Gateway: architecture/crisol_gateway.mermaid
   - Runtime Dependency Graph: runtime-dependency-graph.md
   - Brownfield Adoption: adopt.md
   - Roadmap: future.md
@@ -92,6 +103,16 @@ nav:
     - "ADR-0059: Gemini CLI full hooks compatibility": adr/ADR-0059-gemini-cli-full-hooks-compat.md
     - "ADR-0060: Hook output caller detection": adr/ADR-0060-hook-output-caller-detection.md
     - "ADR-0061: Git submodule branch sync protocol": adr/ADR-0061-submodule-branch-sync-protocol.md
+    - "ADR-0062: DESIGN.md as Agentic UI Contract": adr/ADR-0062-designmd-as-agentic-ui-contract.md
+    - "ADR-0063: MCP Registration Protocol": adr/ADR-0063-mcp-crisol-gateway-registration.md
+    - "ADR-0066: Community Edition Public Safety": adr/ADR-0066-community-edition-public-safety.md
+    - "ADR-0067: SonarQube GitHub Issues Sync": adr/ADR-0067-sonarqube-github-issues-sync.md
+    - "ADR-0068: ADR Gate — Hotfix & Pre-Commit": adr/ADR-0068-adr-gate-hotfix-exemption-and-precommit-enforcement.md
+    - "ADR-0069: Pytest Unit-Test Gate": adr/ADR-0069-pytest-pre-push-gate.md
+    - "ADR-0070: Bandit Security Suppression": adr/ADR-0070-bandit-security-suppression-policy.md
+    - "ADR-0071: RTK & Archaeology Caching": adr/ADR-0071-integrate-rtk-and-archaeology-caching-for-token-optimization.md
+    - "ADR-0072: Architectural Inconsistencies": adr/ADR-0072-fix-architectural-inconsistencies.md
+    - "ADR-0073: v1.x Architecture Promotion": adr/ADR-0073-cornerstone-v1-architecture-promotion.md
   - Knowledge Base:
     - Index: knowledge/index.md
     - Agentic Skill Evolution: knowledge/agentic-skill-evolution.md

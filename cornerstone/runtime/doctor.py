@@ -1,4 +1,4 @@
-"""Runtime: cornerstone doctor — diagnostic and self-healing tool (ADR-0033)."""
+"""Runtime: cornerstone doctor — diagnostic and self-healing tool (ADR-0033, extended by ADR-0044)."""
 # pylint: disable=logging-fstring-interpolation
 
 from __future__ import annotations
@@ -325,6 +325,68 @@ def _check_rtk(project_root: Path, fix: bool) -> bool:
     return ok
 
 
+def _check_mcp_config(project_root: Path, fix: bool) -> bool:
+    mcp_json = project_root / ".mcp.json"
+    ok = mcp_json.exists()
+    logger.info(f"{'✓' if ok else '✗'} .mcp.json configuration")
+    if not ok:
+        if fix:
+            logger.info("  -> Fixing: generating .mcp.json...")
+            # Simple fallback generation
+            config = {
+                "mcpServers": {
+                    "runtime": {
+                        "command": "python3",
+                        "args": ["-m", "cornerstone.cli", "--mode", "runtime", "mcp"],
+                    }
+                }
+            }
+            mcp_json.write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
+            return True
+        logger.warning(
+            "  ! Hint: .mcp.json is required for agent-runtime connectivity."
+        )
+        return False
+
+    try:
+        json.loads(mcp_json.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        logger.error("✗ .mcp.json: invalid JSON")
+        return False
+    return True
+
+
+def _check_infra_dir(project_root: Path, fix: bool) -> bool:
+    # Check if this is a service archetype (api, mcp, or archaeology)
+    marker_path = project_root / ".cornerstone"
+    is_service = False
+    if marker_path.exists():
+        try:
+            content = marker_path.read_text(encoding="utf-8")
+            if any(x in content for x in ["api", "mcp", "archaeology", "pipeline"]):
+                is_service = True
+        except Exception:
+            pass
+
+    if not is_service:
+        return True
+
+    infra_dir = project_root / "infra"
+    ok = infra_dir.is_dir()
+    logger.info(
+        f"{'✓' if ok else '✗'} Mandatory 'infra/' directory (service archetype)"
+    )
+    if not ok:
+        if fix:
+            logger.info("  -> Fixing: creating infra/ directory...")
+            infra_dir.mkdir(exist_ok=True)
+            (infra_dir / ".gitkeep").touch()
+            return True
+        logger.warning("  ! Hint: services must own their IaC in 'infra/'.")
+        return False
+    return True
+
+
 def run_doctor(project_root: Path, fix: bool = False) -> int:
     """Run diagnostics and optionally fix issues."""
     logger.info("\n[doctor] Running diagnostics...")
@@ -340,6 +402,8 @@ def run_doctor(project_root: Path, fix: bool = False) -> int:
         _check_hooks(project_root, fix),
         _check_adoption_stage(project_root),
         _check_rtk(project_root, fix),
+        _check_mcp_config(project_root, fix),
+        _check_infra_dir(project_root, fix),
     ]
 
     issues_found = results.count(False)

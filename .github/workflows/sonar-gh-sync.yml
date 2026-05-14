@@ -3,9 +3,9 @@ name: SonarQube → GitHub Issues Sync
 on:
   repository_dispatch:
     types: [sonarqube-analysis-completed]
-  # Fallback: run daily to catch any missed webhooks
+  # Hourly fallback to catch any missed webhooks
   schedule:
-    - cron: "0 6 * * *"
+    - cron: "0 * * * *"
   workflow_dispatch:
     inputs:
       severity:
@@ -16,6 +16,10 @@ on:
         description: "Dry run (true/false)"
         required: false
         default: "false"
+
+concurrency:
+  group: sonar-sync
+  cancel-in-progress: false
 
 permissions:
   issues: write
