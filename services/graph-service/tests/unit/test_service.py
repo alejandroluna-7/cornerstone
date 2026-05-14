@@ -283,3 +283,63 @@ class TestGetBuildStatus:
         result = svc.get_build_status(db_name="UNBUILT_DB")
         assert result["status"] == "not_built"
         assert "built_at" not in result or result.get("built_at") is None
+
+
+class TestQueryGraph:
+    def test_select_nodes_returns_rows_and_count(self, svc):
+        result = svc.query_graph(db_name="FACTURACION", sql="SELECT id FROM nodes")
+        assert "rows" in result
+        assert "row_count" in result
+        assert isinstance(result["rows"], list)
+        assert result["row_count"] == len(result["rows"])
+        ids = [r["id"] for r in result["rows"]]
+        assert "sp_generar_factura" in ids
+
+    def test_select_edges_filtered_by_type(self, svc):
+        result = svc.query_graph(
+            db_name="FACTURACION", sql="SELECT from_node, to_node FROM edges WHERE type = 'CALLS'"
+        )
+        assert result["row_count"] >= 1
+        row = result["rows"][0]
+        assert "from_node" in row
+        assert "to_node" in row
+
+    def test_aggregate_query_returns_grouped_results(self, svc):
+        result = svc.query_graph(
+            db_name="FACTURACION",
+            sql="SELECT type, COUNT(*) as cnt FROM edges GROUP BY type ORDER BY cnt DESC",
+        )
+        assert result["row_count"] >= 1
+        assert "type" in result["rows"][0]
+
+    def test_with_query_is_allowed(self, svc):
+        result = svc.query_graph(
+            db_name="FACTURACION",
+            sql="WITH e AS (SELECT * FROM edges) SELECT COUNT(*) as total FROM e",
+        )
+        assert result["row_count"] == 1
+
+    def test_response_echoes_db_name_and_sql(self, svc):
+        sql = "SELECT id FROM nodes"
+        result = svc.query_graph(db_name="FACTURACION", sql=sql)
+        assert result["db_name"] == "FACTURACION"
+        assert result["sql"] == sql
+
+    def test_delete_raises_value_error(self, svc):
+        with pytest.raises(ValueError, match="SELECT"):
+            svc.query_graph(db_name="FACTURACION", sql="DELETE FROM nodes")
+
+    def test_drop_raises_value_error(self, svc):
+        with pytest.raises(ValueError, match="SELECT"):
+            svc.query_graph(db_name="FACTURACION", sql="DROP TABLE nodes")
+
+    def test_insert_rejected_by_pragma(self, svc):
+        with pytest.raises(Exception):
+            svc.query_graph(
+                db_name="FACTURACION",
+                sql="WITH q AS (SELECT 1) INSERT INTO nodes VALUES ('evil')",
+            )
+
+    def test_missing_db_raises_file_not_found(self, svc):
+        with pytest.raises(FileNotFoundError):
+            svc.query_graph(db_name="NONEXISTENT_DB", sql="SELECT id FROM nodes")

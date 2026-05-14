@@ -80,3 +80,4 @@
 | [ADR-0077](ADR-0077-flow-publish-finish-current-branch-default.md) | `cornerstone flow publish/finish` — Default to Current Branch | Accepted | 2026-05-14 |
 | [ADR-0078](ADR-0078-sonarqube-quality-gate-enforcement.md) | SonarQube Quality Gate Enforcement and Issue Automation | Accepted | 2026-05-13 |
 | [ADR-0079](ADR-0079-crisol-gateway-vps-staging-deploy.md) | crisol-gateway VPS Staging via rsync + Docker Compose | Accepted | 2026-05-13 |
+| [ADR-0080](ADR-0080-community-v1-beta-merges.md) | Community V1 Beta Merges | Accepted | 2026-05-14 |

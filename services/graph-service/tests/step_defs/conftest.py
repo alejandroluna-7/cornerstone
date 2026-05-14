@@ -3,10 +3,11 @@ BDD step definitions — Graph Service
 Covers:
   tests/features/graph_queries.feature
   tests/features/graph_population.feature
+  tests/features/graph_query_tool.feature
 
 Development order: Features → ADRs → Tests (this file) → Code
 Imports from graph_service.domain/adapters/ which are created in the
-implementation phase (graph-service ADR-0002).
+implementation phase (graph-service ADR-0002, ADR-0003).
 """
 
 import asyncio
@@ -296,9 +297,9 @@ def step_assert_entries_have_table_and_operation(context):
 @then(parsers.parse('the classification is "{expected}"'))
 def step_assert_classification(context, expected):
     assert context["error"] is None
-    assert context["result"]["classification"] == expected, (
-        f"Expected classification={expected!r}, got {context['result']['classification']!r}"
-    )
+    assert (
+        context["result"]["classification"] == expected
+    ), f"Expected classification={expected!r}, got {context['result']['classification']!r}"
 
 
 @then(parsers.parse('the recommendation mentions "{keyword}"'))
@@ -325,9 +326,9 @@ def step_assert_entry_points_not_callees(context):
     # In the test graph sp_calcular_impuesto is called by sp_generar_factura — it is a callee.
     # Entry points must exclude it.
     entry_points = context["result"]["entry_points"]
-    assert "sp_calcular_impuesto" not in entry_points, (
-        "sp_calcular_impuesto is a callee in the test graph and must not appear in entry_points"
-    )
+    assert (
+        "sp_calcular_impuesto" not in entry_points
+    ), "sp_calcular_impuesto is a callee in the test graph and must not appear in entry_points"
 
 
 @then("the result contains a cross_server_refs list")
@@ -346,9 +347,9 @@ def step_assert_databases_list(context):
 
 @then(parsers.parse('"{db_name}" is in the databases list'))
 def step_assert_db_in_list(context, db_name):
-    assert db_name in context["result"]["databases"], (
-        f"{db_name!r} not found in databases: {context['result']['databases']}"
-    )
+    assert (
+        db_name in context["result"]["databases"]
+    ), f"{db_name!r} not found in databases: {context['result']['databases']}"
 
 
 @then("a FileNotFoundError is raised")
@@ -359,9 +360,9 @@ def step_assert_file_not_found_error(context):
 @then('the error message mentions "graph_builder"')
 def step_assert_error_mentions_graph_builder(context):
     error_msg = str(context["error"])
-    assert "graph_builder" in error_msg, (
-        f"Expected 'graph_builder' in error message, got: {error_msg!r}"
-    )
+    assert (
+        "graph_builder" in error_msg
+    ), f"Expected 'graph_builder' in error message, got: {error_msg!r}"
 
 
 # ── Then: population result assertions ───────────────────────────────────────
@@ -370,9 +371,9 @@ def step_assert_error_mentions_graph_builder(context):
 @then(parsers.parse('the result contains status "{expected_status}"'))
 def step_assert_status(context, expected_status):
     assert context["error"] is None, f"Unexpected error: {context['error']}"
-    assert context["result"]["status"] == expected_status, (
-        f"Expected status={expected_status!r}, got {context['result']['status']!r}"
-    )
+    assert (
+        context["result"]["status"] == expected_status
+    ), f"Expected status={expected_status!r}, got {context['result']['status']!r}"
 
 
 @then("the result contains a node_count greater than 0")
@@ -383,9 +384,9 @@ def step_assert_node_count_positive(context):
 
 @then(parsers.parse('the graph is persisted to the store under "{db_name}"'))
 def step_assert_graph_persisted(tmp_store, db_name):
-    assert (tmp_store / db_name / "graph.json").exists(), (
-        f"graph.json not found for {db_name!r} in {tmp_store}"
-    )
+    assert (
+        tmp_store / db_name / "graph.json"
+    ).exists(), f"graph.json not found for {db_name!r} in {tmp_store}"
 
 
 @then("the previous graph is replaced")
@@ -408,6 +409,35 @@ def step_assert_node_count_present(context):
 @then("the result does not contain a built_at timestamp")
 def step_assert_no_built_at(context):
     result = context["result"]
-    assert "built_at" not in result or result["built_at"] is None, (
-        f"Expected no 'built_at' but got: {result.get('built_at')!r}"
-    )
+    assert (
+        "built_at" not in result or result["built_at"] is None
+    ), f"Expected no 'built_at' but got: {result.get('built_at')!r}"
+
+
+# ── When / Then: query_graph tool ─────────────────────────────────────────────
+
+
+@when(parsers.parse('I run query_graph on "{db_name}" with sql "{sql}"'))
+def step_call_query_graph(mcp_app, context, db_name, sql):
+    _call_safe(mcp_app, "query_graph", context, db_name=db_name, sql=sql)
+
+
+@then("the query result contains a rows list")
+def step_assert_query_rows_list(context):
+    assert context["error"] is None, f"Unexpected error: {context['error']}"
+    assert "rows" in context["result"]
+    assert isinstance(context["result"]["rows"], list)
+
+
+@then("the query result contains a row_count field")
+def step_assert_query_row_count(context):
+    assert "row_count" in context["result"]
+    assert isinstance(context["result"]["row_count"], int)
+
+
+@then("a ValueError is raised for the query")
+def step_assert_value_error_for_query(context):
+    assert context["error"] is not None, "Expected a ValueError but no error was raised"
+    assert (
+        "SELECT" in str(context["error"]) or "ValueError" in type(context["error"]).__name__
+    ), f"Expected ValueError with SELECT hint, got: {context['error']}"
