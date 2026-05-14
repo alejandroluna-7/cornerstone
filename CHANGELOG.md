@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.51.0] — 2026-05-14
+
+- `feat(community)`: generalize branding, set Gemini default, and update CLI [skip-adr]
+
 ## [0.50.1] — 2026-05-14
 
 - `refactor(skills)`: generalize deacero-design to brand-design (Community Edition)
