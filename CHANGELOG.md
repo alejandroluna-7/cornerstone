@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.53.3] — 2026-05-14
+
+- `fix(quality)`: address SonarQube findings and refactor for maintainability (fixes #326 #327 #328)
+
 ## [0.53.2] — 2026-05-14
 
 - `fix(security)`: sanitize plaintext API token in .mcp.json (fixes #53)
