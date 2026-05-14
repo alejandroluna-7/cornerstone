@@ -539,7 +539,7 @@ def test_print_rtk_status_human_not_enabled(capsys):
     from pathlib import Path
     from cornerstone.runtime.rtk import _print_rtk_status_human
 
-    _print_rtk_status_human(False, False, None, None, None, Path("/bin/rtk"), "project")
+    _print_rtk_status_human({"enabled": False, "install_dest": Path("/bin/rtk")})
     assert "not configured" in capsys.readouterr().out
 
 
@@ -548,7 +548,15 @@ def test_print_rtk_status_human_ok(capsys):
     from cornerstone.runtime.rtk import _print_rtk_status_human
 
     _print_rtk_status_human(
-        True, True, True, "rtk 1.0.0", "rtk 1.0.0", Path("/bin/rtk"), "project"
+        {
+            "enabled": True,
+            "installed": True,
+            "version_match": True,
+            "version": "rtk 1.0.0",
+            "pinned_version": "rtk 1.0.0",
+            "install_dest": Path("/bin/rtk"),
+            "scope": "project",
+        }
     )
     assert "✓" in capsys.readouterr().out
 
@@ -557,7 +565,14 @@ def test_print_rtk_status_human_not_installed(capsys):
     from pathlib import Path
     from cornerstone.runtime.rtk import _print_rtk_status_human
 
-    _print_rtk_status_human(True, False, None, None, None, Path("/bin/rtk"), "project")
+    _print_rtk_status_human(
+        {
+            "enabled": True,
+            "installed": False,
+            "install_dest": Path("/bin/rtk"),
+            "scope": "project",
+        }
+    )
     assert "binary not found" in capsys.readouterr().out
 
 
@@ -566,7 +581,15 @@ def test_print_rtk_status_human_version_mismatch(capsys):
     from cornerstone.runtime.rtk import _print_rtk_status_human
 
     _print_rtk_status_human(
-        True, True, False, "rtk 1.0.0", "rtk 0.9.0", Path("/bin/rtk"), "project"
+        {
+            "enabled": True,
+            "installed": True,
+            "version_match": False,
+            "version": "rtk 1.0.0",
+            "pinned_version": "rtk 0.9.0",
+            "install_dest": Path("/bin/rtk"),
+            "scope": "project",
+        }
     )
     assert "version mismatch" in capsys.readouterr().out
 

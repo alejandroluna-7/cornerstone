@@ -138,6 +138,9 @@ jobs:
       - name: Build docs (Strict Mode)
         run: mkdocs build --strict
 
+      - name: Validate Mermaid Diagrams
+        run: python tools/check_mermaid.py proposed_architecture/*.mermaid
+
       - name: Static Analysis
         run: ruff check cornerstone/ tests/ || true
 

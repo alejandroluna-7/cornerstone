@@ -12,38 +12,38 @@ flowchart LR
     %% =========================================================================
 
     %% ─────────────────────────────────────────────────────────────────────────
-    REQ(["📨 Demanda\n• Issue de negocio\n• .feature file de archaeology\n  (status: verified | conflict)\n• ADR aprobada con AC"])
+    REQ(["📨 Demanda<br/>• Issue de negocio<br/>• .feature file de archaeology<br/>  (status: verified | conflict)<br/>• ADR aprobada con AC"])
 
     %% ─────────────────────────────────────────────────────────────────────────
     subgraph INTAKE["① INTAKE — tech-lead (gate obligatorio)"]
         direction TB
-        TL["tech-lead\nmandatory intake skill"]
-        AC_CHK{"¿AC completas\ny testeables?"}
-        DOR_CHK{"¿Definition of Ready?\n• actor · acción · resultado\n• escenarios edge\n• criterios de éxito\n  medibles"}
-        DOD_CHK{"¿Definition of Done\nexplícito?"}
-        BLOCK["🛑 BLOCK\nno se inicia trabajo\nhasta cerrar gap\n(pregunta al humano)"]
-        TASKGRAPH["📋 Task graph\n• decomposición atómica\n• asignación de roles\n• dependencies"]
+        TL["tech-lead<br/>mandatory intake skill"]
+        AC_CHK{"¿AC completas<br/>y testeables?"}
+        DOR_CHK{"¿Definition of Ready?<br/>• actor · acción · resultado<br/>• escenarios edge<br/>• criterios de éxito<br/>  medibles"}
+        DOD_CHK{"¿Definition of Done<br/>explícito?"}
+        BLOCK["🛑 BLOCK<br/>no se inicia trabajo<br/>hasta cerrar gap<br/>(pregunta al humano)"]
+        TASKGRAPH["📋 Task graph<br/>• decomposición atómica<br/>• asignación de roles<br/>• dependencies"]
     end
 
     %% ─────────────────────────────────────────────────────────────────────────
     subgraph BDD_IN["② SCENARIO DESIGN — bdd-writer"]
         direction TB
-        BDD_W["bdd-writer\n(si no hay .feature pre-existente)"]
-        FEAT_IN["📄 features/*.feature\nGherkin tipado\nGiven · When · Then\n+ Examples (matrix)"]
-        STEPS_IN["📄 step_defs/*.py\npytest-bdd stubs\n(red por defecto)"]
-        FROM_ARCH["🌉 .feature files heredados\nde archaeology_pipeline\n(verified / conflict)"]
+        BDD_W["bdd-writer<br/>(si no hay .feature pre-existente)"]
+        FEAT_IN["📄 features/*.feature<br/>Gherkin tipado<br/>Given · When · Then<br/>+ Examples (matrix)"]
+        STEPS_IN["📄 step_defs/*.py<br/>pytest-bdd stubs<br/>(red por defecto)"]
+        FROM_ARCH["🌉 .feature files heredados<br/>de archaeology_pipeline<br/>(verified / conflict)"]
     end
 
     %% ─────────────────────────────────────────────────────────────────────────
     subgraph TDD["③ TDD — tdd-developer (Red → Green → Refactor)"]
         direction TB
 
-        RED["🔴 RED\nescribe test que falla\n(unit + step_defs)\npytest -x  →  FAIL"]
-        GREEN["🟢 GREEN\ncódigo mínimo que pasa\nNO sobrediseñar\nNO añadir features extra"]
-        REFACTOR["♻️ REFACTOR\nlimpia sin cambiar AC\nrespetando complejidad\n(ADR-0022 · CC ≤ threshold)"]
-        REPEAT{"¿quedan ACs\nsin test?"}
+        RED["🔴 RED<br/>escribe test que falla<br/>(unit + step_defs)<br/>pytest -x  →  FAIL"]
+        GREEN["🟢 GREEN<br/>código mínimo que pasa<br/>NO sobrediseñar<br/>NO añadir features extra"]
+        REFACTOR["♻️ REFACTOR<br/>limpia sin cambiar AC<br/>respetando complejidad<br/>(ADR-0022 · CC ≤ threshold)"]
+        REPEAT{"¿quedan ACs<br/>sin test?"}
 
-        COV["📊 Cobertura\n--cov=<pkg> --cov-report=xml\n100% en new_coverage\n(starter contract)"]
+        COV["📊 Cobertura<br/>--cov=<pkg> --cov-report=xml<br/>100% en new_coverage<br/>(starter contract)"]
 
         RED --> GREEN --> REFACTOR --> REPEAT
         REPEAT -->|"sí"| RED
@@ -53,41 +53,41 @@ flowchart LR
     %% ─────────────────────────────────────────────────────────────────────────
     subgraph REVIEW["④ CODE REVIEW — code-reviewer"]
         direction TB
-        CR["code-reviewer\ngate pre-merge obligatorio"]
-        CR_BUG["🔍 Bugs / lógica\nedge cases · race conditions\nnull/empty · off-by-one"]
-        CR_SEC["🔐 Seguridad\nOWASP top 10 · input val\nsecrets · injection · SSRF"]
-        CR_ADR["📚 ADR coverage\n¿la decisión tiene ADR?\nADR-first mandate"]
-        CR_HEX["🏛️ Hexagonal invariants\ndomain ↛ adapters\nports ↛ adapters\n(check_hexagonal_structure)"]
-        CR_COMP["🧠 Complejidad cognitiva\n¿alguna función > threshold?\n(refactor-complexity)"]
+        CR["code-reviewer<br/>gate pre-merge obligatorio"]
+        CR_BUG["🔍 Bugs / lógica<br/>edge cases · race conditions<br/>null/empty · off-by-one"]
+        CR_SEC["🔐 Seguridad<br/>OWASP top 10 · input val<br/>secrets · injection · SSRF"]
+        CR_ADR["📚 ADR coverage<br/>¿la decisión tiene ADR?<br/>ADR-first mandate"]
+        CR_HEX["🏛️ Hexagonal invariants<br/>domain ↛ adapters<br/>ports ↛ adapters<br/>(check_hexagonal_structure)"]
+        CR_COMP["🧠 Complejidad cognitiva<br/>¿alguna función > threshold?<br/>(refactor-complexity)"]
         CR_OUT{"¿aprobado?"}
-        CR_RJ["⛔ Cambios solicitados\n→ vuelve a TDD"]
+        CR_RJ["⛔ Cambios solicitados<br/>→ vuelve a TDD"]
     end
 
     %% ─────────────────────────────────────────────────────────────────────────
     subgraph QA["⑤ QA VALIDATION — qa-validator"]
         direction TB
-        QA_S["qa-validator\n(último gate antes de merge)"]
-        QA_COV{"¿BDD cubre\ntodos los AC?"}
-        QA_EXP["🧪 Exploratory testing\n• escenarios fuera de Gherkin\n• combinaciones inusuales\n• estado degradado"]
-        QA_OUT{"¿gaps\ndetectados?"}
-        QA_GAP["📝 Crea ticket\nde escenario faltante\n→ vuelve a bdd-writer"]
-        QA_OK["✅ DoD verificado\nmerge habilitado"]
+        QA_S["qa-validator<br/>(último gate antes de merge)"]
+        QA_COV{"¿BDD cubre<br/>todos los AC?"}
+        QA_EXP["🧪 Exploratory testing<br/>• escenarios fuera de Gherkin<br/>• combinaciones inusuales<br/>• estado degradado"]
+        QA_OUT{"¿gaps<br/>detectados?"}
+        QA_GAP["📝 Crea ticket<br/>de escenario faltante<br/>→ vuelve a bdd-writer"]
+        QA_OK["✅ DoD verificado<br/>merge habilitado"]
     end
 
     %% ─────────────────────────────────────────────────────────────────────────
     subgraph MERGE["⑥ MERGE & POST-MERGE"]
         direction TB
-        CI_RUN["CI pipeline\npolicy-gates · public-safety ·\ntest · roundtrip · sonar"]
-        MERGED["🎯 PR merged\ngitflow respetado\n(feature → staging → main)"]
-        REL["🚀 Release\n`cornerstone flow tag bump`\n→ ADR-0020 semver"]
+        CI_RUN["CI pipeline<br/>policy-gates · public-safety ·<br/>test · roundtrip · sonar"]
+        MERGED["🎯 PR merged<br/>gitflow respetado<br/>(feature → staging → main)"]
+        REL["🚀 Release<br/>'cornerstone flow tag bump'<br/>→ ADR-0020 semver"]
     end
 
     %% ─────────────────────────────────────────────────────────────────────────
     subgraph LEARNING["⑦ FEEDBACK — learning-protocol"]
         direction LR
         LP["learning-protocol"]
-        LL["📄 docs/knowledge/\nlearning_log.md\npatrones validados"]
-        KDB["🧠 Keystone KDB\nWikiPage indexado\n(brown-field pattern)"]
+        LL["📄 docs/knowledge/<br/>learning_log.md<br/>patrones validados"]
+        KDB["🧠 Keystone KDB<br/>WikiPage indexado<br/>(brown-field pattern)"]
     end
 
     %% ─── FLUJO PRINCIPAL ─────────────────────────────────────────────────────
@@ -101,7 +101,7 @@ flowchart LR
     DOD_CHK -->|"sí"| TASKGRAPH
 
     TASKGRAPH --> BDD_W
-    FROM_ARCH -.->|"feature heredada\n(no re-escribir)"| FEAT_IN
+    FROM_ARCH -.->|"feature heredada<br/>(no re-escribir)"| FEAT_IN
     BDD_W --> FEAT_IN --> STEPS_IN
 
     STEPS_IN --> RED

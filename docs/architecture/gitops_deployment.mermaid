@@ -15,8 +15,8 @@ flowchart TB
     subgraph DEV["① DESARROLLO LOCAL — pre-push"]
         direction LR
         DEV_USER["👤 Dev / agente"]
-        DEV_BR["rama local\n• feature/<slug>\n• fix/<slug> · chore/<slug> · docs/<slug>\n• hotfix/<version>\n• release/<version>"]
-        DEV_PRE["pre-commit hooks\nadr-gate · public-safety ·\nhexagonal · ruff · pytest"]
+        DEV_BR["rama local<br/>• feature/<slug><br/>• fix/<slug> · chore/<slug> · docs/<slug><br/>• hotfix/<version><br/>• release/<version>"]
+        DEV_PRE["pre-commit hooks<br/>adr-gate · public-safety ·<br/>hexagonal · ruff · pytest"]
         DEV_PUSH["git push → origin/<branch>"]
         DEV_USER --> DEV_BR --> DEV_PRE --> DEV_PUSH
     end
@@ -24,82 +24,82 @@ flowchart TB
     %% ─────────────────────────────────────────────────────────────────────────
     subgraph PR_STAGING["② PR → staging — integration"]
         direction TB
-        PR_S["📥 Pull Request a `staging`"]
-        GF_S{"enforce_gitflow.py\nhead ∈ {feature/*, fix/*, chore/*,\n        docs/*, hotfix/*, release/*}?"}
-        GF_S_RJ["⛔ PR rechazado\n(rama no permitida)"]
+        PR_S["📥 Pull Request a 'staging'"]
+        GF_S{"enforce_gitflow.py<br/>head ∈ {feature/*, fix/*, chore/*,<br/>        docs/*, hotfix/*, release/*}?"}
+        GF_S_RJ["⛔ PR rechazado<br/>(rama no permitida)"]
 
         subgraph CI_STAGING["CI pipeline — ci.yml"]
             direction TB
-            CI_PG["policy-gates\nADR · SemVer · Gitflow · Atomic"]
-            CI_PS["public-safety\n(community edition · ADR-0066)"]
-            CI_TL["test & lint\npytest --cov · mkdocs --strict"]
-            CI_RT["roundtrip\nstarter generation tests"]
-            CI_SQ["sonar\nquality gate (PR scope)"]
+            CI_PG["policy-gates<br/>ADR · SemVer · Gitflow · Atomic"]
+            CI_PS["public-safety<br/>(community edition · ADR-0066)"]
+            CI_TL["test & lint<br/>pytest --cov · mkdocs --strict"]
+            CI_RT["roundtrip<br/>starter generation tests"]
+            CI_SQ["sonar<br/>quality gate (PR scope)"]
         end
 
-        IMG_BUILD_S["🐳 BUILD IMAGE\n• docker buildx · multi-arch\n• tag: <commit-sha> + staging-latest\n• SBOM + cosign signature\n• push a image registry"]
-        REG_S["📦 Image Registry\ncomunidad: ghcr.io / Docker Hub\norg: GAR / ECR / ACR / Harbor"]
+        IMG_BUILD_S["🐳 BUILD IMAGE<br/>• docker buildx · multi-arch<br/>• tag: <commit-sha> + staging-latest<br/>• SBOM + cosign signature<br/>• push a image registry"]
+        REG_S["📦 Image Registry<br/>comunidad: ghcr.io / Docker Hub<br/>org: GAR / ECR / ACR / Harbor"]
     end
 
     %% ─────────────────────────────────────────────────────────────────────────
     subgraph IAC["③ INFRASTRUCTURE PROVISIONING — IaC desde container"]
         direction TB
-        IAC_TRIG["🚀 Trigger\n• Workflow `infra-bootstrap.yml`\n  (push a staging con archivo\n   nuevo en /infra/)"]
-        IAC_TOOLS["IaC toolchain\n(Terraform · Pulumi · Crossplane ·\n Argo CD · Flux · Helm)\nejecutado en contenedor sellado"]
-        IAC_PLAN["plan + drift detection\n→ comment en PR / approval"]
-        IAC_APPLY["apply\n• namespaces · service accounts\n• secrets desde Secret Manager\n• network policies\n• DNS · TLS certs\n• observability hooks"]
-        IAC_STATE["📦 Estado IaC versionado\n(remote state backend ·\n locking · audit log)"]
+        IAC_TRIG["🚀 Trigger<br/>• Workflow 'infra-bootstrap.yml'<br/>  (push a staging con archivo<br/>   nuevo en /infra/)"]
+        IAC_TOOLS["IaC toolchain<br/>(Terraform · Pulumi · Crossplane ·<br/> Argo CD · Flux · Helm)<br/>ejecutado en contenedor sellado"]
+        IAC_PLAN["plan + drift detection<br/>→ comment en PR / approval"]
+        IAC_APPLY["apply<br/>• namespaces · service accounts<br/>• secrets desde Secret Manager<br/>• network policies<br/>• DNS · TLS certs<br/>• observability hooks"]
+        IAC_STATE["📦 Estado IaC versionado<br/>(remote state backend ·<br/> locking · audit log)"]
     end
 
     %% ─────────────────────────────────────────────────────────────────────────
     subgraph STG["④ STAGING ENVIRONMENT"]
         direction TB
-        STG_DEPLOY["📤 deploy a staging\n(GitOps controller pull · o\n`kubectl apply` desde CI)"]
-        STG_ENV["🟡 STAGING\n• namespace: <service>-staging\n• observability: telemetry on\n• datos: dataset/branch staging\n• traffic: synthetic + canary internal"]
-        STG_SMOKE["🧪 Smoke + integration tests\ne2e · pact · contract tests\nperformance baseline"]
-        STG_OK{"¿staging\nhealthy\n+ smoke OK?"}
-        STG_RJ["⛔ Bloquea promoción\n· rollback automático al tag previo\n· abre incident issue"]
+        STG_DEPLOY["📤 deploy a staging<br/>(GitOps controller pull · o<br/>'kubectl apply' desde CI)"]
+        STG_ENV["🟡 STAGING<br/>• namespace: <service>-staging<br/>• observability: telemetry on<br/>• datos: dataset/branch staging<br/>• traffic: synthetic + canary internal"]
+        STG_SMOKE["🧪 Smoke + integration tests<br/>e2e · pact · contract tests<br/>performance baseline"]
+        STG_OK{"¿staging<br/>healthy<br/>+ smoke OK?"}
+        STG_RJ["⛔ Bloquea promoción<br/>· rollback automático al tag previo<br/>· abre incident issue"]
     end
 
     %% ─────────────────────────────────────────────────────────────────────────
     subgraph PROMOTE["⑤ PROMOCIÓN → main"]
         direction TB
-        PR_M["📥 PR `staging → main`\n(o `release/* → main`)"]
-        GF_M{"enforce_gitflow.py\nhead ∈ {staging, release/*,\n        hotfix/*}?"}
+        PR_M["📥 PR 'staging → main'<br/>(o 'release/* → main')"]
+        GF_M{"enforce_gitflow.py<br/>head ∈ {staging, release/*,<br/>        hotfix/*}?"}
         GF_M_RJ["⛔ PR rechazado"]
-        APPROVAL["👥 Aprobación humana\n(2 reviewers · CODEOWNERS)"]
-        CI_MAIN["CI completo en main branch\n(ci.yml + build.yml + sonar gate)"]
-        SQ_GATE["🛡️ SonarQube Quality Gate\nbuild.yml · falla si rojo"]
+        APPROVAL["👥 Aprobación humana<br/>(2 reviewers · CODEOWNERS)"]
+        CI_MAIN["CI completo en main branch<br/>(ci.yml + build.yml + sonar gate)"]
+        SQ_GATE["🛡️ SonarQube Quality Gate<br/>build.yml · falla si rojo"]
     end
 
     %% ─────────────────────────────────────────────────────────────────────────
     subgraph PROD["⑥ PRODUCTION ENVIRONMENT"]
         direction TB
-        IMG_TAG_P["🏷️ retag image\nstaging-<sha> → prod-<semver>\n(immutable · NO rebuild)"]
-        IAC_PROD["IaC apply en prod\n(misma toolchain · diff config)"]
-        PROD_DEPLOY["📤 deploy a producción\n• rolling / blue-green / canary\n• maxSurge · maxUnavailable\n• PDB · HPA"]
-        PROD_ENV["🟢 PRODUCTION\n• namespace: <service>-prod\n• observability + alerting on\n• SLOs activos\n• traffic real"]
-        PROD_HC["🩺 Post-deploy health\n• readiness · liveness\n• SLO burn rate\n• error budget"]
-        PROD_RB["⏪ ROLLBACK\nredeploy tag anterior\n(image registry guarda historial)"]
+        IMG_TAG_P["🏷️ retag image<br/>staging-<sha> → prod-<semver><br/>(immutable · NO rebuild)"]
+        IAC_PROD["IaC apply en prod<br/>(misma toolchain · diff config)"]
+        PROD_DEPLOY["📤 deploy a producción<br/>• rolling / blue-green / canary<br/>• maxSurge · maxUnavailable<br/>• PDB · HPA"]
+        PROD_ENV["🟢 PRODUCTION<br/>• namespace: <service>-prod<br/>• observability + alerting on<br/>• SLOs activos<br/>• traffic real"]
+        PROD_HC["🩺 Post-deploy health<br/>• readiness · liveness<br/>• SLO burn rate<br/>• error budget"]
+        PROD_RB["⏪ ROLLBACK<br/>redeploy tag anterior<br/>(image registry guarda historial)"]
     end
 
     %% ─────────────────────────────────────────────────────────────────────────
     subgraph HOTFIX["⑦ HOTFIX PATH — emergencia"]
         direction TB
-        HF_BR["hotfix/<version>\ndesde main"]
-        HF_PR_M["📥 PR `hotfix/* → main`\n(salta staging)"]
+        HF_BR["hotfix/<version><br/>desde main"]
+        HF_PR_M["📥 PR 'hotfix/* → main'<br/>(salta staging)"]
         HF_CI["CI completo + tests"]
-        HF_DEPLOY["Deploy directo a prod\n(misma cadena ⑤⑥)"]
-        HF_BACK["🔀 back-merge\nmain → staging\npara mantener sync"]
-        HF_ADR["ADR retrospectivo\ndocumenta la decisión de\nbypass de staging"]
+        HF_DEPLOY["Deploy directo a prod<br/>(misma cadena ⑤⑥)"]
+        HF_BACK["🔀 back-merge<br/>main → staging<br/>para mantener sync"]
+        HF_ADR["ADR retrospectivo<br/>documenta la decisión de<br/>bypass de staging"]
     end
 
     %% ─────────────────────────────────────────────────────────────────────────
     subgraph OBSERVE["⑧ OBSERVABILIDAD CONTINUA"]
         direction LR
-        OBS_T["telemetry pipeline\nci.run · skill.invoked ·\ntool.executed"]
-        OBS_M["métricas y logs\n(Prometheus · Loki · Grafana)\n(community: stdout · org: stack)"]
-        OBS_A["alerting\n(PagerDuty · Slack · webhooks)"]
+        OBS_T["telemetry pipeline<br/>ci.run · skill.invoked ·<br/>tool.executed"]
+        OBS_M["métricas y logs<br/>(Prometheus · Loki · Grafana)<br/>(community: stdout · org: stack)"]
+        OBS_A["alerting<br/>(PagerDuty · Slack · webhooks)"]
     end
 
     %% ─── FLUJO PRINCIPAL ─────────────────────────────────────────────────────
@@ -112,7 +112,7 @@ flowchart TB
     CI_SQ --> IMG_BUILD_S
     IMG_BUILD_S --> REG_S
 
-    REG_S -->|"primera vez para\neste servicio"| IAC_TRIG
+    REG_S -->|"primera vez para<br/>este servicio"| IAC_TRIG
     IAC_TRIG --> IAC_TOOLS --> IAC_PLAN --> IAC_APPLY --> IAC_STATE
     IAC_APPLY --> STG_DEPLOY
 
@@ -136,7 +136,7 @@ flowchart TB
     HF_CI --> HF_DEPLOY
     HF_DEPLOY -.-> IMG_TAG_P
     PROD_ENV --> HF_BACK
-    HF_BACK -.->|"main → staging\nsync"| STG_ENV
+    HF_BACK -.->|"main → staging<br/>sync"| STG_ENV
     HF_DEPLOY --> HF_ADR
 
     %% Observability (cross-cutting)

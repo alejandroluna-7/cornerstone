@@ -16,72 +16,72 @@ flowchart LR
     %% ─────────────────────────────────────────────────────────────────────────
     subgraph SRC["① CALLERS — código instrumentado"]
         direction TB
-        SR1["@skill_span(skill_name, skill_path)\n→ función envuelta\n→ skill.invoked"]
-        SR2["@tool_span(tool_name, tool_path)\n→ función envuelta\n→ tool.executed"]
-        SR3["track_knowledge_used(kind, path, ctx)\n→ knowledge.used"]
-        SR4["track_knowledge_created(kind, path, sha)\n→ knowledge.created"]
-        SR5["cornerstone emit-event\n→ ci.run\n(args desde GitHub Actions)"]
-        SR6["cornerstone factory new\n→ project.generated"]
+        SR1["@skill_span("skill_name, skill_path")<br/>→ función envuelta<br/>→ skill.invoked"]
+        SR2["@tool_span("tool_name, tool_path")<br/>→ función envuelta<br/>→ tool.executed"]
+        SR3["track_knowledge_used("kind, path, ctx")<br/>→ knowledge.used"]
+        SR4["track_knowledge_created("kind, path, sha")<br/>→ knowledge.created"]
+        SR5["cornerstone emit-event<br/>→ ci.run<br/>(args desde GitHub Actions)"]
+        SR6["cornerstone factory new<br/>→ project.generated"]
     end
 
     %% ─────────────────────────────────────────────────────────────────────────
     subgraph SCHEMA["② SCHEMA — event envelope (.telemetry/schema.py)"]
         direction TB
-        ENV["{ event_type · project_slug ·\n  github_username · schema_version=1.0 ·\n  event_ts (ISO 8601 UTC) ·\n  payload: { ...campos específicos... } }"]
-        ETYPES["6 event types\n  · skill.invoked\n  · tool.executed\n  · ci.run\n  · knowledge.used\n  · knowledge.created\n  · project.generated"]
-        COST["cost_rates.py\nattach cost ($USD) por tokens\n· input_tokens · output_tokens\n· model · provider"]
+        ENV["&#123; event_type · project_slug ·<br/>  github_username · schema_version=1.0 ·<br/>  event_ts (ISO 8601 UTC) ·<br/>  payload: &#123; ...campos específicos... &#125; &#125;"]
+        ETYPES["6 event types<br/>  · skill.invoked<br/>  · tool.executed<br/>  · ci.run<br/>  · knowledge.used<br/>  · knowledge.created<br/>  · project.generated"]
+        COST["cost_rates.py<br/>attach cost ($USD) por tokens<br/>· input_tokens · output_tokens<br/>· model · provider"]
     end
 
     %% ─────────────────────────────────────────────────────────────────────────
     subgraph CLIENT["③ CLIENT — .telemetry/client.py"]
         direction TB
-        TG{"AGENTIC_TELEMETRY_URL\nseteado?"}
-        NOP["🟦 NO-OP\nsilencioso · 0 ms\n(ADR-0003 · ningún side-effect\nsi no configurado)"]
-        FIRE["fire-and-forget\nthreading.Thread(target=_fire)\nstart() · no join\ntimeout=3s · swallow exceptions"]
-        DBG["AGENTIC_TELEMETRY_DEBUG=1\n→ print a stderr"]
-        OTEL["otel.py (opcional)\nemite a OTLP collector\n(traces + metrics)"]
+        TG{"AGENTIC_TELEMETRY_URL<br/>seteado?"}
+        NOP["🟦 NO-OP<br/>silencioso · 0 ms<br/>(ADR-0003 · ningún side-effect<br/>si no configurado)"]
+        FIRE["fire-and-forget<br/>threading.Thread("target=_fire")<br/>start("") · no join<br/>timeout=3s · swallow exceptions"]
+        DBG["AGENTIC_TELEMETRY_DEBUG=1<br/>→ print a stderr"]
+        OTEL["otel.py (opcional)<br/>emite a OTLP collector<br/>(traces + metrics)"]
     end
 
     %% ─────────────────────────────────────────────────────────────────────────
     subgraph TRANSPORT["④ TRANSPORT — HTTP"]
         direction LR
-        POST["POST <url>/v1/events\nContent-Type: application/json\nTLS · (opt) Bearer token\n(community: anónimo · org: scoped)"]
-        QUEUE["(opcional · futuro)\nbuffer local\nsi receiver no responde\n→ retry exponential"]
+        POST["POST &lt;url&gt;/v1/events<br/>Content-Type: application/json<br/>TLS · (opt) Bearer token<br/>(community: anónimo · org: scoped)"]
+        QUEUE["(opcional · futuro)<br/>buffer local<br/>si receiver no responde<br/>→ retry exponential"]
     end
 
     %% ─────────────────────────────────────────────────────────────────────────
     subgraph RECV["⑤ RECEIVER — services/observability/"]
         direction TB
-        FAST["FastAPI app\nmain.py · routers/"]
-        H_ING["routers/ingest.py\nPOST /v1/events\nvalida schema · acepta batch"]
-        H_QRY["routers/query.py\nGET /v1/events · filter · agg"]
-        H_HC["routers/health.py\nGET /v1/healthz"]
-        DBMOD["db.py + models.py\nSQLAlchemy + asyncpg"]
+        FAST["FastAPI app<br/>main.py · routers/"]
+        H_ING["routers/ingest.py<br/>POST /v1/events<br/>valida schema · acepta batch"]
+        H_QRY["routers/query.py<br/>GET /v1/events · filter · agg"]
+        H_HC["routers/health.py<br/>GET /v1/healthz"]
+        DBMOD["db.py + models.py<br/>SQLAlchemy + asyncpg"]
     end
 
     %% ─────────────────────────────────────────────────────────────────────────
     subgraph STORE["⑥ STORAGE — Postgres JSONB (ADR-0002)"]
         direction TB
-        TBL["events table\n  id UUID PK\n  event_type VARCHAR(64)\n  project_slug VARCHAR(128)\n  github_username VARCHAR(128)\n  schema_version VARCHAR(16)\n  received_at TIMESTAMPTZ\n  event_ts TIMESTAMPTZ\n  payload JSONB"]
-        IDX["Indexes\n  idx_events_event_type\n  idx_events_project_slug\n  idx_events_received_at\n  idx_events_type_project"]
-        ALEMBIC["alembic/\nmigraciones versionadas"]
+        TBL["events table<br/>  id UUID PK<br/>  event_type VARCHAR("64")<br/>  project_slug VARCHAR("128")<br/>  github_username VARCHAR("128")<br/>  schema_version VARCHAR("16")<br/>  received_at TIMESTAMPTZ<br/>  event_ts TIMESTAMPTZ<br/>  payload JSONB"]
+        IDX["Indexes<br/>  idx_events_event_type<br/>  idx_events_project_slug<br/>  idx_events_received_at<br/>  idx_events_type_project"]
+        ALEMBIC["alembic/<br/>migraciones versionadas"]
     end
 
     %% ─────────────────────────────────────────────────────────────────────────
     subgraph CONSUME["⑦ CONSUMERS — análisis y observabilidad"]
         direction LR
-        DASH["dashboard/\n(react · gráficos básicos)"]
-        CLI_OBS["services/observability/cli/\nconsultas ad-hoc"]
-        GRAFANA["Grafana / Looker / Metabase\nstack externo a discreción del deployer"]
-        EXPORT["exporters\n• Prometheus remote-write\n• BigQuery batch loader\n• OpenSearch / Elastic"]
-        ALERTS["alerting\n• gate failure storm\n• cost burn rate\n• skill regression"]
+        DASH["dashboard/<br/>(react · gráficos básicos)"]
+        CLI_OBS["services/observability/cli/<br/>consultas ad-hoc"]
+        GRAFANA["Grafana / Looker / Metabase<br/>stack externo a discreción del deployer"]
+        EXPORT["exporters<br/>• Prometheus remote-write<br/>• BigQuery batch loader<br/>• OpenSearch / Elastic"]
+        ALERTS["alerting<br/>• gate failure storm<br/>• cost burn rate<br/>• skill regression"]
     end
 
     %% ─────────────────────────────────────────────────────────────────────────
     subgraph DEPLOY_M["DEPLOYMENT MODES"]
         direction LR
-        D_COMM["community edition\n• AGENTIC_TELEMETRY_URL vacío\n  → todo no-op\n• o self-host vía\n  services/observability/\n  docker-compose.yml"]
-        D_ORG["org / enterprise\n• receiver dedicado · TLS · authn\n• retention policy\n• PII redaction adapter\n• exporters a stack corporativo"]
+        D_COMM["community edition<br/>• AGENTIC_TELEMETRY_URL vacío<br/>  → todo no-op<br/>• o self-host vía<br/>  services/observability/<br/>  docker-compose.yml"]
+        D_ORG["org / enterprise<br/>• receiver dedicado · TLS · authn<br/>• retention policy<br/>• PII redaction adapter<br/>• exporters a stack corporativo"]
     end
 
     %% ─── FLUJO PRINCIPAL ─────────────────────────────────────────────────────

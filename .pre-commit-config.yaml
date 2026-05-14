@@ -73,3 +73,10 @@ repos:
           pass_filenames: false
           always_run: true
           stages: [pre-push]
+
+        - id: check-mermaid
+          name: Mermaid Syntax Check
+          entry: python tools/check_mermaid.py
+          language: python
+          files: \.mermaid$
+          pass_filenames: true

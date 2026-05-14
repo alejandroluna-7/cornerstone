@@ -86,6 +86,74 @@ def _record_bypass(
         pass
 
 
+def _check_org_adrs(changed_files: list[str], new_files: list[str]) -> bool:
+    """Return True if organization ADRs are being modified."""
+    offenders = list(
+        dict.fromkeys(
+            [f for f in changed_files if _is_org_adr(f)]
+            + [f for f in new_files if _is_org_adr(f)]
+        )
+    )
+    if offenders:
+        print("\n[FAIL] Organization ADR Modification Detected")
+        print(
+            "Organization ADRs (ORG-ADR-*.md) are strictly managed by the Knowledge Database (KDB)."
+        )
+        print("They are synchronized globally and cannot be overridden locally.")
+        print(f"Offending files: {', '.join(offenders)}")
+        print(
+            "\nFix: Use 'git restore' on these files and propose changes upstream in the cornerstone-kdb repository."
+        )
+        return True
+    return False
+
+
+def _check_warn_mode(guarded_changed: list[str]) -> bool:
+    """Return True if in warn mode (brownfield adoption)."""
+    try:
+        from cornerstone.runtime.adopt import is_in_warn_mode  # noqa: PLC0415
+
+        if is_in_warn_mode(Path.cwd()):
+            changed_list = "\n".join(f"  - {f}" for f in guarded_changed)
+            print(
+                f"\n[WARN] ADR gate running in WARN mode (brownfield adoption in progress).\n"
+                f"Changed library files (no ADR found):\n{changed_list}\n"
+                f"Gate will ENFORCE once adoption_stage reaches 'adr-enforced'.\n"
+                f"Run 'cornerstone doctor' to track adoption progress."
+            )
+            return True
+    except ImportError:
+        pass
+    return False
+
+
+def _check_bypass(
+    skip_flag: bool, commit_message: str, guarded_changed: list[str]
+) -> bool:
+    """Return True if the gate should be bypassed."""
+    if skip_flag or (SKIP_TOKEN in (commit_message or "")):
+        reason = "--skip-adr flag" if skip_flag else SKIP_TOKEN
+        print(f"\n[WARN] {reason} detected. Gate bypassed.")
+        _record_bypass(reason, guarded_changed, commit_message)
+        return True
+    return False
+
+
+def _report_fail(guarded_changed: list[str]) -> int:
+    """Print the failure report and return 1."""
+    changed_list = "\n".join(f"  - {f}" for f in guarded_changed)
+    print(
+        f"\nADR-GATE FAILED: library source code was changed without a new ADR.\n\n"
+        f"Changed library files:\n{changed_list}\n\n"
+        f"Required action:\n"
+        f"  1. Write an ADR in docs/adr/ADR-NNNN-<decision-title>.md\n"
+        f"  2. Document the design decision, alternatives, and rationale\n"
+        f"  3. Then commit the code change together with the ADR\n\n"
+        f"To bypass (trivial fixes only): add [skip-adr] to your commit message."
+    )
+    return 1
+
+
 def run_gate(
     changed_files: list[str],
     new_files: list[str],
@@ -97,22 +165,7 @@ def run_gate(
     print("ADR GATE — checking library source changes")
     print("=" * 60)
 
-    org_adr_offenders = list(
-        dict.fromkeys(
-            [f for f in changed_files if _is_org_adr(f)]
-            + [f for f in new_files if _is_org_adr(f)]
-        )
-    )
-    if org_adr_offenders:
-        print("\n[FAIL] Organization ADR Modification Detected")
-        print(
-            "Organization ADRs (ORG-ADR-*.md) are strictly managed by the Knowledge Database (KDB)."
-        )
-        print("They are synchronized globally and cannot be overridden locally.")
-        print(f"Offending files: {', '.join(org_adr_offenders)}")
-        print(
-            "\nFix: Use 'git restore' on these files and propose changes upstream in the cornerstone-kdb repository."
-        )
+    if _check_org_adrs(changed_files, new_files):
         return 1
 
     guarded_changed = [f for f in changed_files if _is_guarded(f)]
@@ -127,14 +180,7 @@ def run_gate(
     for f in guarded_changed:
         print(f"  - {f}")
 
-    if skip_flag:
-        print("\n[WARN] --skip-adr flag detected. Gate bypassed.")
-        _record_bypass("--skip-adr flag", guarded_changed, commit_message)
-        return 0
-
-    if SKIP_TOKEN in (commit_message or ""):
-        print(f"\n[WARN] '{SKIP_TOKEN}' found in commit message. Gate bypassed.")
-        _record_bypass(SKIP_TOKEN, guarded_changed, commit_message)
+    if _check_bypass(skip_flag, commit_message, guarded_changed):
         return 0
 
     new_adrs = [f for f in new_files if _is_new_adr(f)]
@@ -142,37 +188,12 @@ def run_gate(
     for f in new_adrs:
         print(f"  - {f}")
 
-    if new_adrs:
-        print("\n[PASS] Library changes are accompanied by a new ADR. Gate open.")
+    if new_adrs or _check_warn_mode(guarded_changed):
+        if new_adrs:
+            print("\n[PASS] Library changes are accompanied by a new ADR. Gate open.")
         return 0
 
-    # Brownfield adoption: if the project is in a probationary stage, WARN not BLOCK.
-    try:
-        from cornerstone.runtime.adopt import is_in_warn_mode  # noqa: PLC0415
-
-        if is_in_warn_mode(Path.cwd()):
-            changed_list = "\n".join(f"  - {f}" for f in guarded_changed)
-            print(
-                f"\n[WARN] ADR gate running in WARN mode (brownfield adoption in progress).\n"
-                f"Changed library files (no ADR found):\n{changed_list}\n"
-                f"Gate will ENFORCE once adoption_stage reaches 'adr-enforced'.\n"
-                f"Run 'cornerstone doctor' to track adoption progress."
-            )
-            return 0
-    except ImportError:
-        pass
-
-    changed_list = "\n".join(f"  - {f}" for f in guarded_changed)
-    print(
-        f"\nADR-GATE FAILED: library source code was changed without a new ADR.\n\n"
-        f"Changed library files:\n{changed_list}\n\n"
-        f"Required action:\n"
-        f"  1. Write an ADR in docs/adr/ADR-NNNN-<decision-title>.md\n"
-        f"  2. Document the design decision, alternatives, and rationale\n"
-        f"  3. Then commit the code change together with the ADR\n\n"
-        f"To bypass (trivial fixes only): add [skip-adr] to your commit message."
-    )
-    return 1
+    return _report_fail(guarded_changed)
 
 
 def main(argv: list[str] | None = None) -> None:

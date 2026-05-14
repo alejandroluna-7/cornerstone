@@ -81,16 +81,16 @@ def run_commit_gate(ctx, capsys):
 
 @then("the gate should pass")
 def gate_passes(ctx):
-    assert ctx["exit_code"] == 0, (
-        f"Expected pass (0), got {ctx['exit_code']}.\nOutput:\n{ctx['output']}"
-    )
+    assert (
+        ctx["exit_code"] == 0
+    ), f"Expected pass (0), got {ctx['exit_code']}.\nOutput:\n{ctx['output']}"
 
 
 @then("the gate should fail")
 def gate_fails(ctx):
-    assert ctx["exit_code"] == 1, (
-        f"Expected fail (1), got {ctx['exit_code']}.\nOutput:\n{ctx['output']}"
-    )
+    assert (
+        ctx["exit_code"] == 1
+    ), f"Expected fail (1), got {ctx['exit_code']}.\nOutput:\n{ctx['output']}"
 
 
 @then('the output should contain "PASS"')

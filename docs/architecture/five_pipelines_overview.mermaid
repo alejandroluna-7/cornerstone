@@ -9,18 +9,18 @@ flowchart LR
     %% =========================================================================
 
     %% ─────────────────────────────────────────────────────────────────────────
-    LEG[("🏛️ LEGACY SOURCE\nSQL Server · COBOL ·\nC#/.NET · JVM · monorepos\nsin documentación")]
-    MOD[("🚀 MODERN TARGET\ndbt · FastAPI · Kedro ·\nBigQuery · AlloyDB · K8s")]
+    LEG[("🏛️ LEGACY SOURCE<br/>SQL Server · COBOL ·<br/>C#/.NET · JVM · monorepos<br/>sin documentación")]
+    MOD[("🚀 MODERN TARGET<br/>dbt · FastAPI · Kedro ·<br/>BigQuery · AlloyDB · K8s")]
 
     %% ─────────────────────────────────────────────────────────────────────────
     subgraph P1["① ARCHAEOLOGY · descubrimiento de la verdad"]
         direction LR
-        P1_PI["problem-intake\nbrief de arqueología\n(SQUIT search)"]
-        P1_RE["retro-engineer\nfast scan estructural\n(retro-report.md/.dot)"]
-        P1_SA["software-archeologist\nstack · módulos · call tree\nbinarios descompilados"]
-        P1_UDP["unknown-domain-protocol\n· cobol-analyst\n· tool-writer (especialistas)"]
-        P1_BDD["bdd-writer\n→ features hipótesis"]
-        P1_CT["characterization-tester\n→ features verified / conflict /\nuntestable"]
+        P1_PI["problem-intake<br/>brief de arqueología<br/>(SQUIT search)"]
+        P1_RE["retro-engineer<br/>fast scan estructural<br/>(retro-report.md/.dot)"]
+        P1_SA["software-archeologist<br/>stack · módulos · call tree<br/>binarios descompilados"]
+        P1_UDP["unknown-domain-protocol<br/>· cobol-analyst<br/>· tool-writer (especialistas)"]
+        P1_BDD["bdd-writer<br/>→ features hipótesis"]
+        P1_CT["characterization-tester<br/>→ features verified / conflict /<br/>untestable"]
 
         P1_PI --> P1_RE --> P1_SA --> P1_BDD --> P1_CT
         P1_SA -.-> P1_UDP
@@ -29,9 +29,9 @@ flowchart LR
     %% ─────────────────────────────────────────────────────────────────────────
     subgraph P2["② DOCS · formalización de decisiones"]
         direction LR
-        P2_DL["decision-logger\nextrae el 'porqué'\nde valores hardcoded"]
-        P2_AW["adr-writer\nMADR + frontmatter\n(immutable)"]
-        P2_TW["technical-writer\nMkDocs · runbooks ·\nglossary · data-models"]
+        P2_DL["decision-logger<br/>extrae el 'porqué'<br/>de valores hardcoded"]
+        P2_AW["adr-writer<br/>MADR + frontmatter<br/>(immutable)"]
+        P2_TW["technical-writer<br/>MkDocs · runbooks ·<br/>glossary · data-models"]
 
         P2_DL --> P2_AW --> P2_TW
     end
@@ -39,11 +39,11 @@ flowchart LR
     %% ─────────────────────────────────────────────────────────────────────────
     subgraph P3["③ ARCHITECTURE · diseño estructural"]
         direction LR
-        P3_ARCH["architect\nADR-first · boundaries"]
-        P3_DB["database-expert\nschemas · migraciones"]
-        P3_SEC["security-expert\nthreat modeling · STRIDE"]
-        P3_GO["gitops-expert\nCI/CD · IaC · secrets"]
-        P3_CR["code-reviewer\ngate final pre-merge"]
+        P3_ARCH["architect<br/>ADR-first · boundaries"]
+        P3_DB["database-expert<br/>schemas · migraciones"]
+        P3_SEC["security-expert<br/>threat modeling · STRIDE"]
+        P3_GO["gitops-expert<br/>CI/CD · IaC · secrets"]
+        P3_CR["code-reviewer<br/>gate final pre-merge"]
 
         P3_ARCH --> P3_DB
         P3_ARCH --> P3_SEC
@@ -56,11 +56,11 @@ flowchart LR
     %% ─────────────────────────────────────────────────────────────────────────
     subgraph P4["④ RE-IMPLEMENTATION · modernización guiada"]
         direction LR
-        P4_TW["tool-writer\ngeneradores · scripts ·\nparsers reutilizables"]
-        P4_DB["database-expert\ndbt · migraciones ·\nidempotent loads"]
-        P4_DIST["distribution-expert\npyproject · entry points ·\nwheel · PyPI"]
-        P4_TEL["telemetry\ndecoradores @skill_span\n@tool_span"]
-        P4_RC["refactor-complexity\nCC ≤ threshold\n(ADR-0022)"]
+        P4_TW["tool-writer<br/>generadores · scripts ·<br/>parsers reutilizables"]
+        P4_DB["database-expert<br/>dbt · migraciones ·<br/>idempotent loads"]
+        P4_DIST["distribution-expert<br/>pyproject · entry points ·<br/>wheel · PyPI"]
+        P4_TEL["telemetry<br/>decoradores @skill_span<br/>@tool_span"]
+        P4_RC["refactor-complexity<br/>CC ≤ threshold<br/>(ADR-0022)"]
 
         P4_TW --> P4_DB --> P4_TEL
         P4_DIST --> P4_TEL
@@ -70,10 +70,10 @@ flowchart LR
     %% ─────────────────────────────────────────────────────────────────────────
     subgraph P5["⑤ TDD+BDD · forward-engineering"]
         direction LR
-        P5_TL["tech-lead\nmandatory intake gate\nAC + DoD verificados"]
-        P5_TDD["tdd-developer\nRed → Green → Refactor\n(ADR-0039)"]
-        P5_CR["code-reviewer\nseguridad · ADR coverage"]
-        P5_QA["qa-validator\nexploratory testing\nBDD coverage"]
+        P5_TL["tech-lead<br/>mandatory intake gate<br/>AC + DoD verificados"]
+        P5_TDD["tdd-developer<br/>Red → Green → Refactor<br/>(ADR-0039)"]
+        P5_CR["code-reviewer<br/>seguridad · ADR coverage"]
+        P5_QA["qa-validator<br/>exploratory testing<br/>BDD coverage"]
 
         P5_TL --> P5_TDD --> P5_CR --> P5_QA
     end
@@ -81,12 +81,12 @@ flowchart LR
     %% ─────────────────────────────────────────────────────────────────────────
     subgraph BRIDGE["🌉 KNOWLEDGE BRIDGE · learning-protocol"]
         direction TB
-        BR_FEAT["📄 .feature files\nverified / conflict / untestable\n(producidos en P1 ·\nconsumidos en P5)"]
-        BR_GLO["📄 docs/knowledge/\nglossary.md · data-models.md ·\nlearning_log.md"]
-        BR_FND["📄 docs/findings/\nFINDINGS.md (raw)"]
-        BR_ADR["📄 docs/adr/\ndecisiones inmutables"]
-        BR_KDB["🧠 Keystone KDB\nWikiPages indexados\n(BM25 + semántico)"]
-        BR_LP["learning-protocol\n(cross-cutting · gate de\ndeduplicación + persistencia)"]
+        BR_FEAT["📄 .feature files<br/>verified / conflict / untestable<br/>(producidos en P1 ·<br/>consumidos en P5)"]
+        BR_GLO["📄 docs/knowledge/<br/>glossary.md · data-models.md ·<br/>learning_log.md"]
+        BR_FND["📄 docs/findings/<br/>FINDINGS.md (raw)"]
+        BR_ADR["📄 docs/adr/<br/>decisiones inmutables"]
+        BR_KDB["🧠 Keystone KDB<br/>WikiPages indexados<br/>(BM25 + semántico)"]
+        BR_LP["learning-protocol<br/>(cross-cutting · gate de<br/>deduplicación + persistencia)"]
 
         BR_LP --> BR_FND --> BR_GLO --> BR_KDB
         BR_LP --> BR_ADR --> BR_KDB
@@ -96,9 +96,9 @@ flowchart LR
     %% ─────────────────────────────────────────────────────────────────────────
     subgraph CROSS["⚙️ CROSS-CUTTING · siempre presentes"]
         direction LR
-        CC_ORCH["orchestrator ·\nsparc-methodology ·\nswarm-anti-drift"]
-        CC_TEL["telemetry pipeline\n(skill.invoked · tool.executed ·\nci.run · knowledge.created/used)"]
-        CC_GATE["governance gates\nADR · atomic-commit ·\ngitflow · hexagonal · sonar"]
+        CC_ORCH["orchestrator ·<br/>sparc-methodology ·<br/>swarm-anti-drift"]
+        CC_TEL["telemetry pipeline<br/>(skill.invoked · tool.executed ·<br/>ci.run · knowledge.created/used)"]
+        CC_GATE["governance gates<br/>ADR · atomic-commit ·<br/>gitflow · hexagonal · sonar"]
     end
 
     %% ─── FLUJO PRINCIPAL ─────────────────────────────────────────────────────
@@ -115,9 +115,9 @@ flowchart LR
     P5 --> MOD
 
     %% Specific bridge wires (feature handoff)
-    P1_CT -->|"features\nverified/conflict"| BR_FEAT
+    P1_CT -->|"features<br/>verified/conflict"| BR_FEAT
     P1_BDD --> BR_FEAT
-    BR_FEAT -->|"acceptance criteria\nejecutables"| P5_TL
+    BR_FEAT -->|"acceptance criteria<br/>ejecutables"| P5_TL
     BR_FEAT --> P5_TDD
 
     %% Decisions feed the bridge

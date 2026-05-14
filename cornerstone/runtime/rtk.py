@@ -9,6 +9,7 @@ import re
 import shutil
 import subprocess  # nosec B404
 from pathlib import Path
+from typing import Any
 
 from cornerstone.logger import get_logger
 
@@ -313,15 +314,15 @@ def _probe_global_aliases_active() -> bool:
         return False
 
 
-def _print_rtk_status_human(
-    enabled: bool,
-    installed: bool,
-    version_match: bool | None,
-    version: str | None,
-    pinned: str | None,
-    dest: Path,
-    scope: str,
-) -> None:
+def _print_rtk_status_human(info: dict[str, Any]) -> None:
+    enabled = info.get("enabled", False)
+    installed = info.get("installed", False)
+    version_match = info.get("version_match")
+    version = info.get("version")
+    pinned = info.get("pinned_version")
+    dest = info.get("install_dest")
+    scope = info.get("scope", "none")
+
     if not enabled:
         print("! RTK (not configured)")
     elif installed and version_match is not False:
@@ -336,40 +337,43 @@ def status_rtk(json_output: bool = False, base_dir: str = ".") -> int:
     """Report RTK integration state (ADR-0058 §1c)."""
     root = Path(base_dir).resolve()
     rtk = _read_rtk_marker(root)
-    enabled: bool = rtk.get("enabled", False)
-    pinned: str | None = rtk.get("pinned_version")
-    scope: str = rtk.get("scope", "none")
     dest_str: str = rtk.get("install_dest", str(_DEFAULT_DEST))
-    dest = Path(dest_str).expanduser()
 
-    installed_path = dest if dest.exists() else shutil.which("rtk")
-    installed = installed_path is not None
-    version = _probe_installed_version(dest) if installed else None
-    version_match: bool | None = (version == pinned) if (version and pinned) else None
-    aliases_active = _probe_global_aliases_active() if scope == "global" else False
+    info: dict[str, Any] = {
+        "enabled": rtk.get("enabled", False),
+        "pinned_version": rtk.get("pinned_version"),
+        "scope": rtk.get("scope", "none"),
+        "install_dest": Path(dest_str).expanduser(),
+    }
 
-    ok = not enabled or (installed and version_match is not False)
+    installed_path = (
+        info["install_dest"] if info["install_dest"].exists() else shutil.which("rtk")
+    )
+    info["installed"] = installed_path is not None
+    info["version"] = (
+        _probe_installed_version(info["install_dest"]) if info["installed"] else None
+    )
+    info["version_match"] = (
+        (info["version"] == info["pinned_version"])
+        if (info["version"] and info["pinned_version"])
+        else None
+    )
+    info["aliases_active"] = (
+        _probe_global_aliases_active() if info["scope"] == "global" else False
+    )
+
+    ok = not info["enabled"] or (
+        info["installed"] and info["version_match"] is not False
+    )
     exit_code = 0 if ok else 1
 
     if json_output:
-        print(
-            json.dumps(
-                {
-                    "installed": installed,
-                    "version": version,
-                    "pinned_version": pinned,
-                    "version_match": version_match,
-                    "scope": scope,
-                    "enabled": enabled,
-                    "aliases_active": aliases_active,
-                },
-                indent=2,
-            )
-        )
+        # Avoid Path object serialization issues
+        json_info = info.copy()
+        json_info["install_dest"] = str(json_info["install_dest"])
+        print(json.dumps(json_info, indent=2))
     else:
-        _print_rtk_status_human(
-            enabled, installed, version_match, version, pinned, dest, scope
-        )
+        _print_rtk_status_human(info)
 
     return exit_code
 

@@ -356,7 +356,7 @@ def _load_mcp_servers(mcp_file: Path) -> dict | None:
     """Return (data, servers) from .mcp.json, or None if unreadable/invalid."""
     try:
         data = json.loads(mcp_file.read_text(encoding="utf-8"))
-    except (json.JSONDecodeError, OSError, UnicodeDecodeError, ValueError):
+    except (OSError, ValueError):
         return None
     if not isinstance(data, dict):
         return None

@@ -24,9 +24,9 @@ def generated_project(request, tmp_path):
         capture_output=True,
         text=True,
     )
-    assert result.returncode == 0, (
-        f"cookiecutter failed for {starter}:\n{result.stderr}"
-    )
+    assert (
+        result.returncode == 0
+    ), f"cookiecutter failed for {starter}:\n{result.stderr}"
     project_dirs = [d for d in tmp_path.iterdir() if d.is_dir()]
     assert len(project_dirs) == 1, f"Expected 1 generated dir, got: {project_dirs}"
     return starter, project_dirs[0]
@@ -75,9 +75,9 @@ def test_mcp_json_has_envfile(generated_project):
     mcp = json.loads((project_path / ".mcp.json").read_text())
     servers = mcp.get("mcpServers", {})
     cornerstone = servers.get("cornerstone", {})
-    assert "envFile" in cornerstone, (
-        f'"envFile" key missing from cornerstone server: {cornerstone}'
-    )
+    assert (
+        "envFile" in cornerstone
+    ), f'"envFile" key missing from cornerstone server: {cornerstone}'
 
 
 def test_mcp_json_no_plaintext_squit_key(generated_project):

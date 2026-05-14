@@ -26,23 +26,23 @@ flowchart TB
 
         subgraph PC["pre-commit (stage: pre-commit)"]
             direction LR
-            R1["ruff · ruff-format\nstyle + auto-fix"]
-            R2["pre-commit-hooks\ntrailing-ws · EOF · yaml ·\njson · large-files · case ·\nmerge-conflict · debug-stmt"]
-            R3["flake8-cognitive-complexity\nmax-cognitive-complexity=11\n(ADR-0022 · CCR001)"]
-            R4["check_hexagonal_structure\ndomain ↛ adapters\nports ↛ adapters\n(ADR-0013)"]
-            R5["check_public_safety --mode staged\nbloquea secrets / PII / hostnames\n(ADR-0066)"]
-            R6["adr_gate --pre-commit\nADR-first mandate\n(ADR-0068)"]
+            R1["ruff · ruff-format<br/>style + auto-fix"]
+            R2["pre-commit-hooks<br/>trailing-ws · EOF · yaml ·<br/>json · large-files · case ·<br/>merge-conflict · debug-stmt"]
+            R3["flake8-cognitive-complexity<br/>max-cognitive-complexity=11<br/>(ADR-0022 · CCR001)"]
+            R4["check_hexagonal_structure<br/>domain ↛ adapters<br/>ports ↛ adapters<br/>(ADR-0013)"]
+            R5["check_public_safety --mode staged<br/>bloquea secrets / PII / hostnames<br/>(ADR-0066)"]
+            R6["adr_gate --pre-commit<br/>ADR-first mandate<br/>(ADR-0068)"]
         end
 
         subgraph PP["pre-push (stage: pre-push)"]
             direction LR
-            R7["pytest tests/ -q\nADR-0069 · pre-push gate"]
+            R7["pytest tests/ -q<br/>ADR-0069 · pre-push gate"]
         end
 
         subgraph AGT["agent-level (PreToolUse[Bash])"]
             direction LR
-            R8["gitops_gate.py\nWARN si comandos\ngit/gh peligrosos · [skip-gitops]\n(ADR-0047)"]
-            R9["session_start.py\nload AGENTS.md + context\n(ADR-0005)"]
+            R8["gitops_gate.py<br/>WARN si comandos<br/>git/gh peligrosos · [skip-gitops]<br/>(ADR-0047)"]
+            R9["session_start.py<br/>load AGENTS.md + context<br/>(ADR-0005)"]
         end
     end
 
@@ -52,42 +52,42 @@ flowchart TB
 
         subgraph J_PG["policy-gates"]
             direction LR
-            C1["enforce_gitflow\nbase/head ramas válidas"]
-            C2["enforce_semver\nbump correcto en pyproject"]
-            C3["check_adr_coverage\nADR para cada commit no trivial"]
-            C4["check_atomic_commit\nun cambio lógico por commit\n(ADR-0014)"]
+            C1["enforce_gitflow<br/>base/head ramas válidas"]
+            C2["enforce_semver<br/>bump correcto en pyproject"]
+            C3["check_adr_coverage<br/>ADR para cada commit no trivial"]
+            C4["check_atomic_commit<br/>un cambio lógico por commit<br/>(ADR-0014)"]
         end
 
         subgraph J_PS["public-safety (community edition)"]
             direction LR
-            C5["check_public_safety --mode all\nfull-repo scan"]
+            C5["check_public_safety --mode all<br/>full-repo scan"]
         end
 
         subgraph J_TEST["test"]
             direction LR
             C6["pytest --cov · --cov-report=xml"]
             C7["ruff check cornerstone/ tools/ tests/"]
-            C8["mkdocs build --strict\nrompe en links rotos"]
-            C9["6 reportes Sonar input\n(bandit · flake8 · mypy ·\npylint · ruff · pytest-cov)"]
+            C8["mkdocs build --strict<br/>rompe en links rotos"]
+            C9["6 reportes Sonar input<br/>(bandit · flake8 · mypy ·<br/>pylint · ruff · pytest-cov)"]
         end
 
         subgraph J_RT["roundtrip"]
             direction LR
-            C10["genera proyectos desde\ncada starter · valida que\ntodos los gates pasen\nin-the-box (ADR-0019 · ADR-0050)"]
+            C10["genera proyectos desde<br/>cada starter · valida que<br/>todos los gates pasen<br/>in-the-box (ADR-0019 · ADR-0050)"]
         end
 
         subgraph J_SQ["sonar (PR scope)"]
             direction LR
-            C11["upload reports a SonarQube\nADR-0027 · ADR-0051"]
-            C12["sonar-gh-sync.yml\nissues SQ → GitHub Issues\nADR-0067"]
+            C11["upload reports a SonarQube<br/>ADR-0027 · ADR-0051"]
+            C12["sonar-gh-sync.yml<br/>issues SQ → GitHub Issues<br/>ADR-0067"]
         end
     end
 
     %% ─────────────────────────────────────────────────────────────────────────
     subgraph BUILD["③ BUILD-ON-MAIN — gate adicional (build.yml)"]
         direction LR
-        B1["SonarQube Quality Gate\ntimeout 5 min\nfalla → bloquea merge"]
-        B2["fetch-depth: 0 (full history)\nrequerido por analyzer"]
+        B1["SonarQube Quality Gate<br/>timeout 5 min<br/>falla → bloquea merge"]
+        B2["fetch-depth: 0 (full history)<br/>requerido por analyzer"]
     end
 
     %% ─────────────────────────────────────────────────────────────────────────
@@ -96,22 +96,22 @@ flowchart TB
         A1[".adr-gate-bypasses.log"]
         A2[".atomic-commit-bypasses.log"]
         A3[".gitops-gate.log"]
-        A4["Telemetría:\nbypass.recorded event\n→ AGENTIC_TELEMETRY_URL"]
+        A4["Telemetría:<br/>bypass.recorded event<br/>→ AGENTIC_TELEMETRY_URL"]
     end
 
     %% ─────────────────────────────────────────────────────────────────────────
     subgraph OUT["⑤ RESULTADOS"]
         direction LR
-        OK_["✅ All gates green\n→ commit / PR proceed"]
-        KO["⛔ Gate failed\n→ desarrollador corrige\n→ no se evade (root-cause fix)"]
-        HOTFIX_EXEMPT["⚠️ hotfix/* exemption\nADR-0068 · ADR puede diferirse\npero queda en log de retroactivos"]
+        OK_["✅ All gates green<br/>→ commit / PR proceed"]
+        KO["⛔ Gate failed<br/>→ desarrollador corrige<br/>→ no se evade (root-cause fix)"]
+        HOTFIX_EXEMPT["⚠️ hotfix/* exemption<br/>ADR-0068 · ADR puede diferirse<br/>pero queda en log de retroactivos"]
     end
 
     %% ─── EVENTOS → GATES ─────────────────────────────────────────────────────
     EV -->|"git commit"| PC
     EV -->|"git push"| PP
-    EV -->|"Bash tool call\n(agente)"| AGT
-    EV -->|"push/PR\n→ main · staging"| J_PG
+    EV -->|"Bash tool call<br/>(agente)"| AGT
+    EV -->|"push/PR<br/>→ main · staging"| J_PG
 
     PC --> R1 & R2 & R3 & R4 & R5 & R6
     PP --> R7
