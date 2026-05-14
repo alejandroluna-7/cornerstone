@@ -91,7 +91,7 @@ def test_scaffold_project_error(mock_run):
     from cornerstone.runtime.eval import _scaffold_project
 
     mock_run.side_effect = subprocess.CalledProcessError(1, "cmd")
-    with pytest.raises(SystemExit):
+    with pytest.raises(RuntimeError):
         _scaffold_project("tmp")
 
 
@@ -107,7 +107,7 @@ def test_scaffold_via_cookiecutter_error(mock_run):
     from cornerstone.runtime.eval import _scaffold_via_cookiecutter
 
     mock_run.side_effect = subprocess.CalledProcessError(1, "cmd")
-    with pytest.raises(SystemExit):
+    with pytest.raises(RuntimeError):
         _scaffold_via_cookiecutter(Path("."), "tmp")
 
 
@@ -123,7 +123,7 @@ def test_init_git_repo_error(mock_run):
     from cornerstone.runtime.eval import _init_git_repo
 
     mock_run.side_effect = subprocess.CalledProcessError(1, "cmd")
-    with pytest.raises(SystemExit):
+    with pytest.raises(RuntimeError):
         _init_git_repo(Path("."))
 
 
@@ -136,7 +136,7 @@ def test_run_evaluation_path_not_found(tmp_path, capsys):
     from cornerstone.runtime.eval import run_evaluation
     import pytest
 
-    with pytest.raises(SystemExit):
+    with pytest.raises(RuntimeError):
         run_evaluation("nonexistent/path", dry_run=True, model="claude")
 
 
@@ -166,7 +166,7 @@ def test_run_evaluation_swarm_file_not_found(
         ),
         patch("pathlib.Path.rglob", return_value=[]),
     ):
-        with pytest.raises(SystemExit):
+        with pytest.raises(RuntimeError):
             run_evaluation(
                 str(legacy.relative_to(tmp_path.parent.parent)),
                 dry_run=False,
