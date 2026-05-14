@@ -107,13 +107,14 @@ def run_gate(message: str) -> int:
         return 1
 
     desc = m.group("desc")
-    if re.search(r"\band\b.{5,}\band\b|\b\w+ and \w+\b", desc, re.IGNORECASE):
-        if re.search(
-            r"\b(?:add|fix|update|remove|refactor|implement|migrate|replace|introduce)\b.{3,}\band\b",
-            desc,
-            re.IGNORECASE,
-        ):
-            print(f"\n[WARN] Subject contains 'and' between actions: {desc!r}")
+    if re.search(
+        r"\band\b.{5,}\band\b|\b\w+ and \w+\b", desc, re.IGNORECASE
+    ) and re.search(
+        r"\b(?:add|fix|update|remove|refactor|implement|migrate|replace|introduce)\b.{3,}\band\b",
+        desc,
+        re.IGNORECASE,
+    ):
+        print(f"\n[WARN] Subject contains 'and' between actions: {desc!r}")
 
     print("\n[PASS] Atomic commit gate passed.")
     return 0

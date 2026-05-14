@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.26.8] — 2026-05-13
+
+- `fix(quality)`: replace reluctant quantifier with negative-lookahead (SonarQube S6019)
+
 ## [0.26.7] — 2026-05-13
 
 - `fix(quality)`: _init_project returns 1 on OSError (SonarQube S3516)
