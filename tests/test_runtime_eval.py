@@ -83,7 +83,7 @@ def test_grade_swarm_output_error(mock_run, tmp_path):
 def test_scaffold_project(mock_run):
     from cornerstone.runtime.eval import _scaffold_project
 
-    _scaffold_project("tmp")
+    _scaffold_project()
 
 
 @patch("cornerstone.runtime.eval.subprocess.run")

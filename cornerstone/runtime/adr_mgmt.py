@@ -267,8 +267,8 @@ def _update_mkdocs_nav(project_root: Path, adrs: list[dict[str, str]]) -> None:
         # We look for the 'Architecture Decision Records' section
         # Match from header until next nav item at the same indentation level
         pattern = re.compile(
-            r"(^\s*-\s*Architecture Decision Records:\s*)\n(.*?)(?=\n\s*-\s*|\Z)",
-            re.MULTILINE | re.DOTALL,
+            r"(^\s*-\s*Architecture Decision Records:\s*)\n((?:(?!\n\s*-\s*\S)[\s\S])*)",
+            re.MULTILINE,
         )
 
         match = pattern.search(content)

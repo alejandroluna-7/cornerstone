@@ -8,7 +8,7 @@
   ],
   "agents_repo": "https://github.com/deagentic/cornerstone-agents",
   "agents_ref": "main",
-  "cornerstone_version": "0.49.8",
-  "generated_at": "2026-05-14T09:34:57.919149Z",
+  "cornerstone_version": "0.53.0",
+  "generated_at": "2026-05-14T19:32:50.121275Z",
   "adoption_stage": "graduated"
 }

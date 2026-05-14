@@ -1,5 +1,4 @@
 """Runtime: swarm evaluation runner — absorbed from tools/run_swarm_eval.py (ADR-0026 Phase 5)."""
-# pylint: disable=unused-argument
 
 from __future__ import annotations
 
@@ -10,7 +9,7 @@ import time
 from pathlib import Path
 
 
-def _scaffold_project(temp_dir: str) -> None:
+def _scaffold_project() -> None:
     """Scaffold a base project using the cornerstone CLI."""
     try:
         subprocess.run(  # nosec B603, B607

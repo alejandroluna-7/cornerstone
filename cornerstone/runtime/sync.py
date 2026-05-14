@@ -6,7 +6,7 @@ This module resolves those capabilities to git sparse-checkout paths,
 clones/updates the agents repo into .agents/_repo/, and copies the
 selected skill files into .agents/skills/.
 """
-# pylint: disable=subprocess-run-check,unused-argument,too-many-locals
+# pylint: disable=subprocess-run-check,too-many-locals
 
 from __future__ import annotations
 
@@ -99,7 +99,7 @@ def _is_cache_current(repo_url: str, ref: str, cache_dir: Path) -> bool:
     return remote == _local_head(cache_dir)
 
 
-def _fetch_into(repo_url: str, ref: str, cache_dir: Path) -> bool:
+def _fetch_into(ref: str, cache_dir: Path) -> bool:
     """Fetch the repo into an already-cloned cache_dir."""
     result = subprocess.run(  # nosec B603, B607
         ["git", "-C", str(cache_dir), "fetch", _GIT_DEPTH, "origin", ref],
@@ -153,7 +153,7 @@ def _clone_or_update(repo_url: str, ref: str, cache_dir: Path) -> bool:
     if _is_cache_current(repo_url, ref, cache_dir):
         return True  # fast path — nothing to do
     if (cache_dir / ".git").exists():
-        return _fetch_into(repo_url, ref, cache_dir)
+        return _fetch_into(ref, cache_dir)
     return _clone_into(repo_url, ref, cache_dir)
 
 

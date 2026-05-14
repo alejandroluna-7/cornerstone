@@ -222,12 +222,22 @@ def _add_flow_commands(subparsers: argparse._SubParsersAction) -> None:
             start_p.add_argument("name", help=f"Name for the {target}")
 
         finish_p = target_sub.add_parser("finish", help=f"Finish a {target} locally")
-        finish_p.add_argument("name", help=f"Name/version for the {target}")
+        finish_p.add_argument(
+            "name",
+            nargs="?",
+            default=None,
+            help=f"Name/version for the {target} (defaults to current branch · ADR-0077)",
+        )
 
         publish_p = target_sub.add_parser(
             "publish", help=f"Publish a {target} to origin"
         )
-        publish_p.add_argument("name", help=f"Name/version for the {target}")
+        publish_p.add_argument(
+            "name",
+            nargs="?",
+            default=None,
+            help=f"Name/version for the {target} (defaults to current branch · ADR-0077)",
+        )
 
     tag_p = flow_sub.add_parser("tag", help="Manage git tags and semantic versions")
     tag_sub = tag_p.add_subparsers(dest="flow_action", required=True)
