@@ -75,3 +75,4 @@
 | [ADR-0072](ADR-0072-fix-architectural-inconsistencies.md) | Fix Architectural Inconsistencies and Generalize Branding | Accepted | 2026-05-14 |
 | [ADR-0073](ADR-0073-cornerstone-v1-architecture-promotion.md) | Cornerstone v1.x Architecture Promotion and Component Consolidation | Proposed | 2026-05-14 |
 | [ADR-0074](ADR-0074-master-as-alias-of-main-in-branch-policy.md) | `master` as Alias of `main` in Branch Policy Enforcement | Accepted | 2026-05-14 |
+| [ADR-0075](ADR-0075-sonarqube-s1172-unused-parameter-removal.md) | SonarQube S1172 — Remove Unused Function Parameters | Accepted | 2026-05-13 |

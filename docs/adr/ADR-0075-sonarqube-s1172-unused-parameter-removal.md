@@ -1,4 +1,4 @@
-# ADR-0071: SonarQube S1172 — Remove Unused Function Parameters
+# ADR-0075: SonarQube S1172 — Remove Unused Function Parameters
 
 **Status:** Accepted
 **Deciders:** Juan Jose Alban Ortiz, Claude Sonnet 4.6 (agentic session)
