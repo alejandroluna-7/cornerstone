@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.26.9] — 2026-05-13
+
+- `fix(quality)`: merge nested if statements into single condition (SonarQube S1066)
+
 ## [0.26.8] — 2026-05-13
 
 - `fix(quality)`: replace reluctant quantifier with negative-lookahead (SonarQube S6019)
