@@ -169,7 +169,12 @@ Items here are **not** part of v1.x. They are improvements the diagrams surfaced
    - `kdb_pattern` + `keystone_kdb` — Keystone is OSS, deserves an explicit impl diagram parallel to `crisol_gateway`.
    - `telemetry_receiver_pattern` + `observability_service` — same idiom for the FastAPI receiver.
 
-2. **Rename ADR-0063** ("MCP Registration Protocol with crisol-gateway") to drop the impl-specific suffix once a community-edition ADR for "MCP catalog + register protocol" is approved as the binding decision. ADRs are immutable, so this is a *new ADR* that supersedes 0063.
+2. **Open a successor ADR for MCP catalog + registration** — ADR-0063 ("MCP Registration Protocol with crisol-gateway") couples the binding decision to one impl name. ADRs are immutable, so the fix is a **new ADR** with these properties:
+   - Title: e.g. `ADR-NNNN: MCP Catalog and Registration Protocol (community)`.
+   - Status: `Accepted`, `Supersedes: ADR-0063`.
+   - Content: re-states the registration protocol in deployer-agnostic terms (manifest schema, security audit gate, idempotent PR flow, telemetry events), and references `crisol_gateway.mermaid` only as the **named OSS impl**.
+   - Cross-references: update `crisol_gateway.mermaid` and any other diagram nodes that read `ADR-0063` to read `ADR-NNNN` (with `ADR-0063` kept as a historical pointer inside the new ADR's text).
+   - Ownership: tagged for the platform / Crisol team — same group that owns the gateway repo.
 
 3. **Extract a `governance_matrix.md`** companion to `governance_gates.mermaid` — a single table showing **gate × event × source-of-truth × bypass-mechanism**. Helps users plan how to migrate an existing project into Cornerstone governance incrementally.
 

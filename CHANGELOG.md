@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.53.0] — 2026-05-14
+
+- `feat(quality)`: add pre-commit empty-file check (ADR-0076)
+
 ## [0.52.0] — 2026-05-14
 
 - `feat(gitflow)`: treat master as alias of main in branch policy (ADR-0074)

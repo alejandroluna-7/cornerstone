@@ -1,6 +1,6 @@
 [project]
 name = "cornerstone-agentic-ci"
-version = "0.52.0"
+version = "0.53.0"
 description = "Open Governance & Modernization Framework for Agentic Software Engineering"
 requires-python = ">=3.11"
 dependencies = [
