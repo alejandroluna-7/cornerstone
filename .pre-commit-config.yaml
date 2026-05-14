@@ -52,6 +52,13 @@ repos:
           pass_filenames: false
           always_run: true
 
+        - id: check-empty-files
+          name: Empty-File Check (docs/adr/ + cornerstone/) — ADR-0076
+          entry: python tools/check_empty_files.py --mode staged
+          language: python
+          pass_filenames: false
+          always_run: true
+
         - id: adr-gate
           name: ADR Mandate Gate (feature/staging/production)
           entry: python tools/adr_gate.py --pre-commit
