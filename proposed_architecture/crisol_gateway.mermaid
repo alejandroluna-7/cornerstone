@@ -1,0 +1,243 @@
+flowchart TD
+
+    %% =========================================================================
+    %% Cornerstone v1.x — Crisol Gateway (OSS implementation of mcp_gateway_pattern)
+    %%
+    %% Crisol is the open-source MCP gateway product:
+    %%   - github.com/deagentic/crisol-gateway        (this orchestration)
+    %%   - github.com/deagentic/crisol-mcp-github     (named backend)
+    %%   - github.com/deagentic/crisol-context-mcp    (named backend)
+    %%   - github.com/deagentic/crisol-bigquery-mcp   (named backend, planned)
+    %%
+    %% Named components are kept by name (they are OSS products).
+    %% Deployer-specific identifiers (hosts, group prefixes, project IDs,
+    %% IdP tenant) appear as <placeholders> so any org can deploy this stack.
+    %% =========================================================================
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph CLIENTS["CLIENTES — Consumidores de MCP"]
+        direction LR
+        CW["☁️ Cliente MCP principal\n(claude.ai · claude desktop ·\ncursor · vscode-mcp · …)"]
+        AI2["🤖 Otros clientes IA\n(futuro · vía DCR)"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph AUTH["① POMERIUM — Authorization Server (público)"]
+        direction TB
+
+        DCR["POST /.pomerium/mcp/register\nDynamic Client Registration (RFC 7591)\nCliente sólo necesita URL + nombre"]
+        DALLOWLIST["mcp_allowed_client_id_domains\nallowlist de dominios IA corporativos\n(defensa en profundidad)"]
+        OAUTH["OAuth 2.1 + PKCE\ncontra IdP corporativo\nValida hd=<org-domain>\n(sólo cuentas corporativas)"]
+
+        subgraph RBAC_COARSE["RBAC Grueso"]
+            direction LR
+            GRP_CHK{"¿Usuario en\n<org>-mcp-acceso\n+ grupo del path?"}
+            DENY_PRM["403 Forbidden\n(antes de llegar al backend)"]
+        end
+
+        JWT_SIGN["Firma JWT (ES256)\n~5–15 min · iss · aud · exp\nClaims: email · groups · hd\nInyecta en X-Pomerium-Jwt-Assertion\n(Authorization es STRIPEADO en flujo MCP)"]
+
+        subgraph PATH_ROUTE["Routing path-based — mcp.<org-domain>"]
+            direction LR
+            R_GH["/github\n→ AgentGateway"]
+            R_BQ["/bigquery\n→ AgentGateway"]
+            R_CTX["/context\n→ AgentGateway"]
+        end
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph GW["② AGENTGATEWAY — MCP Routing + Policy (privado)"]
+        direction TB
+
+        JWT_VAL["Valida JWT contra JWKS\nhttps://auth.<org-domain>/.well-known/pomerium/jwks.json\nES256 · iss · aud · exp"]
+        BEARER["bearerHeaderName:\nX-Pomerium-Jwt-Assertion\n(Pomerium strip Authorization por diseño;\nel fork crisol-* lee del header alternativo —\nADR crisol-018)"]
+
+        subgraph RBAC_FINE["RBAC Fino — CEL por tool"]
+            direction TB
+            CEL{"Evalúa CEL:\njwt.email · workspace.groups\n¿esta tool, este usuario?"}
+            ALLOW_T["✅ Tool permitida\n→ llamar backend"]
+            DENY_T["403 Forbidden\n(tool bloqueada)\nInvisible en tools/list"]
+        end
+
+        FEDERATION["Federation de MCPs\n1 conexión expone N backends\nTool filtering: lista blanca"]
+
+        subgraph WS_FUTURE["workspace_groups.rs (futuro)"]
+            direction LR
+            WS_MOD["workspace_groups.rs\n(fork mínimo del AgentGateway)\nConsulta Directory API · caché ~10 min TTL"]
+            DIR_API["IdP Directory API\n(Google Workspace / Azure AD /\nOkta / Keycloak / …)\nscope: groups.readonly\nfiltrado a <org>-* groups"]
+        end
+
+        BACKEND_AUTH["BackendAuth: ID-token\nInyecta token corto al backend privado\n(GCP ID token a Cloud Run interno por defecto;\nmTLS / SA key para otros runtimes)"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph MCPS["③ MCP BACKENDS — Crisol components (OSS)"]
+        direction LR
+
+        subgraph WRAP_GH["crisol-mcp-github"]
+            SG_GH["supergateway\n(stdio → HTTP · puente para MCPs stdio-only)"]
+            GH_MCP["github-mcp-server\n(upstream)\nN/M tools expuestas"]
+        end
+
+        subgraph WRAP_CTX["crisol-context-mcp"]
+            CTX_MCP["context-mcp\nContexto corporativo de la org\nN tools expuestas"]
+        end
+
+        WRAP_BQ["crisol-bigquery-mcp\n(planned · Fase 4)"]
+        WRAP_CF["crisol-confluence-mcp\n(planned)"]
+
+        note_iso["Aislamiento: falla de un MCP\nno afecta otros · deploy y recursos\nindependientes por backend"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph IDENTITY["IDENTIDAD — IdP corporativo + Secret Manager"]
+        direction LR
+        IDP_OAUTH["IdP corporativo\n(Google Workspace / Azure AD /\nOkta / Keycloak / …)"]
+        IT_ADMIN["IT / IAM team\ngestiona grupos\n<org>-* en el directorio"]
+        SECRET_MGR["Secret Manager corporativo\n(PATs · OAuth client secret ·\nSA keys · mTLS certs)\nNUNCA en repo"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph RBAC_GROUPS["GRUPOS — Convención <org>-<recurso>-<rol>"]
+        direction LR
+        G_ACCESO["<org>-mcp-acceso\n(prerequisito: llegar al gateway)"]
+        G_GH_R["<org>-github-read\n(tools de lectura)"]
+        G_GH_W["<org>-github-write\n(tools de escritura)"]
+        G_BQ_R["<org>-bigquery-read"]
+        G_BQ_A["<org>-bigquery-admin"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph CATALOG["CATÁLOGO — Registro declarativo de MCPs"]
+        direction TB
+
+        YAML["📄 catalog/<nombre>-mcp.yaml\nname · owner · repo\ncloudRun · route\ntools_allowlist\nrbac (reader/writer/approver)\nsecrets · env"]
+
+        SEC_AUDIT["security_audit:\n  status: pending|passed|failed\n  last_run_sha: <git-sha>"]
+
+        PR_GATE["Pull Request al repo\ndeagentic/crisol-gateway\n→ revisión humana del equipo plataforma\nGovernance gate: merge = publicar\nRevert = despublicar"]
+
+        REDEPLOY["CI re-deploy de AgentGateway\ncon config actualizada\nal mergear PR del catálogo"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph CORNERSTONE_INT["CORNERSTONE INTEGRATION — Registro automático (ADR-0063)"]
+        direction TB
+
+        STARTER["Starter `mcp` genera\nmcp-catalog.yaml\nen el proyecto\nal hacer `cornerstone new`"]
+
+        CS_CLI["cornerstone mcp register\n[--manifest mcp-catalog.yaml]\n[--dry-run]"]
+
+        DEFER_CHK{"security_audit.status\n== passed?"}
+        DEFERRED["⏭️ Registro diferido\n(exit 0 · aviso)\nNo bloquea deploy"]
+
+        CI_GATE["CI job: crisol-register\n(needs: test + security-gate)\nif: push to main &&\n    CRISOL_GATEWAY_URL set\ncontinue-on-error: true"]
+
+        IDEMPOTENT["Idempotencia garantizada:\nN ejecuciones = 1 PR abierto\nen deagentic/crisol-gateway\n(actualiza branch si ya existe)"]
+
+        TELEMETRY["Telemetría:\nmcp.registered o\nmcp.register_deferred\n→ AGENTIC_TELEMETRY_URL"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph DEPLOY["DEPLOY — staging (VPS) → producción (cloud / k8s)"]
+        direction LR
+        GH_ACTION["GitHub Actions\npush → staging branch\nrsync → VPS · docker compose up --build"]
+        CLOUD_RUN_PROD["Producción gestionada\n(Cloud Run · GKE · ECS · k8s on-prem · …)\nproyecto: <org>-mcp-prj-prod"]
+        TLS_NOTE["TLS: cert wildcard corporativo\nleaf + intermediates obligatorio\n(varios clientes MCP fallan en silencio\nsi la cadena está incompleta)"]
+    end
+
+    %% ─── FLUJO PRINCIPAL DE SOLICITUD ────────────────────────────────────────
+    CW -->|"1. MCP connector\nmcp.<org-domain>"| DCR
+    AI2 -->|"futuro"| DCR
+
+    DCR --> DALLOWLIST
+    DALLOWLIST -->|"dominio autorizado"| OAUTH
+    OAUTH -->|"valida @<org-domain>"| IDP_OAUTH
+    IDP_OAUTH -->|"id_token"| OAUTH
+    OAUTH --> GRP_CHK
+    GRP_CHK -->|"sin grupos requeridos"| DENY_PRM
+    GRP_CHK -->|"autorizado"| JWT_SIGN
+    JWT_SIGN --> PATH_ROUTE
+
+    R_GH -->|"X-Pomerium-Jwt-Assertion\n+ internal HTTPS"| BEARER
+    R_BQ --> BEARER
+    R_CTX --> BEARER
+
+    BEARER --> JWT_VAL
+    JWT_VAL --> CEL
+
+    %% Workspace Groups lookup
+    CEL -->|"extrae email\nconsulta grupos"| WS_MOD
+    WS_MOD --> DIR_API
+    DIR_API -->|"grupos <org>-*\ncached 10 min"| WS_MOD
+    WS_MOD -->|"workspace.groups"| CEL
+
+    CEL -->|"tool bloqueada"| DENY_T
+    CEL -->|"tool permitida"| ALLOW_T
+
+    ALLOW_T --> FEDERATION
+    FEDERATION --> BACKEND_AUTH
+
+    BACKEND_AUTH -->|"ID token corto\n→ backend privado"| SG_GH
+    BACKEND_AUTH --> CTX_MCP
+    BACKEND_AUTH --> WRAP_BQ
+
+    SG_GH --> GH_MCP
+    GH_MCP -->|"GitHub API\n(PAT desde Secret Manager)"| SECRET_MGR
+
+    %% Identity
+    IT_ADMIN -->|"administra grupos\n<org>-*"| RBAC_GROUPS
+    G_ACCESO --> GRP_CHK
+    G_GH_R --> CEL
+    G_GH_W --> CEL
+
+    %% Catalog + Cornerstone integration
+    STARTER --> CS_CLI
+    CS_CLI --> DEFER_CHK
+    DEFER_CHK -->|"no / pendiente"| DEFERRED
+    DEFER_CHK -->|"sí — auditoría pasó"| IDEMPOTENT
+    IDEMPOTENT -->|"abre o actualiza PR"| PR_GATE
+    CI_GATE --> CS_CLI
+    CS_CLI --> TELEMETRY
+
+    YAML --> SEC_AUDIT
+    SEC_AUDIT --> PR_GATE
+    PR_GATE -->|"merge aprobado"| REDEPLOY
+    REDEPLOY --> GW
+
+    %% Deploy path
+    GH_ACTION -->|"staging"| GW
+    CLOUD_RUN_PROD --> GW
+    TLS_NOTE -.->|"chain requerido"| CW
+
+    %% Secret Manager feeds backends
+    SECRET_MGR -->|"montado en el backend"| WRAP_CTX
+    SECRET_MGR -->|"OAuth client secret · firma JWT"| AUTH
+
+    %% ─── ESTILOS ─────────────────────────────────────────────────────────────
+    classDef client     fill:#0d3b6e,color:#d0eaff,stroke:#1e6abf,stroke-width:2px
+    classDef auth       fill:#1a3300,color:#c8f0a0,stroke:#4a8800,stroke-width:2px
+    classDef gateway    fill:#1a0d4d,color:#d8c0ff,stroke:#5a3daf,stroke-width:2px
+    classDef mcp_be     fill:#0a3d2b,color:#b8f0d0,stroke:#1a7a50,stroke-width:1px
+    classDef identity   fill:#3d2a00,color:#ffe0a0,stroke:#9a6500,stroke-width:1px
+    classDef catalog    fill:#4a0d0d,color:#ffc8c8,stroke:#9a2020,stroke-width:2px
+    classDef cornerstone fill:#0d3020,color:#a0ffc8,stroke:#1a8050,stroke-width:2px
+    classDef decision   fill:#4a2a00,color:#ffe0a0,stroke:#9a5500,stroke-width:2px
+    classDef warn       fill:#5c1500,color:#ffd0a0,stroke:#b03000,stroke-width:2px
+    classDef future     fill:#2a2a3a,color:#c8c8d8,stroke:#555570,stroke-width:1px,stroke-dasharray:5 5
+    classDef ok         fill:#0a4d20,color:#a0ffb8,stroke:#1a8040,stroke-width:2px
+    classDef deploy     fill:#3d0d00,color:#ffc8b0,stroke:#8a2500,stroke-width:1px
+
+    class CW,AI2 client
+    class DCR,DALLOWLIST,OAUTH,JWT_SIGN,R_GH,R_BQ,R_CTX auth
+    class JWT_VAL,BEARER,CEL,ALLOW_T,DENY_T,FEDERATION,BACKEND_AUTH gateway
+    class SG_GH,GH_MCP,CTX_MCP,WRAP_CTX mcp_be
+    class WRAP_BQ,WRAP_CF,WS_MOD,WS_FUTURE future
+    class IDP_OAUTH,IT_ADMIN,SECRET_MGR identity
+    class YAML,SEC_AUDIT,PR_GATE,REDEPLOY catalog
+    class STARTER,CS_CLI,CI_GATE,IDEMPOTENT,TELEMETRY cornerstone
+    class GRP_CHK,DEFER_CHK decision
+    class DENY_PRM,DEFERRED warn
+    class GH_ACTION,CLOUD_RUN_PROD,TLS_NOTE deploy
+    class RBAC_GROUPS,G_ACCESO,G_GH_R,G_GH_W,G_BQ_R,G_BQ_A identity
+    class note_iso future

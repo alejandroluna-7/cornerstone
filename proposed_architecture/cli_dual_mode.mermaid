@@ -1,0 +1,186 @@
+flowchart TD
+
+    %% =========================================================================
+    %% Cornerstone v1.x — Dual-Mode CLI (ADR-0025)
+    %% Source of truth: cornerstone/cli.py · cornerstone/factory/ · cornerstone/runtime/
+    %% =========================================================================
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    USER(["👤 Usuario / Dev / Agente"])
+
+    subgraph ENTRY["ENTRY — `cornerstone <args>`"]
+        direction TB
+        PARSE["argparse._build_parser()\ncornerstone/cli.py"]
+        FLAG_MODE["--mode factory|runtime\n(opcional, fuerza el modo)"]
+        FLAG_VER["--version / version"]
+        DETECT{"¿Existe `.cornerstone`\nen cwd o ancestros?"}
+        FORCE_FAC["Forzado a FACTORY\n(--mode factory)"]
+        FORCE_RUN["Forzado a RUNTIME\n(--mode runtime)"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph FACTORY["① FACTORY MODE — fuera de un proyecto generado"]
+        direction TB
+
+        subgraph FAC_CMDS["Comandos"]
+            direction LR
+            F_NEW["cornerstone new [<starter>] [<name>]\n[--starter -s] [--name -n]\n[--output-dir -o] [--list -l]"]
+            F_NEW_AGENT["cornerstone new agent <skill_name>\n[--evolve PATH] [--eval-only]\n[--skills-root PATH]"]
+            F_NEW_RTK["cornerstone new rtk\n(ADR-0058)"]
+            F_STARTERS["cornerstone starters\n(lista archetypes disponibles)"]
+            F_MCP["cornerstone mcp\n(arranca MCP de scaffolding\n· factory tools)"]
+        end
+
+        subgraph FAC_ENGINE["Motor"]
+            direction LR
+            COOKIE["Cookiecutter template engine\n(oculto bajo la API)"]
+            STARTERS_DIR["📁 cornerstone/data/starters/\nbase · cli · api · mcp ·\npipeline · archaeology · agents · rtk\n+ common/ (overlay)"]
+            HOOK["hooks/post_gen_project.py\n• escribe `.cornerstone`\n• parchea placeholders\n• genera `.mcp.json`"]
+            SKILL_CREATOR["skill-creator workflow\n(`new agent`)\nSKILL.md + soul.md\n+ evals/evals.json"]
+        end
+
+        subgraph FAC_OUT["Salida"]
+            direction LR
+            NEW_PROJ["📁 my-app/ (nuevo repo)\nestructura hexagonal\n+ .agents/skills/\n+ .cornerstone\n+ .mcp.json\n+ .env scaffold\n+ CI workflows"]
+            NEW_SKILL["📁 .agents/skills/<cap>/<name>/\nSKILL.md + soul.md + evals/"]
+        end
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph RUNTIME["② RUNTIME MODE — dentro de un proyecto con `.cornerstone`"]
+        direction TB
+
+        subgraph RT_HEALTH["Salud y diagnóstico"]
+            direction LR
+            R_INIT["cornerstone init\n(escribe `.cornerstone` marker)"]
+            R_STATUS["cornerstone status [--json]\n.env · skills · GH auth ·\nobservability reach"]
+            R_DOCTOR["cornerstone doctor [--fix]\n(auto-repara hooks, .mcp.json,\nADR-0033 / ADR-0044)"]
+        end
+
+        subgraph RT_SKILLS["Skills & evolución"]
+            direction LR
+            R_SYNC["cornerstone sync\n[--upgrade] [--local PATH]\n[--capabilities CAP,...]\nsparse-checkout desde\ndeagentic/cornerstone-agents"]
+            R_EVAL_GATE["eval_gate.py\nACCEPT · REJECT · SPECIATE\n(ADR-0030)"]
+            R_CONFIG["cornerstone config\n--provider {claude|gemini}\n--model · --fallback"]
+        end
+
+        subgraph RT_GIT["Git Flow & ADRs"]
+            direction LR
+            R_FLOW["cornerstone flow\n{init | feature | release |\nhotfix | tag}\n(ADR-0036)"]
+            R_ADR["cornerstone adr\n{init | new <title> | list |\nrefresh | supersede}"]
+        end
+
+        subgraph RT_GATES["Quality Gates (locales y CI)"]
+            direction LR
+            R_ADR_G["adr-gate\n(--changed-files\n --new-files\n --commit-message)"]
+            R_GF_G["gitflow-gate"]
+            R_SV_G["semver-gate"]
+            R_CM_G["commit-gate\n(atomic commit policy\nADR-0014)"]
+            R_GO_G["gitops-gate\n(ADR-0047)"]
+        end
+
+        subgraph RT_TEL["Telemetría & Eval"]
+            direction LR
+            R_EMIT["cornerstone emit-event\n(ci.run telemetry)"]
+            R_EVAL["cornerstone eval\n[--legacy-app PATH]\n[--starter] [--dry-run]\nE2E swarm evaluation"]
+        end
+
+        subgraph RT_OPS["Operación avanzada"]
+            direction LR
+            R_ADOPT["cornerstone adopt [path]\n[--plan-only] [--yes]\n[--branch NAME]\nbrownfield (ADR-0055)"]
+            R_RTK["cornerstone rtk\n{install | init | status |\nuninstall}\n(ADR-0058)"]
+            R_MCP_R["cornerstone mcp\n(arranca MCP de runtime\n· expone tools del proyecto)"]
+        end
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph SHARED["③ COMANDOS COMUNES — válidos en ambos modos"]
+        direction LR
+        S_VER["cornerstone version\ncornerstone --version"]
+        S_MCP_NOTE["`cornerstone mcp` cambia\nde superficie según el modo\n(factory tools vs runtime tools)"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph OUTPUTS["④ SIDE-EFFECTS — artefactos que el CLI toca"]
+        direction LR
+        O_CS[".cornerstone\n(marker + config:\nstarter, capabilities,\nagent_provider, version)"]
+        O_AGENTS[".agents/skills/\n(capabilities sincronizadas)"]
+        O_MCP[".mcp.json\n(MCP client config)"]
+        O_ENV[".env\n(scaffold de secretos\n· nunca commiteado)"]
+        O_ADR["docs/adr/\nADR-XXXX-*.md + index.md"]
+        O_TELEM["Eventos JSONB\n→ AGENTIC_TELEMETRY_URL"]
+        O_GIT["Git refs\n(feature/* release/* hotfix/*\ntags vX.Y.Z)"]
+    end
+
+    %% ─── FLUJO PRINCIPAL ─────────────────────────────────────────────────────
+    USER --> PARSE
+    PARSE --> FLAG_MODE
+    PARSE --> FLAG_VER
+    FLAG_VER -.->|"corto-circuito"| S_VER
+
+    FLAG_MODE -->|"factory"| FORCE_FAC
+    FLAG_MODE -->|"runtime"| FORCE_RUN
+    FLAG_MODE -->|"sin flag"| DETECT
+
+    DETECT -->|"No marker\n→ FACTORY"| FACTORY
+    DETECT -->|"Marker presente\n→ RUNTIME"| RUNTIME
+    FORCE_FAC --> FACTORY
+    FORCE_RUN --> RUNTIME
+
+    %% Factory internals
+    F_NEW --> COOKIE
+    COOKIE --> STARTERS_DIR
+    STARTERS_DIR --> HOOK
+    HOOK --> NEW_PROJ
+    F_NEW_AGENT --> SKILL_CREATOR --> NEW_SKILL
+    F_NEW_RTK --> SKILL_CREATOR
+    F_STARTERS -.->|"lee"| STARTERS_DIR
+
+    %% Runtime internals
+    R_INIT --> O_CS
+    R_SYNC --> R_EVAL_GATE
+    R_EVAL_GATE -->|"ACCEPT/SPECIATE"| O_AGENTS
+    R_EVAL_GATE -->|"REJECT"| O_AGENTS
+    R_CONFIG --> O_CS
+    R_FLOW --> O_GIT
+    R_ADR --> O_ADR
+    R_EMIT --> O_TELEM
+    R_EVAL --> O_TELEM
+    R_ADOPT --> NEW_PROJ
+    R_ADOPT --> O_ADR
+    R_RTK --> O_CS
+
+    R_ADR_G -.->|"emite\nci.run"| O_TELEM
+    R_CM_G -.-> O_TELEM
+    R_GF_G -.-> O_TELEM
+    R_SV_G -.-> O_TELEM
+    R_GO_G -.-> O_TELEM
+
+    R_DOCTOR -->|"--fix"| O_MCP
+    R_DOCTOR --> O_CS
+    R_STATUS -.->|"lee"| O_CS
+    R_STATUS -.->|"lee"| O_AGENTS
+    R_STATUS -.->|"lee"| O_ENV
+
+    %% Both-mode commands
+    F_MCP --> S_MCP_NOTE
+    R_MCP_R --> S_MCP_NOTE
+
+    %% ─── ESTILOS ─────────────────────────────────────────────────────────────
+    classDef entry      fill:#0d3b6e,color:#d0eaff,stroke:#1e6abf,stroke-width:2px
+    classDef factory    fill:#1a3300,color:#c8f0a0,stroke:#4a8800,stroke-width:2px
+    classDef runtime    fill:#1a0d4d,color:#d8c0ff,stroke:#5a3daf,stroke-width:2px
+    classDef shared     fill:#3d2a00,color:#ffe0a0,stroke:#9a6500,stroke-width:1px
+    classDef artifact   fill:#0a3d2b,color:#b8f0d0,stroke:#1a7a50,stroke-width:1px
+    classDef decision   fill:#4a2a00,color:#ffe0a0,stroke:#9a5500,stroke-width:2px
+    classDef external   fill:#3d0d00,color:#ffc8b0,stroke:#8a2500,stroke-width:1px
+
+    class PARSE,FLAG_MODE,FLAG_VER,FORCE_FAC,FORCE_RUN entry
+    class F_NEW,F_NEW_AGENT,F_NEW_RTK,F_STARTERS,F_MCP factory
+    class COOKIE,STARTERS_DIR,HOOK,SKILL_CREATOR factory
+    class R_INIT,R_STATUS,R_DOCTOR,R_SYNC,R_EVAL_GATE,R_CONFIG runtime
+    class R_FLOW,R_ADR,R_ADR_G,R_GF_G,R_SV_G,R_CM_G,R_GO_G runtime
+    class R_EMIT,R_EVAL,R_ADOPT,R_RTK,R_MCP_R runtime
+    class S_VER,S_MCP_NOTE shared
+    class NEW_PROJ,NEW_SKILL,O_CS,O_AGENTS,O_MCP,O_ENV,O_ADR,O_TELEM,O_GIT artifact
+    class DETECT decision
