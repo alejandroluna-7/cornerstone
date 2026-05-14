@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.49.7] — 2026-05-13
+
+- `fix(docs)`: replace out-of-tree DESIGN.md link with ADR-0062 reference
+
 ## [0.49.6] — 2026-05-13
 
 - `test(coverage)`: achieve 100% new_coverage on gitflow, semver, rtk, eval modules

@@ -45,59 +45,65 @@ def _normalise_for_ast(source: str) -> str:
 _INFRA_LIBS = {"fastmcp", "fastapi", "sqlalchemy", "kedro"}
 
 
-def check_domain_layer(src_dir: Path) -> list[str]:  # noqa: CCR001
-    errors = []
-    domain_dir = src_dir / "domain"
-    if not domain_dir.exists():
-        return errors
+def _is_domain_violation(module_name: str) -> bool:
+    return module_name.startswith("adapters") or module_name in _INFRA_LIBS
 
-    for py_file in domain_dir.rglob("*.py"):
-        try:
-            tree = ast.parse(_normalise_for_ast(py_file.read_text(encoding="utf-8")))
-            for node in ast.walk(tree):
-                if isinstance(node, ast.Import):
-                    for name in node.names:
-                        if name.name.startswith("adapters") or name.name in _INFRA_LIBS:
-                            errors.append(
-                                f"{py_file}: domain MUST NOT import from {name.name}"
-                            )
-                elif isinstance(node, ast.ImportFrom):
-                    if node.module and (
-                        node.module.startswith("adapters") or node.module in _INFRA_LIBS
-                    ):
-                        errors.append(
-                            f"{py_file}: domain MUST NOT import from {node.module}"
-                        )
-        except Exception as e:  # noqa: BLE001
-            errors.append(f"Error parsing {py_file}: {e}")
 
+def _is_ports_violation(module_name: str) -> bool:
+    return module_name.startswith("adapters")
+
+
+def _check_import_node(
+    node: ast.Import, py_file: Path, layer: str, is_violation
+) -> list[str]:
+    return [
+        f"{py_file}: {layer} MUST NOT import from {alias.name}"
+        for alias in node.names
+        if is_violation(alias.name)
+    ]
+
+
+def _check_import_from_node(
+    node: ast.ImportFrom, py_file: Path, layer: str, is_violation
+) -> list[str]:
+    if node.module and is_violation(node.module):
+        return [f"{py_file}: {layer} MUST NOT import from {node.module}"]
+    return []
+
+
+def _check_file_imports(py_file: Path, layer: str, is_violation) -> list[str]:
+    errors: list[str] = []
+    try:
+        tree = ast.parse(_normalise_for_ast(py_file.read_text(encoding="utf-8")))
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                errors.extend(_check_import_node(node, py_file, layer, is_violation))
+            elif isinstance(node, ast.ImportFrom):
+                errors.extend(
+                    _check_import_from_node(node, py_file, layer, is_violation)
+                )
+    except Exception as e:  # noqa: BLE001
+        errors.append(f"Error parsing {py_file}: {e}")
     return errors
 
 
-def check_ports_layer(src_dir: Path) -> list[str]:  # noqa: CCR001
-    errors = []
+def check_domain_layer(src_dir: Path) -> list[str]:
+    domain_dir = src_dir / "domain"
+    if not domain_dir.exists():
+        return []
+    errors: list[str] = []
+    for py_file in domain_dir.rglob("*.py"):
+        errors.extend(_check_file_imports(py_file, "domain", _is_domain_violation))
+    return errors
+
+
+def check_ports_layer(src_dir: Path) -> list[str]:
     ports_dir = src_dir / "ports"
     if not ports_dir.exists():
-        return errors
-
+        return []
+    errors: list[str] = []
     for py_file in ports_dir.rglob("*.py"):
-        try:
-            tree = ast.parse(_normalise_for_ast(py_file.read_text(encoding="utf-8")))
-            for node in ast.walk(tree):
-                if isinstance(node, ast.Import):
-                    for name in node.names:
-                        if name.name.startswith("adapters"):
-                            errors.append(
-                                f"{py_file}: ports MUST NOT import from {name.name}"
-                            )
-                elif isinstance(node, ast.ImportFrom):
-                    if node.module and node.module.startswith("adapters"):
-                        errors.append(
-                            f"{py_file}: ports MUST NOT import from {node.module}"
-                        )
-        except Exception as e:  # noqa: BLE001
-            errors.append(f"Error parsing {py_file}: {e}")
-
+        errors.extend(_check_file_imports(py_file, "ports", _is_ports_violation))
     return errors
 
 
