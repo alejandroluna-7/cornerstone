@@ -108,6 +108,65 @@ def test_main_rejects_docs(monkeypatch):
 
 
 # ---------------------------------------------------------------------------
+# PR to master — same rules as main (ADR-0074)
+# ---------------------------------------------------------------------------
+
+
+def test_master_accepts_staging(monkeypatch):
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "pull_request")
+    monkeypatch.setenv("GITHUB_BASE_REF", "master")
+    monkeypatch.setenv("GITHUB_HEAD_REF", "staging")
+    assert run_gate() == 0
+
+
+def test_master_accepts_release(monkeypatch):
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "pull_request")
+    monkeypatch.setenv("GITHUB_BASE_REF", "master")
+    monkeypatch.setenv("GITHUB_HEAD_REF", "release/1.2.0")
+    assert run_gate() == 0
+
+
+def test_master_accepts_hotfix(monkeypatch):
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "pull_request")
+    monkeypatch.setenv("GITHUB_BASE_REF", "master")
+    monkeypatch.setenv("GITHUB_HEAD_REF", "hotfix/critical-patch")
+    assert run_gate() == 0
+
+
+def test_master_rejects_feature(monkeypatch, capsys):
+    """Regression: PR #324 shape — feature → master must fail (ADR-0074)."""
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "pull_request")
+    monkeypatch.setenv("GITHUB_BASE_REF", "master")
+    monkeypatch.setenv("GITHUB_HEAD_REF", "feature/community-v1-beta")
+    assert run_gate() == 1
+    out = capsys.readouterr().out
+    assert "FAIL" in out
+    assert "master" in out
+    assert "ADR-0074" in out
+
+
+def test_master_rejects_chore(monkeypatch):
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "pull_request")
+    monkeypatch.setenv("GITHUB_BASE_REF", "master")
+    monkeypatch.setenv("GITHUB_HEAD_REF", "chore/cleanup")
+    assert run_gate() == 1
+
+
+def test_master_rejects_fix(monkeypatch):
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "pull_request")
+    monkeypatch.setenv("GITHUB_BASE_REF", "master")
+    monkeypatch.setenv("GITHUB_HEAD_REF", "fix/some-bug")
+    assert run_gate() == 1
+
+
+def test_master_rejects_docs(monkeypatch):
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "pull_request")
+    monkeypatch.setenv("GITHUB_BASE_REF", "master")
+    monkeypatch.setenv("GITHUB_HEAD_REF", "docs/update")
+    assert run_gate() == 1
+
+
+# ---------------------------------------------------------------------------
 # PR to staging — valid heads (feature/*, hotfix/*, release/*, chore/*, docs/*, fix/*)
 # ---------------------------------------------------------------------------
 

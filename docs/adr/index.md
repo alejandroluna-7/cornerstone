@@ -74,3 +74,4 @@
 | [ADR-0071](ADR-0071-integrate-rtk-and-archaeology-caching-for-token-optimization.md) | Integrate RTK and Archaeology Caching for Token Optimization | Accepted | 2026-04-20 |
 | [ADR-0072](ADR-0072-fix-architectural-inconsistencies.md) | Fix Architectural Inconsistencies and Generalize Branding | Accepted | 2026-05-14 |
 | [ADR-0073](ADR-0073-cornerstone-v1-architecture-promotion.md) | Cornerstone v1.x Architecture Promotion and Component Consolidation | Proposed | 2026-05-14 |
+| [ADR-0074](ADR-0074-master-as-alias-of-main-in-branch-policy.md) | `master` as Alias of `main` in Branch Policy Enforcement | Accepted | 2026-05-14 |
