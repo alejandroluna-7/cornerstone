@@ -191,7 +191,7 @@ graph TB
     MCP_KDB --> consumers
 ```
 
-La KDB unifica el conocimiento distribuido en 117 espacios de Confluence, cientos de repos de Bitbucket, y los ADRs de todos los proyectos — haciéndolo consultable semánticamente desde cualquier sesión de agente.
+La KDB unifica el conocimiento distribuido en 117 espacios de Confluence, <REPO_COUNT> repos de Bitbucket, y los ADRs de todos los proyectos — haciéndolo consultable semánticamente desde cualquier sesión de agente.
 
 **Evolución del sync — mismo contrato, diferente backend:**
 
@@ -208,18 +208,18 @@ cornerstone sync                       cornerstone sync
 
 ## Alineación con el Plan de Modernización de DeAcero
 
-Cornerstone es el vehículo técnico que conecta la **misión deagentic** ("comprimir tiempo y costo de modernización via Agentic Pipelines") con el **plan estratégico de la Plataforma D&A** (alto Índice de Madurez, pipeline de proyectos de alto valor):
+Cornerstone es el vehículo técnico que conecta la **misión deagentic** ("comprimir tiempo y costo de modernización via Agentic Pipelines") con el **plan estratégico de la Plataforma D&A** (Índice de Madurez 4.5, $<BUDGET> en pipeline de proyectos):
 
 ```mermaid
 graph LR
     subgraph vision["Visión estratégica DeAcero"]
         COE["CoE D&A\nMaturity 4.5 — 2026"]
-        ROI["Alto retorno de inversión\nen pipeline"]
+        ROI["$<BUDGET>\nen pipeline"]
         F3["F3: Agents operate\n11 MCP agents"]
     end
 
     subgraph cornerstone["Cornerstone habilita"]
-        ARCH["Archaeology Pipeline\nEntender sistemas legacy\nmillones de líneas de código"]
+        ARCH["Archaeology Pipeline\nEntender 250+ SQL Servers\n13M líneas de código"]
         INFRA["Infraestructura agentic\nADR-first · Skills · Telemetría"]
         OPS["Operación autónoma\n11 agentes MCP scaffoldeados"]
     end

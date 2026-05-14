@@ -1,63 +1,53 @@
-# Cornerstone Unified Architecture & Source of Truth
+# ADR-02-001: Cornerstone Unified Architecture & Source of Truth
 
 ## 1. Context and Problem Statement
 
-Cornerstone is the foundational Open Governance & Modernization Framework designed to accelerate technical modernization through generative AI while standardizing software quality. It is simultaneously a **governance framework** (enforcing CI/CD quality gates) and an **agentic toolkit** (infrastructure enabling multi-agent collaboration).
+Over its lifecycle, the Cornerstone agentic infrastructure has evolved through 52 independent Architecture Decision Records (ADRs). While these records capture the "why" of individual decisions, the lack of a centralized, unified technical blueprint creates friction for debugging, onboarding, and implementing cross-cutting features.
 
-This document serves as the definitive technical blueprint for version **1.x (Community Edition)**, synthesizing the system's runtime behavior, repository structure, agentic pipelines, and governance mechanisms.
+Cornerstone is the foundational agentic infrastructure scaffolding for the DeAcero group. It accelerates technical modernization through generative AI while standardizing software quality. It is simultaneously a **governance framework** (enforcing CI/CD quality gates) and an **agentic toolkit** (infrastructure enabling multi-agent collaboration).
+
+We need a single, authoritative document that captures the actual implementation, the underlying architectural philosophy, and all operational details required to maintain, debug, and extend Cornerstone.
+
+## 2. Decision Outcome
+
+This document (`ADR-02-001`) is established as the definitive source of truth for the Cornerstone architecture. It synthesizes the system's runtime behavior, repository structure, agentic pipelines, and governance mechanisms.
 
 The overarching philosophy driving this architecture is **Governance Delivery**: opt-in governance is not governance. Every generated project must enforce the organization's quality, security, and architectural standards from commit zero. Agents are not exempt from these rules; the system is designed to govern both human and AI-generated code.
 
 ---
 
-## 2. Definitive Diagrams (v1.x Promotion)
-
-The architecture is described across five layers in the `docs/architecture/` directory (promoted from staging in ADR-0073).
-
-### 2.1 Layers & Key Diagrams
-| Layer | Description | Key Diagrams |
-|---|---|---|
-| **L0 — Identity** | Authentication & Onboarding | `device_enrolement.mermaid`, `bootstrap.mermaid` |
-| **L1 — Surface** | CLI & Scaffolding | `cli_dual_mode.mermaid`, `starter_inheritance.mermaid`, `skills_sync_eval_gate.mermaid` |
-| **L2 — Pipelines** | Agent Workflows | `five_pipelines_overview.mermaid`, `archaeology_pipeline.mermaid`, `tdd_bdd_forward.mermaid` |
-| **L3 — Knowledge** | Cross-session learning | `learning_protocol_kdb.mermaid` |
-| **L4 — Integration** | Deployment & Ops | `gitops_deployment.mermaid`, `governance_gates.mermaid`, `telemetry_pipeline.mermaid` |
-
----
-
 ## 3. System Ecosystem & Position
-...
 
-Cornerstone bridges Legacy Source Systems (e.g., SQL Server, C#/.NET, COBOL) to Modern Target Platforms (e.g., GCP, BigQuery, dbt, AlloyDB).
+Cornerstone bridges DeAcero's Legacy Systems (250+ SQL Server instances, 65 C#/.NET applications) to the Modern Platform on GCP (BigQuery, dbt, AlloyDB, Cloud Composer).
 
 ```mermaid
 graph TB
-    subgraph enterprise["Enterprise Data Ecosystem"]
+    subgraph deacero["Plataforma de Datos y Analítica — DeAcero"]
         direction TB
-        subgraph legacy["Source Systems (Legacy)"]
-            SQL["Database Instances"]
-            APPS["Legacy Applications\nMultiple Languages"]
-            BB["Version Control Repositories"]
+        subgraph legacy["Sistemas Legacy"]
+            SQL["250+ instancias SQL Server\n2005-2019"]
+            APPS["65 sistemas\n~13M líneas C#/VB.NET"]
+            BB["<REPO_COUNT> repos Bitbucket\n47 proyectos"]
         end
 
-        subgraph modern["Target Platform (Modern)"]
-            BQ["Cloud Data Warehouse"]
-            DBT["Modern Data Stack"]
-            ALDB["Operational Data Store"]
-            COMP["Orchestration Engine"]
+        subgraph modern["Plataforma Moderna (GCP)"]
+            BQ["BigQuery\nDWH central"]
+            DBT["dbt\nSilver/Gold"]
+            ALDB["AlloyDB ODS\n769 tablas"]
+            COMP["Cloud Composer 2\nOrquestación"]
         end
 
-        subgraph agents["Agentic Governance Layer"]
-            CS["⬡ Cornerstone\nScaffold + Skills + Telemetry"]
-            SQUIT_SVC["Discovery MCP\nSemantic Search"]
-            OBS["Observability Service\nCentralized Telemetry"]
+        subgraph agents["Capa Agentic (F3 target)"]
+            CS["⬡ Cornerstone\nScaffold + Skills + Telemetría"]
+            SQUIT_SVC["SQUIT MCP\n5.7M objetos SQL"]
+            OBS["Observability Service\nFastAPI + PostgreSQL"]
         end
     end
 
     legacy -->|Archaeology Pipeline| CS
-    CS -->|Guided Modernization| modern
-    CS -->|Agent Telemetry| OBS
-    CS -->|Semantic Discovery| SQUIT_SVC
+    CS -->|modernización guiada| modern
+    CS -->|telemetría de agentes| OBS
+    CS -->|búsqueda semántica| SQUIT_SVC
 ```
 
 ---
