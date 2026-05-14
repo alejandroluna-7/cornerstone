@@ -29,6 +29,7 @@ nav:
   - MCP Guide: mcp_guide.md
   - RTK Integration: rtk.md
   - Architecture: general_architecture.md
+  - Runtime Dependency Graph: runtime-dependency-graph.md
   - Brownfield Adoption: adopt.md
   - Roadmap: future.md
   - Software Archeology: archeology/index.md

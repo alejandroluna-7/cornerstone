@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.49.1] — 2026-05-13
+
+- `fix(security)`: remediate all Bandit findings — ADR-0070
+
 ## [0.49.0] — 2026-05-13
 
 - `feat(ci)`: add pytest pre-push gate (ADR-0069)
