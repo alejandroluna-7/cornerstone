@@ -340,9 +340,6 @@ def run_eval_gate(
         print(f"[eval-gate] evals    : {len(evals)}")
 
     outcome = _evaluate(
-        skill_name,
-        skill_dir,
-        new_skill_path,
         soul_md,
         old_skill_md,
         new_skill_md,
@@ -358,9 +355,6 @@ def run_eval_gate(
 
 
 def _evaluate(
-    skill_name: str,
-    skill_dir: Path,
-    new_skill_path: Path,
     soul_md: str,
     old_skill_md: str,
     new_skill_md: str,
@@ -379,9 +373,6 @@ def _evaluate(
         return ACCEPT
 
     return _score_and_dispatch(
-        skill_name,
-        skill_dir,
-        new_skill_path,
         old_skill_md,
         new_skill_md,
         evals,
@@ -400,9 +391,6 @@ def _log_violations(violations: list[dict], verbose: bool) -> None:
 
 
 def _score_and_dispatch(
-    skill_name: str,
-    skill_dir: Path,
-    new_skill_path: Path,
     old_skill_md: str,
     new_skill_md: str,
     evals: list[dict],
