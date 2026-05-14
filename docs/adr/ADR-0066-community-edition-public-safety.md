@@ -5,7 +5,7 @@
 | **Status** | Accepted |
 | **Date** | 2026-05-13 |
 | **Supersedes** | — |
-| **Related** | ADR-0063 (SonarQube Quality Gate), ADR-0007 (OWASP CI/CD Posture) |
+| **Related** | ADR-0063 (MCP Registration), ADR-0007 (OWASP CI/CD Posture) |
 
 ---
 
