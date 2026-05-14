@@ -249,3 +249,42 @@ def test_main_empty_invocation(capsys):
         with pytest.raises(SystemExit) as exc_info:
             main([])
     assert exc_info.value.code == 0
+
+
+def test_adr_gate_blocks_org_adr_in_changed_files(capsys):
+    from cornerstone.runtime.adr import run_gate
+
+    changed_files = ["docs/adr/org/ORG-ADR-0001.md"]
+    result = run_gate(
+        changed_files=changed_files, new_files=[], commit_message="", skip_flag=False
+    )
+    assert result == 1
+    out, _ = capsys.readouterr()
+    assert "Organization ADR Modification Detected" in out
+
+
+def test_adr_gate_blocks_org_adr_in_new_files(capsys):
+    from cornerstone.runtime.adr import run_gate
+
+    new_files = ["docs/adr/org/ORG-ADR-0002.md"]
+    result = run_gate(
+        changed_files=[], new_files=new_files, commit_message="", skip_flag=False
+    )
+    assert result == 1
+    out, _ = capsys.readouterr()
+    assert "Organization ADR Modification Detected" in out
+
+
+def test_adr_gate_org_adr_ignores_skip_flag(capsys):
+    from cornerstone.runtime.adr import run_gate
+
+    changed_files = ["docs/adr/org/ORG-ADR-0001.md"]
+    result = run_gate(
+        changed_files=changed_files,
+        new_files=[],
+        commit_message="[skip-adr]",
+        skip_flag=True,
+    )
+    assert result == 1
+    out, _ = capsys.readouterr()
+    assert "Organization ADR Modification Detected" in out

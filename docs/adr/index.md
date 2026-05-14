@@ -63,7 +63,7 @@
 | [ADR-0060](ADR-0060-hook-output-caller-detection.md) | Hook Output Caller Detection | Accepted | 2026-04-20 |
 | [ADR-0061](ADR-0061-submodule-branch-sync-protocol.md) | Git Submodule Branch Sync Protocol | Accepted | 2026-04-20 |
 | ADR-0062 | _Reserved — DeAcero Design Skill (feature/designmd-agentic-ui-generation)_ | — | — |
-| ADR-0063 | _Reserved — SonarQube Quality Gate enforcement (feature/sonar-gate-enforcement)_ | — | — |
+| [ADR-0063](ADR-0063-mcp-crisol-gateway-registration.md) | MCP Registration Protocol with crisol-gateway | In Discussion | 2026-05-12 |
 | ADR-0064 | _Reserved — crisol-gateway VPS staging deploy_ | — | — |
 | ADR-0065 | _Reserved — ADR Gate cross-repo awareness_ | — | — |
 | [ADR-0066](ADR-0066-community-edition-public-safety.md) | Cornerstone Community Edition — Public Safety Enforcement | Accepted | 2026-05-13 |

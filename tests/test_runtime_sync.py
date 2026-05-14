@@ -688,3 +688,53 @@ def test_copy_layer_overwrites_existing(tmp_path):
     (skills_dir / "skill-b" / "SKILL.md").write_text("old")
     _copy_layer(layer, skills_dir)
     assert (skills_dir / "skill-b" / "SKILL.md").read_text() == "# skill-b"
+
+
+def test_inject_kdb_mcp_success(tmp_path):
+    from cornerstone.runtime.sync import _inject_kdb_mcp
+    import json
+
+    mcp_file = tmp_path / ".mcp.json"
+    mcp_file.write_text(json.dumps({"mcpServers": {}}))
+
+    _inject_kdb_mcp(tmp_path)
+
+    data = json.loads(mcp_file.read_text())
+    assert "cornerstone-kdb" in data["mcpServers"]
+    assert data["mcpServers"]["cornerstone-kdb"]["command"] == "cornerstone-kdb"
+
+
+def test_inject_kdb_mcp_idempotency(tmp_path):
+    from cornerstone.runtime.sync import _inject_kdb_mcp
+    import json
+
+    mcp_file = tmp_path / ".mcp.json"
+    mcp_file.write_text(
+        json.dumps(
+            {"mcpServers": {"cornerstone-kdb": {"command": "custom", "args": ["args"]}}}
+        )
+    )
+
+    _inject_kdb_mcp(tmp_path)
+
+    data = json.loads(mcp_file.read_text())
+    assert data["mcpServers"]["cornerstone-kdb"]["command"] == "custom"
+
+
+def test_inject_kdb_mcp_malformed(tmp_path, capsys):
+    from cornerstone.runtime.sync import _inject_kdb_mcp
+    import json
+
+    mcp_file = tmp_path / ".mcp.json"
+
+    # Test top-level not dict
+    mcp_file.write_text(json.dumps([]))
+    _inject_kdb_mcp(tmp_path, verbose=True)
+    out, _ = capsys.readouterr()
+    assert "could not inject KDB" in out
+
+    # Test mcpServers not dict
+    mcp_file.write_text(json.dumps({"mcpServers": []}))
+    _inject_kdb_mcp(tmp_path, verbose=True)
+    out, _ = capsys.readouterr()
+    assert "could not inject KDB" in out

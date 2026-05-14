@@ -350,6 +350,40 @@ def _install_hooks(project_root: Path, verbose: bool) -> None:
         )
 
 
+def _load_mcp_servers(mcp_file: Path) -> dict | None:
+    """Return (data, servers) from .mcp.json, or None if unreadable/invalid."""
+    try:
+        data = json.loads(mcp_file.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError, UnicodeDecodeError, ValueError):
+        return None
+    if not isinstance(data, dict):
+        return None
+    servers = data.get("mcpServers")
+    if servers is None:
+        data["mcpServers"] = {}
+        return data
+    return data if isinstance(servers, dict) else None
+
+
+def _inject_kdb_mcp(project_root: Path, verbose: bool = False) -> None:
+    """Inject the KDB endpoint into the local .mcp.json (issue #66)."""
+    mcp_file = project_root / ".mcp.json"
+    if not mcp_file.exists():
+        return
+    data = _load_mcp_servers(mcp_file)
+    if data is None:
+        if verbose:
+            print("[sync] warning    : could not inject KDB into .mcp.json")
+        return
+    servers = data["mcpServers"]
+    # Use the installed KDB server executable so injected config matches runtime.
+    if "cornerstone-kdb" not in servers:
+        servers["cornerstone-kdb"] = {"command": "cornerstone-kdb", "args": []}
+        mcp_file.write_text(json.dumps(data, indent=2), encoding="utf-8")
+        if verbose:
+            print("[sync] injected     : cornerstone-kdb into .mcp.json")
+
+
 def sync_agents(
     project_root: Path | None = None,
     repo_url: str | None = None,
@@ -416,6 +450,7 @@ def sync_agents(
 
     _mirror_to_clients(skills_dir, root, verbose)
     _write_last_sync(root)
+    _inject_kdb_mcp(root, verbose)
 
     return 0
 
@@ -497,5 +532,6 @@ def sync_local(
 
     _mirror_to_clients(skills_dir, root, verbose)
     _write_last_sync(root)
+    _inject_kdb_mcp(root, verbose)
 
     return 0

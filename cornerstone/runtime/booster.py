@@ -49,11 +49,9 @@ def local_transform(content: str, action: str) -> str:
 def run_booster_task(task_description: str, file_path: Path) -> str:
     """Analyze task and decide if it can be handled locally."""
     task = task_description.lower()
-    if "format" in task or "pretty" in task:
-        if apply_format(file_path):
-            return f"Successfully formatted {file_path} locally."
-    if "fix lint" in task or "lint fix" in task:
-        if fix_lint(file_path):
-            return f"Successfully fixed lint errors in {file_path} locally."
+    if ("format" in task or "pretty" in task) and apply_format(file_path):
+        return f"Successfully formatted {file_path} locally."
+    if ("fix lint" in task or "lint fix" in task) and fix_lint(file_path):
+        return f"Successfully fixed lint errors in {file_path} locally."
 
     return "Task too complex for local booster. Delegation to LLM required."
