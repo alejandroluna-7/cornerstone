@@ -77,3 +77,6 @@
 | [ADR-0074](ADR-0074-master-as-alias-of-main-in-branch-policy.md) | `master` as Alias of `main` in Branch Policy Enforcement | Accepted | 2026-05-14 |
 | [ADR-0075](ADR-0075-sonarqube-s1172-unused-parameter-removal.md) | SonarQube S1172 — Remove Unused Function Parameters | Accepted | 2026-05-13 |
 | [ADR-0076](ADR-0076-precommit-empty-file-check.md) | Pre-Commit Empty-File Check for `docs/adr/` and `cornerstone/` | Accepted | 2026-05-14 |
+| [ADR-0077](ADR-0077-flow-publish-finish-current-branch-default.md) | `cornerstone flow publish/finish` — Default to Current Branch | Accepted | 2026-05-14 |
+| [ADR-0078](ADR-0078-sonarqube-quality-gate-enforcement.md) | SonarQube Quality Gate Enforcement and Issue Automation | Accepted | 2026-05-13 |
+| [ADR-0079](ADR-0079-crisol-gateway-vps-staging-deploy.md) | crisol-gateway VPS Staging via rsync + Docker Compose | Accepted | 2026-05-13 |
