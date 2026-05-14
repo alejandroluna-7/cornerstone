@@ -20,6 +20,7 @@ logger = get_logger("cornerstone.rtk")
 
 _RTK_SENTINEL = "# rtk-cornerstone-managed"
 _DEFAULT_DEST = Path.home() / ".local" / "bin" / "rtk"
+_MARKER_FILE = ".cornerstone"
 
 
 # ---------------------------------------------------------------------------
@@ -28,7 +29,7 @@ _DEFAULT_DEST = Path.home() / ".local" / "bin" / "rtk"
 
 
 def _read_cornerstone_marker(root: Path) -> dict:
-    marker_path = root / ".cornerstone"
+    marker_path = root / _MARKER_FILE
     if not marker_path.exists():
         return {}
     try:
@@ -38,7 +39,7 @@ def _read_cornerstone_marker(root: Path) -> dict:
 
 
 def _write_cornerstone_marker(root: Path, data: dict) -> None:
-    (root / ".cornerstone").write_text(
+    (root / _MARKER_FILE).write_text(
         json.dumps(data, indent=2) + "\n", encoding="utf-8"
     )
 
@@ -89,9 +90,6 @@ def install_rtk(
     method: str = "binary",
     version: str = "latest",
     dest: Path | None = None,
-    verify_sha256: str = "",
-    offline: bool = False,
-    mirror: str = "",
     source: str = "",
 ) -> int:
     """Install the RTK binary (ADR-0058 §1a).
@@ -121,9 +119,7 @@ def install_rtk(
             "  ADR-0058 Open Question #1 must be resolved before binary download is enabled."
         )
         return 1
-    logger.error(
-        f"✗ Unknown install method: {method!r}. Choose: binary | cargo | local"
-    )
+    logger.error("✗ Unknown install method: %r. Choose: binary | cargo | local", method)
     return 1
 
 
@@ -135,14 +131,14 @@ def _install_via_cargo(version: str, dest: Path) -> int:
     cmd = [cargo, "install", "rtk-ai"]
     if version and version != "latest":
         cmd += ["--version", version]
-    logger.info(f"[rtk] Running: {' '.join(cmd)}")
+    logger.info("[rtk] Running: %s", " ".join(cmd))
     try:
         result = subprocess.run(cmd, check=False)  # nosec B603
     except FileNotFoundError:
         logger.error("✗ cargo not found")
         return 1
     if result.returncode != 0:
-        logger.error(f"✗ cargo install failed (exit {result.returncode})")
+        logger.error("✗ cargo install failed (exit %s)", result.returncode)
         return 1
     cargo_bin = Path.home() / ".cargo" / "bin" / "rtk"
     if cargo_bin.exists() and dest != cargo_bin:
@@ -154,7 +150,7 @@ def _install_via_cargo(version: str, dest: Path) -> int:
 def _install_from_local(source: str, version: str, dest: Path) -> int:
     src = Path(source).expanduser()
     if not src.exists():
-        logger.error(f"✗ Local source not found: {src}")
+        logger.error("✗ Local source not found: %s", src)
         return 1
     shutil.copy2(str(src), str(dest))
     dest.chmod(0o755)
@@ -164,12 +160,12 @@ def _install_from_local(source: str, version: str, dest: Path) -> int:
 def _finalize_install(dest: Path, version: str, method: str) -> int:
     installed_ver = _probe_installed_version(dest)
     if installed_ver:
-        logger.info(f"✓ RTK installed: {installed_ver} at {dest}")
+        logger.info("✓ RTK installed: %s at %s", installed_ver, dest)
     else:
-        logger.warning(f"! RTK placed at {dest} but --version returned nothing")
+        logger.warning("! RTK placed at %s but --version returned nothing", dest)
 
     root = Path.cwd()
-    if (root / ".cornerstone").exists():
+    if (root / _MARKER_FILE).exists():
         _update_rtk_in_marker(
             root,
             {
@@ -218,11 +214,16 @@ def _init_project(dry_run: bool, root: Path) -> int:
         print(f"[dry-run] Would write {script_path}:\n{stanza}")
         return 0
 
-    script_path.write_text(stanza, encoding="utf-8")
-    logger.info(f"✓ Wrote {script_path}")
+    try:
+        script_path.write_text(stanza, encoding="utf-8")
+    except OSError as e:
+        logger.error("✗ Could not write %s: %s", script_path, e)
+        return 1
+
+    logger.info("✓ Wrote %s", script_path)
     logger.info("  To activate: source activate_rtk.sh")
 
-    if (root / ".cornerstone").exists():
+    if (root / _MARKER_FILE).exists():
         _update_rtk_in_marker(root, {"scope": "project", "enabled": True})
     return 0
 
@@ -269,8 +270,8 @@ def _init_global(dry_run: bool, shell: str, yes: bool, root: Path) -> int:
         return 0
 
     if rc_file.exists() and _RTK_SENTINEL in rc_file.read_text(encoding="utf-8"):
-        logger.info(f"✓ RTK stanza already in {rc_file} (idempotent)")
-        if (root / ".cornerstone").exists():
+        logger.info("✓ RTK stanza already in %s (idempotent)", rc_file)
+        if (root / _MARKER_FILE).exists():
             _update_rtk_in_marker(root, {"scope": "global", "enabled": True})
         return 0
 
@@ -287,10 +288,10 @@ def _init_global(dry_run: bool, shell: str, yes: bool, root: Path) -> int:
 
     with open(rc_file, "a", encoding="utf-8") as f:
         f.write(stanza)
-    logger.info(f"✓ RTK aliases appended to {rc_file}")
-    logger.info(f"  Restart your shell or: source {rc_file}")
+    logger.info("✓ RTK aliases appended to %s", rc_file)
+    logger.info("  Restart your shell or: source %s", rc_file)
 
-    if (root / ".cornerstone").exists():
+    if (root / _MARKER_FILE).exists():
         _update_rtk_in_marker(root, {"scope": "global", "enabled": True})
     return 0
 
@@ -302,7 +303,7 @@ def _init_global(dry_run: bool, shell: str, yes: bool, root: Path) -> int:
 
 def _probe_global_aliases_active() -> bool:
     try:
-        result = subprocess.run(  # nosec B603
+        result = subprocess.run(  # nosec B603, B607
             ["bash", "-c", "type git 2>/dev/null | grep -q rtk && echo yes || echo no"],
             capture_output=True,
             text=True,
@@ -384,11 +385,11 @@ def _remove_rtk_binary_files(rtk_marker: dict) -> None:
     dest = Path(dest_str).expanduser()
     if dest.exists():
         dest.unlink()
-        logger.info(f"✓ Removed binary at {dest}")
+        logger.info("✓ Removed binary at %s", dest)
     rtk_in_path = shutil.which("rtk")
     if rtk_in_path and Path(rtk_in_path) != dest:
         Path(rtk_in_path).unlink()
-        logger.info(f"✓ Removed binary at {rtk_in_path}")
+        logger.info("✓ Removed binary at %s", rtk_in_path)
 
 
 def uninstall_rtk(
@@ -407,12 +408,12 @@ def uninstall_rtk(
         script = root / "activate_rtk.sh"
         if script.exists():
             script.unlink()
-            logger.info(f"✓ Removed {script}")
+            logger.info("✓ Removed %s", script)
 
     if remove_binary:
         _remove_rtk_binary_files(rtk)
 
-    if (root / ".cornerstone").exists():
+    if (root / _MARKER_FILE).exists():
         _update_rtk_in_marker(root, {"enabled": False})
     logger.info("✓ RTK disabled in .cornerstone")
     return 0
@@ -437,7 +438,7 @@ def _remove_global_stanza(yes: bool) -> None:
             flags=re.DOTALL,
         )
         rc_file.write_text(cleaned, encoding="utf-8")
-        logger.info(f"✓ Removed RTK stanza from {rc_file}")
+        logger.info("✓ Removed RTK stanza from %s", rc_file)
 
 
 # ---------------------------------------------------------------------------
@@ -462,9 +463,9 @@ def _check_rtk_health(project_root: Path) -> bool:
     if not installed_path:
         msg = f"RTK binary: not found (expected at {dest})"
         if is_probationary:
-            logger.warning(f"! {msg} [probationary stage: {adoption_stage}]")
+            logger.warning("! %s [probationary stage: %s]", msg, adoption_stage)
             return True  # downgrade to WARN for probationary projects
-        logger.error(f"✗ {msg}")
+        logger.error("✗ %s", msg)
         logger.warning("  ! Hint: Run 'cornerstone rtk install' to fix this.")
         return False
 
@@ -472,7 +473,7 @@ def _check_rtk_health(project_root: Path) -> bool:
     pinned_ver = rtk.get("pinned_version")
     if pinned_ver and installed_ver and installed_ver != pinned_ver:
         logger.warning(
-            f"! RTK version mismatch: installed={installed_ver}, pinned={pinned_ver}"
+            "! RTK version mismatch: installed=%s, pinned=%s", installed_ver, pinned_ver
         )
         return True  # mismatch is WARN, not FAIL
 
@@ -482,6 +483,6 @@ def _check_rtk_health(project_root: Path) -> bool:
         )
 
     logger.info(
-        f"✓ RTK ({installed_ver or 'unknown'}, {rtk.get('scope', 'project')} scope)"
+        "✓ RTK (%s, %s scope)", installed_ver or "unknown", rtk.get("scope", "project")
     )
     return True

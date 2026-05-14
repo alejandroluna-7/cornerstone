@@ -7,6 +7,30 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.26.11] — 2026-05-13
+
+- `fix(quality)`: extract repeated string literals to module constants (SonarQube S1192)
+
+## [0.26.10] — 2026-05-13
+
+- `fix(quality)`: remove unused repo_url parameter from _fetch_into (SonarQube S1172)
+
+## [0.26.9] — 2026-05-13
+
+- `fix(quality)`: merge nested if statements into single condition (SonarQube S1066)
+
+## [0.26.8] — 2026-05-13
+
+- `fix(quality)`: replace reluctant quantifier with negative-lookahead (SonarQube S6019)
+
+## [0.26.7] — 2026-05-13
+
+- `fix(quality)`: _init_project returns 1 on OSError (SonarQube S3516)
+
+## [0.26.6] — 2026-05-13
+
+- `fix(quality)`: remove unused function parameters (SonarQube S1172)
+
 ## [0.45.1] — 2026-04-21
 
 - `fix(quality)`: remove duplicate rtk subparser, fix test API mismatches post-merge
@@ -160,7 +184,6 @@ Entries are generated automatically by `tools/bump_version.py`.
 ## [0.27.0] — 2026-04-09
 
 - `feat(init)`: automatically create AGENTS.md if missing during cornerstone init
-
 ## [0.26.5] — 2026-04-03
 
 - `test(coverage)`: raise test coverage from 73% to 97% across cornerstone modules
