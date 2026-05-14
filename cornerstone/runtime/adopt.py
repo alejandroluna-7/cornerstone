@@ -113,6 +113,7 @@ def _run_phase1(target: Path) -> dict:
     logger.info("  has_tests:         %s", findings["has_tests"])
     logger.info("  has_ci:            %s", findings["has_ci"])
     logger.info("  has_adr:           %s", findings["has_adr"])
+    logger.info("  has_rtk:           %s", findings["has_rtk"])
     logger.info("  architecture:      %s", findings["architecture_style"])
     logger.info("  recommended:       %s", findings["recommended_starter"])
     return findings
@@ -194,6 +195,18 @@ def _run_phase2(findings: dict) -> dict:
             }
         )
 
+    if not findings["has_rtk"]:
+        steps.append(
+            {
+                "id": "rtk-init",
+                "description": "Initialize RTK (Rust Token Killer) for token-efficient session logs",
+                "type": "auto",
+                "risk": "low",
+                "agent": "cornerstone",
+                "rationale": "RTK is mandatory for high-traceability project governance.",
+            }
+        )
+
     steps.append(
         {
             "id": "cornerstone-governance",
@@ -225,6 +238,7 @@ def _display_checkpoint(findings: dict, plan: dict) -> None:
     print(f"  Has tests:     {findings['has_tests']}")
     print(f"  Has CI:        {findings['has_ci']}")
     print(f"  Has ADRs:      {findings['has_adr']}")
+    print(f"  Has RTK:       {findings['has_rtk']}")
     print(f"  Cornerstoned:  {findings['has_cornerstone']}")
     print(f"\nTarget starter: {plan['target_starter']}")
     print("\nMigration Steps:")

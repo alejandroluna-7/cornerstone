@@ -108,6 +108,19 @@ def _recommend_starter(
     return "base"
 
 
+def _detect_has_rtk(root: Path) -> bool:
+    import json  # noqa: PLC0415
+
+    marker_path = root / ".cornerstone"
+    if not marker_path.exists():
+        return False
+    try:
+        data = json.loads(marker_path.read_text(encoding="utf-8"))
+        return data.get("rtk", {}).get("enabled", False)
+    except (json.JSONDecodeError, OSError):
+        return False
+
+
 def detect_project(root: Path) -> dict:
     """Analyze a project directory and return a structured findings dict."""
     language = _detect_language(root)
@@ -115,6 +128,7 @@ def detect_project(root: Path) -> dict:
     has_tests = _detect_has_tests(root)
     has_ci = _detect_has_ci(root)
     has_adr = _detect_has_adr(root)
+    has_rtk = _detect_has_rtk(root)
     has_cornerstone = (root / ".cornerstone").exists()
     architecture_style = _detect_architecture_style(root)
     recommended_starter = _recommend_starter(language, frameworks, architecture_style)
@@ -125,6 +139,7 @@ def detect_project(root: Path) -> dict:
         "has_tests": has_tests,
         "has_ci": has_ci,
         "has_adr": has_adr,
+        "has_rtk": has_rtk,
         "has_cornerstone": has_cornerstone,
         "architecture_style": architecture_style,
         "recommended_starter": recommended_starter,

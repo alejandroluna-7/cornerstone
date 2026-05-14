@@ -600,7 +600,7 @@ def _run_factory(command: str | None, args: argparse.Namespace) -> int:
 
         serve_mcp()
         return 0
-    if command in ("version", None) or getattr(args, "version", False):
+    if command in ("version", None) or getattr(args, "version", False) is True:
         _print_version()
         return 0
     print(f"Unknown factory command: {command}", file=sys.stderr)
@@ -683,7 +683,9 @@ def _run_runtime_gates(command: str, args: argparse.Namespace) -> int | None:
 
 
 def _run_runtime(command: str | None, args: argparse.Namespace) -> int:
-    if command in ("version", None) or getattr(args, "version", False):
+    if command == "version" or (
+        command is None and getattr(args, "version", False) is True
+    ):
         _print_version()
         return 0
 
@@ -754,7 +756,9 @@ def main(argv: list[str] | None = None) -> None:
 
     parser = _build_parser()
     args = parser.parse_args(argv)
-    if getattr(args, "version", False) or args.command == "version":
+    if (
+        args.command is None and getattr(args, "version", False) is True
+    ) or args.command == "version":
         _print_version()
         sys.exit(0)
     sys.exit(_dispatch(args))

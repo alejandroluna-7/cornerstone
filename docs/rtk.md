@@ -1,6 +1,6 @@
 # RTK Integration — Rust Token Killer
 
-RTK (Rust Token Killer) is an optional CLI proxy that reduces LLM token consumption
+RTK (Rust Token Killer) is a mandatory CLI proxy that reduces LLM token consumption
 by 60–90% by filtering and compressing the output of common developer commands (`git`,
 `pytest`, `ruff`, `ls`, etc.) before they enter the agent's context window.
 

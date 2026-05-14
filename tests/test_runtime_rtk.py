@@ -108,11 +108,11 @@ def test_init_rtk_global_no_shell_detected(tmp_path):
 # ---------------------------------------------------------------------------
 
 
-def test_status_rtk_returns_0_when_not_configured(tmp_path):
+def test_status_rtk_returns_1_when_not_configured(tmp_path):
     from cornerstone.runtime.rtk import status_rtk
 
     rc = status_rtk(base_dir=str(tmp_path))
-    assert rc == 0
+    assert rc == 1
 
 
 def test_status_rtk_json_output(tmp_path, capsys):
@@ -131,10 +131,10 @@ def test_status_rtk_json_output(tmp_path, capsys):
 # ---------------------------------------------------------------------------
 
 
-def test_check_rtk_health_passes_when_disabled(tmp_path):
+def test_check_rtk_health_fails_when_disabled(tmp_path):
     from cornerstone.runtime.rtk import _check_rtk_health
 
-    assert _check_rtk_health(tmp_path) is True
+    assert _check_rtk_health(tmp_path) is False
 
 
 def test_check_rtk_health_fails_when_binary_missing(tmp_path):

@@ -79,6 +79,10 @@ def init_project(project_root: Path | None = None) -> int:
         marker_path.write_text(json.dumps(marker, indent=2), encoding="utf-8")
         print(f"  wrote: {marker_path}")
 
+        from cornerstone.runtime.rtk import init_rtk  # noqa: PLC0415
+
+        init_rtk(scope="project", yes=True)
+
         agents_md_path = root / "AGENTS.md"
         if not agents_md_path.exists():
             agents_md_path.write_text(DEFAULT_AGENTS_MD, encoding="utf-8")

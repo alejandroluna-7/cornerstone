@@ -10,5 +10,9 @@
   "agents_ref": "main",
   "cornerstone_version": "0.53.1",
   "generated_at": "2026-05-14T20:33:25.644325Z",
-  "adoption_stage": "graduated"
+  "adoption_stage": "graduated",
+  "rtk": {
+    "scope": "project",
+    "enabled": true
+  }
 }

@@ -304,16 +304,23 @@ def _check_adoption_stage(project_root: Path) -> bool:
 
 
 def _check_rtk(project_root: Path, fix: bool) -> bool:
-    """RTK optional check (ADR-0058 §3, ADR-0046 pattern)."""
+    """RTK mandatory check (ADR-0058 §3)."""
     from cornerstone.runtime.rtk import (  # noqa: PLC0415
         _check_rtk_health,
         _read_rtk_marker,
+        init_rtk,
         install_rtk,
     )
 
     rtk = _read_rtk_marker(project_root)
     if not rtk.get("enabled", False):
-        return True  # ADR-0046: not configured — skip silently
+        logger.error("✗ RTK: not enabled")
+        if fix:
+            logger.info("  -> Fixing: enabling RTK (project scope)...")
+            init_rtk(scope="project", yes=True)
+            rtk = _read_rtk_marker(project_root)
+        else:
+            return False
 
     ok = _check_rtk_health(project_root)
     if not ok and fix:

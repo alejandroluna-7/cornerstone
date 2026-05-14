@@ -89,10 +89,10 @@ def test_check_adoption_stage_not_adopted(tmp_path):
     assert result is True
 
 
-def test_check_rtk_passes_when_not_configured(tmp_path):
+def test_check_rtk_fails_when_not_configured(tmp_path):
     from cornerstone.runtime.doctor import _check_rtk
 
-    assert _check_rtk(tmp_path, fix=False) is True
+    assert _check_rtk(tmp_path, fix=False) is False
 
 
 def test_check_rtk_fails_when_enabled_but_missing(tmp_path):

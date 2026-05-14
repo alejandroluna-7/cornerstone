@@ -362,9 +362,8 @@ def status_rtk(json_output: bool = False, base_dir: str = ".") -> int:
         _probe_global_aliases_active() if info["scope"] == "global" else False
     )
 
-    ok = not info["enabled"] or (
-        info["installed"] and info["version_match"] is not False
-    )
+    # OBLIGATORY: must be enabled AND installed AND version match (if pinned)
+    ok = info["enabled"] and info["installed"] and info["version_match"] is not False
     exit_code = 0 if ok else 1
 
     if json_output:
@@ -453,7 +452,8 @@ def _check_rtk_health(project_root: Path) -> bool:
     """Return True if RTK state is healthy (ADR-0058 §3, ADR-0046 pattern)."""
     rtk = _read_rtk_marker(project_root)
     if not rtk.get("enabled", False):
-        return True  # opt-out / unconfigured — ADR-0046: pass silently
+        logger.error("✗ RTK: not enabled in .cornerstone")
+        return False
 
     marker = _read_cornerstone_marker(project_root)
     adoption_stage = marker.get("adoption_stage")
