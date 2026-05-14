@@ -156,9 +156,6 @@ def _add_runtime_commands(subparsers: argparse._SubParsersAction) -> None:
     )
     rtk_install_p.add_argument("--version", default="latest")
     rtk_install_p.add_argument("--dest", default="")
-    rtk_install_p.add_argument("--verify-sha256", default="")
-    rtk_install_p.add_argument("--offline", action="store_true")
-    rtk_install_p.add_argument("--mirror", default="")
     rtk_install_p.add_argument(
         "--source", default="", help="Local binary path (--method local)"
     )
@@ -198,7 +195,9 @@ def _add_adr_mgmt_commands(subparsers: argparse._SubParsersAction) -> None:
 
 
 def _add_flow_commands(subparsers: argparse._SubParsersAction) -> None:
-    flow_p = subparsers.add_parser("flow", help="Git Flow wrapper commands (ADR-0036)")
+    flow_p = subparsers.add_parser(
+        "flow", help="Gitflow wrapper for the branch strategy in ADR-0036"
+    )
     flow_sub = flow_p.add_subparsers(dest="flow_command", required=True)
 
     flow_sub.add_parser("init", help="Initialize Git Flow base branches")
@@ -223,12 +222,22 @@ def _add_flow_commands(subparsers: argparse._SubParsersAction) -> None:
             start_p.add_argument("name", help=f"Name for the {target}")
 
         finish_p = target_sub.add_parser("finish", help=f"Finish a {target} locally")
-        finish_p.add_argument("name", help=f"Name/version for the {target}")
+        finish_p.add_argument(
+            "name",
+            nargs="?",
+            default=None,
+            help=f"Name/version for the {target} (defaults to current branch · ADR-0077)",
+        )
 
         publish_p = target_sub.add_parser(
             "publish", help=f"Publish a {target} to origin"
         )
-        publish_p.add_argument("name", help=f"Name/version for the {target}")
+        publish_p.add_argument(
+            "name",
+            nargs="?",
+            default=None,
+            help=f"Name/version for the {target} (defaults to current branch · ADR-0077)",
+        )
 
     tag_p = flow_sub.add_parser("tag", help="Manage git tags and semantic versions")
     tag_sub = tag_p.add_subparsers(dest="flow_action", required=True)
@@ -467,17 +476,20 @@ def _runtime_emit_event() -> int:
 def _runtime_eval(args: argparse.Namespace) -> int:
     from cornerstone.runtime.eval import run_evaluation  # noqa: PLC0415
 
-    run_evaluation(
-        legacy_app_path=getattr(args, "legacy_app", "tests/fixtures/legacy_app"),
-        dry_run=getattr(args, "dry_run", False),
-        model=getattr(args, "model", ""),
-        starter=getattr(args, "starter", "base"),
-    )
+    try:
+        run_evaluation(
+            legacy_app_path=getattr(args, "legacy_app", "tests/fixtures/legacy_app"),
+            dry_run=getattr(args, "dry_run", False),
+            model=getattr(args, "model", ""),
+            starter=getattr(args, "starter", "base"),
+        )
+    except RuntimeError as e:
+        print(str(e), file=sys.stderr)
+        return 1
     return 0
 
 
 def _runtime_rtk(args: argparse.Namespace) -> int:
-    from pathlib import Path  # noqa: PLC0415
     from cornerstone.runtime.rtk import (  # noqa: PLC0415
         install_rtk,
         init_rtk,
@@ -491,16 +503,13 @@ def _runtime_rtk(args: argparse.Namespace) -> int:
             method=getattr(args, "method", "binary"),
             version=getattr(args, "version", "latest"),
             dest=Path(args.dest) if getattr(args, "dest", "") else None,
-            verify_sha256=getattr(args, "verify_sha256", ""),
-            offline=getattr(args, "offline", False),
-            mirror=getattr(args, "mirror", ""),
             source=getattr(args, "source", ""),
         )
     if cmd == "init":
         return init_rtk(
             scope=getattr(args, "scope", "project"),
             dry_run=getattr(args, "dry_run", False),
-            shell=getattr(args, "shell", ""),
+            shell=getattr(args, "shell", ""),  # nosec B604
             yes=getattr(args, "yes", False),
         )
     if cmd == "status":
@@ -517,12 +526,12 @@ def _runtime_rtk(args: argparse.Namespace) -> int:
 
 def _runtime_gitops_gate() -> int:
     """Proxy to tools/gitops_gate.py — reads $ARGUMENTS from environment."""
-    import subprocess  # noqa: PLC0415
+    import subprocess  # noqa: PLC0415  # nosec B404
 
     gate = Path.cwd() / "tools" / "gitops_gate.py"
     if not gate.exists():
         gate = Path(__file__).resolve().parent.parent / "tools" / "gitops_gate.py"
-    result = subprocess.run([sys.executable, str(gate)], check=False)
+    result = subprocess.run([sys.executable, str(gate)], check=False)  # nosec B603, B607
     return result.returncode
 
 

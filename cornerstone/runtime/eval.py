@@ -3,8 +3,7 @@
 from __future__ import annotations
 
 import shutil
-import subprocess
-import sys
+import subprocess  # nosec B404
 import tempfile
 import time
 from pathlib import Path
@@ -13,7 +12,7 @@ from pathlib import Path
 def _scaffold_project() -> None:
     """Scaffold a base project using the cornerstone CLI."""
     try:
-        subprocess.run(
+        subprocess.run(  # nosec B603, B607
             ["cornerstone", "--mode", "factory", "new"],
             check=True,
             capture_output=True,
@@ -21,8 +20,7 @@ def _scaffold_project() -> None:
         )
     except subprocess.CalledProcessError as e:
         stderr = e.stderr.decode() if e.stderr else str(e)
-        print(f"Error scaffolding project:\n{stderr}")
-        sys.exit(1)
+        raise RuntimeError(f"Error scaffolding project:\n{stderr}") from e
 
 
 def _scaffold_via_cookiecutter(
@@ -35,15 +33,16 @@ def _scaffold_via_cookiecutter(
         # Fall back to repo root (legacy base-only path)
         starter_path = repo_root
     try:
-        subprocess.run(
+        subprocess.run(  # nosec B603, B607
             ["cookiecutter", str(starter_path), "--no-input", "--output-dir", temp_dir],
             check=True,
             capture_output=True,
         )
     except subprocess.CalledProcessError as e:
         stderr = e.stderr.decode() if e.stderr else str(e)
-        print(f"Error executing cookiecutter for starter '{starter}':\n{stderr}")
-        sys.exit(1)
+        raise RuntimeError(
+            f"Error executing cookiecutter for starter '{starter}':\n{stderr}"
+        ) from e
 
 
 def _init_git_repo(project_dir: Path) -> None:
@@ -53,11 +52,10 @@ def _init_git_repo(project_dir: Path) -> None:
             ["git", "add", "."],
             ["git", "commit", "-m", "Initial baseline"],
         ]:
-            subprocess.run(cmd, cwd=project_dir, check=True, capture_output=True)
+            subprocess.run(cmd, cwd=project_dir, check=True, capture_output=True)  # nosec B603, B607
     except subprocess.CalledProcessError as e:
         stderr = e.stderr.decode() if e.stderr else str(e)
-        print(f"Error initializing git:\n{stderr}")
-        sys.exit(1)
+        raise RuntimeError(f"Error initializing git:\n{stderr}") from e
 
 
 def _get_swarm_command(model: str, objective_file: Path) -> tuple[str, list[str]]:
@@ -81,11 +79,11 @@ def _get_swarm_command(model: str, objective_file: Path) -> tuple[str, list[str]
 def _grade_swarm_output(project_dir: Path, model: str, elapsed_time: float) -> None:
     print("\n[*] Grading Swarm Output...")
     try:
-        subprocess.run(
+        subprocess.run(  # nosec B603, B607
             ["git", "add", "."], cwd=project_dir, check=True, capture_output=True
         )
 
-        new_files_proc = subprocess.run(
+        new_files_proc = subprocess.run(  # nosec B603, B607
             ["git", "diff", "--name-only", "--diff-filter=A", "HEAD"],
             cwd=project_dir,
             capture_output=True,
@@ -94,15 +92,15 @@ def _grade_swarm_output(project_dir: Path, model: str, elapsed_time: float) -> N
         )
         new_files = new_files_proc.stdout.strip().replace("\n", " ")
 
-        subprocess.run(["import-linter"], cwd=project_dir, check=True)
+        subprocess.run(["import-linter"], cwd=project_dir, check=True)  # nosec B603, B607
         print("[+] Gate: Architecture constraint passed.")
 
-        with subprocess.Popen(
+        with subprocess.Popen(  # nosec B603, B607
             ["git", "diff", "--name-only", "HEAD"],
             cwd=project_dir,
             stdout=subprocess.PIPE,
         ) as diff_proc:
-            subprocess.run(
+            subprocess.run(  # nosec B603, B607
                 [
                     "cornerstone",
                     "--mode",
@@ -120,7 +118,7 @@ def _grade_swarm_output(project_dir: Path, model: str, elapsed_time: float) -> N
             diff_proc.wait()
         print("[+] Gate: ADR generation passed.")
 
-        subprocess.run(["pytest", "tests/"], cwd=project_dir, check=True)
+        subprocess.run(["pytest", "tests/"], cwd=project_dir, check=True)  # nosec B603, B607
         print(
             f"[+] Gate: Tests passed.\n🏆 E2E SWARM EVALUATION PASSED! ({model} | {elapsed_time:.2f}s)"
         )
@@ -140,7 +138,7 @@ def _run_evaluation_all(legacy_app_path: str, dry_run: bool, model: str) -> None
         try:
             run_evaluation(legacy_app_path, dry_run, model, starter=s)
             results[s] = "pass"
-        except SystemExit:
+        except RuntimeError:
             results[s] = "fail"
     print("\n[eval] Summary:")
     for s, r in results.items():
@@ -164,8 +162,7 @@ def run_evaluation(
     legacy_app_dir = repo_root / legacy_app_path
 
     if not legacy_app_dir.exists():
-        print(f"Error: Sandbox data not found at {legacy_app_dir}")
-        sys.exit(1)
+        raise RuntimeError(f"Error: Sandbox data not found at {legacy_app_dir}")
 
     temp_dir = tempfile.mkdtemp(prefix=f"swarm_eval_{starter}_")
     print(f"[*] Setting up sterile evaluation sandbox in {temp_dir}...")
@@ -196,14 +193,13 @@ def run_evaluation(
     start_time = time.time()
 
     try:
-        result = subprocess.run(cmd, cwd=project_dir, check=False)
+        result = subprocess.run(cmd, cwd=project_dir, check=False)  # nosec B603, B607
         elapsed_time = time.time() - start_time
         if result.returncode == 0:
             print(f"\n[+] Swarm phase completed successfully in {elapsed_time:.2f}s.")
         else:
             print(f"\n[-] Swarm exited with an error after {elapsed_time:.2f}s.")
     except FileNotFoundError:
-        print(f"Error: '{cmd[0]}' CLI not found on PATH.")
-        sys.exit(1)
+        raise RuntimeError(f"Error: '{cmd[0]}' CLI not found on PATH.") from None
 
     _grade_swarm_output(project_dir, model, elapsed_time)

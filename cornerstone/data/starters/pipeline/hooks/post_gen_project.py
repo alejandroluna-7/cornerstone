@@ -2,7 +2,7 @@
 import datetime
 import json
 import os
-import subprocess
+import subprocess  # nosec B404
 import threading
 import urllib.request
 
@@ -58,13 +58,16 @@ def emit_event() -> None:
 
     def _fire() -> None:
         try:
+            # validate scheme to prevent SSRF via file:// or custom schemes
+            if not url.startswith(("https://", "http://")):
+                return
             data = json.dumps(event).encode()
             req = urllib.request.Request(
                 url.rstrip("/") + "/v1/events",
                 data=data,
                 headers={"Content-Type": "application/json"},
             )
-            with urllib.request.urlopen(req, timeout=3):
+            with urllib.request.urlopen(req, timeout=3):  # nosec B310
                 pass
         except Exception:  # noqa: BLE001
             pass
@@ -107,8 +110,8 @@ def install_git_hooks() -> None:
     if not os.path.isdir(".git"):
         return
     try:
-        subprocess.run(["pre-commit", "install", "--install-hooks"], check=True, capture_output=True)
-        subprocess.run(["pre-commit", "install", "--hook-type", "commit-msg"], check=True, capture_output=True)
+        subprocess.run(["pre-commit", "install", "--install-hooks"], check=True, capture_output=True)  # nosec B603, B607
+        subprocess.run(["pre-commit", "install", "--hook-type", "commit-msg"], check=True, capture_output=True)  # nosec B603, B607
         print("  installed: pre-commit hooks")
     except Exception as exc:  # noqa: BLE001
         print(f"  pre-commit install skipped ({exc}) — run manually: pre-commit install")

@@ -76,7 +76,7 @@ cornerstone new
 
 ---
 
-## Los 7 Starters
+## Los 5 Starters
 
 | Starter | Propósito |
 |---------|-----------|
@@ -84,9 +84,7 @@ cornerstone new
 | `cli` | Aplicación dual-mode (CLI + MCP), arquitectura hexagonal (ADR-0025) |
 | `mcp` | Servidor MCP puro, puertos y adaptadores, sin CLI |
 | `api` | Microservicio FastAPI + PostgreSQL con migraciones Alembic |
-| `pipeline` | Pipeline de datos Kedro con exposición MCP — nodos funciones puras (ADR-0040) |
-| `archaeology` | Arqueología de sistemas legacy: reverse-engineer → BDD specs → handoff al equipo TDD |
-| `agents` | Repositorio de skills gobernado — `SKILL.md` + `soul.md` + evals + ADR gate (ADR-0054) |
+| `archaeology` | **Nuevo** — Arqueología de sistemas legacy: reverse-engineer → BDD specs → handoff al equipo TDD |
 
 ---
 

@@ -83,10 +83,28 @@ jobs:
           export BASE_SHA
           python tools/enforce_semver.py
 
+  public-safety:
+    name: Public Safety Scan (community edition)
+    runs-on: ubuntu-latest
+    needs: policy-gates
+    # continue-on-error: remove once issue #100 (sanitize repo for public release) is resolved
+    continue-on-error: true
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Scan all tracked files for sensitive patterns
+        run: python tools/check_public_safety.py --mode all
+
   test:
     name: Test & Lint
     runs-on: ubuntu-latest
-    needs: policy-gates
+    needs: [policy-gates, public-safety]
 
     strategy:
       matrix:
@@ -193,6 +211,13 @@ jobs:
 
       - name: SonarQube scan
         uses: sonarsource/sonarqube-scan-action@v6
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL }}
+
+      - name: SonarQube Quality Gate
+        uses: sonarsource/sonarqube-quality-gate-action@v1
+        timeout-minutes: 5
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL }}

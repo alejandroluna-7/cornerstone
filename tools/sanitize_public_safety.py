@@ -5,14 +5,14 @@ from pathlib import Path
 
 # Patterns from check_public_safety.py
 REPLACEMENTS = [
-    (r"192\.99\.38\.188", "<VPS_IP>"),
-    (r"158\.69\.247\.40", "<WORKER_IP>"),
-    (r"othris\.kronosb\.com", "<TUNNEL_HOST>"),
-    (r"squit-mcp\.deacero\.us", "squit-mcp.example.com"),
-    (r"884\s*M\s*MXN|884M\b", "<BUDGET>"),
-    (r"645\s+repositorios|645\s+repos", "<REPO_COUNT> repos"),
-    (r"13\s+millones\s+de\s+l[ií]neas", "<LOC_COUNT> lines"),
-    (r"65\s+sistemas\s+legacy", "<LEGACY_COUNT> systems"),
+    (r"192\.99\.38\.188", "<VPS_IP>"),  # nosafety
+    (r"158\.69\.247\.40", "<WORKER_IP>"),  # nosafety
+    (r"othris\.kronosb\.com", "<TUNNEL_HOST>"),  # nosafety
+    (r"squit-mcp\.deacero\.us", "squit-mcp.example.com"),  # nosafety
+    (r"884\s*M\s*MXN|884M\b", "<BUDGET>"),  # nosafety
+    (r"645\s+repositorios|645\s+repos", "<REPO_COUNT> repos"),  # nosafety
+    (r"13\s+millones\s+de\s+l[ií]neas", "<LOC_COUNT> lines"),  # nosafety
+    (r"65\s+sistemas\s+legacy", "<LEGACY_COUNT> systems"),  # nosafety
 ]
 
 SKIP_PATHS = [

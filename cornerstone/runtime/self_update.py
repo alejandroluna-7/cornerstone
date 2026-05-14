@@ -1,7 +1,7 @@
 """Runtime: cornerstone upgrade — checks for new CLI versions and auto-updates."""
 
 import re
-import subprocess
+import subprocess  # nosec B404
 import sys
 
 from cornerstone import __version__
@@ -15,7 +15,7 @@ def _parse_version(version_str: str) -> tuple:
 
 def _fetch_remote_version(branch: str) -> str | None:
     """Fetch the latest version string from pyproject.toml via GitHub API."""
-    result = subprocess.run(
+    result = subprocess.run(  # nosec B603, B607
         [
             "gh",
             "api",
@@ -36,7 +36,7 @@ def _fetch_remote_version(branch: str) -> str | None:
 def _print_changelog(branch: str, local_tuple: tuple) -> None:
     """Fetch and print CHANGELOG.md entries newer than the local version."""
     print("\n--- What's new in this update ---")
-    changelog_res = subprocess.run(
+    changelog_res = subprocess.run(  # nosec B603, B607
         [
             "gh",
             "api",
@@ -88,7 +88,7 @@ def _apply_update(branch: str, remote_version: str, yes: bool = False) -> int:
         return 0
 
     print(f"\nInstalling {remote_version} via pip...")
-    subprocess.run(
+    subprocess.run(  # nosec B603, B607
         [
             sys.executable,
             "-m",

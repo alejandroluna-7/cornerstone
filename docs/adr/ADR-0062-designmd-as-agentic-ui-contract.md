@@ -11,8 +11,8 @@
 
 ## Context
 
-Cornerstone agents generate UI artifacts — prototypes, portal screens, dashboards, and
-production components — across multiple projects at DeAcero. Without a machine-readable
+Enterprise agents generate UI artifacts — prototypes, portal screens, dashboards, and
+production components — across multiple projects at the organization. Without a machine-readable
 design contract, every agent re-derives visual values (colors, radii, spacing) from
 unstructured prose, producing inconsistent output that drifts from the brand.
 
@@ -22,8 +22,8 @@ with **Markdown prose** (human-readable rationale). The spec ships a linter (`@g
 lint`) that catches broken token references (error), WCAG contrast failures (warning), and
 structural violations (warning/info), making the contract machine-verifiable.
 
-DeAcero's design system was previously delivered only as:
-- An HTML/CSS prototype handoff bundle (`DeAcero Design System-handoff.zip`)
+The organization's design system was previously delivered only as:
+- An HTML/CSS prototype handoff bundle (`Enterprise Design System-handoff.zip`)
 - A CSS custom-properties file (`colors_and_type.css`) with no linting contract
 - An unstructured `SKILL.md` pointing at prose documentation
 
@@ -33,7 +33,7 @@ This left agents relying on natural-language instructions with no validation pat
 
 ## Decision
 
-### 1. Adopt DESIGN.md as the canonical agent UI contract for DeAcero
+### 1. Adopt DESIGN.md as the canonical agent UI contract for the organization
 
 Author `DESIGN.md` following the `alpha` specification at
 `https://github.com/google-labs-code/design.md/blob/main/docs/spec.md`. This file becomes the
@@ -45,11 +45,11 @@ pass with zero errors before merging to `staging`.
 
 ### 2. Place DESIGN.md inside the existing Cornerstone skill system
 
-The DeAcero brand is **customer-domain content**, not framework content. Cornerstone's own
+The organization's brand is **customer-domain content**, not framework content. Cornerstone's own
 framework has no brand. The correct container is the agent skill at:
 
 ```
-.agents/skills/design/deacero-design/
+.agents/skills/design/enterprise-design/
 ├── DESIGN.md         ← machine-readable contract (this ADR's deliverable)
 ├── SKILL.md          ← agent-invocable manifest; updated to reference DESIGN.md
 ├── README.md         ← brand prose (from Figma handoff)
@@ -67,7 +67,7 @@ A new skill category `design/` is introduced alongside the existing `core/`, `in
 
 ```bash
 npx @google/design.md export --format css-tailwind \
-  .agents/skills/design/deacero-design/DESIGN.md
+  .agents/skills/design/enterprise-design/DESIGN.md
 ```
 
 The CSS file is retained in the skill directory for agent convenience (zero-build prototyping),
@@ -75,11 +75,11 @@ but agents that read design tokens for production code must consume `DESIGN.md`.
 
 ### 4. AGENTS.md skill table update
 
-The `deacero-design` skill is added to the AGENTS.md routing table under a new row:
+The `enterprise-design` skill is added to the AGENTS.md routing table under a new row:
 
 | Task / Context | Use Agent Skill |
 |---|---|
-| DeAcero UI generation, brand-conformant prototypes | `deacero-design` |
+| Enterprise UI generation, brand-conformant prototypes | `enterprise-design` |
 
 ---
 
@@ -111,7 +111,7 @@ The `deacero-design` skill is added to the AGENTS.md routing table under a new r
   button color. The linter will warn on any component pairing that violates this.
 
 **Guidance**
-- Before authoring a new UI screen for DeAcero, invoke the `deacero-design` skill.
+- Before authoring a new UI screen for the organization, invoke the `enterprise-design` skill.
 - After any Figma update to the brand, diff `DESIGN.md` against the new handoff and update
   tokens. Run `npx @google/design.md lint` before committing.
 - Any linter warning that is intentionally accepted (e.g., orange on tinted-orange bg for status

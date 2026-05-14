@@ -1,0 +1,171 @@
+flowchart TB
+
+    %% =========================================================================
+    %% Cornerstone v1.x — GitOps Deployment Pipeline
+    %% Branch model: ADR-0036 (Gitflow wrapper) · tools/enforce_gitflow.py
+    %%   - main    = production
+    %%   - staging = pre-prod (integration)
+    %%   - feature/* fix/* chore/* docs/* release/* → staging
+    %%   - hotfix/* → main (also → staging on back-merge)
+    %%   - release/* / staging → main (promotion)
+    %% Build & analyze: .github/workflows/{ci,build,docs,sonar-gh-sync}.yml
+    %% =========================================================================
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph DEV["① DESARROLLO LOCAL — pre-push"]
+        direction LR
+        DEV_USER["👤 Dev / agente"]
+        DEV_BR["rama local\n• feature/<slug>\n• fix/<slug> · chore/<slug> · docs/<slug>\n• hotfix/<version>\n• release/<version>"]
+        DEV_PRE["pre-commit hooks\nadr-gate · public-safety ·\nhexagonal · ruff · pytest"]
+        DEV_PUSH["git push → origin/<branch>"]
+        DEV_USER --> DEV_BR --> DEV_PRE --> DEV_PUSH
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph PR_STAGING["② PR → staging — integration"]
+        direction TB
+        PR_S["📥 Pull Request a `staging`"]
+        GF_S{"enforce_gitflow.py\nhead ∈ {feature/*, fix/*, chore/*,\n        docs/*, hotfix/*, release/*}?"}
+        GF_S_RJ["⛔ PR rechazado\n(rama no permitida)"]
+
+        subgraph CI_STAGING["CI pipeline — ci.yml"]
+            direction TB
+            CI_PG["policy-gates\nADR · SemVer · Gitflow · Atomic"]
+            CI_PS["public-safety\n(community edition · ADR-0066)"]
+            CI_TL["test & lint\npytest --cov · mkdocs --strict"]
+            CI_RT["roundtrip\nstarter generation tests"]
+            CI_SQ["sonar\nquality gate (PR scope)"]
+        end
+
+        IMG_BUILD_S["🐳 BUILD IMAGE\n• docker buildx · multi-arch\n• tag: <commit-sha> + staging-latest\n• SBOM + cosign signature\n• push a image registry"]
+        REG_S["📦 Image Registry\ncomunidad: ghcr.io / Docker Hub\norg: GAR / ECR / ACR / Harbor"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph IAC["③ INFRASTRUCTURE PROVISIONING — IaC desde container"]
+        direction TB
+        IAC_TRIG["🚀 Trigger\n• Workflow `infra-bootstrap.yml`\n  (push a staging con archivo\n   nuevo en /infra/)"]
+        IAC_TOOLS["IaC toolchain\n(Terraform · Pulumi · Crossplane ·\n Argo CD · Flux · Helm)\nejecutado en contenedor sellado"]
+        IAC_PLAN["plan + drift detection\n→ comment en PR / approval"]
+        IAC_APPLY["apply\n• namespaces · service accounts\n• secrets desde Secret Manager\n• network policies\n• DNS · TLS certs\n• observability hooks"]
+        IAC_STATE["📦 Estado IaC versionado\n(remote state backend ·\n locking · audit log)"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph STG["④ STAGING ENVIRONMENT"]
+        direction TB
+        STG_DEPLOY["📤 deploy a staging\n(GitOps controller pull · o\n`kubectl apply` desde CI)"]
+        STG_ENV["🟡 STAGING\n• namespace: <service>-staging\n• observability: telemetry on\n• datos: dataset/branch staging\n• traffic: synthetic + canary internal"]
+        STG_SMOKE["🧪 Smoke + integration tests\ne2e · pact · contract tests\nperformance baseline"]
+        STG_OK{"¿staging\nhealthy\n+ smoke OK?"}
+        STG_RJ["⛔ Bloquea promoción\n· rollback automático al tag previo\n· abre incident issue"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph PROMOTE["⑤ PROMOCIÓN → main"]
+        direction TB
+        PR_M["📥 PR `staging → main`\n(o `release/* → main`)"]
+        GF_M{"enforce_gitflow.py\nhead ∈ {staging, release/*,\n        hotfix/*}?"}
+        GF_M_RJ["⛔ PR rechazado"]
+        APPROVAL["👥 Aprobación humana\n(2 reviewers · CODEOWNERS)"]
+        CI_MAIN["CI completo en main branch\n(ci.yml + build.yml + sonar gate)"]
+        SQ_GATE["🛡️ SonarQube Quality Gate\nbuild.yml · falla si rojo"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph PROD["⑥ PRODUCTION ENVIRONMENT"]
+        direction TB
+        IMG_TAG_P["🏷️ retag image\nstaging-<sha> → prod-<semver>\n(immutable · NO rebuild)"]
+        IAC_PROD["IaC apply en prod\n(misma toolchain · diff config)"]
+        PROD_DEPLOY["📤 deploy a producción\n• rolling / blue-green / canary\n• maxSurge · maxUnavailable\n• PDB · HPA"]
+        PROD_ENV["🟢 PRODUCTION\n• namespace: <service>-prod\n• observability + alerting on\n• SLOs activos\n• traffic real"]
+        PROD_HC["🩺 Post-deploy health\n• readiness · liveness\n• SLO burn rate\n• error budget"]
+        PROD_RB["⏪ ROLLBACK\nredeploy tag anterior\n(image registry guarda historial)"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph HOTFIX["⑦ HOTFIX PATH — emergencia"]
+        direction TB
+        HF_BR["hotfix/<version>\ndesde main"]
+        HF_PR_M["📥 PR `hotfix/* → main`\n(salta staging)"]
+        HF_CI["CI completo + tests"]
+        HF_DEPLOY["Deploy directo a prod\n(misma cadena ⑤⑥)"]
+        HF_BACK["🔀 back-merge\nmain → staging\npara mantener sync"]
+        HF_ADR["ADR retrospectivo\ndocumenta la decisión de\nbypass de staging"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph OBSERVE["⑧ OBSERVABILIDAD CONTINUA"]
+        direction LR
+        OBS_T["telemetry pipeline\nci.run · skill.invoked ·\ntool.executed"]
+        OBS_M["métricas y logs\n(Prometheus · Loki · Grafana)\n(community: stdout · org: stack)"]
+        OBS_A["alerting\n(PagerDuty · Slack · webhooks)"]
+    end
+
+    %% ─── FLUJO PRINCIPAL ─────────────────────────────────────────────────────
+    DEV_PUSH --> PR_S
+
+    PR_S --> GF_S
+    GF_S -->|"rama no permitida"| GF_S_RJ
+    GF_S -->|"OK"| CI_PG
+    CI_PG --> CI_PS --> CI_TL --> CI_RT --> CI_SQ
+    CI_SQ --> IMG_BUILD_S
+    IMG_BUILD_S --> REG_S
+
+    REG_S -->|"primera vez para\neste servicio"| IAC_TRIG
+    IAC_TRIG --> IAC_TOOLS --> IAC_PLAN --> IAC_APPLY --> IAC_STATE
+    IAC_APPLY --> STG_DEPLOY
+
+    REG_S -->|"servicio ya provisionado"| STG_DEPLOY
+    STG_DEPLOY --> STG_ENV --> STG_SMOKE --> STG_OK
+    STG_OK -->|"NO"| STG_RJ
+    STG_OK -->|"SÍ"| PR_M
+
+    PR_M --> GF_M
+    GF_M -->|"head invalida"| GF_M_RJ
+    GF_M -->|"OK"| APPROVAL
+    APPROVAL --> CI_MAIN --> SQ_GATE
+    SQ_GATE --> IMG_TAG_P --> IAC_PROD --> PROD_DEPLOY --> PROD_ENV --> PROD_HC
+    PROD_HC -.->|"fallo · SLO breach"| PROD_RB
+    PROD_RB -.->|"redeploy tag previo"| PROD_DEPLOY
+
+    %% Hotfix path
+    DEV_PUSH -.->|"hotfix urgente"| HF_BR
+    HF_BR --> HF_PR_M --> GF_M
+    GF_M -->|"hotfix/*"| HF_CI
+    HF_CI --> HF_DEPLOY
+    HF_DEPLOY -.-> IMG_TAG_P
+    PROD_ENV --> HF_BACK
+    HF_BACK -.->|"main → staging\nsync"| STG_ENV
+    HF_DEPLOY --> HF_ADR
+
+    %% Observability (cross-cutting)
+    STG_ENV -.-> OBS_T
+    PROD_ENV -.-> OBS_T
+    OBS_T --> OBS_M --> OBS_A
+    OBS_A -.->|"alert · SLO breach"| PROD_RB
+
+    %% ─── ESTILOS ─────────────────────────────────────────────────────────────
+    classDef dev        fill:#0d3b6e,color:#d0eaff,stroke:#1e6abf,stroke-width:2px
+    classDef ci         fill:#1a3300,color:#c8f0a0,stroke:#4a8800,stroke-width:2px
+    classDef build      fill:#1a0d4d,color:#d8c0ff,stroke:#5a3daf,stroke-width:2px
+    classDef iac        fill:#4a2a00,color:#ffe0a0,stroke:#9a5500,stroke-width:2px
+    classDef staging    fill:#3d2a00,color:#ffe0a0,stroke:#9a6500,stroke-width:2px
+    classDef promote    fill:#0a3d2b,color:#b8f0d0,stroke:#1a7a50,stroke-width:2px
+    classDef prod       fill:#0a4d20,color:#a0ffb8,stroke:#1a8040,stroke-width:2px
+    classDef hotfix     fill:#5c1500,color:#ffd0a0,stroke:#b03000,stroke-width:2px
+    classDef observe    fill:#2a2a3a,color:#c8c8d8,stroke:#555570,stroke-width:1px
+    classDef decision   fill:#4a2a00,color:#ffe0a0,stroke:#9a5500,stroke-width:2px
+    classDef block      fill:#3d0d00,color:#ffc8b0,stroke:#8a2500,stroke-width:2px
+
+    class DEV_USER,DEV_BR,DEV_PRE,DEV_PUSH dev
+    class CI_PG,CI_PS,CI_TL,CI_RT,CI_SQ,CI_MAIN,SQ_GATE,HF_CI ci
+    class IMG_BUILD_S,REG_S,IMG_TAG_P build
+    class IAC_TRIG,IAC_TOOLS,IAC_PLAN,IAC_APPLY,IAC_STATE,IAC_PROD iac
+    class STG_DEPLOY,STG_ENV,STG_SMOKE staging
+    class PR_S,PR_M,APPROVAL promote
+    class PROD_DEPLOY,PROD_ENV,PROD_HC,HF_DEPLOY prod
+    class HF_BR,HF_PR_M,HF_BACK,HF_ADR hotfix
+    class OBS_T,OBS_M,OBS_A observe
+    class GF_S,GF_M,STG_OK decision
+    class GF_S_RJ,GF_M_RJ,STG_RJ,PROD_RB block

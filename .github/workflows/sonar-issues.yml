@@ -1,0 +1,75 @@
+name: SonarQube → GitHub Issues
+
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+    branches: [main, staging]
+  workflow_dispatch:
+    inputs:
+      min_severity:
+        description: "Minimum severity (BLOCKER, CRITICAL, HIGH, MEDIUM, LOW)"
+        required: false
+        default: "HIGH"
+      new_code_only:
+        description: "Only sync issues in the new-code period (true/false)"
+        required: false
+        default: "true"
+      dry_run:
+        description: "Dry-run mode — list issues without creating GitHub issues"
+        required: false
+        default: "false"
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  sync-issues:
+    name: Sync SonarQube Issues → GitHub
+    runs-on: ubuntu-latest
+    if: ${{ vars.SONAR_HOST_URL != '' && secrets.SONAR_TOKEN != '' }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Resolve inputs
+        id: inputs
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "min_severity=${{ inputs.min_severity }}" >> $GITHUB_OUTPUT
+            echo "new_code_only=${{ inputs.new_code_only }}" >> $GITHUB_OUTPUT
+            echo "dry_run=${{ inputs.dry_run }}" >> $GITHUB_OUTPUT
+          else
+            echo "min_severity=HIGH" >> $GITHUB_OUTPUT
+            echo "new_code_only=true" >> $GITHUB_OUTPUT
+            echo "dry_run=false" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Sync SonarQube issues to GitHub Issues
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: |
+          ARGS=(
+            --sonar-host "${{ vars.SONAR_HOST_URL }}"
+            --sonar-token "$SONAR_TOKEN"
+            --project-key "DAGENTIC-CornerStone"
+            --github-repo "${{ github.repository }}"
+            --min-severity "${{ steps.inputs.outputs.min_severity }}"
+          )
+          if [ "${{ steps.inputs.outputs.new_code_only }}" = "true" ]; then
+            ARGS+=(--new-code-only)
+          fi
+          if [ "${{ steps.inputs.outputs.dry_run }}" = "true" ]; then
+            ARGS+=(--dry-run)
+          fi
+          python tools/sonar_to_github_issues.py "${ARGS[@]}"

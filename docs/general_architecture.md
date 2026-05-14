@@ -3,8 +3,6 @@
 > Cornerstone es el scaffold de infraestructura agentic de DeAcero. Este documento describe sus componentes, cómo encajan entre sí, y cómo se integran con la Plataforma de Datos y Analítica del grupo.
 >
 > Para la visión futura y el roadmap ver [future.md](future.md).
-> Para la referencia completa de comandos CLI ver [cli_reference.md](cli_reference.md).
-> Para la guía de adopción brownfield ver [adopt.md](adopt.md).
 
 ---
 
@@ -161,28 +159,18 @@ Fuente de verdad del ecosistema distribuido como paquete pip. Un equipo corre `c
 - **`cornerstone/data/starters/`** — Catálogo de starters ocultando a cookiecutter como motor interno.
 - **`hooks/post_gen_project.py`** — post-generación: escribe el marker `.cornerstone`, parchea placeholders en `_copy_without_render` y genera el `.mcp.json` que conecta al agente con el Runtime MCP.
 
-### Los 7 Starters
+### Los 5 Starters
 
-| Starter | Propósito | Stack |
-|---|---|---|
-| `base` | Proyecto genérico agentic con telemetría, ADR gate y skills comunes | — |
-| `cli` | CLI dual-mode (Factory + Runtime) con entrypoint y adaptadores aislados | fastmcp |
-| `mcp` | Servidor MCP puro, puertos y adaptadores, sin CLI | fastmcp |
-| `api` | API REST (FastAPI) con arquitectura hexagonal, Alembic, dashboard HTML | FastAPI, SQLAlchemy, Alembic |
-| `pipeline` | Pipeline de datos Kedro con exposición MCP — nodos son funciones puras, el catálogo maneja todo I/O, herramientas MCP envuelven KedroSession | Kedro 0.19, kedro-datasets, fastmcp |
-| `archaeology` | Arqueología de sistemas legacy: retro-engineer, cobol-analyst, software-archeologist, KNOWLEDGE_BRIDGE.md y output/handoff/ pre-configurados | SQUIT client |
-| `agents` | Repositorio de skills gobernado por Cornerstone — estructura `SKILL.md` + `soul.md` + `evals/evals.json` + ADR gate por skill (ADR-0054) | pytest |
-
-Un starter adicional `common/` es un overlay que se superpone sobre cada starter para evitar
-configuration drift en infraestructura compartida (telemetría, tools, CI). No es scaffoldeable
-directamente.
-
-**Ejemplos:**
+| Starter | Propósito |
+|---|---|
+| `base` | Proyecto genérico agentic con telemetría, ADR gate y skills comunes |
+| `cli` | CLI dual-mode (Factory + Runtime) con entrypoint y adaptadores aislados |
+| `mcp` | Servidor MCP con herramientas, recursos y prompts pre-configurados |
+| `api` | API REST (FastAPI) con arquitectura hexagonal y skills de backend |
+| `archaeology` | Proyecto de arqueología legacy: retro-engineer, cobol-analyst, software-archeologist, KNOWLEDGE_BRIDGE.md y output/handoff/ pre-configurados |
 
 ```bash
 cornerstone new --starter archaeology --name my-legacy-system
-cornerstone new --starter pipeline    --name dbt-pipeline
-cornerstone new --starter agents      --name my-skill-library
 ```
 
 ### Instrucciones de agente (multi-plataforma)
@@ -461,189 +449,3 @@ flowchart LR
 | Airflow / Cloud Composer 2 | 🔧 Por configurar | Orquestación de pipelines |
 | Dataplex | 🔧 Por configurar | Governance y catálogo de datos |
 | gcloud | 🔧 Por configurar | Operaciones GCP desde agentes |
-
----
-
-## Schema del marker `.cornerstone`
-
-El archivo `.cornerstone` (JSON) en la raíz del proyecto es el marcador de runtime que
-`detect_context()` busca para determinar el modo de operación del CLI.
-
-```json
-{
-  "starter": "api",
-  "capabilities": ["server", "archaeology"],
-  "agents_repo": "https://github.com/deagentic/cornerstone-agents",
-  "agents_ref": "main",
-  "cornerstone_version": "0.45.1",
-  "generated_at": "2026-01-15T10:30:00Z",
-
-  "agent_provider": "claude",
-  "agent_model": "claude-sonnet-4-6",
-  "agent_fallback_enabled": false,
-
-  "rtk": {
-    "enabled": false,
-    "version": null,
-    "scope": "project",
-    "install_method": null,
-    "install_dest": "~/.local/bin/rtk"
-  },
-
-  "adoption_stage": "graduated"
-}
-```
-
-| Campo | Requerido | Descripción |
-|---|---|---|
-| `starter` | Sí | Nombre del starter desde el que se generó el proyecto |
-| `capabilities` | Sí | Lista de capacidades para `cornerstone sync` (e.g., `["server", "archaeology"]`) |
-| `agents_repo` | Sí | URL del repositorio de skills (default: `deagentic/cornerstone-agents`) |
-| `agents_ref` | Sí | Branch o tag del repositorio de skills |
-| `cornerstone_version` | Sí | Versión de Cornerstone que generó o actualizó el proyecto |
-| `generated_at` | Sí | Timestamp ISO 8601 de la última generación/init |
-| `agent_provider` | No | Proveedor LLM activo: `claude` (default) o `gemini` |
-| `agent_model` | No | Modelo LLM activo (default: `claude-opus-4-6`) |
-| `agent_fallback_enabled` | No | Si se habilita el fallback automático entre proveedores |
-| `rtk` | No | Configuración de RTK (ver [RTK Integration](rtk.md)) |
-| `adoption_stage` | No | Solo en proyectos adoptados (brownfield). Valores: `pre-adoption`, `phase-4`, `phase-5`, `adr-enforced`, `coverage-enforced`, `graduated` |
-
-**Prioridad de configuración de LLM** (ADR-0053):
-1. Variables de entorno: `CORNERSTONE_AGENT_PROVIDER`, `CORNERSTONE_AGENT_MODEL`
-2. Campos en `.cornerstone`: `agent_provider`, `agent_model`
-3. Defaults: `claude`, `claude-opus-4-6`
-
-Modificar via CLI (no editar manualmente):
-```bash
-cornerstone config --provider gemini --model gemini-2.5-pro
-cornerstone config --fallback true
-```
-
----
-
-## Pipeline Starter — Kedro + MCP
-
-El starter `pipeline` (ADR-0040) genera un proyecto Kedro con exposición MCP nativa:
-
-- **`domain/`**: nodos Kedro — funciones puras `(inputs: dict) -> dict`, sin efectos de borde
-- **`adapters/outbound/catalog.py`**: wrapper sobre `KedroDataCatalog` — toda I/O pasa por aquí
-- **`adapters/outbound/runner.py`**: invoca `KedroSession` desde la capa de adaptadores
-- **`adapters/inbound/mcp.py`**: expone `run_pipeline` y `list_datasets` como herramientas MCP
-- **`pipeline_registry.py`**: registro de pipelines en el estilo Kedro estándar
-
-**Variables adicionales del template:**
-
-| Variable | Default | Descripción |
-|---|---|---|
-| `kedro_version` | `0.19` | Versión de Kedro a fijar en `pyproject.toml` |
-| `bigquery_project` | `""` | ID del proyecto BigQuery para datasets GBQ |
-| `graph_service_url` | `""` | URL del graph-service MCP para descubrimiento |
-
----
-
-## Agents Starter — Repositorio de Skills
-
-El starter `agents` (ADR-0054) genera un repositorio gobernado para almacenar y evolucionar
-skills propios del equipo. Estructura generada:
-
-```
-<project-slug>/
-├── skills/
-│   └── <skill-name>/
-│       ├── SKILL.md          ← instrucciones de comportamiento del agente
-│       ├── soul.md           ← invariantes no negociables (requiere ADR para cambiar)
-│       └── evals/
-│           └── evals.json    ← casos de prueba del comportamiento esperado
-├── tools/
-│   ├── validate_skill.py     ← valida la estructura SKILL.md + soul.md
-│   ├── validate_evals.py     ← ejecuta los casos de prueba en evals.json
-│   ├── validate_paths.py     ← verifica rutas y referencias entre artefactos
-│   └── adr_gate.py           ← ADR gate adaptado para cambios de soul.md
-├── tests/
-│   ├── test_validate_skill.py
-│   ├── test_validate_evals.py
-│   └── test_validate_paths.py
-├── docs/adr/
-├── AGENTS.md
-└── .cornerstone
-```
-
-**CI enforcea:**
-- Cada cambio a `soul.md` requiere un ADR en `docs/adr/`
-- `validate_evals.py` corre en cada PR para detectar regresiones de comportamiento
-- Los skills se sincronizan automáticamente a proyectos Cornerstone via `cornerstone sync`
-
----
-
-## Adopción Brownfield — `cornerstone adopt`
-
-El comando `cornerstone adopt` (ADR-0055) implementa un pipeline de 5 fases para migrar
-proyectos existentes sin romperlos. Ver la documentación completa en [adopt.md](adopt.md).
-
-**Fases del pipeline:**
-
-```
-Phase 1 — ARCHAEOLOGY (automático)
-  detect.py analiza el árbol del proyecto
-  Produce: lenguaje, frameworks, estado de tests, forma del CI, estilo de arquitectura
-
-Phase 2 — TARGET DESIGN (automático)
-  Mapea hallazgos → archetype objetivo (base/cli/api/pipeline/agents/mcp)
-  Genera pasos ordenados y reversibles de migración
-
-Phase 3 — HUMAN CHECKPOINT (interactivo)
-  Muestra diff de estado actual vs. target
-  El usuario aprueba / modifica / cancela
-  Crea rama git: adopt/<project-name>
-
-Phase 4 — PILOTADO + SWARM DE AGENTES (interactivo)
-  Humano pilota paso a paso
-  skill project-adopter orquesta agentes paralelos
-  Gates en modo WARN (CI exitoso pero no bloqueante)
-
-Phase 5 — APLICACIÓN DE GOVERNANCE (automático)
-  Escribe el marker .cornerstone
-  Gates gradúan: warn → enforce
-```
-
-**Gate Graduation** — estados en `.cornerstone.adoption_stage`:
-
-| Stage | Gates en WARN | Gates en ENFORCE |
-|---|---|---|
-| `pre-adoption` | adr-gate, coverage-gate, gitops-gate, commit-gate | — |
-| `phase-4` | adr-gate, coverage-gate, gitops-gate | — |
-| `phase-5` | coverage-gate, gitops-gate | adr-gate |
-| `adr-enforced` | coverage-gate, gitops-gate | adr-gate |
-| `coverage-enforced` | gitops-gate | adr-gate, coverage-gate |
-| `graduated` | — | Todos |
-
----
-
-## RTK — Optimización de Tokens
-
-RTK (Rust Token Killer, ADR-0058) es un proxy CLI que comprime la salida de herramientas
-comunes antes de que entre al contexto del agente. En entornos DeAcero donde Claude Sonnet
-(Tier-3) es el modelo primario y el token budget es la principal restricción de costo, RTK
-es la optimización de mayor leverage por sesión.
-
-**Reducción típica:**
-
-| Comando | Sin RTK | Con RTK | Reducción |
-|---|---|---|---|
-| `git status` (100 archivos) | ~4 000 tokens | ~400 tokens | 90% |
-| `pytest` (200 tests) | ~12 000 tokens | ~1 200 tokens | 90% |
-| `ruff check` (limpio) | ~300 tokens | ~50 tokens | 83% |
-
-**Instalación rápida:**
-
-```bash
-cornerstone rtk install --method binary
-cornerstone rtk init --scope project
-source activate_rtk.sh
-```
-
-Ver la guía completa en [rtk.md](rtk.md).
-
-La configuración RTK vive en el bloque `rtk` del marker `.cornerstone`. El starter `base`
-incluye un prompt `enable_rtk` durante la generación. En proyectos existentes se puede
-activar añadiendo el bloque `rtk` manualmente y corriendo `cornerstone rtk install && cornerstone rtk init`.

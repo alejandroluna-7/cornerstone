@@ -1,9 +1,13 @@
-"""Runtime: Gitflow enforcement gate — absorbed from tools/enforce_gitflow.py (ADR-0050)."""
+"""Runtime: Gitflow enforcement gate — absorbed from tools/enforce_gitflow.py (ADR-0050, ADR-0074)."""
 
 from __future__ import annotations
 
 import os
 import sys
+
+_RELEASE_PREFIX = "release/"
+_HOTFIX_PREFIX = "hotfix/"
+_RELEASE_BRANCHES = ("main", "master")
 
 
 def run_gate() -> int:
@@ -30,19 +34,30 @@ def run_gate() -> int:
 
     print(f"\nChecking flow: {head_ref} -> {base_ref}")
 
-    if base_ref == "main":
-        # main only accepts staging, release/*, or hotfix/*
-        valid_prefixes = ("staging", "release/", "hotfix/")
-        if not (head_ref == "staging" or head_ref.startswith(("release/", "hotfix/"))):
+    if base_ref in _RELEASE_BRANCHES:
+        # Release branches (main/master) only accept staging, release/*, or hotfix/* (ADR-0036, ADR-0074)
+        if not (
+            head_ref == "staging"
+            or head_ref.startswith((_RELEASE_PREFIX, _HOTFIX_PREFIX))
+        ):
             print(
-                f"\n[FAIL] PR to 'main' must come from 'staging', 'release/*', or 'hotfix/*'.\n"
-                f"  Got: {head_ref!r}"
+                f"\n[FAIL] PR to '{base_ref}' (release branch) must come from "
+                f"'staging', 'release/*', or 'hotfix/*'.\n"
+                f"  Got: {head_ref!r}\n"
+                f"  Policy: ADR-0036 (branch strategy), ADR-0074 (master as alias of main)."
             )
             return 1
 
     if base_ref == "staging":
         # staging accepts feature/*, hotfix/*, release/*, and standard maintenance branches
-        valid_prefixes = ("feature/", "hotfix/", "release/", "chore/", "docs/", "fix/")
+        valid_prefixes = (
+            "feature/",
+            _HOTFIX_PREFIX,
+            _RELEASE_PREFIX,
+            "chore/",
+            "docs/",
+            "fix/",
+        )
         if not head_ref.startswith(valid_prefixes):
             print(
                 f"\n[FAIL] PR to 'staging' must come from a standard branch prefix.\n"

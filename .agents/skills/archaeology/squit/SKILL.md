@@ -332,3 +332,4 @@ Los objetos SQL están clasificados en dominios:
 - *URL:* <https://squit-mcp.example.com>
 - *Health check:* <https://squit-mcp.example.com/health>
 - *Contacto:* [Karim]
+[Karim]

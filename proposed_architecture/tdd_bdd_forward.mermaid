@@ -1,0 +1,150 @@
+flowchart LR
+
+    %% =========================================================================
+    %% Cornerstone v1.x — TDD + BDD Forward Pipeline
+    %% Source of truth:
+    %%   - .agents/skills/software/quality/{tech-lead, tdd-developer,
+    %%       code-reviewer, qa-validator, bdd-writer, refactor-complexity}/
+    %%   - ADR-0039 (forward TDD pipeline)
+    %%   - ADR-0014 (atomic commit policy)
+    %%   - ADR-0022 (cognitive complexity gate)
+    %%   - ADR-0069 (pytest pre-push gate)
+    %% =========================================================================
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    REQ(["📨 Demanda\n• Issue de negocio\n• .feature file de archaeology\n  (status: verified | conflict)\n• ADR aprobada con AC"])
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph INTAKE["① INTAKE — tech-lead (gate obligatorio)"]
+        direction TB
+        TL["tech-lead\nmandatory intake skill"]
+        AC_CHK{"¿AC completas\ny testeables?"}
+        DOR_CHK{"¿Definition of Ready?\n• actor · acción · resultado\n• escenarios edge\n• criterios de éxito\n  medibles"}
+        DOD_CHK{"¿Definition of Done\nexplícito?"}
+        BLOCK["🛑 BLOCK\nno se inicia trabajo\nhasta cerrar gap\n(pregunta al humano)"]
+        TASKGRAPH["📋 Task graph\n• decomposición atómica\n• asignación de roles\n• dependencies"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph BDD_IN["② SCENARIO DESIGN — bdd-writer"]
+        direction TB
+        BDD_W["bdd-writer\n(si no hay .feature pre-existente)"]
+        FEAT_IN["📄 features/*.feature\nGherkin tipado\nGiven · When · Then\n+ Examples (matrix)"]
+        STEPS_IN["📄 step_defs/*.py\npytest-bdd stubs\n(red por defecto)"]
+        FROM_ARCH["🌉 .feature files heredados\nde archaeology_pipeline\n(verified / conflict)"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph TDD["③ TDD — tdd-developer (Red → Green → Refactor)"]
+        direction TB
+
+        RED["🔴 RED\nescribe test que falla\n(unit + step_defs)\npytest -x  →  FAIL"]
+        GREEN["🟢 GREEN\ncódigo mínimo que pasa\nNO sobrediseñar\nNO añadir features extra"]
+        REFACTOR["♻️ REFACTOR\nlimpia sin cambiar AC\nrespetando complejidad\n(ADR-0022 · CC ≤ threshold)"]
+        REPEAT{"¿quedan ACs\nsin test?"}
+
+        COV["📊 Cobertura\n--cov=<pkg> --cov-report=xml\n100% en new_coverage\n(starter contract)"]
+
+        RED --> GREEN --> REFACTOR --> REPEAT
+        REPEAT -->|"sí"| RED
+        REPEAT -->|"no"| COV
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph REVIEW["④ CODE REVIEW — code-reviewer"]
+        direction TB
+        CR["code-reviewer\ngate pre-merge obligatorio"]
+        CR_BUG["🔍 Bugs / lógica\nedge cases · race conditions\nnull/empty · off-by-one"]
+        CR_SEC["🔐 Seguridad\nOWASP top 10 · input val\nsecrets · injection · SSRF"]
+        CR_ADR["📚 ADR coverage\n¿la decisión tiene ADR?\nADR-first mandate"]
+        CR_HEX["🏛️ Hexagonal invariants\ndomain ↛ adapters\nports ↛ adapters\n(check_hexagonal_structure)"]
+        CR_COMP["🧠 Complejidad cognitiva\n¿alguna función > threshold?\n(refactor-complexity)"]
+        CR_OUT{"¿aprobado?"}
+        CR_RJ["⛔ Cambios solicitados\n→ vuelve a TDD"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph QA["⑤ QA VALIDATION — qa-validator"]
+        direction TB
+        QA_S["qa-validator\n(último gate antes de merge)"]
+        QA_COV{"¿BDD cubre\ntodos los AC?"}
+        QA_EXP["🧪 Exploratory testing\n• escenarios fuera de Gherkin\n• combinaciones inusuales\n• estado degradado"]
+        QA_OUT{"¿gaps\ndetectados?"}
+        QA_GAP["📝 Crea ticket\nde escenario faltante\n→ vuelve a bdd-writer"]
+        QA_OK["✅ DoD verificado\nmerge habilitado"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph MERGE["⑥ MERGE & POST-MERGE"]
+        direction TB
+        CI_RUN["CI pipeline\npolicy-gates · public-safety ·\ntest · roundtrip · sonar"]
+        MERGED["🎯 PR merged\ngitflow respetado\n(feature → staging → main)"]
+        REL["🚀 Release\n`cornerstone flow tag bump`\n→ ADR-0020 semver"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph LEARNING["⑦ FEEDBACK — learning-protocol"]
+        direction LR
+        LP["learning-protocol"]
+        LL["📄 docs/knowledge/\nlearning_log.md\npatrones validados"]
+        KDB["🧠 Keystone KDB\nWikiPage indexado\n(brown-field pattern)"]
+    end
+
+    %% ─── FLUJO PRINCIPAL ─────────────────────────────────────────────────────
+    REQ --> TL
+    TL --> AC_CHK
+    AC_CHK -->|"no"| BLOCK
+    AC_CHK -->|"sí"| DOR_CHK
+    DOR_CHK -->|"no"| BLOCK
+    DOR_CHK -->|"sí"| DOD_CHK
+    DOD_CHK -->|"no"| BLOCK
+    DOD_CHK -->|"sí"| TASKGRAPH
+
+    TASKGRAPH --> BDD_W
+    FROM_ARCH -.->|"feature heredada\n(no re-escribir)"| FEAT_IN
+    BDD_W --> FEAT_IN --> STEPS_IN
+
+    STEPS_IN --> RED
+    COV --> CR
+
+    CR --> CR_BUG --> CR_SEC --> CR_ADR --> CR_HEX --> CR_COMP --> CR_OUT
+    CR_OUT -->|"no"| CR_RJ
+    CR_RJ -.->|"vuelve a TDD"| RED
+    CR_OUT -->|"sí"| QA_S
+
+    QA_S --> QA_COV
+    QA_COV -->|"no"| QA_GAP
+    QA_COV -->|"sí"| QA_EXP
+    QA_GAP -.->|"escenario nuevo"| BDD_W
+    QA_EXP --> QA_OUT
+    QA_OUT -->|"sí"| QA_GAP
+    QA_OUT -->|"no"| QA_OK
+
+    QA_OK --> CI_RUN --> MERGED --> REL
+
+    %% Learning loop (cross-cutting)
+    QA_OK -.-> LP
+    CR -.-> LP
+    REFACTOR -.-> LP
+    LP --> LL --> KDB
+
+    %% ─── ESTILOS ─────────────────────────────────────────────────────────────
+    classDef trigger    fill:#0d3b6e,color:#d0eaff,stroke:#1e6abf,stroke-width:2px
+    classDef intake     fill:#1a3300,color:#c8f0a0,stroke:#4a8800,stroke-width:2px
+    classDef bdd        fill:#1a0d4d,color:#d8c0ff,stroke:#5a3daf,stroke-width:2px
+    classDef tdd        fill:#4a2a00,color:#ffe0a0,stroke:#9a5500,stroke-width:2px
+    classDef review     fill:#3d0d00,color:#ffc8b0,stroke:#8a2500,stroke-width:2px
+    classDef qa         fill:#0a3d2b,color:#b8f0d0,stroke:#1a7a50,stroke-width:2px
+    classDef merge      fill:#0a4d20,color:#a0ffb8,stroke:#1a8040,stroke-width:2px
+    classDef learn      fill:#2a2a3a,color:#c8c8d8,stroke:#555570,stroke-width:1px
+    classDef block      fill:#5c1500,color:#ffd0a0,stroke:#b03000,stroke-width:2px
+    classDef decision   fill:#4a2a00,color:#ffe0a0,stroke:#9a5500,stroke-width:2px
+
+    class TL,AC_CHK,DOR_CHK,DOD_CHK,TASKGRAPH intake
+    class BDD_W,FEAT_IN,STEPS_IN,FROM_ARCH bdd
+    class RED,GREEN,REFACTOR,REPEAT,COV tdd
+    class CR,CR_BUG,CR_SEC,CR_ADR,CR_HEX,CR_COMP review
+    class QA_S,QA_EXP,QA_COV,QA_OUT,QA_GAP,QA_OK qa
+    class CI_RUN,MERGED,REL merge
+    class LP,LL,KDB learn
+    class BLOCK,CR_RJ block

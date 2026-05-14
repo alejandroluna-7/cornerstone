@@ -1,5 +1,13 @@
+"""CI-facing Gitflow enforcement gate (ADR-0036, ADR-0050, ADR-0074).
+
+Mirror of cornerstone/runtime/gitflow.py — both files must apply identical
+rules per ADR-0050 (policy gate parity across starters).
+"""
+
 import os
 import sys
+
+_RELEASE_BRANCHES = ("main", "master")
 
 
 def main():
@@ -17,12 +25,16 @@ def main():
 
     print(f"Checking Gitflow: {head_ref} -> {base_ref}")
 
-    if base_ref == "main":
+    if base_ref in _RELEASE_BRANCHES:
+        # Release branches (main/master) only accept staging, release/*, or hotfix/*
+        # (ADR-0036 branch strategy, ADR-0074 master alias)
         valid_prefixes = ("staging", "release/", "hotfix/")
         if not any(head_ref.startswith(p) for p in valid_prefixes):
             if head_ref != "staging":
                 print(
-                    f"Error: PR to main must be from staging, release/*, or hotfix/* (got {head_ref})"
+                    f"Error: PR to '{base_ref}' (release branch) must be from "
+                    f"staging, release/*, or hotfix/* (got {head_ref}). "
+                    f"Policy: ADR-0036, ADR-0074."
                 )
                 return 1
 

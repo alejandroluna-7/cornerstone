@@ -39,7 +39,7 @@ _AUTO_MERGE_RE = re.compile(
     re.IGNORECASE,
 )
 
-SKIP_TOKEN = "[skip-atomic]"
+SKIP_TOKEN = "[skip-atomic]"  # nosec B105
 BYPASS_LOG = ".atomic-commit-bypasses.log"
 
 

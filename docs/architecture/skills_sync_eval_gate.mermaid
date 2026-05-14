@@ -1,0 +1,159 @@
+flowchart TD
+
+    %% =========================================================================
+    %% Cornerstone v1.x — Skills Sync + Eval Gate (Speciation)
+    %% Source of truth:
+    %%   - cornerstone/runtime/sync.py       (sparse-checkout orchestration)
+    %%   - cornerstone/runtime/eval_gate.py  (ACCEPT/REJECT/SPECIATE)
+    %%   - cornerstone/factory/agent_creator.py
+    %%   - ADR-0029 (composable capability agents repo)
+    %%   - ADR-0030 (skill speciation via eval gate)
+    %%   - ADR-0031 (sparse-checkout sync)
+    %%   - ADR-0021 (skills as executable prompt logic)
+    %% =========================================================================
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    TRIGGER(["🔔 Trigger\n• Agente o usuario\n  `cornerstone sync`\n• `--upgrade` (bump agents_ref)\n• `--local PATH` (offline)\n• Session start hook"])
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph CONFIG["① CONFIGURACIÓN — `.cornerstone`"]
+        direction LR
+        CS_MARKER["📄 .cornerstone\nstarter · capabilities ·\nagents_repo · agents_ref ·\nagent_provider · cornerstone_version"]
+        CAPS["capabilities: [common, cli,\narchaeology, server, …]"]
+        REPO_URL["agents_repo:\ngithub.com/deagentic/cornerstone-agents\n(comunidad pública)"]
+        REPO_REF["agents_ref:\nmain | <tag> | <sha>"]
+        CS_MARKER --> CAPS
+        CS_MARKER --> REPO_URL
+        CS_MARKER --> REPO_REF
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph FETCH["② FETCH — sparse-checkout (ADR-0031)"]
+        direction TB
+        CLONE["git clone --depth=1 --filter=blob:none\n--sparse <agents_repo>\n→ .agents/_repo/"]
+        SPARSE["git sparse-checkout set\n  common/\n  capabilities/<cap>/  (por cada cap)\n  integrations/<a+b>/  (pares declarados)"]
+        INFER["_infer_integrations()\n• escanea integrations/\n• activa los <a+b> cuyos\n  pares estén en capabilities"]
+        FETCH_OUT["📁 .agents/_repo/\n(cache · solo paths declarados)"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph SCAN["③ SCAN — comparar local vs nuevo"]
+        direction LR
+        WALK["walk .agents/_repo/**/SKILL.md\n(skills nuevos)"]
+        LOCAL[".agents/skills/<cap>/<name>/\nSKILL.md (instalado)"]
+        DIFF{"¿Diferencia\n SKILL.md\nlocal vs nuevo?"}
+        FIRST{"¿Es la\nprimera\ninstalación?"}
+        COPY_NEW["📥 copy directo\n(sin gate)"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph EVAL["④ EVAL GATE — `run_eval_gate()` (ADR-0030)"]
+        direction TB
+
+        LOAD["Carga\n  soul.md     (invariantes)\n  evals.json  (casos test)\n  old SKILL.md\n  new SKILL.md"]
+
+        SOUL["check_soul_invariants()\nLLM lee soul.md + new SKILL.md\n¿new viola invariantes?"]
+        SOUL_OUT{"¿soul\nrespetada?"}
+
+        AB["score_skill() · A/B scoring\nLLM evalúa old y new\nsobre cada caso de evals.json\nretorna score ∈ [0, 1] por eval"]
+
+        CRIT{"¿new falla\nalgún eval\ncrítico?"}
+        AVG{"new_avg ≥\nmin_pass_rate?"}
+        NEW_BEH{"¿new tiene\nbehaviors nuevos\nque old no cubre?"}
+
+        ACCEPT["✅ ACCEPT\nsobrescribe local\n· log: 'new score X.XX vs old Y.YY'\n· git commit en .agents/skills/"]
+
+        REJECT["⛔ REJECT\nmantiene old\n· log de razones\n· sugerencia para skill author\n· emite skill.invoked (rejected=true)"]
+
+        SPECIATE["🌱 SPECIATE\n→ llama agent_creator\n  con --evolve <base>\n  → genera dos sub-agentes\n  · <name>-classic (preserva)\n  · <name>-extended (añade behaviors)\n· abre PR contra agents_repo"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph PROVIDER["LLM PROVIDER DISPATCH"]
+        direction LR
+        DISPATCH{"CORNERSTONE_AGENT_PROVIDER\n(default: gemini)"}
+        CLAUDE["claude CLI\n--output-format json\n--system-prompt · --print @ctx"]
+        GEMINI["google.generativeai\ngenai.GenerativeModel(model)"]
+        FB["fallback_enabled = true\n→ intenta provider alterno\n  si el primario falla"]
+        DISPATCH --> CLAUDE
+        DISPATCH --> GEMINI
+        CLAUDE -.->|"error"| FB
+        GEMINI -.->|"error"| FB
+        FB -.->|"retry alt"| DISPATCH
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph OUTPUT["⑤ ESTADO LOCAL FINAL"]
+        direction LR
+        LOCAL_OUT["📁 .agents/skills/\nestructura final\nlista para invocación"]
+        AGENT_MD["Actualiza AGENTS.md\nsi hay nuevos skills"]
+        TEL_EVT["📤 Emite eventos\n· skill.invoked\n  (eval-gate run)\n· knowledge.used"]
+        SPEC_PR["📤 PR a agents_repo\n(solo en SPECIATE)\nfeat(agents): speciate <name>"]
+    end
+
+    %% ─── FLUJO PRINCIPAL ─────────────────────────────────────────────────────
+    TRIGGER --> CS_MARKER
+    CS_MARKER --> CLONE
+    CAPS --> SPARSE
+    REPO_URL --> CLONE
+    REPO_REF --> CLONE
+    CLONE --> SPARSE
+    SPARSE --> INFER
+    INFER --> FETCH_OUT
+
+    FETCH_OUT --> WALK
+    WALK --> LOCAL
+    LOCAL --> FIRST
+    FIRST -->|"sí"| COPY_NEW
+    FIRST -->|"no"| DIFF
+    DIFF -->|"sin diff"| LOCAL_OUT
+    DIFF -->|"con diff"| LOAD
+
+    LOAD --> SOUL
+    SOUL --> DISPATCH
+    SOUL --> SOUL_OUT
+    SOUL_OUT -->|"NO"| REJECT
+    SOUL_OUT -->|"SÍ"| AB
+
+    AB --> DISPATCH
+    AB --> CRIT
+    CRIT -->|"sí, falla crítico"| REJECT
+    CRIT -->|"no"| AVG
+    AVG -->|"NO · new score bajo"| NEW_BEH
+    AVG -->|"SÍ · new gana"| ACCEPT
+
+    NEW_BEH -->|"NO"| REJECT
+    NEW_BEH -->|"SÍ"| SPECIATE
+
+    ACCEPT --> LOCAL_OUT
+    REJECT --> LOCAL_OUT
+    SPECIATE --> SPEC_PR
+    SPECIATE --> LOCAL_OUT
+
+    COPY_NEW --> LOCAL_OUT
+    LOCAL_OUT --> AGENT_MD
+    LOCAL_OUT --> TEL_EVT
+
+    %% ─── ESTILOS ─────────────────────────────────────────────────────────────
+    classDef trigger    fill:#0d3b6e,color:#d0eaff,stroke:#1e6abf,stroke-width:2px
+    classDef config     fill:#1a3300,color:#c8f0a0,stroke:#4a8800,stroke-width:2px
+    classDef fetch      fill:#1a0d4d,color:#d8c0ff,stroke:#5a3daf,stroke-width:2px
+    classDef scan       fill:#4a2a00,color:#ffe0a0,stroke:#9a5500,stroke-width:2px
+    classDef gate       fill:#3d0d00,color:#ffc8b0,stroke:#8a2500,stroke-width:2px
+    classDef provider   fill:#2a2a3a,color:#c8c8d8,stroke:#555570,stroke-width:1px
+    classDef accept     fill:#0a4d20,color:#a0ffb8,stroke:#1a8040,stroke-width:2px
+    classDef reject     fill:#5c1500,color:#ffd0a0,stroke:#b03000,stroke-width:2px
+    classDef speciate   fill:#0a3d2b,color:#b8f0d0,stroke:#1a7a50,stroke-width:2px
+    classDef artifact   fill:#0a3d2b,color:#b8f0d0,stroke:#1a7a50,stroke-width:1px
+    classDef decision   fill:#4a2a00,color:#ffe0a0,stroke:#9a5500,stroke-width:2px
+
+    class CS_MARKER,CAPS,REPO_URL,REPO_REF config
+    class CLONE,SPARSE,INFER,FETCH_OUT fetch
+    class WALK,LOCAL,COPY_NEW scan
+    class LOAD,SOUL,AB gate
+    class DISPATCH,CLAUDE,GEMINI,FB provider
+    class ACCEPT accept
+    class REJECT reject
+    class SPECIATE speciate
+    class LOCAL_OUT,AGENT_MD,TEL_EVT,SPEC_PR artifact
+    class DIFF,FIRST,SOUL_OUT,CRIT,AVG,NEW_BEH decision

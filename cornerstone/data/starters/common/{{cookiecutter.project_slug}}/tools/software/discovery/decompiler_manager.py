@@ -1,4 +1,4 @@
-import subprocess
+import subprocess  # nosec B404
 import shutil
 import argparse
 from pathlib import Path
@@ -17,7 +17,7 @@ class DecompilerManager:
 
         try:
             # ilspycmd supports both C# and VB.NET assemblies; output is always C#
-            subprocess.run(["ilspycmd", "-o", str(out_dir), "-p", str(file_path)], check=True)
+            subprocess.run(["ilspycmd", "-o", str(out_dir), "-p", str(file_path)], check=True)  # nosec B603, B607
             return True
         except FileNotFoundError:
             print("[ERROR] 'ilspycmd' not found. Install with: dotnet tool install -g ilspycmd")
@@ -38,7 +38,7 @@ class DecompilerManager:
         if cfr_jar.exists():
             try:
                 cmd = ["java", "-jar", str(cfr_jar), str(file_path), "--outputdir", str(out_dir)]
-                subprocess.run(cmd, check=True)
+                subprocess.run(cmd, check=True)  # nosec B603, B607
                 return True
             except subprocess.CalledProcessError as e:
                 print(f"[WARN] CFR failed ({e}), trying Procyon fallback...")
@@ -47,7 +47,7 @@ class DecompilerManager:
         if procyon_jar.exists():
             try:
                 cmd = ["java", "-jar", str(procyon_jar), "-o", str(out_dir), str(file_path)]
-                subprocess.run(cmd, check=True)
+                subprocess.run(cmd, check=True)  # nosec B603, B607
                 return True
             except subprocess.CalledProcessError as e:
                 print(f"[ERROR] Procyon decompilation also failed: {e}")
@@ -68,7 +68,7 @@ class DecompilerManager:
             if shutil.which(tool):
                 try:
                     with open(out_file, "w") as f:
-                        subprocess.run([tool, str(file_path)], stdout=f, check=True)
+                        subprocess.run([tool, str(file_path)], stdout=f, check=True)  # nosec B603, B607
                     print(f"  [OK] Used {tool}")
                     return True
                 except subprocess.CalledProcessError:

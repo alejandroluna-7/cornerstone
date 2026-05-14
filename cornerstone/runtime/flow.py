@@ -1,16 +1,86 @@
-"""Runtime: Git Flow CLI wrappers (ADR-0036)."""
+"""Runtime: Git Flow CLI wrappers (ADR-0036, ADR-0077)."""
 
 from __future__ import annotations
 
 import argparse
-import subprocess
+import subprocess  # nosec B404
 import sys
 import re
+
+# Conservative ref-name regex (ADR-0077): letters/digits/dot/underscore/slash/dash,
+# at least one char, no leading dash, no '..' anywhere.
+_NAME_RE = re.compile(r"^(?!-)[A-Za-z0-9._/-]+$")
+_FLOW_PREFIXES = {"feature": "feature/", "release": "release/", "hotfix": "hotfix/"}
+
+
+def _current_branch() -> str | None:
+    """Return current branch name, or None if detached / git unavailable."""
+    res = subprocess.run(  # nosec B603, B607
+        ["git", "symbolic-ref", "--short", "HEAD"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if res.returncode != 0:
+        return None
+    branch = res.stdout.strip()
+    return branch or None
+
+
+def _validate_name(name: str, kind: str) -> None:
+    """Validate a flow name/version before constructing a refspec (ADR-0077)."""
+    if not name:
+        print(
+            f"Error: empty {kind} name. Pass a name, or check out the "
+            f"{_FLOW_PREFIXES[kind]}<name> branch first (ADR-0077).",
+            file=sys.stderr,
+        )
+        sys.exit(2)
+    if any(ch.isspace() for ch in name):
+        print(
+            f"Error: {kind} name {name!r} contains whitespace. "
+            f"Git ref names cannot contain spaces (ADR-0036).",
+            file=sys.stderr,
+        )
+        sys.exit(2)
+    if ".." in name or not _NAME_RE.match(name):
+        print(
+            f"Error: {kind} name {name!r} contains invalid characters. "
+            f"Allowed: letters, digits, '.', '_', '/', '-' (no leading '-', no '..').",
+            file=sys.stderr,
+        )
+        sys.exit(2)
+
+
+def _resolve_name(kind: str, name: str | None) -> str:
+    """Resolve the effective name for a flow operation (ADR-0077).
+
+    If `name` is provided, validate and return it.
+    Otherwise, derive from current branch (must start with the kind's prefix).
+    """
+    if name is not None:
+        _validate_name(name, kind)
+        return name
+    branch = _current_branch()
+    prefix = _FLOW_PREFIXES[kind]
+    if branch is None or not branch.startswith(prefix):
+        print(
+            f"Error: no {kind} name supplied and current branch "
+            f"({branch or 'detached HEAD'}) does not start with {prefix!r}.\n"
+            f"  Either pass the name explicitly, or `git switch {prefix}<name>` first.\n"
+            f"  Policy: ADR-0036, ADR-0077.",
+            file=sys.stderr,
+        )
+        sys.exit(2)
+    resolved = branch[len(prefix) :]
+    _validate_name(resolved, kind)
+    print(f"→ resolved {kind} name from current branch: {resolved}")
+    return resolved
 
 
 def _run_cmd(cmd: list[str], check: bool = True) -> subprocess.CompletedProcess:
     try:
-        return subprocess.run(cmd, check=check, capture_output=True, text=True)
+        return subprocess.run(cmd, check=check, capture_output=True, text=True)  # nosec B603, B607
     except subprocess.CalledProcessError as e:
         print(f"Error running '{' '.join(cmd)}'", file=sys.stderr)
         if e.stdout:
@@ -84,7 +154,8 @@ def feature_start(name: str) -> None:
     print(f"✓ Switched to a new branch '{branch}'")
 
 
-def feature_finish(name: str) -> None:
+def feature_finish(name: str | None = None) -> None:
+    name = _resolve_name("feature", name)
     branch = f"feature/{name}"
     print(f"Finishing feature {branch}...")
     _check_clean_working_tree()
@@ -98,7 +169,8 @@ def feature_finish(name: str) -> None:
     )
 
 
-def feature_publish(name: str) -> None:
+def feature_publish(name: str | None = None) -> None:
+    name = _resolve_name("feature", name)
     branch = f"feature/{name}"
     print(f"Publishing feature {branch}...")
     _run_cmd(["git", "push", "-u", "origin", branch])
@@ -116,7 +188,8 @@ def release_start(version: str) -> None:
     print(f"✓ Switched to a new branch '{branch}'")
 
 
-def release_finish(version: str) -> None:
+def release_finish(version: str | None = None) -> None:
+    version = _resolve_name("release", version)
     branch = f"release/{version}"
     print(f"Finishing release {branch}...")
     _check_clean_working_tree()
@@ -139,7 +212,8 @@ def release_finish(version: str) -> None:
     )
 
 
-def release_publish(version: str) -> None:
+def release_publish(version: str | None = None) -> None:
+    version = _resolve_name("release", version)
     branch = f"release/{version}"
     print(f"Publishing release {branch}...")
     _run_cmd(["git", "push", "-u", "origin", branch])
@@ -157,7 +231,8 @@ def hotfix_start(version: str) -> None:
     print(f"✓ Switched to a new branch '{branch}'")
 
 
-def hotfix_finish(version: str) -> None:
+def hotfix_finish(version: str | None = None) -> None:
+    version = _resolve_name("hotfix", version)
     branch = f"hotfix/{version}"
     print(f"Finishing hotfix {branch}...")
     _check_clean_working_tree()
@@ -180,7 +255,8 @@ def hotfix_finish(version: str) -> None:
     )
 
 
-def hotfix_publish(version: str) -> None:
+def hotfix_publish(version: str | None = None) -> None:
+    version = _resolve_name("hotfix", version)
     branch = f"hotfix/{version}"
     print(f"Publishing hotfix {branch}...")
     _run_cmd(["git", "push", "-u", "origin", branch])

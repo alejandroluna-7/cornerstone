@@ -1,4 +1,4 @@
-# ADR-0063: MCP Registration Protocol with crisol-gateway
+# ADR-0063: MCP Registration Protocol (Community Edition)
 
 | Field | Value |
 |---|---|
@@ -14,7 +14,7 @@
 
 ## Context and Problem Statement
 
-`deagentic/crisol-gateway` is DeAcero's unified MCP gateway: a stack of **Pomerium** (OAuth + RBAC) and **AgentGateway** (routing + tool filtering) running on Google Cloud Run. Every MCP that AI agents at DeAcero consume must be registered in this gateway to enforce identity, authorization, and tool-level governance.
+`deagentic/crisol-gateway` is the organization's unified MCP gateway: a stack of **Pomerium** (OAuth + RBAC) and **AgentGateway** (routing + tool filtering) running on Google Cloud Run. Every MCP that AI agents at the organization consume must be registered in this gateway to enforce identity, authorization, and tool-level governance.
 
 Cornerstone is the factory that generates MCP projects (`mcp` starter). Without a registration protocol, every generated project is an ungoverned island: it can be deployed and called directly, bypassing Pomerium auth and AgentGateway tool filtering. This violates ADR-0049 (governance delivered at generation time) and ADR-0042 (security standards for every MCP tool).
 
@@ -92,7 +92,7 @@ If `crisol_gateway_url` is empty, all `crisol-register` steps are skipped. This 
 Every MCP starter generates this file at the project root:
 
 ```yaml
-# mcp-catalog.yaml — DeAcero crisol-gateway catalog entry
+# mcp-catalog.yaml — Organization crisol-gateway catalog entry
 # This file declares how crisol-gateway exposes this MCP.
 # Changes are submitted as a PR to deagentic/crisol-gateway/catalog/<project_slug>.yaml
 # by the crisol-register CI step on every merge to main.
@@ -123,9 +123,9 @@ tools_allowlist: []
 
 rbac:
   reader:
-    description: "Any @deacero.com user can call read-only tools"
+    description: "Any @org-domain.com user can call read-only tools"
     domains:
-      - deacero.com
+      - org-domain.com
     tools: []
 
 secrets: []

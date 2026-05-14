@@ -7,6 +7,100 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.53.1] — 2026-05-14
+
+- `fix(test)`: align test suites with new internal signatures and resolve lint errors
+- `fix(quality)`: sanitize public safety violations (ADR-0066)
+- `fix(quality)`: extract repeated string literals to module constants (SonarQube S1192)
+- `fix(quality)`: remove unused repo_url parameter from _fetch_into (SonarQube S1172)
+- `fix(quality)`: merge nested if statements into single condition (SonarQube S1066)
+- `fix(quality)`: replace reluctant quantifier with negative-lookahead (SonarQube S6019)
+- `fix(quality)`: _init_project returns 1 on OSError (SonarQube S3516)
+- `fix(quality)`: remove unused function parameters (SonarQube S1172)
+- `feat(design)`: add DeAcero DESIGN.md spec as agent skill (ADR-0062)
+- `docs(adr)`: ADR-0063 — MCP Registration Protocol with crisol-gateway
+
+## [0.53.0] — 2026-05-14
+
+- `feat(quality)`: add pre-commit empty-file check (ADR-0076)
+
+## [0.52.0] — 2026-05-14
+
+- `feat(gitflow)`: treat master as alias of main in branch policy (ADR-0074)
+
+## [0.51.1] — 2026-05-14
+
+- `refactor(build)`: modernize subproject build backends [skip-adr]
+
+## [0.51.0] — 2026-05-14
+
+- `feat(community)`: generalize branding, set Gemini default, and update CLI [skip-adr]
+
+## [0.50.1] — 2026-05-14
+
+- `refactor(skills)`: generalize deacero-design to brand-design (Community Edition)
+
+## [0.50.0] — 2026-05-14
+
+- `feat(arch)`: add proposed architecture mermaid diagrams
+
+## [0.49.8] — 2026-05-14
+
+- `refactor(quality)`: extract helpers to reduce CCR in check_hexagonal_structure
+
+## [0.49.7] — 2026-05-13
+
+- `fix(docs)`: replace out-of-tree DESIGN.md link with ADR-0062 reference
+
+## [0.49.6] — 2026-05-13
+
+- `test(coverage)`: achieve 100% new_coverage on gitflow, semver, rtk, eval modules
+
+## [0.49.5] — 2026-05-13
+
+- `fix(tests)`: update test_runtime_eval to expect RuntimeError instead of SystemExit
+
+## [0.49.4] — 2026-05-13
+
+- `fix(quality)`: resolve S2631, S2142, S1172, S1066 type/logging/param issues
+
+## [0.49.3] — 2026-05-13
+
+- `fix(quality)`: extract repeated string literals to module constants (SonarQube S1192)
+
+## [0.49.2] — 2026-05-13
+
+- `fix(quality)`: merge nested ifs in booster + refactor _inject_kdb_mcp (S1066 #162 #163)
+
+## [0.49.1] — 2026-05-13
+
+- `fix(security)`: remediate all Bandit findings — ADR-0070
+
+## [0.49.0] — 2026-05-13
+
+- `feat(ci)`: add pytest pre-push gate (ADR-0069)
+
+## [0.48.1] — 2026-05-13
+
+- `fix(adr-gate)`: exempt hotfix/* branches and add pre-commit enforcement layer
+
+## [0.48.0] — 2026-05-13
+
+- `feat(tooling)`: SonarQube → GitHub Issues sync pipeline (ADR-0067)
+
+## [0.47.0] — 2026-05-13
+
+- `feat(community)`: genericize project identity to Open Governance & Modernization Framework
+
+## [0.46.1] — 2026-05-13
+
+- `fix(community)`: remediate public safety violations (issue #100)
+- `feat(community)`: genericize project identity to Open Governance & Modernization Framework
+
+## [0.46.0] — 2026-05-13
+
+- `feat(community)`: install public safety enforcement for Community Beta V1 (ADR-0066)
+
 ## [0.45.3] — 2026-05-14
 
 - `fix(quality)`: sanitize public safety violations (ADR-0066)
@@ -164,6 +258,31 @@ Entries are generated automatically by `tools/bump_version.py`.
 ## [0.27.0] — 2026-04-09
 
 - `feat(init)`: automatically create AGENTS.md if missing during cornerstone init
+
+## [0.26.11] — 2026-05-13
+
+- `fix(quality)`: extract repeated string literals to module constants (SonarQube S1192)
+
+## [0.26.10] — 2026-05-13
+
+- `fix(quality)`: remove unused repo_url parameter from _fetch_into (SonarQube S1172)
+
+## [0.26.9] — 2026-05-13
+
+- `fix(quality)`: merge nested if statements into single condition (SonarQube S1066)
+
+## [0.26.8] — 2026-05-13
+
+- `fix(quality)`: replace reluctant quantifier with negative-lookahead (SonarQube S6019)
+
+## [0.26.7] — 2026-05-13
+
+- `fix(quality)`: _init_project returns 1 on OSError (SonarQube S3516)
+
+## [0.26.6] — 2026-05-13
+
+- `fix(quality)`: remove unused function parameters (SonarQube S1172)
+- `fix(build)`: correct setuptools build-backend typo across projects
 
 ## [0.26.5] — 2026-04-03
 

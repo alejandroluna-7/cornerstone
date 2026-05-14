@@ -44,3 +44,32 @@ repos:
           language: python
           types: [python]
           pass_filenames: false
+
+        - id: check-public-safety
+          name: Public Safety Scan (community edition)
+          entry: python tools/check_public_safety.py --mode staged
+          language: python
+          pass_filenames: false
+          always_run: true
+
+        - id: check-empty-files
+          name: Empty-File Check (docs/adr/ + cornerstone/) — ADR-0076
+          entry: python tools/check_empty_files.py --mode staged
+          language: python
+          pass_filenames: false
+          always_run: true
+
+        - id: adr-gate
+          name: ADR Mandate Gate (feature/staging/production)
+          entry: python tools/adr_gate.py --pre-commit
+          language: python
+          pass_filenames: false
+          always_run: true
+
+        - id: pytest
+          name: Unit tests
+          entry: python -m pytest tests/ -q --tb=short --ignore=tests/e2e_swarm
+          language: python
+          pass_filenames: false
+          always_run: true
+          stages: [pre-push]

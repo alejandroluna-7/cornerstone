@@ -1,0 +1,45 @@
+sequenceDiagram
+    autonumber
+    actor U as Usuario
+    participant CLI as Local (CLI)
+    participant CS as CornerStone Server
+    participant GitOrg as Git de la Organización
+    participant GitComm as Git Community (Público)
+
+    U->>CLI: Ejecuta `cornerstone new --starter archaeology --name my-app`
+    Note over CLI: Sin `.cornerstone` en cwd → FACTORY mode (auto-detect)<br/>Ver cli_dual_mode.mermaid
+    CLI->>CS: POST /api/v1/projects/init { template: "archaeology", name: "my-app" }
+
+    CS->>CS: Valida Token de Acceso (RBAC)
+
+    par Preparación de Entorno
+        CS->>CS: Obtiene URLs de Skills (Community, Company, RBAC)
+        CS->>CS: Genera archivo de configuración MCPs
+        CS->>CS: Compila variables para el .env
+    and Motor Cookiecutter y Git
+        CS->>GitOrg: GET /repos/{org}/template-archaeology
+        alt Plantilla NO existe en la Organización (Cold Start)
+            CS->>GitComm: Descarga `archaeology` de la Comunidad Pública
+            CS->>GitOrg: POST /orgs/{org}/repos (Crea template-archaeology)
+            CS->>GitOrg: Pushes código base al nuevo repo
+        end
+
+        CS->>GitOrg: POST /repos/{org}/template-archaeology/generate (Crea `my-app`)
+
+        CS->>GitOrg: GET /repos/{org}/my-app/collaborators/{user}
+        alt Usuario no tiene acceso
+            CS->>GitOrg: PUT /repos/{org}/my-app/collaborators/{user} (Añade permisos)
+        end
+    end
+
+    CS-->>CLI: 200 OK (Payload: URLs de Skills, Secretos, y URL Git de `my-app`)
+
+    CLI->>GitOrg: `git clone https://github.com/{org}/my-app.git`
+    GitOrg-->>CLI: Descarga nuevo repositorio estructurado
+
+    Note over CLI: A partir de aquí, todas las escrituras son DENTRO de `my-app/`<br/>(post_gen_project.py · ver starter_inheritance.mermaid)
+    CLI->>CLI: Escribe `my-app/.cornerstone` (marker · starter, capabilities, agents_repo, agents_ref)
+    CLI->>CLI: Escribe `my-app/.env` (scaffold de secretos · vacío · ADR-0006)
+    CLI->>CLI: Escribe `my-app/.mcp.json` (apunta al Runtime MCP)
+    Note over CLI: Próximas invocaciones (status, sync, doctor) detectarán `.cornerstone`<br/>y entrarán automáticamente en RUNTIME mode.
+    CLI-->>U: "Proyecto `my-app` basado en starter `archaeology` inicializado."

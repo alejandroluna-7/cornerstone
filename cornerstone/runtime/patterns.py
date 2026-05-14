@@ -49,10 +49,8 @@ def _criterion_matches(key: str, value: Any, findings: dict[str, Any]) -> bool:
 def match_pattern(findings: dict[str, Any]) -> dict[str, Any] | None:
     """Match archaeology findings against known legacy patterns (>= 80% score)."""
     for pattern in LEGACY_PATTERNS:
-        criteria = pattern["criteria"]
-        matches = sum(
-            1 for k, v in criteria.items() if _criterion_matches(k, v, findings)
-        )
+        criteria: dict[str, Any] = pattern["criteria"]
+        matches = sum(_criterion_matches(k, v, findings) for k, v in criteria.items())
         if matches / len(criteria) >= 0.8:
             return pattern
     return None

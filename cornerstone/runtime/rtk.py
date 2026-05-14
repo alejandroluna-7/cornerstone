@@ -219,7 +219,6 @@ def _init_project(dry_run: bool, root: Path) -> int:
     except OSError as e:
         logger.error("✗ Could not write %s: %s", script_path, e)
         return 1
-
     logger.info("✓ Wrote %s", script_path)
     logger.info("  To activate: source activate_rtk.sh")
 

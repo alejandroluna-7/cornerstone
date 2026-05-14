@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import json
 import shutil
-import subprocess
+import subprocess  # nosec B404
 import tempfile
 from datetime import datetime
 from pathlib import Path
@@ -66,7 +66,7 @@ def _sparse_paths(capabilities: list[str], integrations: list[str]) -> list[str]
 def _remote_head(repo_url: str, ref: str) -> str | None:
     """Return remote commit SHA for ref via ls-remote (no fetch). None on failure."""
     try:
-        result = subprocess.run(
+        result = subprocess.run(  # nosec B603, B607
             ["git", "ls-remote", repo_url, ref],
             capture_output=True,
             text=True,
@@ -81,7 +81,7 @@ def _remote_head(repo_url: str, ref: str) -> str | None:
 
 def _local_head(cache_dir: Path) -> str | None:
     """Return local HEAD commit SHA. None if not a git repo."""
-    result = subprocess.run(
+    result = subprocess.run(  # nosec B603, B607
         ["git", "-C", str(cache_dir), "rev-parse", "HEAD"],
         capture_output=True,
         text=True,
@@ -101,13 +101,13 @@ def _is_cache_current(repo_url: str, ref: str, cache_dir: Path) -> bool:
 
 def _fetch_into(ref: str, cache_dir: Path) -> bool:
     """Fetch the repo into an already-cloned cache_dir."""
-    result = subprocess.run(
+    result = subprocess.run(  # nosec B603, B607
         ["git", "-C", str(cache_dir), "fetch", _GIT_DEPTH, "origin", ref],
         capture_output=True,
     )
     if result.returncode != 0:
         return False
-    subprocess.run(
+    subprocess.run(  # nosec B603, B607
         ["git", "-C", str(cache_dir), "checkout", "FETCH_HEAD"],
         capture_output=True,
     )
@@ -117,7 +117,7 @@ def _fetch_into(ref: str, cache_dir: Path) -> bool:
 def _clone_into(repo_url: str, ref: str, cache_dir: Path) -> bool:
     """Clone the repo sparse into cache_dir."""
     cache_dir.mkdir(parents=True, exist_ok=True)
-    result = subprocess.run(
+    result = subprocess.run(  # nosec B603, B607
         [
             "git",
             "clone",
@@ -133,7 +133,7 @@ def _clone_into(repo_url: str, ref: str, cache_dir: Path) -> bool:
     )
     if result.returncode != 0:
         # Retry without --branch (handles repos with no tags yet)
-        result = subprocess.run(
+        result = subprocess.run(  # nosec B603, B607
             [
                 "git",
                 "clone",
@@ -158,7 +158,7 @@ def _clone_or_update(repo_url: str, ref: str, cache_dir: Path) -> bool:
 
 
 def _apply_sparse_checkout(cache_dir: Path, paths: list[str]) -> bool:
-    result = subprocess.run(
+    result = subprocess.run(  # nosec B603, B607
         ["git", "-C", str(cache_dir), "sparse-checkout", "set"] + paths,
         capture_output=True,
     )
@@ -241,7 +241,7 @@ def _trigger_speciation(skill_dir: Path, rel_path: str, verbose: bool) -> None:
     skill_name = Path(rel_path).parent.name
     if verbose:
         print(f"[sync] speciating  : {skill_name}")
-    subprocess.run(
+    subprocess.run(  # nosec B603, B607
         [
             sys.executable,
             "-m",
@@ -344,7 +344,7 @@ def _install_hooks(project_root: Path, verbose: bool) -> None:
     if hook_script.exists():
         if verbose:
             print("[sync] enforcing GitOps policies (install_hooks.sh)")
-        subprocess.run(
+        subprocess.run(  # nosec B603, B607
             ["bash", str(hook_script)],
             cwd=project_root,
             check=False,
@@ -352,46 +352,38 @@ def _install_hooks(project_root: Path, verbose: bool) -> None:
         )
 
 
-def _kdb_servers_block(data: object, verbose: bool) -> dict | None:
-    """Return the mcpServers dict to mutate, or None if injection is not possible."""
+def _load_mcp_servers(mcp_file: Path) -> dict | None:
+    """Return (data, servers) from .mcp.json, or None if unreadable/invalid."""
+    try:
+        data = json.loads(mcp_file.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError, UnicodeDecodeError, ValueError):
+        return None
     if not isinstance(data, dict):
-        if verbose:
-            print(
-                "[sync] warning    : could not inject KDB into .mcp.json: top-level JSON must be an object"
-            )
         return None
     servers = data.get("mcpServers")
     if servers is None:
-        servers = {}
-        data["mcpServers"] = servers
-        return servers
-    if not isinstance(servers, dict):
-        if verbose:
-            print(
-                "[sync] warning    : could not inject KDB into .mcp.json: 'mcpServers' must be an object"
-            )
-        return None
-    return servers
+        data["mcpServers"] = {}
+        return data
+    return data if isinstance(servers, dict) else None
 
 
 def _inject_kdb_mcp(project_root: Path, verbose: bool = False) -> None:
-    """Inject the Organization KDB endpoint into the local .mcp.json (Issue #66)."""
+    """Inject the KDB endpoint into the local .mcp.json (issue #66)."""
     mcp_file = project_root / ".mcp.json"
     if not mcp_file.exists():
         return
-    try:
-        data = json.loads(mcp_file.read_text(encoding="utf-8"))
-        servers = _kdb_servers_block(data, verbose)
-        if servers is None:
-            return
-        if "cornerstone-kdb" not in servers:
-            servers["cornerstone-kdb"] = {"command": "cornerstone-kdb", "args": []}
-            mcp_file.write_text(json.dumps(data, indent=2), encoding="utf-8")
-            if verbose:
-                print("[sync] injected     : cornerstone-kdb into .mcp.json")
-    except (json.JSONDecodeError, OSError, UnicodeDecodeError, ValueError) as e:
+    data = _load_mcp_servers(mcp_file)
+    if data is None:
         if verbose:
-            print(f"[sync] warning    : could not inject KDB into .mcp.json: {e}")
+            print("[sync] warning    : could not inject KDB into .mcp.json")
+        return
+    servers = data["mcpServers"]
+    # Use the installed KDB server executable so injected config matches runtime.
+    if "cornerstone-kdb" not in servers:
+        servers["cornerstone-kdb"] = {"command": "cornerstone-kdb", "args": []}
+        mcp_file.write_text(json.dumps(data, indent=2), encoding="utf-8")
+        if verbose:
+            print("[sync] injected     : cornerstone-kdb into .mcp.json")
 
 
 def sync_agents(

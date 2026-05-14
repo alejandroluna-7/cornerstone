@@ -13,7 +13,7 @@ Claude Code prepends it to the next user prompt.
 """
 
 import json
-import subprocess
+import subprocess  # nosec B404
 import sys
 from pathlib import Path
 
@@ -21,7 +21,7 @@ from pathlib import Path
 def _context_file(cwd: Path) -> str:
     """Pick the right AGENTS context file based on modified file paths."""
     try:
-        result = subprocess.run(
+        result = subprocess.run(  # nosec B603, B607
             ["git", "status", "--porcelain"],
             capture_output=True,
             text=True,

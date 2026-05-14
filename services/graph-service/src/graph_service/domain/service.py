@@ -5,6 +5,7 @@ All edge keys use "from"/"to" (test fixture convention).
 """
 
 import datetime
+import sqlite3
 from typing import Any
 
 # External system keywords that flag an SP as having non-reversible side effects
@@ -178,3 +179,44 @@ class GraphService:
             "node_count": meta.get("node_count"),
             "source_path": meta.get("source_path"),
         }
+
+    # ── ad-hoc query ──────────────────────────────────────────────────────────
+
+    def query_graph(self, db_name: str, sql: str) -> dict:
+        normalized = sql.strip().upper()
+        if not (normalized.startswith("SELECT") or normalized.startswith("WITH")):
+            raise ValueError(f"query_graph only accepts SELECT or WITH queries, got: {sql!r}")
+        graph = self._store.load(db_name)
+        conn = sqlite3.connect(":memory:")
+        conn.row_factory = sqlite3.Row
+        try:
+            conn.execute("CREATE TABLE nodes (id TEXT)")
+            conn.execute(
+                "CREATE TABLE edges "
+                "(from_node TEXT, to_node TEXT, type TEXT, "
+                "operation TEXT, schema TEXT, detail TEXT)"
+            )
+            conn.executemany(
+                "INSERT INTO nodes VALUES (?)",
+                [(n.get("id", ""),) for n in graph.get("nodes", [])],
+            )
+            conn.executemany(
+                "INSERT INTO edges VALUES (?,?,?,?,?,?)",
+                [
+                    (
+                        e.get("from", ""),
+                        e.get("to", ""),
+                        e.get("type", ""),
+                        e.get("operation", ""),
+                        e.get("schema", ""),
+                        e.get("detail", ""),
+                    )
+                    for e in graph.get("edges", [])
+                ],
+            )
+            # Enforce read-only — mutations raise OperationalError after this point
+            conn.execute("PRAGMA query_only = ON")
+            rows = [dict(row) for row in conn.execute(sql)]
+        finally:
+            conn.close()
+        return {"db_name": db_name, "sql": sql, "rows": rows, "row_count": len(rows)}
