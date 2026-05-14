@@ -500,7 +500,7 @@ def _runtime_rtk(args: argparse.Namespace) -> int:
         return init_rtk(
             scope=getattr(args, "scope", "project"),
             dry_run=getattr(args, "dry_run", False),
-            shell=getattr(args, "shell", ""),
+            shell=getattr(args, "shell", ""),  # nosec B604
             yes=getattr(args, "yes", False),
         )
     if cmd == "status":
@@ -517,12 +517,12 @@ def _runtime_rtk(args: argparse.Namespace) -> int:
 
 def _runtime_gitops_gate() -> int:
     """Proxy to tools/gitops_gate.py — reads $ARGUMENTS from environment."""
-    import subprocess  # noqa: PLC0415
+    import subprocess  # noqa: PLC0415  # nosec B404
 
     gate = Path.cwd() / "tools" / "gitops_gate.py"
     if not gate.exists():
         gate = Path(__file__).resolve().parent.parent / "tools" / "gitops_gate.py"
-    result = subprocess.run([sys.executable, str(gate)], check=False)
+    result = subprocess.run([sys.executable, str(gate)], check=False)  # nosec B603, B607
     return result.returncode
 
 

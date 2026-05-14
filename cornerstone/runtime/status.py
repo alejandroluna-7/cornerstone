@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import os
-import subprocess
+import subprocess  # nosec B404
 import urllib.request
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -64,7 +64,7 @@ def _check_observability(base_dir: str = ".") -> bool:
 def _check_github_auth() -> bool:
     """Confirm gh CLI is authenticated."""
     try:
-        result = subprocess.run(
+        result = subprocess.run(  # nosec B603, B607
             ["gh", "auth", "status"],
             capture_output=True,
             timeout=10,

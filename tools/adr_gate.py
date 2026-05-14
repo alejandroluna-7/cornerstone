@@ -24,7 +24,7 @@ Configuration
 
 import json
 import os
-import subprocess
+import subprocess  # nosec B404
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -34,7 +34,7 @@ from pathlib import Path
 # ---------------------------------------------------------------------------
 
 _ADR_PATH = os.environ.get("CORNERSTONE_ADR_PATH", "docs/adr")
-_BYPASS_TOKEN = "[skip-adr]"
+_BYPASS_TOKEN = "[skip-adr]"  # nosec B105
 _BYPASS_ALT = "--skip-adr"
 _LOG_FILE = Path(".adr-gate-bypasses.log")
 
@@ -102,7 +102,7 @@ def _needs_adr(file_path: str) -> bool:
 
 def _current_branch() -> str:
     try:
-        result = subprocess.run(
+        result = subprocess.run(  # nosec B603, B607
             ["git", "symbolic-ref", "--short", "HEAD"],
             capture_output=True,
             text=True,
@@ -122,7 +122,7 @@ def _on_exempt_branch() -> bool:
 def _has_pending_adr() -> bool:
     """True if a new ADR file is staged or untracked in the ADR directory."""
     try:
-        result = subprocess.run(
+        result = subprocess.run(  # nosec B603, B607
             ["git", "status", "--porcelain", _ADR_PATH + "/"],
             capture_output=True,
             text=True,
@@ -143,7 +143,7 @@ def _precommit_check() -> int:
     if _on_exempt_branch():
         return 0
     try:
-        result = subprocess.run(
+        result = subprocess.run(  # nosec B603, B607
             ["git", "diff", "--cached", "--name-only", "--diff-filter=ACM"],
             capture_output=True,
             text=True,

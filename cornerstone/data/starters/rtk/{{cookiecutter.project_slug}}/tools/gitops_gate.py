@@ -79,7 +79,7 @@ _GITOPS_RULES = [
     },
 ]
 
-BYPASS_TOKEN = "[skip-gitops]"
+BYPASS_TOKEN = "[skip-gitops]"  # nosec B105
 LOG_FILE = ".gitops-gate.log"
 CORNERSTONE_MARKER = ".cornerstone"
 

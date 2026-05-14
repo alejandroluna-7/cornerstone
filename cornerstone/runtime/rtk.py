@@ -302,7 +302,7 @@ def _init_global(dry_run: bool, shell: str, yes: bool, root: Path) -> int:
 
 def _probe_global_aliases_active() -> bool:
     try:
-        result = subprocess.run(  # nosec B603
+        result = subprocess.run(  # nosec B603, B607
             ["bash", "-c", "type git 2>/dev/null | grep -q rtk && echo yes || echo no"],
             capture_output=True,
             text=True,

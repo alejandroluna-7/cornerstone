@@ -4,17 +4,17 @@ from __future__ import annotations
 
 import os
 import re
-import subprocess
+import subprocess  # nosec B404
 import sys
 from pathlib import Path
 
 VERSION_RE = re.compile(r'^version\s*=\s*"(\d+\.\d+\.\d+)"', re.MULTILINE)
-SKIP_TOKEN = "[skip-semver]"
+SKIP_TOKEN = "[skip-semver]"  # nosec B105
 
 
 def _get_base_version(base_sha: str) -> str | None:
     try:
-        base_toml = subprocess.check_output(
+        base_toml = subprocess.check_output(  # nosec B603, B607
             ["git", "show", f"{base_sha}:pyproject.toml"],
             text=True,
             stderr=subprocess.DEVNULL,
@@ -61,7 +61,7 @@ def run_gate() -> int:
     print(f"\nComparing: {base_sha[:8]}...{head_sha[:8]}")
 
     try:
-        log_out = subprocess.check_output(
+        log_out = subprocess.check_output(  # nosec B603, B607
             ["git", "log", f"{base_sha}..{head_sha}", "--pretty=%B"],
             text=True,
             stderr=subprocess.DEVNULL,

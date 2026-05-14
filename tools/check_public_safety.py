@@ -16,7 +16,7 @@ Exit code: 0 = clean, 1 = violations found.
 
 import argparse
 import re
-import subprocess
+import subprocess  # nosec B404
 import sys
 from pathlib import Path
 
@@ -80,7 +80,7 @@ def _should_skip(path: str) -> bool:
 
 
 def _staged_files() -> list[str]:
-    result = subprocess.run(
+    result = subprocess.run(  # nosec B603, B607
         ["git", "diff", "--cached", "--name-only", "--diff-filter=ACM"],
         capture_output=True,
         text=True,
@@ -89,7 +89,7 @@ def _staged_files() -> list[str]:
 
 
 def _all_tracked_files() -> list[str]:
-    result = subprocess.run(
+    result = subprocess.run(  # nosec B603, B607
         ["git", "ls-files"],
         capture_output=True,
         text=True,

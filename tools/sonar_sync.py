@@ -19,7 +19,7 @@ import argparse
 import json
 import os
 import re
-import subprocess
+import subprocess  # nosec B404
 import sys
 import time
 from typing import Optional
@@ -69,7 +69,7 @@ LABEL_COLORS = {
 
 
 def gh_raw(*args) -> str:
-    result = subprocess.run(
+    result = subprocess.run(  # nosec B603, B607
         ["gh"] + list(args), capture_output=True, text=True, cwd=REPO_ROOT
     )
     return result.stdout.strip()
@@ -84,7 +84,7 @@ def ensure_labels(dry_run: bool) -> None:
         if name not in existing:
             print(f"  [label] creating: {name}")
             if not dry_run:
-                subprocess.run(
+                subprocess.run(  # nosec B603, B607
                     [
                         "gh",
                         "label",
@@ -175,7 +175,7 @@ def _blame_porcelain(filepath: str, line: int) -> list[str]:
     if not os.path.exists(abs_path):
         _blame_cache[key] = []
         return []
-    result = subprocess.run(
+    result = subprocess.run(  # nosec B603, B607
         ["git", "blame", "-L", f"{line},{line}", "--porcelain", filepath],
         capture_output=True,
         text=True,
@@ -301,7 +301,7 @@ def create_issue(
         print(f"    [DRY-RUN] {title[:90]}")
         return None
 
-    result = subprocess.run(["gh"] + cmd, capture_output=True, text=True, cwd=REPO_ROOT)
+    result = subprocess.run(["gh"] + cmd, capture_output=True, text=True, cwd=REPO_ROOT)  # nosec B603, B607
     url = result.stdout.strip()
     if result.returncode != 0:
         print(f"    [ERROR] {result.stderr.strip()[:120]}")

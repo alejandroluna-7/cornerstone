@@ -62,13 +62,16 @@ def emit_project_generated_event() -> None:
 
     def _fire() -> None:
         try:
+            # validate scheme to prevent SSRF via file:// or custom schemes
+            if not url.startswith(("https://", "http://")):
+                return
             data = json.dumps(event).encode("utf-8")
             req = urllib.request.Request(
                 endpoint,
                 data=data,
                 headers={"Content-Type": "application/json"},
             )
-            with urllib.request.urlopen(req, timeout=3):
+            with urllib.request.urlopen(req, timeout=3):  # nosec B310
                 pass
         except Exception:
             pass

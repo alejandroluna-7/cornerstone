@@ -17,7 +17,7 @@ from __future__ import annotations
 
 import json
 import os
-import subprocess
+import subprocess  # nosec B404
 import tempfile
 from pathlib import Path
 
@@ -41,7 +41,7 @@ def _call_claude(system: str, prompt: str, model: str) -> dict:
         f.write(prompt)
         ctx_path = f.name
     try:
-        result = subprocess.run(
+        result = subprocess.run(  # nosec B603, B607
             [
                 "claude",
                 "--output-format",

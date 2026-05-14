@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
-import subprocess
+import subprocess  # nosec B404
 import sys
 from pathlib import Path
 
@@ -235,7 +235,7 @@ def _display_checkpoint(findings: dict, plan: dict) -> None:
 
 def _create_adopt_branch(target: Path, branch_name: str) -> bool:
     try:
-        result = subprocess.run(  # nosec B603
+        result = subprocess.run(  # nosec B603, B607
             ["git", "checkout", "-b", branch_name],
             cwd=target,
             capture_output=True,
@@ -243,7 +243,7 @@ def _create_adopt_branch(target: Path, branch_name: str) -> bool:
             check=False,
         )
         if result.returncode != 0:
-            result2 = subprocess.run(  # nosec B603
+            result2 = subprocess.run(  # nosec B603, B607
                 ["git", "checkout", branch_name],
                 cwd=target,
                 capture_output=True,

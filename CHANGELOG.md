@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.49.0] — 2026-05-13
+
+- `feat(ci)`: add pytest pre-push gate (ADR-0069)
+
 ## [0.48.1] — 2026-05-13
 
 - `fix(adr-gate)`: exempt hotfix/* branches and add pre-commit enforcement layer

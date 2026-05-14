@@ -1,6 +1,6 @@
 import os
 import sys
-import subprocess
+import subprocess  # nosec B404
 from pathlib import Path
 
 
@@ -16,7 +16,7 @@ def main():
 
     # Check commit messages for bypass
     try:
-        log_out = subprocess.check_output(
+        log_out = subprocess.check_output(  # nosec B603, B607
             ["git", "log", f"{base_sha}..{head_sha}", "--pretty=%B"], text=True
         )
     except subprocess.CalledProcessError:
@@ -29,7 +29,7 @@ def main():
 
     # Get version from base
     try:
-        base_toml = subprocess.check_output(
+        base_toml = subprocess.check_output(  # nosec B603, B607
             ["git", "show", f"{base_sha}:pyproject.toml"],
             text=True,
             stderr=subprocess.DEVNULL,

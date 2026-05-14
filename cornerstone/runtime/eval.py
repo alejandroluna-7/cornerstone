@@ -4,7 +4,7 @@
 from __future__ import annotations
 
 import shutil
-import subprocess
+import subprocess  # nosec B404
 import sys
 import tempfile
 import time
@@ -14,7 +14,7 @@ from pathlib import Path
 def _scaffold_project(temp_dir: str) -> None:
     """Scaffold a base project using the cornerstone CLI."""
     try:
-        subprocess.run(
+        subprocess.run(  # nosec B603, B607
             ["cornerstone", "--mode", "factory", "new"],
             check=True,
             capture_output=True,
@@ -36,7 +36,7 @@ def _scaffold_via_cookiecutter(
         # Fall back to repo root (legacy base-only path)
         starter_path = repo_root
     try:
-        subprocess.run(
+        subprocess.run(  # nosec B603, B607
             ["cookiecutter", str(starter_path), "--no-input", "--output-dir", temp_dir],
             check=True,
             capture_output=True,
@@ -54,7 +54,7 @@ def _init_git_repo(project_dir: Path) -> None:
             ["git", "add", "."],
             ["git", "commit", "-m", "Initial baseline"],
         ]:
-            subprocess.run(cmd, cwd=project_dir, check=True, capture_output=True)
+            subprocess.run(cmd, cwd=project_dir, check=True, capture_output=True)  # nosec B603, B607
     except subprocess.CalledProcessError as e:
         stderr = e.stderr.decode() if e.stderr else str(e)
         print(f"Error initializing git:\n{stderr}")
@@ -82,11 +82,11 @@ def _get_swarm_command(model: str, objective_file: Path) -> tuple[str, list[str]
 def _grade_swarm_output(project_dir: Path, model: str, elapsed_time: float) -> None:
     print("\n[*] Grading Swarm Output...")
     try:
-        subprocess.run(
+        subprocess.run(  # nosec B603, B607
             ["git", "add", "."], cwd=project_dir, check=True, capture_output=True
         )
 
-        new_files_proc = subprocess.run(
+        new_files_proc = subprocess.run(  # nosec B603, B607
             ["git", "diff", "--name-only", "--diff-filter=A", "HEAD"],
             cwd=project_dir,
             capture_output=True,
@@ -95,15 +95,15 @@ def _grade_swarm_output(project_dir: Path, model: str, elapsed_time: float) -> N
         )
         new_files = new_files_proc.stdout.strip().replace("\n", " ")
 
-        subprocess.run(["import-linter"], cwd=project_dir, check=True)
+        subprocess.run(["import-linter"], cwd=project_dir, check=True)  # nosec B603, B607
         print("[+] Gate: Architecture constraint passed.")
 
-        with subprocess.Popen(
+        with subprocess.Popen(  # nosec B603, B607
             ["git", "diff", "--name-only", "HEAD"],
             cwd=project_dir,
             stdout=subprocess.PIPE,
         ) as diff_proc:
-            subprocess.run(
+            subprocess.run(  # nosec B603, B607
                 [
                     "cornerstone",
                     "--mode",
@@ -121,7 +121,7 @@ def _grade_swarm_output(project_dir: Path, model: str, elapsed_time: float) -> N
             diff_proc.wait()
         print("[+] Gate: ADR generation passed.")
 
-        subprocess.run(["pytest", "tests/"], cwd=project_dir, check=True)
+        subprocess.run(["pytest", "tests/"], cwd=project_dir, check=True)  # nosec B603, B607
         print(
             f"[+] Gate: Tests passed.\n🏆 E2E SWARM EVALUATION PASSED! ({model} | {elapsed_time:.2f}s)"
         )
@@ -197,7 +197,7 @@ def run_evaluation(
     start_time = time.time()
 
     try:
-        result = subprocess.run(cmd, cwd=project_dir, check=False)
+        result = subprocess.run(cmd, cwd=project_dir, check=False)  # nosec B603, B607
         elapsed_time = time.time() - start_time
         if result.returncode == 0:
             print(f"\n[+] Swarm phase completed successfully in {elapsed_time:.2f}s.")

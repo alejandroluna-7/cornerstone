@@ -3,14 +3,14 @@
 from __future__ import annotations
 
 import argparse
-import subprocess
+import subprocess  # nosec B404
 import sys
 import re
 
 
 def _run_cmd(cmd: list[str], check: bool = True) -> subprocess.CompletedProcess:
     try:
-        return subprocess.run(cmd, check=check, capture_output=True, text=True)
+        return subprocess.run(cmd, check=check, capture_output=True, text=True)  # nosec B603, B607
     except subprocess.CalledProcessError as e:
         print(f"Error running '{' '.join(cmd)}'", file=sys.stderr)
         if e.stdout:

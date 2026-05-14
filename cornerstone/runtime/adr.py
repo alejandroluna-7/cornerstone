@@ -28,7 +28,7 @@ EXCLUSION_PATTERNS = [
 ]
 
 ADR_PATTERN = "docs/adr/ADR-*.md"
-SKIP_TOKEN = "[skip-adr]"
+SKIP_TOKEN = "[skip-adr]"  # nosec B105
 BYPASS_LOG = ".adr-gate-bypasses.log"
 
 

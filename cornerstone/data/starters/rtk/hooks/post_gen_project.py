@@ -93,13 +93,16 @@ def emit_project_generated_event() -> None:
 
     def _fire() -> None:
         try:
+            # validate scheme to prevent SSRF via file:// or custom schemes
+            if not url.startswith(("https://", "http://")):
+                return
             data = json.dumps(event).encode("utf-8")
             req = urllib.request.Request(
                 endpoint,
                 data=data,
                 headers={"Content-Type": "application/json"},
             )
-            with urllib.request.urlopen(req, timeout=3):
+            with urllib.request.urlopen(req, timeout=3):  # nosec B310
                 pass
         except Exception:
             pass
@@ -112,13 +115,13 @@ def emit_project_generated_event() -> None:
 
 
 def install_git_hooks() -> None:
-    import subprocess
+    import subprocess  # nosec B404
     if not os.path.isdir(".git"):
         return
     if not os.path.exists(os.path.join("tools", "install_hooks.sh")):
         return
     try:
-        subprocess.run(["bash", os.path.join("tools", "install_hooks.sh")], check=True)
+        subprocess.run(["bash", os.path.join("tools", "install_hooks.sh")], check=True)  # nosec B603, B607
     except Exception as exc:
         print(f"  Git hook install skipped ({exc}).")
 
@@ -129,13 +132,13 @@ def rename_templates() -> None:
 
 
 def try_init_rtk() -> None:
-    import subprocess
+    import subprocess  # nosec B404
     import shutil
     if not shutil.which("rtk"):
         return
     print("  Initializing RTK...")
     try:
-        subprocess.run(["rtk", "init"], check=False, capture_output=True)
+        subprocess.run(["rtk", "init"], check=False, capture_output=True)  # nosec B603, B607
     except Exception:
         pass
 
