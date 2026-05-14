@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.53.1] — 2026-05-14
+
+- `fix(test)`: align test suites with new internal signatures and resolve lint errors
+
 ## [0.53.0] — 2026-05-14
 
 - `feat(quality)`: add pre-commit empty-file check (ADR-0076)
