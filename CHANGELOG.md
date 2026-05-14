@@ -7,6 +7,14 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.26.11] — 2026-05-13
+
+- `fix(quality)`: extract repeated string literals to module constants (SonarQube S1192)
+
+## [0.26.10] — 2026-05-13
+
+- `fix(quality)`: remove unused repo_url parameter from _fetch_into (SonarQube S1172)
+
 ## [0.26.9] — 2026-05-13
 
 - `fix(quality)`: merge nested if statements into single condition (SonarQube S1066)

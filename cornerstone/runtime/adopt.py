@@ -108,13 +108,13 @@ def is_in_warn_mode(root: Path) -> bool:
 def _run_phase1(target: Path) -> dict:
     logger.info("[adopt] Phase 1 — Archaeology")
     findings = detect_project(target)
-    logger.info(f"  language:          {findings['language']}")
-    logger.info(f"  frameworks:        {findings['frameworks'] or 'none detected'}")
-    logger.info(f"  has_tests:         {findings['has_tests']}")
-    logger.info(f"  has_ci:            {findings['has_ci']}")
-    logger.info(f"  has_adr:           {findings['has_adr']}")
-    logger.info(f"  architecture:      {findings['architecture_style']}")
-    logger.info(f"  recommended:       {findings['recommended_starter']}")
+    logger.info("  language:          %s", findings["language"])
+    logger.info("  frameworks:        %s", findings["frameworks"] or "none detected")
+    logger.info("  has_tests:         %s", findings["has_tests"])
+    logger.info("  has_ci:            %s", findings["has_ci"])
+    logger.info("  has_adr:           %s", findings["has_adr"])
+    logger.info("  architecture:      %s", findings["architecture_style"])
+    logger.info("  recommended:       %s", findings["recommended_starter"])
     return findings
 
 
@@ -123,7 +123,7 @@ def _run_phase2(findings: dict) -> dict:
 
     pattern = match_pattern(findings)
     if pattern:
-        logger.info(f"  ✓ Matched pattern: {pattern['id']}")
+        logger.info("  ✓ Matched pattern: %s", pattern["id"])
 
     steps: list[dict] = []
 
@@ -210,8 +210,8 @@ def _run_phase2(findings: dict) -> dict:
         "steps": steps,
         "missing_tests": not findings["has_tests"],
     }
-    logger.info(f"  target_starter:    {plan['target_starter']}")
-    logger.info(f"  migration_steps:   {len(steps)}")
+    logger.info("  target_starter:    %s", plan["target_starter"])
+    logger.info("  migration_steps:   %s", len(steps))
     return plan
 
 
@@ -273,8 +273,8 @@ def _run_phase5(target: Path, plan: dict) -> int:
     _write_marker(target, data)
 
     logger.info(
-        f"  ✓ .cornerstone written — starter={plan['target_starter']}, "
-        "adoption_stage=phase-5"
+        "  ✓ .cornerstone written — starter=%s, adoption_stage=phase-5",
+        plan["target_starter"],
     )
     logger.info("  ✓ Gates in WARN mode. Run 'cornerstone doctor' to track graduation.")
     return 0
@@ -335,7 +335,7 @@ def adopt_project(
         logger.info("[adopt] Project is already fully governed. Nothing to do.")
         return 0
 
-    logger.info(f"[adopt] Starting brownfield adoption for: {target}")
+    logger.info("[adopt] Starting brownfield adoption for: %s", target)
     findings, plan = _load_or_run_archaeology(target, plan_only)
 
     if plan_only:
