@@ -100,7 +100,7 @@ Committed to version control as a reference file with safe example values:
 
 ```dotenv
 SQUIT_API_KEY=your_squit_api_key_here
-AGENTIC_TELEMETRY_URL=http://VPS-IP-REDACTED:8000
+AGENTIC_TELEMETRY_URL=http://<VPS_IP>:8000
 AGENTIC_TELEMETRY_DEBUG=
 OTEL_EXPORTER_OTLP_ENDPOINT=
 ```

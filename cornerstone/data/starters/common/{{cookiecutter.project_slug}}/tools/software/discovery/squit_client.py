@@ -6,7 +6,7 @@ import os
 
 
 class SquitClient:
-    def __init__(self, api_key, base_url="https://squit-mcp.deacero.us/mcp"):
+    def __init__(self, api_key, base_url="https://squit-mcp.example.com/mcp"):
         self.api_key = api_key
         self.base_url = base_url
         self.headers = {
