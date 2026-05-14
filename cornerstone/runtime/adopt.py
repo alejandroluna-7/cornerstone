@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
-import subprocess
+import subprocess  # nosec B404
 import sys
 from pathlib import Path
 
@@ -22,6 +22,8 @@ ADOPTION_STAGES = (
     "coverage-enforced",
     "graduated",
 )
+
+_MARKER_FILE = ".cornerstone"
 
 _WARN_STAGES = frozenset({"pre-adoption", "phase-4", "phase-5"})
 
@@ -43,7 +45,7 @@ def _get_tree_hash(root: Path) -> str:
         ".agents",
         ".swarm",
         "node_modules",
-        ".cornerstone",
+        _MARKER_FILE,
     }
 
     for path in sorted(root.rglob("*")):
@@ -61,7 +63,7 @@ def _get_tree_hash(root: Path) -> str:
 
 
 def _read_marker(root: Path) -> dict:
-    marker_path = root / ".cornerstone"
+    marker_path = root / _MARKER_FILE
     if not marker_path.exists():
         return {}
     try:
@@ -71,7 +73,7 @@ def _read_marker(root: Path) -> dict:
 
 
 def _write_marker(root: Path, data: dict) -> None:
-    (root / ".cornerstone").write_text(
+    (root / _MARKER_FILE).write_text(
         json.dumps(data, indent=2) + "\n", encoding="utf-8"
     )
 
@@ -106,13 +108,13 @@ def is_in_warn_mode(root: Path) -> bool:
 def _run_phase1(target: Path) -> dict:
     logger.info("[adopt] Phase 1 — Archaeology")
     findings = detect_project(target)
-    logger.info(f"  language:          {findings['language']}")
-    logger.info(f"  frameworks:        {findings['frameworks'] or 'none detected'}")
-    logger.info(f"  has_tests:         {findings['has_tests']}")
-    logger.info(f"  has_ci:            {findings['has_ci']}")
-    logger.info(f"  has_adr:           {findings['has_adr']}")
-    logger.info(f"  architecture:      {findings['architecture_style']}")
-    logger.info(f"  recommended:       {findings['recommended_starter']}")
+    logger.info("  language:          %s", findings["language"])
+    logger.info("  frameworks:        %s", findings["frameworks"] or "none detected")
+    logger.info("  has_tests:         %s", findings["has_tests"])
+    logger.info("  has_ci:            %s", findings["has_ci"])
+    logger.info("  has_adr:           %s", findings["has_adr"])
+    logger.info("  architecture:      %s", findings["architecture_style"])
+    logger.info("  recommended:       %s", findings["recommended_starter"])
     return findings
 
 
@@ -121,7 +123,7 @@ def _run_phase2(findings: dict) -> dict:
 
     pattern = match_pattern(findings)
     if pattern:
-        logger.info(f"  ✓ Matched pattern: {pattern['id']}")
+        logger.info("  ✓ Matched pattern: %s", pattern["id"])
 
     steps: list[dict] = []
 
@@ -208,8 +210,8 @@ def _run_phase2(findings: dict) -> dict:
         "steps": steps,
         "missing_tests": not findings["has_tests"],
     }
-    logger.info(f"  target_starter:    {plan['target_starter']}")
-    logger.info(f"  migration_steps:   {len(steps)}")
+    logger.info("  target_starter:    %s", plan["target_starter"])
+    logger.info("  migration_steps:   %s", len(steps))
     return plan
 
 
@@ -235,7 +237,7 @@ def _display_checkpoint(findings: dict, plan: dict) -> None:
 
 def _create_adopt_branch(target: Path, branch_name: str) -> bool:
     try:
-        result = subprocess.run(  # nosec B603
+        result = subprocess.run(  # nosec B603, B607
             ["git", "checkout", "-b", branch_name],
             cwd=target,
             capture_output=True,
@@ -243,7 +245,7 @@ def _create_adopt_branch(target: Path, branch_name: str) -> bool:
             check=False,
         )
         if result.returncode != 0:
-            result2 = subprocess.run(  # nosec B603
+            result2 = subprocess.run(  # nosec B603, B607
                 ["git", "checkout", branch_name],
                 cwd=target,
                 capture_output=True,
@@ -271,8 +273,8 @@ def _run_phase5(target: Path, plan: dict) -> int:
     _write_marker(target, data)
 
     logger.info(
-        f"  ✓ .cornerstone written — starter={plan['target_starter']}, "
-        "adoption_stage=phase-5"
+        "  ✓ .cornerstone written — starter=%s, adoption_stage=phase-5",
+        plan["target_starter"],
     )
     logger.info("  ✓ Gates in WARN mode. Run 'cornerstone doctor' to track graduation.")
     return 0
@@ -333,7 +335,7 @@ def adopt_project(
         logger.info("[adopt] Project is already fully governed. Nothing to do.")
         return 0
 
-    logger.info(f"[adopt] Starting brownfield adoption for: {target}")
+    logger.info("[adopt] Starting brownfield adoption for: %s", target)
     findings, plan = _load_or_run_archaeology(target, plan_only)
 
     if plan_only:

@@ -7,6 +7,18 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.45.3] — 2026-05-14
+
+- `fix(quality)`: sanitize public safety violations (ADR-0066)
+- `fix(quality)`: extract repeated string literals to module constants (SonarQube S1192)
+- `fix(quality)`: remove unused repo_url parameter from _fetch_into (SonarQube S1172)
+- `fix(quality)`: merge nested if statements into single condition (SonarQube S1066)
+- `fix(quality)`: replace reluctant quantifier with negative-lookahead (SonarQube S6019)
+- `fix(quality)`: _init_project returns 1 on OSError (SonarQube S3516)
+- `fix(quality)`: remove unused function parameters (SonarQube S1172)
+- `feat(design)`: add DeAcero DESIGN.md spec as agent skill (ADR-0062)
+- `docs(adr)`: ADR-0063 — MCP Registration Protocol with crisol-gateway
+
 ## [0.45.2] — 2026-05-12
 
 - `fix(upgrade)`: handle EOFError and add --yes flag for non-interactive use (ADR-0056)
@@ -343,7 +355,7 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ## [0.4.3] — 2026-03-27
 
-- `fix(lint)`: enforce cognitive complexity < 12 across all python files
+- `fix(quality)`: enforce cognitive complexity < 12 across all python files
 
 ## [0.4.2] — 2026-03-27
 

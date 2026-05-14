@@ -6,6 +6,9 @@ import os
 from pathlib import Path
 
 
+_MARKER_FILE = ".cornerstone"
+
+
 class ContextMode(enum.Enum):
     FACTORY = "factory"
     RUNTIME = "runtime"
@@ -19,7 +22,7 @@ def find_project_root(cwd: Path | None = None) -> Path | None:
     """Walk upward from cwd; return first directory containing .cornerstone."""
     start = Path(cwd or Path.cwd()).resolve()
     for directory in [start, *start.parents]:
-        if (directory / ".cornerstone").exists():
+        if (directory / _MARKER_FILE).exists():
             return directory
     return None
 
@@ -54,7 +57,7 @@ def _detect_override(cwd: Path | None, mode_override: str) -> tuple[ContextMode,
 def _detect_by_walk(cwd: Path | None) -> tuple[ContextMode, Path]:
     start = _resolved(cwd)
     for directory in [start, *start.parents]:
-        if (directory / ".cornerstone").exists():
+        if (directory / _MARKER_FILE).exists():
             return ContextMode.RUNTIME, directory
         if (directory / "starters.yml").exists():
             return ContextMode.FACTORY, directory

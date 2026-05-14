@@ -15,7 +15,7 @@ Cornerstone es el punto de entrada operativo hacia la **Fase F3 "Agents operate"
 
 ## Contexto estratégico
 
-DeAcero opera **250+ instancias SQL Server** (versiones 2005-2019), **645 repositorios Bitbucket** en 47 proyectos, **~13 millones de líneas de código** predominantemente en C#/VB.NET, y **65 sistemas legacy** con tickets activos. La Plataforma de Datos y Analítica tiene como meta un **Índice de Madurez Analítica de 4.5 para 2026**.
+DeAcero opera **250+ instancias SQL Server** (versiones 2005-2019), **<REPO_COUNT> repos Bitbucket** en 47 proyectos, **~<LOC_COUNT> lines de código** predominantemente en C#/VB.NET, y **<LEGACY_COUNT> systems** con tickets activos. La Plataforma de Datos y Analítica tiene como meta un **Índice de Madurez Analítica de 4.5 para 2026**.
 
 El camino de modernización está estructurado en **4 fases** (F0-F3). Cornerstone habilita la fase primera, y ultima
 

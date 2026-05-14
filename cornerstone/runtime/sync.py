@@ -6,7 +6,7 @@ This module resolves those capabilities to git sparse-checkout paths,
 clones/updates the agents repo into .agents/_repo/, and copies the
 selected skill files into .agents/skills/.
 """
-# pylint: disable=subprocess-run-check,unused-argument,too-many-locals
+# pylint: disable=subprocess-run-check,too-many-locals
 
 from __future__ import annotations
 
@@ -20,6 +20,8 @@ from pathlib import Path
 _AGENTS_REPO_DEFAULT = "https://github.com/deagentic/cornerstone-agents"
 _AGENTS_CACHE_DIR = ".agents/_repo"
 _AGENTS_SKILLS_DIR = ".agents/skills"
+_SKILL_MARKER = "SKILL.md"
+_GIT_DEPTH = "--depth=1"
 
 # Capabilities whose integrations are auto-inferred (all pairwise combos)
 _INTEGRATION_SEPARATOR = "+"
@@ -97,10 +99,10 @@ def _is_cache_current(repo_url: str, ref: str, cache_dir: Path) -> bool:
     return remote == _local_head(cache_dir)
 
 
-def _fetch_into(repo_url: str, ref: str, cache_dir: Path) -> bool:
+def _fetch_into(ref: str, cache_dir: Path) -> bool:
     """Fetch the repo into an already-cloned cache_dir."""
     result = subprocess.run(
-        ["git", "-C", str(cache_dir), "fetch", "--depth=1", "origin", ref],
+        ["git", "-C", str(cache_dir), "fetch", _GIT_DEPTH, "origin", ref],
         capture_output=True,
     )
     if result.returncode != 0:
@@ -119,7 +121,7 @@ def _clone_into(repo_url: str, ref: str, cache_dir: Path) -> bool:
         [
             "git",
             "clone",
-            "--depth=1",
+            _GIT_DEPTH,
             "--filter=blob:none",
             "--sparse",
             "--branch",
@@ -135,7 +137,7 @@ def _clone_into(repo_url: str, ref: str, cache_dir: Path) -> bool:
             [
                 "git",
                 "clone",
-                "--depth=1",
+                _GIT_DEPTH,
                 "--filter=blob:none",
                 "--sparse",
                 repo_url,
@@ -151,7 +153,7 @@ def _clone_or_update(repo_url: str, ref: str, cache_dir: Path) -> bool:
     if _is_cache_current(repo_url, ref, cache_dir):
         return True  # fast path — nothing to do
     if (cache_dir / ".git").exists():
-        return _fetch_into(repo_url, ref, cache_dir)
+        return _fetch_into(ref, cache_dir)
     return _clone_into(repo_url, ref, cache_dir)
 
 
@@ -176,7 +178,7 @@ def _copy_skills(cache_dir: Path, skills_dir: Path) -> int:
         if not layer_dir.is_dir():
             continue
         # Find all directories that contain a SKILL.md (these are our skill packages)
-        for skill_marker in layer_dir.rglob("SKILL.md"):
+        for skill_marker in layer_dir.rglob(_SKILL_MARKER):
             skill_source_dir = skill_marker.parent
             rel = skill_source_dir.relative_to(layer_dir)
             dest = skills_dir / rel
@@ -197,7 +199,7 @@ def _snapshot_skills(skills_dir: Path) -> dict[str, str]:
         return {}
     return {
         str(f.relative_to(skills_dir)): f.read_text(encoding="utf-8")
-        for f in skills_dir.rglob("SKILL.md")
+        for f in skills_dir.rglob(_SKILL_MARKER)
     }
 
 
@@ -248,7 +250,7 @@ def _trigger_speciation(skill_dir: Path, rel_path: str, verbose: bool) -> None:
             "agent",
             skill_name,
             "--evolve",
-            str(skill_dir / "SKILL.md"),
+            str(skill_dir / _SKILL_MARKER),
             "--skills-root",
             str(skill_dir.parent),
         ],
@@ -350,6 +352,48 @@ def _install_hooks(project_root: Path, verbose: bool) -> None:
         )
 
 
+def _kdb_servers_block(data: object, verbose: bool) -> dict | None:
+    """Return the mcpServers dict to mutate, or None if injection is not possible."""
+    if not isinstance(data, dict):
+        if verbose:
+            print(
+                "[sync] warning    : could not inject KDB into .mcp.json: top-level JSON must be an object"
+            )
+        return None
+    servers = data.get("mcpServers")
+    if servers is None:
+        servers = {}
+        data["mcpServers"] = servers
+        return servers
+    if not isinstance(servers, dict):
+        if verbose:
+            print(
+                "[sync] warning    : could not inject KDB into .mcp.json: 'mcpServers' must be an object"
+            )
+        return None
+    return servers
+
+
+def _inject_kdb_mcp(project_root: Path, verbose: bool = False) -> None:
+    """Inject the Organization KDB endpoint into the local .mcp.json (Issue #66)."""
+    mcp_file = project_root / ".mcp.json"
+    if not mcp_file.exists():
+        return
+    try:
+        data = json.loads(mcp_file.read_text(encoding="utf-8"))
+        servers = _kdb_servers_block(data, verbose)
+        if servers is None:
+            return
+        if "cornerstone-kdb" not in servers:
+            servers["cornerstone-kdb"] = {"command": "cornerstone-kdb", "args": []}
+            mcp_file.write_text(json.dumps(data, indent=2), encoding="utf-8")
+            if verbose:
+                print("[sync] injected     : cornerstone-kdb into .mcp.json")
+    except (json.JSONDecodeError, OSError, UnicodeDecodeError, ValueError) as e:
+        if verbose:
+            print(f"[sync] warning    : could not inject KDB into .mcp.json: {e}")
+
+
 def sync_agents(
     project_root: Path | None = None,
     repo_url: str | None = None,
@@ -416,6 +460,7 @@ def sync_agents(
 
     _mirror_to_clients(skills_dir, root, verbose)
     _write_last_sync(root)
+    _inject_kdb_mcp(root, verbose)
 
     return 0
 
@@ -441,7 +486,7 @@ def _copy_layer(layer_dir: Path, skills_dir: Path) -> int:
     if not layer_dir.is_dir():
         return 0
     count = 0
-    for skill_marker in layer_dir.rglob("SKILL.md"):
+    for skill_marker in layer_dir.rglob(_SKILL_MARKER):
         skill_source_dir = skill_marker.parent
         rel = skill_source_dir.relative_to(layer_dir)
         dest = skills_dir / rel
@@ -497,5 +542,6 @@ def sync_local(
 
     _mirror_to_clients(skills_dir, root, verbose)
     _write_last_sync(root)
+    _inject_kdb_mcp(root, verbose)
 
     return 0

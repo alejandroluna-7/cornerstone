@@ -27,7 +27,7 @@ graph TB
         subgraph legacy["Sistemas Legacy"]
             SQL["250+ instancias SQL Server\n2005-2019"]
             APPS["65 sistemas\n~13M líneas C#/VB.NET"]
-            BB["645 repos Bitbucket\n47 proyectos"]
+            BB["<REPO_COUNT> repos Bitbucket\n47 proyectos"]
         end
 
         subgraph modern["Plataforma Moderna (GCP)"]
@@ -146,7 +146,7 @@ Templates are the authoritative delivery vehicle for the full governance stack (
 - **CI/CD Pipeline (`ci.yml`)**: Enforces the ADR gate (`check_adr_gate.py`), Atomic Commits (`check_atomic_commit.py`), and Gitflow branching strategies natively using CLI subcommands.
 
 ### 7.2 Centralized Observability & Telemetry
-A central FastAPI + PostgreSQL service at `VPS-IP-REDACTED:8000` ingests telemetry.
+A central FastAPI + PostgreSQL service at `<VPS_IP>:8000` ingests telemetry.
 - **JSONB Schema**: A single `events` table accommodates 6 core event types: `project.generated`, `skill.invoked`, `tool.executed`, `ci.run`, `knowledge.created`, `knowledge.used` (ADR-0002).
 - **SDK (`.telemetry/`)**: Python decorators (`@skill_span`, `@tool_span`) emit data.
 - **Opt-In Mandate**: Activated exclusively via the `AGENTIC_TELEMETRY_URL` environment variable. If unconfigured, it fails silently to prevent breaking isolated CI pipelines (ADR-0003).
@@ -172,7 +172,7 @@ When operating on the Cornerstone framework itself, agents and developers must a
 
 ### Key Environment Variables (`.env`)
 - `SQUIT_API_KEY`: Auth for the SQUIT MCP semantic SQL search service.
-- `AGENTIC_TELEMETRY_URL`: Enables observability emission (e.g., `http://VPS-IP-REDACTED:8000`).
+- `AGENTIC_TELEMETRY_URL`: Enables observability emission (e.g., `http://<VPS_IP>:8000`).
 - `AGENTIC_TELEMETRY_DEBUG`: Set to `1` to force telemetry logs to stderr for debugging.
 
 ### Health and Diagnostics

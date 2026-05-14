@@ -11,7 +11,7 @@ version: "3.9"
 #
 # START:  docker compose --env-file .env up -d
 # LOGS:   docker compose logs -f sonarqube
-# URL:    http://VPS-IP-REDACTED:9000  (default login: admin / admin — change immediately)
+# URL:    http://<VPS_IP>:9000  (default login: admin / admin — change immediately)
 
 services:
   sonarqube-db:
