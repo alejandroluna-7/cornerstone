@@ -7,6 +7,18 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.50.1] — 2026-05-14
+
+- `refactor(skills)`: generalize deacero-design to brand-design (Community Edition)
+
+## [0.50.0] — 2026-05-14
+
+- `feat(arch)`: add proposed architecture mermaid diagrams
+
+## [0.49.8] — 2026-05-14
+
+- `refactor(quality)`: extract helpers to reduce CCR in check_hexagonal_structure
+
 ## [0.49.7] — 2026-05-13
 
 - `fix(docs)`: replace out-of-tree DESIGN.md link with ADR-0062 reference
