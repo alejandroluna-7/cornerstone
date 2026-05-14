@@ -156,9 +156,6 @@ def _add_runtime_commands(subparsers: argparse._SubParsersAction) -> None:
     )
     rtk_install_p.add_argument("--version", default="latest")
     rtk_install_p.add_argument("--dest", default="")
-    rtk_install_p.add_argument("--verify-sha256", default="")
-    rtk_install_p.add_argument("--offline", action="store_true")
-    rtk_install_p.add_argument("--mirror", default="")
     rtk_install_p.add_argument(
         "--source", default="", help="Local binary path (--method local)"
     )
@@ -467,17 +464,20 @@ def _runtime_emit_event() -> int:
 def _runtime_eval(args: argparse.Namespace) -> int:
     from cornerstone.runtime.eval import run_evaluation  # noqa: PLC0415
 
-    run_evaluation(
-        legacy_app_path=getattr(args, "legacy_app", "tests/fixtures/legacy_app"),
-        dry_run=getattr(args, "dry_run", False),
-        model=getattr(args, "model", ""),
-        starter=getattr(args, "starter", "base"),
-    )
+    try:
+        run_evaluation(
+            legacy_app_path=getattr(args, "legacy_app", "tests/fixtures/legacy_app"),
+            dry_run=getattr(args, "dry_run", False),
+            model=getattr(args, "model", ""),
+            starter=getattr(args, "starter", "base"),
+        )
+    except RuntimeError as e:
+        print(str(e), file=sys.stderr)
+        return 1
     return 0
 
 
 def _runtime_rtk(args: argparse.Namespace) -> int:
-    from pathlib import Path  # noqa: PLC0415
     from cornerstone.runtime.rtk import (  # noqa: PLC0415
         install_rtk,
         init_rtk,
@@ -491,9 +491,6 @@ def _runtime_rtk(args: argparse.Namespace) -> int:
             method=getattr(args, "method", "binary"),
             version=getattr(args, "version", "latest"),
             dest=Path(args.dest) if getattr(args, "dest", "") else None,
-            verify_sha256=getattr(args, "verify_sha256", ""),
-            offline=getattr(args, "offline", False),
-            mirror=getattr(args, "mirror", ""),
             source=getattr(args, "source", ""),
         )
     if cmd == "init":

@@ -87,7 +87,6 @@ def _check_skills_sync(base_dir: str = ".") -> bool:
 def _check_rtk(base_dir: str = ".") -> bool:
     """Return True if RTK is healthy or unconfigured (ADR-0058 §4, ADR-0046 pattern)."""
     from cornerstone.runtime.rtk import _read_rtk_marker, _probe_installed_version  # noqa: PLC0415
-    from pathlib import Path  # noqa: PLC0415
 
     root = Path(base_dir).resolve()
     rtk = _read_rtk_marker(root)
@@ -112,7 +111,6 @@ def _check_rtk(base_dir: str = ".") -> bool:
 def _rtk_detail(base_dir: str = ".") -> str:
     """Return a human-readable RTK status string for display."""
     from cornerstone.runtime.rtk import _read_rtk_marker, _probe_installed_version  # noqa: PLC0415
-    from pathlib import Path  # noqa: PLC0415
     import shutil  # noqa: PLC0415
 
     root = Path(base_dir).resolve()

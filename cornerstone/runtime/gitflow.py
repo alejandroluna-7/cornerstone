@@ -35,7 +35,6 @@ def run_gate() -> int:
 
     if base_ref == "main":
         # main only accepts staging, release/*, or hotfix/*
-        valid_prefixes = ("staging", _RELEASE_PREFIX, _HOTFIX_PREFIX)
         if not (
             head_ref == "staging"
             or head_ref.startswith((_RELEASE_PREFIX, _HOTFIX_PREFIX))

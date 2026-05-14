@@ -5,7 +5,6 @@ from __future__ import annotations
 
 import shutil
 import subprocess  # nosec B404
-import sys
 import tempfile
 import time
 from pathlib import Path
@@ -22,8 +21,7 @@ def _scaffold_project(temp_dir: str) -> None:
         )
     except subprocess.CalledProcessError as e:
         stderr = e.stderr.decode() if e.stderr else str(e)
-        print(f"Error scaffolding project:\n{stderr}")
-        sys.exit(1)
+        raise RuntimeError(f"Error scaffolding project:\n{stderr}") from e
 
 
 def _scaffold_via_cookiecutter(
@@ -43,8 +41,9 @@ def _scaffold_via_cookiecutter(
         )
     except subprocess.CalledProcessError as e:
         stderr = e.stderr.decode() if e.stderr else str(e)
-        print(f"Error executing cookiecutter for starter '{starter}':\n{stderr}")
-        sys.exit(1)
+        raise RuntimeError(
+            f"Error executing cookiecutter for starter '{starter}':\n{stderr}"
+        ) from e
 
 
 def _init_git_repo(project_dir: Path) -> None:
@@ -57,8 +56,7 @@ def _init_git_repo(project_dir: Path) -> None:
             subprocess.run(cmd, cwd=project_dir, check=True, capture_output=True)  # nosec B603, B607
     except subprocess.CalledProcessError as e:
         stderr = e.stderr.decode() if e.stderr else str(e)
-        print(f"Error initializing git:\n{stderr}")
-        sys.exit(1)
+        raise RuntimeError(f"Error initializing git:\n{stderr}") from e
 
 
 def _get_swarm_command(model: str, objective_file: Path) -> tuple[str, list[str]]:
@@ -141,7 +139,7 @@ def _run_evaluation_all(legacy_app_path: str, dry_run: bool, model: str) -> None
         try:
             run_evaluation(legacy_app_path, dry_run, model, starter=s)
             results[s] = "pass"
-        except SystemExit:
+        except RuntimeError:
             results[s] = "fail"
     print("\n[eval] Summary:")
     for s, r in results.items():
@@ -165,8 +163,7 @@ def run_evaluation(
     legacy_app_dir = repo_root / legacy_app_path
 
     if not legacy_app_dir.exists():
-        print(f"Error: Sandbox data not found at {legacy_app_dir}")
-        sys.exit(1)
+        raise RuntimeError(f"Error: Sandbox data not found at {legacy_app_dir}")
 
     temp_dir = tempfile.mkdtemp(prefix=f"swarm_eval_{starter}_")
     print(f"[*] Setting up sterile evaluation sandbox in {temp_dir}...")
@@ -204,7 +201,6 @@ def run_evaluation(
         else:
             print(f"\n[-] Swarm exited with an error after {elapsed_time:.2f}s.")
     except FileNotFoundError:
-        print(f"Error: '{cmd[0]}' CLI not found on PATH.")
-        sys.exit(1)
+        raise RuntimeError(f"Error: '{cmd[0]}' CLI not found on PATH.") from None
 
     _grade_swarm_output(project_dir, model, elapsed_time)
