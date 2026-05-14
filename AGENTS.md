@@ -64,7 +64,7 @@ mkdocs build --strict                               # docs (strict catches broke
 | DB schema, migrations, queries        | `database-expert`                           |
 | Reverse-engineer legacy code          | `software-archeologist`                     |
 | BDD characterization of legacy        | `characterization-tester`                   |
-| DeAcero UI generation, brand prototypes | `deacero-design`                          |
+| brand-design                          | UI generation, brand prototypes             | `brand-design`                            |
 
 ## 5. Universal Agent Runtime Rules (ADR-0038)
 
