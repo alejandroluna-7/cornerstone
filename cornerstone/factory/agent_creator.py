@@ -34,6 +34,8 @@ _DEFAULT_PROVIDER = "claude"
 _DEFAULT_MODEL = "claude-opus-4-6"
 
 _SOUL_TEMPLATE = Path(__file__).parent.parent / "data" / "agents" / "soul_template.md"
+_SKILL_MARKER = "SKILL.md"
+_MD_CODE_FENCE = "```markdown"
 
 # ---------------------------------------------------------------------------
 # Context assembly
@@ -60,7 +62,7 @@ def _build_context(
         f"## Skill: {skill_name}",
         "",
         "## soul.md (invariant specification — never changes without ADR)",
-        "```markdown",
+        _MD_CODE_FENCE,
         soul or "(no soul.md yet — derive invariants from skill content)",
         "```",
     ]
@@ -69,7 +71,7 @@ def _build_context(
         parts += [
             "",
             "## Current SKILL.md (old implementation)",
-            "```markdown",
+            _MD_CODE_FENCE,
             old_skill,
             "```",
         ]
@@ -78,7 +80,7 @@ def _build_context(
         parts += [
             "",
             "## Proposed SKILL.md (new implementation)",
-            "```markdown",
+            _MD_CODE_FENCE,
             new_skill,
             "```",
         ]
@@ -260,7 +262,7 @@ def _call_llm(system: str, context: str) -> dict:
 
 
 def _write_skill(skill_dir: Path, name: str, content: str) -> Path:
-    target = skill_dir.parent / name / "SKILL.md"
+    target = skill_dir.parent / name / _SKILL_MARKER
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(content, encoding="utf-8")
     return target
@@ -320,7 +322,7 @@ def run_agent_creator(
     """
     skill_dir = skills_root / skill_name
     soul_path = skill_dir / "soul.md"
-    old_skill_path = skill_dir / "SKILL.md"
+    old_skill_path = skill_dir / _SKILL_MARKER
     evals_path = skill_dir / "evals" / "evals.json"
 
     soul = _read_safe(soul_path)
@@ -411,7 +413,7 @@ def _apply_accept(
 ) -> None:
     if proposed_skill_path:
         skill_dir.mkdir(parents=True, exist_ok=True)
-        (skill_dir / "SKILL.md").write_text(new_skill, encoding="utf-8")
+        (skill_dir / _SKILL_MARKER).write_text(new_skill, encoding="utf-8")
         if verbose:
             print(f"[agent-creator] accepted : {proposed_skill_path.name}")
     if response.get("new_evals_json"):

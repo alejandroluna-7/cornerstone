@@ -23,6 +23,8 @@ ADOPTION_STAGES = (
     "graduated",
 )
 
+_MARKER_FILE = ".cornerstone"
+
 _WARN_STAGES = frozenset({"pre-adoption", "phase-4", "phase-5"})
 
 _WARN_GATES: dict[str, list[str]] = {
@@ -43,7 +45,7 @@ def _get_tree_hash(root: Path) -> str:
         ".agents",
         ".swarm",
         "node_modules",
-        ".cornerstone",
+        _MARKER_FILE,
     }
 
     for path in sorted(root.rglob("*")):
@@ -61,7 +63,7 @@ def _get_tree_hash(root: Path) -> str:
 
 
 def _read_marker(root: Path) -> dict:
-    marker_path = root / ".cornerstone"
+    marker_path = root / _MARKER_FILE
     if not marker_path.exists():
         return {}
     try:
@@ -71,7 +73,7 @@ def _read_marker(root: Path) -> dict:
 
 
 def _write_marker(root: Path, data: dict) -> None:
-    (root / ".cornerstone").write_text(
+    (root / _MARKER_FILE).write_text(
         json.dumps(data, indent=2) + "\n", encoding="utf-8"
     )
 

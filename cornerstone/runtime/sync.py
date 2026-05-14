@@ -20,6 +20,8 @@ from pathlib import Path
 _AGENTS_REPO_DEFAULT = "https://github.com/deagentic/cornerstone-agents"
 _AGENTS_CACHE_DIR = ".agents/_repo"
 _AGENTS_SKILLS_DIR = ".agents/skills"
+_SKILL_MARKER = "SKILL.md"
+_GIT_DEPTH = "--depth=1"
 
 # Capabilities whose integrations are auto-inferred (all pairwise combos)
 _INTEGRATION_SEPARATOR = "+"
@@ -100,7 +102,7 @@ def _is_cache_current(repo_url: str, ref: str, cache_dir: Path) -> bool:
 def _fetch_into(ref: str, cache_dir: Path) -> bool:
     """Fetch the repo into an already-cloned cache_dir."""
     result = subprocess.run(
-        ["git", "-C", str(cache_dir), "fetch", "--depth=1", "origin", ref],
+        ["git", "-C", str(cache_dir), "fetch", _GIT_DEPTH, "origin", ref],
         capture_output=True,
     )
     if result.returncode != 0:
@@ -119,7 +121,7 @@ def _clone_into(repo_url: str, ref: str, cache_dir: Path) -> bool:
         [
             "git",
             "clone",
-            "--depth=1",
+            _GIT_DEPTH,
             "--filter=blob:none",
             "--sparse",
             "--branch",
@@ -135,7 +137,7 @@ def _clone_into(repo_url: str, ref: str, cache_dir: Path) -> bool:
             [
                 "git",
                 "clone",
-                "--depth=1",
+                _GIT_DEPTH,
                 "--filter=blob:none",
                 "--sparse",
                 repo_url,
@@ -176,7 +178,7 @@ def _copy_skills(cache_dir: Path, skills_dir: Path) -> int:
         if not layer_dir.is_dir():
             continue
         # Find all directories that contain a SKILL.md (these are our skill packages)
-        for skill_marker in layer_dir.rglob("SKILL.md"):
+        for skill_marker in layer_dir.rglob(_SKILL_MARKER):
             skill_source_dir = skill_marker.parent
             rel = skill_source_dir.relative_to(layer_dir)
             dest = skills_dir / rel
@@ -197,7 +199,7 @@ def _snapshot_skills(skills_dir: Path) -> dict[str, str]:
         return {}
     return {
         str(f.relative_to(skills_dir)): f.read_text(encoding="utf-8")
-        for f in skills_dir.rglob("SKILL.md")
+        for f in skills_dir.rglob(_SKILL_MARKER)
     }
 
 
@@ -248,7 +250,7 @@ def _trigger_speciation(skill_dir: Path, rel_path: str, verbose: bool) -> None:
             "agent",
             skill_name,
             "--evolve",
-            str(skill_dir / "SKILL.md"),
+            str(skill_dir / _SKILL_MARKER),
             "--skills-root",
             str(skill_dir.parent),
         ],
@@ -389,7 +391,7 @@ def _copy_layer(layer_dir: Path, skills_dir: Path) -> int:
     if not layer_dir.is_dir():
         return 0
     count = 0
-    for skill_marker in layer_dir.rglob("SKILL.md"):
+    for skill_marker in layer_dir.rglob(_SKILL_MARKER):
         skill_source_dir = skill_marker.parent
         rel = skill_source_dir.relative_to(layer_dir)
         dest = skills_dir / rel

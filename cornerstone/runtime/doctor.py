@@ -11,6 +11,8 @@ from pathlib import Path
 from cornerstone.logger import get_logger
 from cornerstone.runtime.status import REQUIRED_ENV_KEYS
 
+_SETTINGS_FILENAME = "settings.json"
+
 logger = get_logger("cornerstone.doctor")
 
 
