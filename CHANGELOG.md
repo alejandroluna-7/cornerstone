@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.51.1] — 2026-05-14
+
+- `refactor(build)`: modernize subproject build backends [skip-adr]
+
 ## [0.51.0] — 2026-05-14
 
 - `feat(community)`: generalize branding, set Gemini default, and update CLI [skip-adr]
