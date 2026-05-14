@@ -11,6 +11,7 @@
   "graph_service_url": "",
   "squit_api_key": "",
   "agentic_telemetry_url": "",
+  "enable_rtk": false,
   "_copy_without_render": [
     ".github/workflows/ci.yml"
   ]

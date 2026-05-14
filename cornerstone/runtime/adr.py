@@ -48,6 +48,9 @@ def _split_file_list(raw: str) -> list[str]:
     return [_normalise(t) for t in raw.replace("\n", " ").split() if t.strip()]
 
 
+ORG_ADR_PATTERN = "docs/adr/org/ORG-ADR-*.md"
+
+
 def _is_excluded(path: str) -> bool:
     return any(fnmatch.fnmatch(path, pat) for pat in EXCLUSION_PATTERNS)
 
@@ -60,6 +63,10 @@ def _is_guarded(path: str) -> bool:
 
 def _is_new_adr(path: str) -> bool:
     return fnmatch.fnmatch(path, ADR_PATTERN)
+
+
+def _is_org_adr(path: str) -> bool:
+    return fnmatch.fnmatch(path, ORG_ADR_PATTERN)
 
 
 def _record_bypass(
@@ -89,6 +96,24 @@ def run_gate(
     print("=" * 60)
     print("ADR GATE — checking library source changes")
     print("=" * 60)
+
+    org_adr_offenders = list(
+        dict.fromkeys(
+            [f for f in changed_files if _is_org_adr(f)]
+            + [f for f in new_files if _is_org_adr(f)]
+        )
+    )
+    if org_adr_offenders:
+        print("\n[FAIL] Organization ADR Modification Detected")
+        print(
+            "Organization ADRs (ORG-ADR-*.md) are strictly managed by the Knowledge Database (KDB)."
+        )
+        print("They are synchronized globally and cannot be overridden locally.")
+        print(f"Offending files: {', '.join(org_adr_offenders)}")
+        print(
+            "\nFix: Use 'git restore' on these files and propose changes upstream in the cornerstone-kdb repository."
+        )
+        return 1
 
     guarded_changed = [f for f in changed_files if _is_guarded(f)]
     print(f"\nChanged files checked : {len(changed_files)}")
@@ -120,6 +145,22 @@ def run_gate(
     if new_adrs:
         print("\n[PASS] Library changes are accompanied by a new ADR. Gate open.")
         return 0
+
+    # Brownfield adoption: if the project is in a probationary stage, WARN not BLOCK.
+    try:
+        from cornerstone.runtime.adopt import is_in_warn_mode  # noqa: PLC0415
+
+        if is_in_warn_mode(Path.cwd()):
+            changed_list = "\n".join(f"  - {f}" for f in guarded_changed)
+            print(
+                f"\n[WARN] ADR gate running in WARN mode (brownfield adoption in progress).\n"
+                f"Changed library files (no ADR found):\n{changed_list}\n"
+                f"Gate will ENFORCE once adoption_stage reaches 'adr-enforced'.\n"
+                f"Run 'cornerstone doctor' to track adoption progress."
+            )
+            return 0
+    except ImportError:
+        pass
 
     changed_list = "\n".join(f"  - {f}" for f in guarded_changed)
     print(

@@ -34,7 +34,7 @@ def write_cornerstone_marker() -> None:
         "starter": "pipeline",
         "capabilities": ["common", "pipeline"],
         "agents_repo": "https://github.com/deagentic/cornerstone-agents",
-        "agents_ref": "master",
+        "agents_ref": "main",
         "cornerstone_version": "0.27.0",
         "generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z"),
     }
@@ -80,6 +80,29 @@ def rename_templates() -> None:
         os.rename("pyproject.toml.template", "pyproject.toml")
 
 
+def _write_rtk_block() -> None:
+    """Write RTK block into .cornerstone when enable_rtk is set (ADR-0058 §5c)."""
+    if "{{ cookiecutter.enable_rtk }}" not in ("True", "true", "1"):
+        return
+    try:
+        with open(".cornerstone", "r", encoding="utf-8") as f:
+            marker = json.load(f)
+        marker["rtk"] = {
+            "enabled": False,
+            "pinned_version": None,
+            "scope": "project",
+            "install_method": None,
+            "install_dest": "~/.local/bin/rtk",
+        }
+        with open(".cornerstone", "w", encoding="utf-8") as f:
+            json.dump(marker, f, indent=2)
+        print("  wrote: .cornerstone (+ rtk block)")
+        print("  RTK is configured but disabled by default.")
+        print("  To activate: cornerstone rtk install && cornerstone rtk init --scope project")
+    except (OSError, json.JSONDecodeError) as exc:
+        print(f"  Warning: could not add RTK block to .cornerstone ({exc})")
+
+
 def install_git_hooks() -> None:
     if not os.path.isdir(".git"):
         return
@@ -96,6 +119,7 @@ if __name__ == "__main__":
     for fp in FILES_TO_PATCH:
         patch_file(fp)
     write_cornerstone_marker()
+    _write_rtk_block()
     emit_event()
     rename_templates()
     install_git_hooks()

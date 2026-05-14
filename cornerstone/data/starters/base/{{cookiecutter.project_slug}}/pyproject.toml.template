@@ -21,6 +21,7 @@ dev = [
     "mkdocs-material>=9.0",
     "flake8>=7.0",
     "flake8-cognitive-complexity>=0.1",
+    "rtk",
 ]
 
 [build-system]

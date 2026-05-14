@@ -282,7 +282,7 @@ def _update_mkdocs_nav(project_root: Path, adrs: list[dict[str, str]]) -> None:
         new_section = f"{header_line}\n{child_indent}- Index: adr/index.md"
         for entry in adrs:
             label = f"ADR-{entry['number']}: {entry['title']}"
-            new_section += f"\n{child_indent}- \"{label}\": adr/{entry['filename']}"
+            new_section += f'\n{child_indent}- "{label}": adr/{entry["filename"]}'
 
         new_content = content[: match.start()] + new_section + content[match.end() :]
         if new_content != content:

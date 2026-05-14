@@ -49,3 +49,17 @@ def test_scaffold_project_tool_generates_project(tmp_path):
     result = scaffold_project_tool("base", "my-proj", str(tmp_path))
     assert isinstance(result, dict)
     assert result["status"] == "ok"
+
+
+# ---------------------------------------------------------------------------
+# serve_mcp — covered via mock
+# ---------------------------------------------------------------------------
+
+
+def test_serve_mcp_calls_mcp_run():
+    from unittest.mock import patch
+    from cornerstone.factory.mcp import serve_mcp
+
+    with patch("cornerstone.factory.mcp.mcp.run") as mock_run:
+        serve_mcp()
+    mock_run.assert_called_once()

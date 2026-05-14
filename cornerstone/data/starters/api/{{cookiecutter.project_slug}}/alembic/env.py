@@ -4,8 +4,8 @@ from logging.config import fileConfig
 from alembic import context
 from sqlalchemy.ext.asyncio import create_async_engine
 
-from app.config import settings
-from app.db import Base
+from {{cookiecutter.package_name}}.domain.config import settings
+from {{cookiecutter.package_name}}.adapters.outbound.db import Base
 
 config = context.config
 if config.config_file_name is not None:

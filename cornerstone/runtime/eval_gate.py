@@ -21,9 +21,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-_PROVIDER_ENV = "CORNERSTONE_AGENT_PROVIDER"
-_DEFAULT_PROVIDER = "claude"
-_DEFAULT_MODEL = "claude-opus-4-6"
+from cornerstone.context import get_llm_config
 
 # ---------------------------------------------------------------------------
 # Outcome constants
@@ -97,11 +95,21 @@ def _call_gemini(system: str, prompt: str, model: str) -> dict:
 
 
 def _call_llm(system: str, prompt: str) -> dict:
-    provider = os.environ.get(_PROVIDER_ENV, _DEFAULT_PROVIDER).lower()
-    model = os.environ.get("CORNERSTONE_AGENT_MODEL", "")
-    if provider == "gemini":
-        return _call_gemini(system, prompt, model)
-    return _call_claude(system, prompt, model or _DEFAULT_MODEL)
+    provider, model, fallback = get_llm_config()
+
+    def do_call(p: str, m: str) -> dict:
+        if p == "gemini":
+            return _call_gemini(system, prompt, m)
+        return _call_claude(system, prompt, m)
+
+    try:
+        return do_call(provider, model)
+    except Exception:
+        if fallback:
+            alt_provider = "claude" if provider == "gemini" else "gemini"
+            # print(f"[llm] {provider} failed ({e}), falling back to {alt_provider}...")
+            return do_call(alt_provider, "")
+        raise
 
 
 # ---------------------------------------------------------------------------

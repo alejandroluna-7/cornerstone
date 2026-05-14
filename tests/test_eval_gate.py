@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 
 from cornerstone.runtime.eval_gate import (
@@ -443,3 +443,326 @@ def test_run_eval_gate_no_soul_file(mock_llm, tmp_path):
     assert outcome == ACCEPT
     # Soul check NOT called (no soul.md)
     assert mock_llm.call_count == len(EVALS) * 2
+
+
+# ---------------------------------------------------------------------------
+# _call_claude — various paths
+# ---------------------------------------------------------------------------
+
+
+def test_call_claude_success():
+    from cornerstone.runtime.eval_gate import _call_claude
+
+    mock_result = MagicMock()
+    mock_result.returncode = 0
+    mock_result.stdout = '{"result": "{\\"satisfied\\": true, \\"violations\\": []}"}'
+    with patch("subprocess.run", return_value=mock_result):
+        result = _call_claude("sys", "prompt", "claude-opus-4-6")
+    assert result.get("satisfied") is True
+
+
+def test_call_claude_result_not_string():
+    from cornerstone.runtime.eval_gate import _call_claude
+
+    mock_result = MagicMock()
+    mock_result.returncode = 0
+    mock_result.stdout = '{"result": {"satisfied": true, "violations": []}}'
+    with patch("subprocess.run", return_value=mock_result):
+        result = _call_claude("sys", "prompt", "claude-opus-4-6")
+    assert result["satisfied"] is True
+
+
+def test_call_claude_with_code_fence():
+    from cornerstone.runtime.eval_gate import _call_claude
+    import json as _json
+
+    mock_result = MagicMock()
+    mock_result.returncode = 0
+    inner_json = '{"satisfied": true, "violations": []}'
+    # The outer JSON wraps the code-fenced string
+    fenced = f"```\n{inner_json}\n```"
+    mock_result.stdout = _json.dumps({"result": fenced})
+    with patch("subprocess.run", return_value=mock_result):
+        result = _call_claude("sys", "prompt", "claude-opus-4-6")
+    assert result["satisfied"] is True
+
+
+def test_call_claude_nonzero_exit():
+    from cornerstone.runtime.eval_gate import _call_claude
+    import pytest
+
+    mock_result = MagicMock()
+    mock_result.returncode = 1
+    mock_result.stderr = "error"
+    with patch("subprocess.run", return_value=mock_result):
+        with pytest.raises(RuntimeError, match="claude exited"):
+            _call_claude("sys", "prompt", "model")
+
+
+# ---------------------------------------------------------------------------
+# _call_gemini — import error and missing API key
+# ---------------------------------------------------------------------------
+
+
+def test_call_gemini_import_error():
+    from cornerstone.runtime.eval_gate import _call_gemini
+    import pytest
+
+    with patch.dict("sys.modules", {"google.generativeai": None}):
+        with pytest.raises(RuntimeError, match="google-generativeai"):
+            _call_gemini("sys", "prompt", "model")
+
+
+def test_call_gemini_missing_api_key(monkeypatch):
+    from cornerstone.runtime.eval_gate import _call_gemini
+    import pytest
+
+    monkeypatch.delenv("GOOGLE_API_KEY", raising=False)
+    mock_genai = MagicMock()
+    mock_google = MagicMock()
+    mock_google.generativeai = mock_genai
+    with patch.dict(
+        "sys.modules", {"google": mock_google, "google.generativeai": mock_genai}
+    ):
+        with pytest.raises(RuntimeError, match="GOOGLE_API_KEY"):
+            _call_gemini("sys", "prompt", "model")
+
+
+# ---------------------------------------------------------------------------
+# _call_llm — provider dispatch
+# ---------------------------------------------------------------------------
+
+
+def test_call_llm_defaults_to_claude(monkeypatch):
+    from cornerstone.runtime.eval_gate import _call_llm
+
+    monkeypatch.delenv("CORNERSTONE_AGENT_PROVIDER", raising=False)
+    with patch(
+        "cornerstone.runtime.eval_gate._call_claude", return_value={"ok": True}
+    ) as mock_claude:
+        result = _call_llm("sys", "prompt")
+    mock_claude.assert_called_once()
+    assert result["ok"] is True
+
+
+def test_call_llm_gemini_provider(monkeypatch):
+    from cornerstone.runtime.eval_gate import _call_llm
+
+    monkeypatch.setenv("CORNERSTONE_AGENT_PROVIDER", "gemini")
+    with patch(
+        "cornerstone.runtime.eval_gate._call_gemini", return_value={"ok": True}
+    ) as mock_gem:
+        _call_llm("sys", "prompt")
+    mock_gem.assert_called_once()
+
+
+# ---------------------------------------------------------------------------
+# _score_one_eval — verbose path and exception path
+# ---------------------------------------------------------------------------
+
+
+@patch("cornerstone.runtime.eval_gate._call_llm")
+def test_score_one_eval_verbose(mock_llm, capsys):
+    from cornerstone.runtime.eval_gate import _score_one_eval
+
+    mock_llm.return_value = {"score": 0.9, "rationale": "good"}
+    eval_entry = {"id": 1, "prompt": "do x", "expected_output": "y", "assertions": []}
+    score = _score_one_eval("## skill", eval_entry, verbose=True)
+    assert score == 0.9
+    assert "0.90" in capsys.readouterr().out
+
+
+@patch("cornerstone.runtime.eval_gate._call_llm")
+def test_score_one_eval_exception_verbose(mock_llm, capsys):
+    from cornerstone.runtime.eval_gate import _score_one_eval
+
+    mock_llm.side_effect = RuntimeError("fail")
+    eval_entry = {"id": 1, "prompt": "do x", "expected_output": "y", "assertions": []}
+    score = _score_one_eval("## skill", eval_entry, verbose=True)
+    assert score == 0.0
+    assert "FAILED" in capsys.readouterr().out
+
+
+# ---------------------------------------------------------------------------
+# detect_new_behaviors — exception path
+# ---------------------------------------------------------------------------
+
+
+@patch("cornerstone.runtime.eval_gate._call_llm")
+def test_detect_new_behaviors_exception(mock_llm):
+    from cornerstone.runtime.eval_gate import detect_new_behaviors
+
+    mock_llm.side_effect = RuntimeError("fail")
+    result = detect_new_behaviors("old", "new", [])
+    assert result == []
+
+
+# ---------------------------------------------------------------------------
+# run_eval_gate — all paths via mocked LLM
+# ---------------------------------------------------------------------------
+
+
+def test_run_eval_gate_accept_no_evals(tmp_path):
+    from cornerstone.runtime.eval_gate import ACCEPT, run_eval_gate
+
+    (tmp_path / "SKILL.md").write_text("# Old skill")
+    new_skill = tmp_path / "new_SKILL.md"
+    new_skill.write_text("# New skill")
+    with patch(
+        "cornerstone.runtime.eval_gate.check_soul_invariants",
+        return_value={"satisfied": True, "violations": []},
+    ):
+        result = run_eval_gate("test-skill", tmp_path, new_skill, verbose=True)
+    assert result == ACCEPT
+
+
+def test_run_eval_gate_reject_soul_violation(tmp_path):
+    from cornerstone.runtime.eval_gate import REJECT, run_eval_gate
+
+    (tmp_path / "SKILL.md").write_text("# Old")
+    (tmp_path / "soul.md").write_text("# soul")
+    new_skill = tmp_path / "new_SKILL.md"
+    new_skill.write_text("# Bad skill")
+    with patch(
+        "cornerstone.runtime.eval_gate.check_soul_invariants",
+        return_value={
+            "satisfied": False,
+            "violations": [{"invariant": "rule1", "reason": "bad"}],
+        },
+    ):
+        result = run_eval_gate("test-skill", tmp_path, new_skill, verbose=True)
+    assert result == REJECT
+
+
+def test_run_eval_gate_accept_new_wins_all(tmp_path):
+    from cornerstone.runtime.eval_gate import ACCEPT, run_eval_gate
+
+    evals_dir = tmp_path / "evals"
+    evals_dir.mkdir()
+    (evals_dir / "evals.json").write_text(
+        json.dumps(
+            {
+                "evals": [
+                    {
+                        "id": 1,
+                        "prompt": "do x",
+                        "expected_output": "y",
+                        "assertions": [],
+                    }
+                ]
+            }
+        )
+    )
+    (tmp_path / "SKILL.md").write_text("# Old")
+    new_skill = tmp_path / "new_SKILL.md"
+    new_skill.write_text("# New")
+    with patch("cornerstone.runtime.eval_gate.score_skill", side_effect=[[0.5], [0.9]]):
+        result = run_eval_gate("test-skill", tmp_path, new_skill, verbose=False)
+    assert result == ACCEPT
+
+
+def test_run_eval_gate_reject_low_score(tmp_path):
+    from cornerstone.runtime.eval_gate import REJECT, run_eval_gate
+
+    evals_dir = tmp_path / "evals"
+    evals_dir.mkdir()
+    (evals_dir / "evals.json").write_text(
+        json.dumps(
+            {
+                "evals": [
+                    {"id": 1, "prompt": "x", "expected_output": "y", "assertions": []}
+                ]
+            }
+        )
+    )
+    (tmp_path / "SKILL.md").write_text("# Old")
+    new_skill = tmp_path / "new_SKILL.md"
+    new_skill.write_text("# New")
+    with patch("cornerstone.runtime.eval_gate.score_skill", side_effect=[[0.9], [0.3]]):
+        result = run_eval_gate("test-skill", tmp_path, new_skill, verbose=True)
+    assert result == REJECT
+
+
+def test_run_eval_gate_speciate(tmp_path):
+    from cornerstone.runtime.eval_gate import SPECIATE, run_eval_gate
+
+    evals_dir = tmp_path / "evals"
+    evals_dir.mkdir()
+    (evals_dir / "evals.json").write_text(
+        json.dumps(
+            {
+                "evals": [
+                    {"id": 1, "prompt": "x", "expected_output": "y", "assertions": []}
+                ]
+            }
+        )
+    )
+    (tmp_path / "SKILL.md").write_text("# Old")
+    new_skill = tmp_path / "new_SKILL.md"
+    new_skill.write_text("# New")
+    with (
+        patch("cornerstone.runtime.eval_gate.score_skill", side_effect=[[0.9], [0.9]]),
+        patch("cornerstone.runtime.eval_gate._new_wins_all", return_value=False),
+        patch(
+            "cornerstone.runtime.eval_gate.detect_new_behaviors",
+            return_value=["new behavior"],
+        ),
+    ):
+        result = run_eval_gate("test-skill", tmp_path, new_skill, verbose=True)
+    assert result == SPECIATE
+
+
+def test_run_eval_gate_reject_no_new_behaviors(tmp_path):
+    from cornerstone.runtime.eval_gate import REJECT, run_eval_gate
+
+    evals_dir = tmp_path / "evals"
+    evals_dir.mkdir()
+    (evals_dir / "evals.json").write_text(
+        json.dumps(
+            {
+                "evals": [
+                    {"id": 1, "prompt": "x", "expected_output": "y", "assertions": []}
+                ]
+            }
+        )
+    )
+    (tmp_path / "SKILL.md").write_text("# Old")
+    new_skill = tmp_path / "new_SKILL.md"
+    new_skill.write_text("# New")
+    with (
+        patch("cornerstone.runtime.eval_gate.score_skill", side_effect=[[0.9], [0.9]]),
+        patch("cornerstone.runtime.eval_gate._new_wins_all", return_value=False),
+        patch("cornerstone.runtime.eval_gate.detect_new_behaviors", return_value=[]),
+    ):
+        result = run_eval_gate("test-skill", tmp_path, new_skill, verbose=True)
+    assert result == REJECT
+
+
+def test_run_eval_gate_reject_critical_fails(tmp_path):
+    from cornerstone.runtime.eval_gate import REJECT, run_eval_gate
+
+    evals_dir = tmp_path / "evals"
+    evals_dir.mkdir()
+    (evals_dir / "evals.json").write_text(
+        json.dumps(
+            {
+                "evals": [
+                    {"id": 1, "prompt": "x", "expected_output": "y", "assertions": []}
+                ]
+            }
+        )
+    )
+    (tmp_path / "soul.md").write_text("critical_evals: [1]\nmin_pass_rate: 0.8")
+    (tmp_path / "SKILL.md").write_text("# Old")
+    new_skill = tmp_path / "new_SKILL.md"
+    new_skill.write_text("# New")
+    # New skill gets 0.0 on critical eval 1
+    with (
+        patch(
+            "cornerstone.runtime.eval_gate.check_soul_invariants",
+            return_value={"satisfied": True, "violations": []},
+        ),
+        patch("cornerstone.runtime.eval_gate.score_skill", side_effect=[[0.9], [0.0]]),
+    ):
+        result = run_eval_gate("test-skill", tmp_path, new_skill, verbose=True)
+    assert result == REJECT

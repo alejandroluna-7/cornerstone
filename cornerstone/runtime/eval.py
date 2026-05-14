@@ -25,17 +25,24 @@ def _scaffold_project() -> None:
         sys.exit(1)
 
 
-def _scaffold_via_cookiecutter(repo_root: Path, temp_dir: str) -> None:
-    """Fallback: scaffold using cookiecutter directly."""
+def _scaffold_via_cookiecutter(
+    repo_root: Path, temp_dir: str, starter: str = "base"
+) -> None:
+    """Scaffold a specific starter using cookiecutter directly."""
+    starters_root = repo_root / "cornerstone" / "data" / "starters"
+    starter_path = starters_root / starter
+    if not starter_path.exists():
+        # Fall back to repo root (legacy base-only path)
+        starter_path = repo_root
     try:
         subprocess.run(
-            ["cookiecutter", str(repo_root), "--no-input", "--output-dir", temp_dir],
+            ["cookiecutter", str(starter_path), "--no-input", "--output-dir", temp_dir],
             check=True,
             capture_output=True,
         )
     except subprocess.CalledProcessError as e:
         stderr = e.stderr.decode() if e.stderr else str(e)
-        print(f"Error executing cookiecutter:\n{stderr}")
+        print(f"Error executing cookiecutter for starter '{starter}':\n{stderr}")
         sys.exit(1)
 
 
@@ -54,7 +61,15 @@ def _init_git_repo(project_dir: Path) -> None:
 
 
 def _get_swarm_command(model: str, objective_file: Path) -> tuple[str, list[str]]:
-    if model == "claude":
+    from cornerstone.context import get_llm_config
+
+    # Explicit model arg overrides config (empty string means "use config")
+    if model:
+        provider = model
+    else:
+        provider, _, _ = get_llm_config()
+
+    if provider == "claude" or not provider:
         cli_str = 'claude -p "$(cat legacy_app/objective.md)" --permission-mode auto'
         cmd = ["claude", "-p", objective_file.read_text(), "--permission-mode", "auto"]
     else:
@@ -113,8 +128,38 @@ def _grade_swarm_output(project_dir: Path, model: str, elapsed_time: float) -> N
         print(f"\n[-] Grading Failed: CI exited with {e.returncode}")
 
 
-def run_evaluation(legacy_app_path: str, dry_run: bool, model: str) -> None:
-    """Run the Polyglot E2E Swarm Evaluation Sandbox."""
+_ALL_STARTERS = ["base", "api", "cli", "mcp", "pipeline", "archaeology", "agents"]
+
+
+def _run_evaluation_all(legacy_app_path: str, dry_run: bool, model: str) -> None:
+    results = {}
+    for s in _ALL_STARTERS:
+        print(f"\n{'=' * 60}")
+        print(f"[eval] Starter: {s}")
+        print(f"{'=' * 60}")
+        try:
+            run_evaluation(legacy_app_path, dry_run, model, starter=s)
+            results[s] = "pass"
+        except SystemExit:
+            results[s] = "fail"
+    print("\n[eval] Summary:")
+    for s, r in results.items():
+        sym = "✓" if r == "pass" else "✗"
+        print(f"  {sym} {s}")
+
+
+def run_evaluation(
+    legacy_app_path: str, dry_run: bool, model: str, starter: str = "base"
+) -> None:
+    """Run the Polyglot E2E Swarm Evaluation Sandbox.
+
+    Pass starter="all" to evaluate every starter sequentially.
+    Gemini provider is used by default when .cornerstone has agent_provider=gemini.
+    """
+    if starter == "all":
+        _run_evaluation_all(legacy_app_path, dry_run, model)
+        return
+
     repo_root = Path(__file__).resolve().parent.parent.parent
     legacy_app_dir = repo_root / legacy_app_path
 
@@ -122,16 +167,16 @@ def run_evaluation(legacy_app_path: str, dry_run: bool, model: str) -> None:
         print(f"Error: Sandbox data not found at {legacy_app_dir}")
         sys.exit(1)
 
-    temp_dir = tempfile.mkdtemp(prefix="swarm_eval_")
+    temp_dir = tempfile.mkdtemp(prefix=f"swarm_eval_{starter}_")
     print(f"[*] Setting up sterile evaluation sandbox in {temp_dir}...")
 
-    _scaffold_via_cookiecutter(repo_root, temp_dir)
+    _scaffold_via_cookiecutter(repo_root, temp_dir, starter=starter)
 
     project_dir = Path(temp_dir) / "my-project"
     print(f"[+] Project scaffolded at {project_dir}")
 
     target_legacy_dir = project_dir / "legacy_app"
-    shutil.copytree(legacy_app_dir, target_legacy_dir)
+    shutil.copytree(legacy_app_dir, target_legacy_dir, dirs_exist_ok=True)
     print(
         f"[+] Injected polyglot environment ({len(list(target_legacy_dir.rglob('*.*')))} files)"
     )

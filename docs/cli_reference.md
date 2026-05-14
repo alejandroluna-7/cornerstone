@@ -116,6 +116,29 @@ Runs the swarm evaluation sandbox.
 - **Usage:** `cornerstone eval [--dry-run] [--model MODEL]`
 - **Description:** Executes agentic evaluations to functionally test and validate agent behaviors, tools, and workflows within the local project context.
 
+### `cornerstone doctor`
+Runs diagnostics and fixes common project issues.
+- **Usage:** `cornerstone doctor [--fix]`
+- **Description:** Inspects project configuration, environment variables, and agent skill health. Use `--fix` to automatically resolve detected issues.
+
+### `cornerstone upgrade`
+Checks for Cornerstone CLI updates and installs them.
+- **Usage:** `cornerstone upgrade [--branch NAME] [--check] [--yes]`
+- **Options:**
+
+| Flag | Description |
+|---|---|
+| `--branch NAME` | Branch to upgrade from (default: staging) |
+| `--check` | Only check for updates without installing |
+| `--yes`, `-y` | Auto-approve the update (non-interactive mode) |
+
+- **Description:** Queries the GitHub API for the latest version on the specified branch, displays the changelog, and optionally upgrades the package via pip.
+
+### `cornerstone update`
+Updates the project based on the latest starter template.
+- **Usage:** `cornerstone update [--dry-run]`
+- **Description:** Generates a fresh copy of the project using the same starter and variables, compares it with the current project, and applies infrastructure updates (GitHub workflows, tools, etc.) while preserving user code.
+
 ### `cornerstone mcp` (Runtime)
 Starts the Runtime MCP Knowledge Server.
 - **Usage:** `cornerstone mcp`

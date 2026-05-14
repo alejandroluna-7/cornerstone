@@ -31,6 +31,14 @@ _BUNDLED_RE = re.compile(
     re.MULTILINE,
 )
 
+# Auto-generated merge/revert subjects that should not be validated
+_AUTO_MERGE_RE = re.compile(
+    r"^Merge (?:[0-9a-f]{40} into [0-9a-f]{40}"
+    r"|branch '.+' into '.+'"
+    r"|pull request #\d+ from .+)",
+    re.IGNORECASE,
+)
+
 SKIP_TOKEN = "[skip-atomic]"
 BYPASS_LOG = ".atomic-commit-bypasses.log"
 
@@ -80,6 +88,12 @@ def run_gate(message: str) -> int:
     if SKIP_TOKEN in subject:
         print(f"\n[WARN] '{SKIP_TOKEN}' detected — gate bypassed.")
         _record_bypass(subject, SKIP_TOKEN)
+        return 0
+
+    if _AUTO_MERGE_RE.match(subject):
+        print(
+            f"\n[SKIP] Auto-generated merge commit — gate not applicable.\n  Got: {subject!r}"
+        )
         return 0
 
     m = _CC_RE.match(subject)

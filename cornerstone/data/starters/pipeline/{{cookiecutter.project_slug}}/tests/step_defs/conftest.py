@@ -5,7 +5,7 @@ from kedro.io import DataCatalog, MemoryDataset
 from kedro.runner import SequentialRunner
 
 from {{cookiecutter.package_name}}.adapters.inbound.mcp import create_mcp_app
-from {{cookiecutter.package_name}}.pipelines.example.pipeline import create_pipeline
+from {{cookiecutter.package_name}}.domain.example.pipeline import create_pipeline
 from {{cookiecutter.package_name}}.ports.interfaces import IPipelineRunner
 
 
