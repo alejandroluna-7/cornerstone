@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.49.6] — 2026-05-13
+
+- `test(coverage)`: achieve 100% new_coverage on gitflow, semver, rtk, eval modules
+
 ## [0.49.5] — 2026-05-13
 
 - `fix(tests)`: update test_runtime_eval to expect RuntimeError instead of SystemExit
