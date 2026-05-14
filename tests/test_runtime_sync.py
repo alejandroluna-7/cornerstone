@@ -202,14 +202,14 @@ def test_fetch_into_success(tmp_path):
     ok_result = MagicMock()
     ok_result.returncode = 0
     with patch("subprocess.run", return_value=ok_result):
-        assert _fetch_into("http://x.com/y.git", "master", tmp_path) is True
+        assert _fetch_into("master", tmp_path) is True
 
 
 def test_fetch_into_failure(tmp_path):
     fail_result = MagicMock()
     fail_result.returncode = 1
     with patch("subprocess.run", return_value=fail_result):
-        assert _fetch_into("http://x.com/y.git", "master", tmp_path) is False
+        assert _fetch_into("master", tmp_path) is False
 
 
 # ---------------------------------------------------------------------------

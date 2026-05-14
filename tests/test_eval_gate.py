@@ -264,7 +264,6 @@ def test_detect_new_behaviors_llm_error_returns_empty(mock_llm):
 
 @patch("cornerstone.runtime.eval_gate._call_llm")
 def test_dispatch_accept_when_new_wins_all(mock_llm, tmp_path):
-    skill_dir = _write_skill_dir(tmp_path)
     proposed = tmp_path / "proposed.md"
     proposed.write_text(NEW_SKILL, encoding="utf-8")
 
@@ -278,9 +277,6 @@ def test_dispatch_accept_when_new_wins_all(mock_llm, tmp_path):
     mock_llm.side_effect = side_effect
 
     outcome = _score_and_dispatch(
-        "test-skill",
-        skill_dir,
-        proposed,
         OLD_SKILL,
         NEW_SKILL,
         EVALS,
@@ -293,7 +289,6 @@ def test_dispatch_accept_when_new_wins_all(mock_llm, tmp_path):
 
 @patch("cornerstone.runtime.eval_gate._call_llm")
 def test_dispatch_reject_when_critical_eval_fails(mock_llm, tmp_path):
-    skill_dir = _write_skill_dir(tmp_path)
     proposed = tmp_path / "proposed.md"
     proposed.write_text(NEW_SKILL, encoding="utf-8")
 
@@ -301,9 +296,6 @@ def test_dispatch_reject_when_critical_eval_fails(mock_llm, tmp_path):
     mock_llm.return_value = {"score": 0.2, "rationale": "poor"}
 
     outcome = _score_and_dispatch(
-        "test-skill",
-        skill_dir,
-        proposed,
         OLD_SKILL,
         NEW_SKILL,
         EVALS,
@@ -316,7 +308,6 @@ def test_dispatch_reject_when_critical_eval_fails(mock_llm, tmp_path):
 
 @patch("cornerstone.runtime.eval_gate._call_llm")
 def test_dispatch_reject_below_min_pass_rate(mock_llm, tmp_path):
-    skill_dir = _write_skill_dir(tmp_path)
     proposed = tmp_path / "proposed.md"
     proposed.write_text(NEW_SKILL, encoding="utf-8")
 
@@ -330,9 +321,6 @@ def test_dispatch_reject_below_min_pass_rate(mock_llm, tmp_path):
     mock_llm.side_effect = side_effect
 
     outcome = _score_and_dispatch(
-        "test-skill",
-        skill_dir,
-        proposed,
         OLD_SKILL,
         NEW_SKILL,
         EVALS,

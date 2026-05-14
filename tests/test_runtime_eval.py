@@ -92,7 +92,7 @@ def test_scaffold_project_error(mock_run):
 
     mock_run.side_effect = subprocess.CalledProcessError(1, "cmd")
     with pytest.raises(RuntimeError):
-        _scaffold_project("tmp")
+        _scaffold_project()
 
 
 @patch("cornerstone.runtime.eval.subprocess.run")
