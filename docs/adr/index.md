@@ -89,3 +89,4 @@
 | [ADR-0086](ADR-0086-precommit-auto-install.md) | Mandatory Auto-Installation of pre-commit Hooks | Accepted | 2026-05-14 |
 | [ADR-0087](ADR-0087-mcp-registration-protocol-community.md) | MCP Catalog and Registration Protocol (Community Edition) | Accepted | 2026-05-14 |
 | [ADR-0088](ADR-0088-sonarqube-project-inscription.md) | SonarQube Project Inscription — Template Fix and Auto-Provisioning | accepted | 2026-05-15 |
+| [ADR-0089](ADR-0089-lodge-platform-server.md) | Lodge — Cornerstone Platform Server | accepted | 2026-05-15 |
