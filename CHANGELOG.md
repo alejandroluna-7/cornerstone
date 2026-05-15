@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.55.1] — 2026-05-15
+
+- `fix(sonar)`: correct project inscription across all starters (ADR-0088)
+
 ## [0.55.0] — 2026-05-14
 
 - `feat(mermaid)`: promote check-mermaid to Cornerstone CLI standard (ADR-0084)
