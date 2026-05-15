@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.56.0] — 2026-05-14
+
+- `feat(fm-10)`: auto-install pre-commit hooks in init, starters, and doctor (ADR-0086)
+
 ## [0.55.0] — 2026-05-14
 
 - `feat(mermaid)`: promote check-mermaid to Cornerstone CLI standard (ADR-0084)

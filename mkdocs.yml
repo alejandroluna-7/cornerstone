@@ -113,6 +113,20 @@ nav:
     - "ADR-0071: RTK & Archaeology Caching": adr/ADR-0071-integrate-rtk-and-archaeology-caching-for-token-optimization.md
     - "ADR-0072: Architectural Inconsistencies": adr/ADR-0072-fix-architectural-inconsistencies.md
     - "ADR-0073: v1.x Architecture Promotion": adr/ADR-0073-cornerstone-v1-architecture-promotion.md
+    - "ADR-0074: Master as alias of main": adr/ADR-0074-master-as-alias-of-main-in-branch-policy.md
+    - "ADR-0075: SonarQube S1172 unused parameter": adr/ADR-0075-sonarqube-s1172-unused-parameter-removal.md
+    - "ADR-0076: Pre-commit empty file check": adr/ADR-0076-precommit-empty-file-check.md
+    - "ADR-0077: Flow publish finish current branch default": adr/ADR-0077-flow-publish-finish-current-branch-default.md
+    - "ADR-0078: SonarQube quality gate enforcement": adr/ADR-0078-sonarqube-quality-gate-enforcement.md
+    - "ADR-0079: Crisol gateway VPS staging deploy": adr/ADR-0079-crisol-gateway-vps-staging-deploy.md
+    - "ADR-0080: Community v1 beta merges": adr/ADR-0080-community-v1-beta-merges.md
+    - "ADR-0081: SonarQube quality remediation": adr/ADR-0081-sonarqube-quality-remediation.md
+    - "ADR-0082: Quality excellence": adr/ADR-0082-quality-excellence.md
+    - "ADR-0083: Mandatory RTK": adr/ADR-0083-mandatory-rtk.md
+    - "ADR-0084: Mermaid syntax check standard": adr/ADR-0084-mermaid-check-standard.md
+    - "ADR-0085: Cornerstone v1 Community Architecture": adr/ADR-0085-cornerstone-v1-architecture.md
+    - "ADR-0086: Pre-commit auto-install": adr/ADR-0086-precommit-auto-install.md
+    - "ADR-0087: MCP Registration Protocol (Community)": adr/ADR-0087-mcp-registration-protocol-community.md
   - Knowledge Base:
     - Index: knowledge/index.md
     - Agentic Skill Evolution: knowledge/agentic-skill-evolution.md
@@ -125,5 +139,26 @@ nav:
     - SQL Stored Procedure Naming: knowledge/sql-stored-procedure-naming-convention.md
     - TDD+BDD Pipeline: knowledge/tdd-bdd-pipeline.md
     - Windows Developer Guide: knowledge/windows-developer-guide.md
+  - Guides:
+      - Getting Started: guides/getting-started.md
+      - CLI Reference: guides/cli-reference.md
+      - Starters & Skills: guides/starters-and-skills.md
+      - The 5 Pipelines: guides/pipelines.md
+      - Governance & Telemetry: guides/governance-and-telemetry.md
+  - Implementation Specs:
+      - FM-01 CornerStone Server: implementation/fm-01-cornerstone-server.md
+      - FM-02 RBAC Workspace Groups: implementation/fm-02-rbac-workspace-groups.md
+      - FM-03 Knowledge Bridge Serialization: implementation/fm-03-knowledge-bridge-serialization.md
+      - FM-05 Eval Gate Redesign: implementation/fm-05-eval-gate-redesign.md
+      - FM-06 BM25 Fallback: implementation/fm-06-bm25-fallback.md
+  - Ecosystem Specs:
+    - Index: specs/README.md
+    - Cornerstone Agents: specs/cornerstone-agents.md
+    - Crisol Gateway: specs/crisol-gateway.md
+    - Crisol MCP GitHub: specs/crisol-mcp-github.md
+    - Crisol Context MCP: specs/crisol-context-mcp.md
+    - Crisol BigQuery MCP: specs/crisol-bigquery-mcp.md
+    - Keystone KDB: specs/keystone.md
+    - Cornerstone Server: specs/cornerstone-server.md
   - Tools:
     - Index: tools/index.md
