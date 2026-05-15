@@ -40,6 +40,20 @@ graph TB
 
 ---
 
+## Nomenclatura del ecosistema — convención de piedras
+
+Cada componente de la familia Cornerstone toma su nombre del vocabulario de la cantería (piedras de construcción). El nombre no es decorativo: encoda el rol arquitectónico **y** funciona como acrónimo mnemotécnico.
+
+| Nombre | Acrónimo | Backronym | Rol en el ecosistema |
+|--------|----------|-----------|----------------------|
+| **CornerStone** | **CS** | **C**entral **S**caffolder | El CLI/framework — genera y gobierna todos los proyectos |
+| **KeyStone** | **KS** | **K**nowledge **S**ystem | El servidor MCP de base de conocimiento (KDB) |
+| **Capstone** | **CAPS** | **C**entral **A**gentic **P**latform **S**ervice | El servidor de plataforma — auth, RBAC, FinOps, registro de proyectos |
+
+> **Por qué piedras:** En arquitectura, la *cornerstone* es la primera piedra que ancla la estructura; la *keystone* es la cuña central que mantiene el arco; la *capstone* corona la construcción. La progresión `cornerstone → keystone → capstone` describe el ciclo completo: scaffold → conocimiento → plataforma.
+
+---
+
 ## Los 7 Pilares de Cornerstone
 
 La arquitectura de Cornerstone se fundamenta en siete pilares estratégicos que garantizan la escalabilidad, gobernanza y eficiencia de la ingeniería agentic en DeAcero:
