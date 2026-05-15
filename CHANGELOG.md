@@ -10,6 +10,7 @@ Entries are generated automatically by `tools/bump_version.py`.
 ## [0.56.0] — 2026-05-14
 
 - `feat(fm-10)`: auto-install pre-commit hooks in init, starters, and doctor (ADR-0086)
+- `feat(adr-gate)`: enforce ADR-first via permanent adrs ledger branch (ADR-0085)
 
 ## [0.55.0] — 2026-05-14
 

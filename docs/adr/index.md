@@ -86,3 +86,5 @@
 | [ADR-0083](ADR-0083-mandatory-rtk.md) | Mandatory RTK | Accepted | 2026-05-14 |
 | [ADR-0084](ADR-0084-mermaid-check-standard.md) | Mermaid Syntax Check as Cornerstone Standard Gate | Accepted | 2026-05-14 |
 | [ADR-0085](ADR-0085-cornerstone-v1-architecture.md) | Cornerstone v1 Community Architecture | Accepted | 2026-05-14 |
+| [ADR-0086](ADR-0086-precommit-auto-install.md) | Mandatory Auto-Installation of pre-commit Hooks | Accepted | 2026-05-14 |
+| [ADR-0087](ADR-0087-mcp-registration-protocol-community.md) | MCP Catalog and Registration Protocol (Community Edition) | Accepted | 2026-05-14 |
