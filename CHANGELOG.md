@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.54.0] — 2026-05-14
+
+- `feat(rtk)`: make RTK mandatory across the project (ADR-0083)
+
 ## [0.53.4] — 2026-05-14
 
 - `fix(quality)`: achieve 10/10 pylint and 95% test coverage (ADR-0082)
