@@ -107,6 +107,24 @@ def _write_rtk_block() -> None:
 
 
 
+def _install_precommit() -> None:
+    """Install pre-commit hooks if pre-commit is available (ADR-0086)."""
+    import subprocess  # nosec B404
+    if not os.path.isdir(".git"):
+        return
+    for args in (
+        ["pre-commit", "install", "--install-hooks"],
+        ["pre-commit", "install", "--hook-type", "commit-msg"],
+    ):
+        try:
+            subprocess.run(args, check=True, capture_output=True, timeout=30)  # nosec B603, B607
+        except FileNotFoundError:
+            return
+        except Exception:
+            return
+    print("  installed: pre-commit hooks")
+
+
 def _create_adrs_branch() -> None:
     """Create the permanent ADR ledger branch if git is initialized (ADR-0085).
 
@@ -145,6 +163,8 @@ if __name__ == "__main__":
     _write_rtk_block()
     emit_project_generated_event()
 
+    _create_adrs_branch()
+    _install_precommit()
     print("\nProject generated successfully!")
     print("  cd {{ cookiecutter.project_slug }}")
     print("  Run 'cornerstone sync' to initialize agent skills.")

@@ -394,6 +394,46 @@ def _check_infra_dir(project_root: Path, fix: bool) -> bool:
     return True
 
 
+def _check_precommit_hooks(project_root: Path, fix: bool) -> bool:
+    """Verify pre-commit hooks are installed (ADR-0086)."""
+    if not (project_root / ".git").is_dir():
+        return True  # not a git repo — not applicable
+    if not (project_root / ".pre-commit-config.yaml").exists():
+        return True  # project does not use pre-commit — skip
+
+    hook_file = project_root / ".git" / "hooks" / "pre-commit"
+    ok = hook_file.exists() and hook_file.stat().st_size > 0
+    logger.info(f"{'✓' if ok else '✗'} pre-commit hooks installed")
+
+    if not ok:
+        if fix:
+            import subprocess  # nosec B404
+
+            try:
+                subprocess.run(  # nosec B603, B607
+                    ["pre-commit", "install", "--install-hooks"],
+                    cwd=project_root,
+                    check=True,
+                    capture_output=True,
+                    timeout=30,
+                )
+                subprocess.run(  # nosec B603, B607
+                    ["pre-commit", "install", "--hook-type", "commit-msg"],
+                    cwd=project_root,
+                    check=True,
+                    capture_output=True,
+                    timeout=30,
+                )
+                logger.info("  -> Fixed: pre-commit hooks installed")
+                return True
+            except Exception as exc:
+                logger.warning(f"  ! Could not install pre-commit hooks: {exc}")
+                return False
+        logger.warning("  ! Run: pre-commit install --install-hooks")
+        return False
+    return True
+
+
 def run_doctor(project_root: Path, fix: bool = False) -> int:
     """Run diagnostics and optionally fix issues."""
     logger.info("\n[doctor] Running diagnostics...")
@@ -411,6 +451,7 @@ def run_doctor(project_root: Path, fix: bool = False) -> int:
         _check_rtk(project_root, fix),
         _check_mcp_config(project_root, fix),
         _check_infra_dir(project_root, fix),
+        _check_precommit_hooks(project_root, fix),
     ]
 
     issues_found = results.count(False)

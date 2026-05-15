@@ -45,6 +45,25 @@ def _read_existing_marker(marker_path: Path) -> dict:
         return {}
 
 
+def _install_precommit(root: Path) -> None:
+    """Install pre-commit hooks if pre-commit is available (ADR-0086)."""
+    import subprocess  # nosec B404
+
+    if not (root / ".git").is_dir():
+        return
+    for args in (
+        ["pre-commit", "install", "--install-hooks"],
+        ["pre-commit", "install", "--hook-type", "commit-msg"],
+    ):
+        try:
+            subprocess.run(args, cwd=root, check=True, capture_output=True, timeout=30)  # nosec B603, B607
+        except FileNotFoundError:
+            return  # pre-commit not installed — skip silently
+        except Exception:
+            return  # best-effort; do not fail init
+    print("  installed: pre-commit hooks")
+
+
 def init_project(project_root: Path | None = None) -> int:
     """Write (or overwrite) the .cornerstone marker in project_root.
 
@@ -88,6 +107,7 @@ def init_project(project_root: Path | None = None) -> int:
             agents_md_path.write_text(DEFAULT_AGENTS_MD, encoding="utf-8")
             print(f"  wrote: {agents_md_path}")
 
+        _install_precommit(root)
         return 0
     except OSError as exc:
         print(f"cornerstone init: failed to write {marker_path}: {exc}")
