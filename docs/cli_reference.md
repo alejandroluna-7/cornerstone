@@ -144,7 +144,7 @@ minimal `AGENTS.md` if one does not exist. Idempotent — safe to run on an alre
 cornerstone init
 ```
 
-The `.cornerstone` marker stores the project's runtime configuration (see [Architecture](general_architecture.md#schema-del-marker-cornerstone) for the full schema).
+The `.cornerstone` marker stores the project's runtime configuration (see [Architecture](general_architecture.md#cornerstone-cli-factory-mode) for the full schema).
 
 ---
 

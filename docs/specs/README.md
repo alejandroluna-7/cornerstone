@@ -92,7 +92,7 @@ RTK must be enabled in every repository. `cornerstone status` treats missing RTK
 
 MCP backend repositories (`crisol-mcp-github`, `crisol-context-mcp`, `crisol-bigquery-mcp`) must:
 
-1. Have a `catalog/<name>-mcp.yaml` conforming to the schema defined in [crisol-gateway.md](./crisol-gateway.md#31-catalog-schema----catalogname-mcpyaml).
+1. Have a `catalog/<name>-mcp.yaml` conforming to the schema defined in [crisol-gateway.md](./crisol-gateway.md#31-catalog-schema-catalogname-mcpyaml).
 2. Have a `crisol-register` CI job that opens or updates a PR to `deagentic/crisol-gateway/catalog/`. This job MUST NOT use `continue-on-error: true` (FM-07).
 3. Have `security_audit.status: passed` before any catalog PR can be merged.
 

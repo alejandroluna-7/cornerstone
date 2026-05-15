@@ -97,7 +97,7 @@ mcpAuthorization:
 
 ### 2.3 Catalog system
 
-Every MCP backend is declared in `catalog/<name>-mcp.yaml`. The CI job in each MCP backend repo opens a PR to this directory (see [ADR-0087 / ADR-0063](#43-crisol-register-ci-job-adr-0087)). The gateway team reviews and merges the PR, which triggers `agentgateway/config.yaml` regeneration (manual today; automated config-gen is a future ADR).
+Every MCP backend is declared in `catalog/<name>-mcp.yaml`. The CI job in each MCP backend repo opens a PR to this directory (see [ADR-0087 / ADR-0063](#7-crisol-register-ci-job-requirements-adr-0087)). The gateway team reviews and merges the PR, which triggers `agentgateway/config.yaml` regeneration (manual today; automated config-gen is a future ADR).
 
 ---
 

@@ -129,7 +129,7 @@ The JWT assertion header is forwarded from AgentGateway. Supergateway does not v
 
 ### 3.3 Catalog manifest — `catalog/github-mcp.yaml`
 
-The catalog schema is defined in the gateway spec at [crisol-gateway.md — Catalog schema](./crisol-gateway.md#31-catalog-schema----catalogname-mcpyaml). The manifest for this service:
+The catalog schema is defined in the gateway spec at [crisol-gateway.md — Catalog schema](./crisol-gateway.md#31-catalog-schema-catalogname-mcpyaml). The manifest for this service:
 
 ```yaml
 name: "github-mcp"
