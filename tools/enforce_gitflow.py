@@ -39,7 +39,15 @@ def main():
                 return 1
 
     if base_ref == "staging":
-        valid_prefixes = ("feature/", "hotfix/", "release/", "chore/", "docs/", "fix/")
+        valid_prefixes = (
+            "feature/",
+            "hotfix/",
+            "release/",
+            "chore/",
+            "docs/",
+            "fix/",
+            "adrs",
+        )
         if not any(head_ref.startswith(p) for p in valid_prefixes):
             print(
                 f"Error: PR to staging must be from feature/*, hotfix/*, release/* or other standard prefixes (got {head_ref})"

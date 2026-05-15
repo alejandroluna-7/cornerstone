@@ -48,8 +48,8 @@ _EXEMPT_FRAGMENTS = [
     "{{cookiecutter.",  # cookiecutter template variables — never block
 ]
 
-#: Branch prefixes exempt from the ADR mandate (e.g. emergency hotfixes).
-_EXEMPT_BRANCH_PREFIXES = ("hotfix/",)
+#: Branch prefixes exempt from the ADR mandate (e.g. emergency hotfixes, ADR ledger).
+_EXEMPT_BRANCH_PREFIXES = ("hotfix/", "adrs")
 
 
 # ---------------------------------------------------------------------------
@@ -120,22 +120,35 @@ def _on_exempt_branch() -> bool:
 
 
 def _has_pending_adr() -> bool:
-    """True if a new ADR file is staged or untracked in the ADR directory."""
+    """True if an ADR is committed on the permanent 'adrs' ledger branch (ADR-0085).
+
+    The gate requires the ADR to be a committed object on a separate branch,
+    which structurally prevents agents from writing ADR + code in the same commit.
+    Falls back to working-tree check when the 'adrs' branch does not yet exist
+    (freshly generated projects before their first ADR commit).
+    """
     try:
         result = subprocess.run(  # nosec B603, B607
+            ["git", "log", "adrs", "--oneline", "--", _ADR_PATH + "/"],
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+        if result.returncode == 0:
+            return bool(result.stdout.strip())
+        # adrs branch does not exist yet — fall back to working-tree check
+        fallback = subprocess.run(  # nosec B603, B607
             ["git", "status", "--porcelain", _ADR_PATH + "/"],
             capture_output=True,
             text=True,
             timeout=10,
         )
-        for line in result.stdout.splitlines():
-            status = line[:2].strip()
-            if status in ("??", "A", "AM", "M"):
+        for line in fallback.stdout.splitlines():
+            if line[:2].strip() in ("??", "A", "AM", "M"):
                 return True
         return False
     except Exception:
-        # Fail-open: if git is unavailable, don't block work
-        return True
+        return True  # Fail-open: if git is unavailable, don't block work
 
 
 def _precommit_check() -> int:
@@ -159,9 +172,13 @@ def _precommit_check() -> int:
     branch = _current_branch()
     print(
         f"ADR MANDATE: staged files on '{branch}' require an ADR.\n"
-        f"  Write docs/adr/ADR-NNNN-<title>.md and stage it.\n"
-        f"  See docs/adr/index.md for the next ADR number.\n"
-        f"  Exempt branches: hotfix/*",
+        f"  Workflow (ADR-0085):\n"
+        f"    1. git checkout adrs\n"
+        f"    2. Write {_ADR_PATH}/ADR-NNNN-<title>.md and commit\n"
+        f"    3. git checkout {branch}\n"
+        f"    4. Re-stage and commit your code\n"
+        f"  See {_ADR_PATH}/index.md for the next ADR number.\n"
+        f"  Exempt branches: hotfix/*, adrs",
         file=sys.stderr,
     )
     return 1

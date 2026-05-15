@@ -57,6 +57,7 @@ def run_gate() -> int:
             "chore/",
             "docs/",
             "fix/",
+            "adrs",
         )
         if not head_ref.startswith(valid_prefixes):
             print(

@@ -89,7 +89,24 @@ One message = ALL related independent operations. Batch all parallel agent spawn
 ### Anti-Drift Rule
 When 2+ agents work in parallel: use `swarm-anti-drift` skill. Checkpoint every 10 sub-tasks. Max 6 concurrent agents.
 
-## 6. Repository Map — dónde vive cada componente
+## 6. ADR-First Branch Workflow (ADR-0085)
+
+The `adrs` branch is a **permanent ledger** — it never merges into `main` or
+`staging`. All ADRs are committed there first, before any feature branch is created.
+
+**Mandatory workflow for every code change:**
+1. `git checkout adrs` — switch to the ledger branch
+2. Write `docs/adr/ADR-NNNN-<slug>.md` (next number from `docs/adr/index.md`)
+3. `git add docs/adr/ADR-NNNN-<slug>.md && git commit && git push origin adrs`
+4. `git checkout -b feature/ADR-NNNN-<slug> <base-branch>` — name MUST include ADR ID
+5. Implement the change, push, open PR to `staging`
+
+**Hotfixes:** `hotfix/ADR-NNNN-<slug>` → `staging` directly (hotfix/ is gate-exempt).
+
+**Gate:** `tools/adr_gate.py` checks `git log adrs -- docs/adr/`.
+A working-tree ADR (staged but not committed to `adrs`) is **not** sufficient.
+
+## 7. Repository Map — dónde vive cada componente
 
 Antes de crear o modificar cualquier artefacto, verifica que estás en el repositorio correcto.
 **Crear un componente en el repo equivocado es un error de arquitectura, no un error de código.**
@@ -107,5 +124,5 @@ Antes de crear o modificar cualquier artefacto, verifica que estás en el reposi
 
 Diagramas Mermaid completos: `proposed_architecture/` (14 diagramas, L0–L4).
 
-## 7. DEDUPLICATION MANDATE
+## 8. DEDUPLICATION MANDATE
 Consult `AGENTS.md` and `docs/index.md` before adding tools. Reuse capabilities from the shared brain (`deagentic/cornerstone-agents`).

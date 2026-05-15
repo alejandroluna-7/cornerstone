@@ -106,6 +106,40 @@ def _write_rtk_block() -> None:
         print(f"  Warning: could not add RTK block to .cornerstone ({exc})")
 
 
+
+def _create_adrs_branch() -> None:
+    """Create the permanent ADR ledger branch if git is initialized (ADR-0085).
+
+    The adrs branch is where ADRs are committed before feature branches are
+    created, enforcing the ADR-first mandate at the structural level.
+    """
+    import subprocess  # nosec B404
+    if not os.path.isdir(".git"):
+        return
+    try:
+        # Only create if there is at least one commit
+        result = subprocess.run(  # nosec B603, B607
+            ["git", "rev-parse", "--verify", "HEAD"],
+            capture_output=True, timeout=5,
+        )
+        if result.returncode != 0:
+            return  # no commits yet — user must create adrs after first commit
+        # Check adrs branch doesn't already exist
+        existing = subprocess.run(  # nosec B603, B607
+            ["git", "branch", "--list", "adrs"],
+            capture_output=True, text=True, timeout=5,
+        )
+        if existing.stdout.strip():
+            return  # already exists
+        subprocess.run(  # nosec B603, B607
+            ["git", "branch", "adrs"],
+            check=True, capture_output=True, timeout=5,
+        )
+        print("  created: adrs branch (permanent ADR ledger — ADR-0085)")
+    except Exception as exc:
+        print(f"  Note: adrs branch creation skipped ({exc})")
+        print("  After first commit, run: git branch adrs")
+
 if __name__ == "__main__":
     write_cornerstone_marker("api")
     _write_rtk_block()
