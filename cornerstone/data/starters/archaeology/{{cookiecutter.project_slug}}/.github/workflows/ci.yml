@@ -126,7 +126,9 @@ jobs:
           HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
             -u "${SONAR_TOKEN}:" \
             -X POST \
-            "${SONAR_HOST_URL}/api/projects/create?name=${PROJECT_NAME}&project=${PROJECT_KEY}")
+            --data-urlencode "name=${PROJECT_NAME}" \
+            --data-urlencode "project=${PROJECT_KEY}" \
+            "${SONAR_HOST_URL}/api/projects/create")
           if [ "$HTTP_STATUS" -ne 200 ] && [ "$HTTP_STATUS" -ne 400 ]; then
             echo "SonarQube project provisioning failed (HTTP $HTTP_STATUS)"
             exit 1
