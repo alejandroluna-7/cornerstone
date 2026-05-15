@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.55.0] — 2026-05-14
+
+- `feat(mermaid)`: promote check-mermaid to Cornerstone CLI standard (ADR-0084)
+
 ## [0.54.0] — 2026-05-14
 
 - `feat(rtk)`: make RTK mandatory across the project (ADR-0083)
