@@ -48,9 +48,9 @@ Cada componente de la familia Cornerstone toma su nombre del vocabulario de la c
 |--------|----------|-----------|----------------------|
 | **CornerStone** | **CS** | **C**entral **S**caffolder | El CLI/framework — genera y gobierna todos los proyectos |
 | **KeyStone** | **KS** | **K**nowledge **S**ystem | El servidor MCP de base de conocimiento (KDB) |
-| **Capstone** | **CAPS** | **C**entral **A**gentic **P**latform **S**ervice | El servidor de plataforma — auth, RBAC, FinOps, registro de proyectos |
+| **Lodge** | **LODGE** | **L**ifecycle · **O**rchestration · **D**istribution · **G**overnance · **E**vents | El intendente de obra — registra actores, distribuye información need-to-know, gobierna el ecosistema |
 
-> **Por qué piedras:** En arquitectura, la *cornerstone* es la primera piedra que ancla la estructura; la *keystone* es la cuña central que mantiene el arco; la *capstone* corona la construcción. La progresión `cornerstone → keystone → capstone` describe el ciclo completo: scaffold → conocimiento → plataforma.
+> **Por qué piedras — y por qué Lodge es diferente:** Los tres primeros componentes usan materiales de cantería (piedras pasivas). Lodge rompe intencionalmente ese patrón: en la tradición masónica, la *Lodge* (logia) no es un material — es la **institución de coordinación** donde los maestros canteros asignan roles, comparten conocimiento y controlan quién sabe qué. La progresión completa es `CornerStone (material fundacional) → KeyStone (material de conocimiento) → Lodge (institución coordinadora)`.
 
 ---
 
