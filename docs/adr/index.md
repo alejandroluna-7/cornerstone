@@ -85,3 +85,4 @@
 | [ADR-0082](ADR-0082-quality-excellence.md) | Quality Excellence | Accepted | 2026-05-14 |
 | [ADR-0083](ADR-0083-mandatory-rtk.md) | Mandatory RTK | Accepted | 2026-05-14 |
 | [ADR-0084](ADR-0084-mermaid-check-standard.md) | Mermaid Syntax Check as Cornerstone Standard Gate | Accepted | 2026-05-14 |
+| [ADR-0085](ADR-0085-cornerstone-v1-architecture.md) | Cornerstone v1 Community Architecture | Accepted | 2026-05-14 |
