@@ -141,6 +141,9 @@ jobs:
         working-directory: __LIBRARY_PATH__
         run: mkdocs build --strict
 
+      - name: Validate Mermaid Diagrams
+        run: cornerstone check-mermaid
+
       - name: Full suite with 100% coverage (non-negotiable)
         working-directory: __LIBRARY_PATH__
         run: |

@@ -147,6 +147,18 @@ def _add_governance_commands(subparsers: argparse._SubParsersAction) -> None:
         "gitops-gate", help="Run the GitOps enforcement gate (ADR-0047)"
     )
 
+    check_mermaid_p = subparsers.add_parser(
+        "check-mermaid", help="Validate .mermaid file syntax (ADR-0084)"
+    )
+    check_mermaid_p.add_argument(
+        "files", nargs="*", help="Files to check (default: auto-discover *.mermaid)"
+    )
+    check_mermaid_p.add_argument(
+        "--full",
+        action="store_true",
+        help="Full validation via @mermaid-js/mermaid-cli (requires npx)",
+    )
+
     rtk_p = subparsers.add_parser(
         "rtk", help="RTK token-compression integration (ADR-0058)"
     )
@@ -527,6 +539,15 @@ def _runtime_rtk(args: argparse.Namespace) -> int:
     return 1
 
 
+def _runtime_check_mermaid(args: argparse.Namespace) -> int:
+    from cornerstone.runtime.check_mermaid import main as _mermaid_main  # noqa: PLC0415
+
+    return _mermaid_main(
+        files=getattr(args, "files", []),
+        full=getattr(args, "full", False),
+    )
+
+
 def _runtime_gitops_gate() -> int:
     """Proxy to tools/gitops_gate.py — reads $ARGUMENTS from environment."""
     import subprocess  # noqa: PLC0415  # nosec B404
@@ -679,6 +700,8 @@ def _run_runtime_gates(command: str, args: argparse.Namespace) -> int | None:
         return _no_arg_gates[command]()
     if command == "adr":
         return _runtime_adr_mgmt(args)
+    if command == "check-mermaid":
+        return _runtime_check_mermaid(args)
     return None
 
 

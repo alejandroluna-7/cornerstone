@@ -76,6 +76,25 @@ cornerstone new
 
 ---
 
+## Ecosistema de Repositorios
+
+La arquitectura de Cornerstone v1.x está distribuida en múltiples repositorios dentro de la organización `deagentic`. El mapa completo (incluyendo diagramas Mermaid detallados) vive en `proposed_architecture/`.
+
+| Repositorio | Qué contiene |
+|---|---|
+| `deagentic/cornerstone` ← **este repo** | CLI (factory + runtime), starters, quality gates (`tools/`), cliente de telemetría (`.telemetry/`), servicio receptor de telemetría (`services/observability/`), CI/CD workflows, ADRs |
+| `deagentic/cornerstone-agents` | Biblioteca compartida de skills — `common/`, `capabilities/<cap>/`, `integrations/<a+b>/`. Origen del `cornerstone sync` vía sparse-checkout |
+| `deagentic/crisol-gateway` | Gateway MCP OSS: configuración Pomerium + AgentGateway + catálogo declarativo de backends (`catalog/<nombre>-mcp.yaml`) |
+| `deagentic/crisol-mcp-github` | Backend MCP de GitHub: fork de `github-mcp-server` + `supergateway` (stdio → HTTP) |
+| `deagentic/crisol-context-mcp` | Backend MCP de contexto corporativo |
+| `deagentic/crisol-bigquery-mcp` | Backend MCP de BigQuery *(planned)* |
+| `keystone/` *(submódulo)* | KDB centralizada: `WikiPage` domain model, search engine BM25+semántico, adaptadores fs/Gemini, surface MCP (`kdb_search`, `kdb_get_project_context`, …) |
+| `<org>/<nombre>` *(repos generados)* | Cada `cornerstone new` crea su propio repo en la organización del deployer — fuera de la jurisdicción de Cornerstone |
+
+> Ver `proposed_architecture/README.md` para el catálogo completo de diagramas Mermaid y las convenciones de documentación de arquitectura.
+
+---
+
 ## Los 5 Starters
 
 | Starter | Propósito |

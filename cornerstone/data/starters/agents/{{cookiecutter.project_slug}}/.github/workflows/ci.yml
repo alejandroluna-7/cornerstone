@@ -47,6 +47,9 @@ jobs:
       - name: Commit gate
         run: cornerstone commit-gate --message "${{ github.event.head_commit.message }}"
 
+      - name: Validate Mermaid Diagrams
+        run: cornerstone check-mermaid
+
   # ─────────────────────────────────────────────
   # 2. Skill Validation Gates
   # ─────────────────────────────────────────────

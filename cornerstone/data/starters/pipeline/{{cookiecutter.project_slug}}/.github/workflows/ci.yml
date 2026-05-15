@@ -38,6 +38,9 @@ jobs:
       - name: import-linter (Kedro + hexagonal contracts)
         run: lint-imports
 
+      - name: Validate Mermaid Diagrams
+        run: cornerstone check-mermaid
+
       # ── ADR gate ──────────────────────────────────────────────────────────
       - name: ADR gate
         run: cornerstone adr-gate

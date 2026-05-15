@@ -97,6 +97,9 @@ jobs:
       - name: MCP security gate
         run: python tools/red_team_mcp.py --fail-on HIGH
 
+      - name: Validate Mermaid Diagrams
+        run: cornerstone check-mermaid
+
       - name: ADR gate
         run: cornerstone adr-gate
         continue-on-error: false

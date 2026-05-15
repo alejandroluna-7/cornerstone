@@ -88,6 +88,9 @@ jobs:
         run: cornerstone adr-gate
         continue-on-error: false
 
+      - name: Validate Mermaid Diagrams
+        run: cornerstone check-mermaid
+
       - name: Full suite with 100% coverage (non-negotiable)
         run: |
           pytest tests/ \

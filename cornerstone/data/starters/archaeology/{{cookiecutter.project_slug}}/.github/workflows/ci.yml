@@ -48,6 +48,9 @@ jobs:
             --new-files "${{ steps.diff.outputs.new_files }}" \
             --commit-message "${{ github.event.head_commit.message || '' }}"
 
+      - name: Validate Mermaid Diagrams
+        run: cornerstone check-mermaid
+
 
   gitflow-gate:
     name: Gitflow Gate

@@ -81,3 +81,7 @@
 | [ADR-0078](ADR-0078-sonarqube-quality-gate-enforcement.md) | SonarQube Quality Gate Enforcement and Issue Automation | Accepted | 2026-05-13 |
 | [ADR-0079](ADR-0079-crisol-gateway-vps-staging-deploy.md) | crisol-gateway VPS Staging via rsync + Docker Compose | Accepted | 2026-05-13 |
 | [ADR-0080](ADR-0080-community-v1-beta-merges.md) | Community V1 Beta Merges | Accepted | 2026-05-14 |
+| [ADR-0081](ADR-0081-sonarqube-quality-remediation.md) | SonarQube Quality Remediation | Accepted | 2026-05-14 |
+| [ADR-0082](ADR-0082-quality-excellence.md) | Quality Excellence | Accepted | 2026-05-14 |
+| [ADR-0083](ADR-0083-mandatory-rtk.md) | Mandatory RTK | Accepted | 2026-05-14 |
+| [ADR-0084](ADR-0084-mermaid-check-standard.md) | Mermaid Syntax Check as Cornerstone Standard Gate | Accepted | 2026-05-14 |
