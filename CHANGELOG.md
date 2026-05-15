@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.55.2] — 2026-05-15
+
+- `fix(sonar)`: use --data-urlencode for SonarQube project provisioning
+
 ## [0.55.1] — 2026-05-15
 
 - `fix(sonar)`: correct project inscription across all starters (ADR-0088)
