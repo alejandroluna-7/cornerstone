@@ -638,13 +638,13 @@ def test_list_subagents_reads_agents_md(tmp_path, monkeypatch):
 
 
 def test_sync_on_startup_swallows_import_error():
-    with patch.dict("sys.modules", {"cornerstone.runtime.sync": None}):
+    with patch.dict("sys.modules", {"cornerstone.domain.sync": None}):
         _sync_on_startup()  # must not raise
 
 
 def test_sync_on_startup_calls_sync_agents():
     mock_module = MagicMock()
-    with patch.dict("sys.modules", {"cornerstone.runtime.sync": mock_module}):
+    with patch.dict("sys.modules", {"cornerstone.domain.sync": mock_module}):
         _sync_on_startup()
         mock_module.sync_agents.assert_called_once_with(verbose=False)
 
