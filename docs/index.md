@@ -22,6 +22,10 @@ Whether you are a human developer or an autonomous AI agent, these guides will h
 - [Agentic Skill Evolution](knowledge/agentic-skill-evolution.md): How skills grow, speciate, and are evaluated without regressions.
 - [Full Knowledge Base](knowledge/index.md): All knowledge articles.
 
+## Design System
+
+- [DeAcero Design System](adr/ADR-0062-designmd-as-agentic-ui-contract.md): Machine-readable DESIGN.md contract (ADR-0062) — colors, typography, spacing, components. Source of truth for all DeAcero UI generation.
+
 ## Starters
 
 | Starter | Purpose |

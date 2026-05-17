@@ -1,0 +1,43 @@
+name: Build
+
+on:
+  push:
+    branches:
+      - main
+
+
+jobs:
+  build:
+    name: Build and analyze
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # Shallow clones should be disabled for a better relevancy of analysis
+      - name: Provision SonarQube project
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL }}
+        run: |
+          PROJECT_KEY=$(grep "^sonar.projectKey=" sonar-project.properties | cut -d= -f2)
+          PROJECT_NAME=$(grep "^sonar.projectName=" sonar-project.properties | cut -d= -f2)
+          HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
+            -u "${SONAR_TOKEN}:" \
+            -X POST \
+            --data-urlencode "name=${PROJECT_NAME}" \
+            --data-urlencode "project=${PROJECT_KEY}" \
+            "${SONAR_HOST_URL}/api/projects/create")
+          if [ "$HTTP_STATUS" -ne 200 ] && [ "$HTTP_STATUS" -ne 400 ]; then
+            echo "SonarQube project provisioning failed (HTTP $HTTP_STATUS)"
+            exit 1
+          fi
+          echo "SonarQube project ready (HTTP $HTTP_STATUS)"
+      - uses: SonarSource/sonarqube-scan-action@v6
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL }}
+      - uses: SonarSource/sonarqube-quality-gate-action@v1
+        timeout-minutes: 5
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}

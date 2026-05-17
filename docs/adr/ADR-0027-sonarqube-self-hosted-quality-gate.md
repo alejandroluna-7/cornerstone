@@ -10,7 +10,7 @@
 
 Cornerstone generates projects with ADR-gate, linting (ruff), type checking (mypy), and architectural layer validation (import-linter). However, there is no centralized **static analysis quality gate** that tracks code smells, coverage trends, duplications, security hotspots, and vulnerability history across all generated projects over time.
 
-As Cornerstone scales toward the 11 MCP agents target (F3), a shared quality gate running on `VPS-IP-REDACTED` (vpc.kronosb.com) — which is a temporary measure until dedicated hardware availability is secured — enables:
+As Cornerstone scales toward the 11 MCP agents target (F3), a shared quality gate running on `<VPS_IP>` (vpc.kronosb.com) — which is a temporary measure until dedicated hardware availability is secured — enables:
 - Visibility into code health per project over time
 - Security hotspot detection aligned with ADR-0007 (OWASP CI/CD posture)
 - A single dashboard for the Platform Team to monitor code quality across all Cornerstone-generated projects
@@ -21,7 +21,7 @@ As Cornerstone scales toward the 11 MCP agents target (F3), a shared quality gat
 
 - Must be **self-hosted** — no third-party SaaS (consistent with ADR-0001 telemetry philosophy)
 - Must integrate into **existing GitHub Actions** CI workflows without breaking the ADR-gate or test jobs
-- Must run on the **existing VPS** (`VPS-IP-REDACTED`) alongside the Observability Service (Docker Compose already active)
+- Must run on the **existing VPS** (`<VPS_IP>`) alongside the Observability Service (Docker Compose already active)
 - Zero-impact on generated projects that do not configure `SONAR_TOKEN` — the scan step is skipped if the secret is absent
 - Must not require changes to generated project source code — scanner is configured via `sonar-project.properties`
 
@@ -29,7 +29,7 @@ As Cornerstone scales toward the 11 MCP agents target (F3), a shared quality gat
 
 ## Considered Options
 
-1. **SonarQube Community Edition — self-hosted on `VPS-IP-REDACTED`**
+1. **SonarQube Community Edition — self-hosted on `<VPS_IP>`**
 2. **SonarCloud** — SaaS by SonarSource
 3. **CodeClimate** — SaaS alternative
 4. **Semgrep OSS** — CLI-only, no persistent dashboard
@@ -38,7 +38,7 @@ As Cornerstone scales toward the 11 MCP agents target (F3), a shared quality gat
 
 ## Decision Outcome
 
-**Chosen option: Option 1** — SonarQube Community Edition, self-hosted via Docker Compose on `VPS-IP-REDACTED`.
+**Chosen option: Option 1** — SonarQube Community Edition, self-hosted via Docker Compose on `<VPS_IP>`.
 
 **Rationale:**
 - SaaS options (2, 3) raise data residency concerns for DeAcero source code (consistent with ADR-0001)
@@ -51,7 +51,7 @@ As Cornerstone scales toward the 11 MCP agents target (F3), a shared quality gat
 ## Architecture
 
 ```
-vpc.kronosb.com (VPS-IP-REDACTED)
+vpc.kronosb.com (<VPS_IP>)
 ├── services/observability/    → port 8000 (FastAPI + PostgreSQL:5432)
 └── services/sonarqube/        → port 9000 (SonarQube + PostgreSQL:5433)
 
@@ -59,7 +59,7 @@ GitHub Actions CI (generated projects)
 └── sonar job
     ├── runs after: test job
     ├── uses: sonarsource/sonarqube-scan-action
-    ├── SONAR_HOST_URL: http://VPS-IP-REDACTED:9000
+    ├── SONAR_HOST_URL: http://<VPS_IP>:9000
     └── SONAR_TOKEN: org secret (skipped if absent)
 ```
 
@@ -70,7 +70,7 @@ GitHub Actions CI (generated projects)
 - **Stack:** `services/sonarqube/docker-compose.yml` — SonarQube LTS + dedicated PostgreSQL
 - **Persistence:** named Docker volumes (`sonarqube_data`, `sonarqube_logs`, `sonarqube_extensions`, `sonarqube_db`)
 - **System requirements:** VPS must have `vm.max_map_count=524288` (set via sysctl, persisted in `/etc/sysctl.d/`)
-- **URL:** `http://VPS-IP-REDACTED:9000` (or `http://vpc.kronosb.com:9000` once DNS resolves)
+- **URL:** `http://<VPS_IP>:9000` (or `http://vpc.kronosb.com:9000` once DNS resolves)
 
 ---
 

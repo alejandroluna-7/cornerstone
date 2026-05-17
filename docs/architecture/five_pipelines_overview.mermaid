@@ -1,0 +1,159 @@
+flowchart LR
+
+    %% =========================================================================
+    %% Cornerstone v1.x — 5 Core Pipelines & The Knowledge Bridge
+    %% Source of truth: ARCHITECTURE.md §6 · ADR-0011 · ADR-0039
+    %%
+    %% Read top-to-bottom along the LEGACY → MODERN axis.
+    %% Read left-to-right within each pipeline.
+    %% =========================================================================
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    LEG[("🏛️ LEGACY SOURCE<br/>SQL Server · COBOL ·<br/>C#/.NET · JVM · monorepos<br/>sin documentación")]
+    MOD[("🚀 MODERN TARGET<br/>dbt · FastAPI · Kedro ·<br/>BigQuery · AlloyDB · K8s")]
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph P1["① ARCHAEOLOGY · descubrimiento de la verdad"]
+        direction LR
+        P1_PI["problem-intake<br/>brief de arqueología<br/>(SQUIT search)"]
+        P1_RE["retro-engineer<br/>fast scan estructural<br/>(retro-report.md/.dot)"]
+        P1_SA["software-archeologist<br/>stack · módulos · call tree<br/>binarios descompilados"]
+        P1_UDP["unknown-domain-protocol<br/>· cobol-analyst<br/>· tool-writer (especialistas)"]
+        P1_BDD["bdd-writer<br/>→ features hipótesis"]
+        P1_CT["characterization-tester<br/>→ features verified / conflict /<br/>untestable"]
+
+        P1_PI --> P1_RE --> P1_SA --> P1_BDD --> P1_CT
+        P1_SA -.-> P1_UDP
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph P2["② DOCS · formalización de decisiones"]
+        direction LR
+        P2_DL["decision-logger<br/>extrae el 'porqué'<br/>de valores hardcoded"]
+        P2_AW["adr-writer<br/>MADR + frontmatter<br/>(immutable)"]
+        P2_TW["technical-writer<br/>MkDocs · runbooks ·<br/>glossary · data-models"]
+
+        P2_DL --> P2_AW --> P2_TW
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph P3["③ ARCHITECTURE · diseño estructural"]
+        direction LR
+        P3_ARCH["architect<br/>ADR-first · boundaries"]
+        P3_DB["database-expert<br/>schemas · migraciones"]
+        P3_SEC["security-expert<br/>threat modeling · STRIDE"]
+        P3_GO["gitops-expert<br/>CI/CD · IaC · secrets"]
+        P3_CR["code-reviewer<br/>gate final pre-merge"]
+
+        P3_ARCH --> P3_DB
+        P3_ARCH --> P3_SEC
+        P3_ARCH --> P3_GO
+        P3_DB --> P3_CR
+        P3_SEC --> P3_CR
+        P3_GO --> P3_CR
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph P4["④ RE-IMPLEMENTATION · modernización guiada"]
+        direction LR
+        P4_TW["tool-writer<br/>generadores · scripts ·<br/>parsers reutilizables"]
+        P4_DB["database-expert<br/>dbt · migraciones ·<br/>idempotent loads"]
+        P4_DIST["distribution-expert<br/>pyproject · entry points ·<br/>wheel · PyPI"]
+        P4_TEL["telemetry<br/>decoradores @skill_span<br/>@tool_span"]
+        P4_RC["refactor-complexity<br/>CC ≤ threshold<br/>(ADR-0022)"]
+
+        P4_TW --> P4_DB --> P4_TEL
+        P4_DIST --> P4_TEL
+        P4_RC --> P4_TEL
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph P5["⑤ TDD+BDD · forward-engineering"]
+        direction LR
+        P5_TL["tech-lead<br/>mandatory intake gate<br/>AC + DoD verificados"]
+        P5_TDD["tdd-developer<br/>Red → Green → Refactor<br/>(ADR-0039)"]
+        P5_CR["code-reviewer<br/>seguridad · ADR coverage"]
+        P5_QA["qa-validator<br/>exploratory testing<br/>BDD coverage"]
+
+        P5_TL --> P5_TDD --> P5_CR --> P5_QA
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph BRIDGE["🌉 KNOWLEDGE BRIDGE · learning-protocol"]
+        direction TB
+        BR_FEAT["📄 .feature files<br/>verified / conflict / untestable<br/>(producidos en P1 ·<br/>consumidos en P5)"]
+        BR_GLO["📄 docs/knowledge/<br/>glossary.md · data-models.md ·<br/>learning_log.md"]
+        BR_FND["📄 docs/findings/<br/>FINDINGS.md (raw)"]
+        BR_ADR["📄 docs/adr/<br/>decisiones inmutables"]
+        BR_KDB["🧠 Keystone KDB<br/>WikiPages indexados<br/>(BM25 + semántico)"]
+        BR_LP["learning-protocol<br/>(cross-cutting · gate de<br/>deduplicación + persistencia)"]
+
+        BR_LP --> BR_FND --> BR_GLO --> BR_KDB
+        BR_LP --> BR_ADR --> BR_KDB
+        BR_LP --> BR_FEAT
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph CROSS["⚙️ CROSS-CUTTING · siempre presentes"]
+        direction LR
+        CC_ORCH["orchestrator ·<br/>sparc-methodology ·<br/>swarm-anti-drift"]
+        CC_TEL["telemetry pipeline<br/>(skill.invoked · tool.executed ·<br/>ci.run · knowledge.created/used)"]
+        CC_GATE["governance gates<br/>ADR · atomic-commit ·<br/>gitflow · hexagonal · sonar"]
+    end
+
+    %% ─── FLUJO PRINCIPAL ─────────────────────────────────────────────────────
+    LEG --> P1
+    P1 --> P2
+    P1 --> BRIDGE
+    P2 --> BRIDGE
+    P3 --> BRIDGE
+    P2 --> P3
+    BRIDGE --> P4
+    P3 --> P4
+    P4 --> P5
+    BRIDGE --> P5
+    P5 --> MOD
+
+    %% Specific bridge wires (feature handoff)
+    P1_CT -->|"features<br/>verified/conflict"| BR_FEAT
+    P1_BDD --> BR_FEAT
+    BR_FEAT -->|"acceptance criteria<br/>ejecutables"| P5_TL
+    BR_FEAT --> P5_TDD
+
+    %% Decisions feed the bridge
+    P2_AW --> BR_ADR
+    P2_DL --> BR_FND
+    P3_ARCH --> BR_ADR
+
+    %% Learning protocol is reachable from every pipeline
+    P1 -.->|"nuevo patrón"| BR_LP
+    P2 -.->|"decisión nueva"| BR_LP
+    P3 -.->|"diseño nuevo"| BR_LP
+    P4 -.->|"herramienta nueva"| BR_LP
+    P5 -.->|"refinamiento"| BR_LP
+
+    %% Cross-cutting attaches to every pipeline
+    CROSS -.-> P1
+    CROSS -.-> P2
+    CROSS -.-> P3
+    CROSS -.-> P4
+    CROSS -.-> P5
+
+    %% ─── ESTILOS ─────────────────────────────────────────────────────────────
+    classDef state      fill:#0d3b6e,color:#d0eaff,stroke:#1e6abf,stroke-width:3px
+    classDef pipeline1  fill:#3d0d00,color:#ffc8b0,stroke:#8a2500,stroke-width:2px
+    classDef pipeline2  fill:#4a2a00,color:#ffe0a0,stroke:#9a5500,stroke-width:2px
+    classDef pipeline3  fill:#1a3300,color:#c8f0a0,stroke:#4a8800,stroke-width:2px
+    classDef pipeline4  fill:#0a3d2b,color:#b8f0d0,stroke:#1a7a50,stroke-width:2px
+    classDef pipeline5  fill:#1a0d4d,color:#d8c0ff,stroke:#5a3daf,stroke-width:2px
+    classDef bridge     fill:#0a4d20,color:#a0ffb8,stroke:#1a8040,stroke-width:2px
+    classDef cross      fill:#2a2a3a,color:#c8c8d8,stroke:#555570,stroke-width:1px
+
+    class LEG,MOD state
+    class P1_PI,P1_RE,P1_SA,P1_UDP,P1_BDD,P1_CT pipeline1
+    class P2_DL,P2_AW,P2_TW pipeline2
+    class P3_ARCH,P3_DB,P3_SEC,P3_GO,P3_CR pipeline3
+    class P4_TW,P4_DB,P4_DIST,P4_TEL,P4_RC pipeline4
+    class P5_TL,P5_TDD,P5_CR,P5_QA pipeline5
+    class BR_FEAT,BR_GLO,BR_FND,BR_ADR,BR_KDB,BR_LP bridge
+    class CC_ORCH,CC_TEL,CC_GATE cross

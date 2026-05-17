@@ -6,6 +6,60 @@ on:
   pull_request:
 
 jobs:
+
+  gitflow-gate:
+    name: Gitflow Gate
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "__PYTHON_VERSION__"
+      - name: Install cornerstone
+        run: pip install git+https://github.com/deagentic/cornerstone.git
+      - name: Run gitflow-gate
+        run: cornerstone gitflow-gate
+
+  semver-gate:
+    name: Semver Gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "__PYTHON_VERSION__"
+      - name: Install cornerstone
+        run: pip install git+https://github.com/deagentic/cornerstone.git
+      - name: Run semver-gate
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          if [ -z "$BASE_SHA" ] || [ "$BASE_SHA" = "0000000000000000000000000000000000000000" ]; then
+            BASE_SHA=$(git rev-parse HEAD~1 2>/dev/null || git rev-parse HEAD)
+          fi
+          export BASE_SHA
+          cornerstone semver-gate
+
+  commit-gate:
+    name: Commit Gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "__PYTHON_VERSION__"
+      - name: Install cornerstone
+        run: pip install git+https://github.com/deagentic/cornerstone.git
+      - name: Run commit-gate
+        run: cornerstone commit-gate --message "${{ github.event.head_commit.message }}"
+
   test:
     runs-on: ubuntu-latest
     steps:
@@ -40,6 +94,12 @@ jobs:
       - name: Run BDD tests
         run: pytest tests/ -v
 
+      - name: MCP security gate
+        run: python tools/red_team_mcp.py --fail-on HIGH
+
+      - name: Validate Mermaid Diagrams
+        run: cornerstone check-mermaid
+
       - name: ADR gate
         run: cornerstone adr-gate
         continue-on-error: false
@@ -64,8 +124,33 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: SonarQube scan
-        uses: sonarsource/sonarqube-scan-action@v4
+      - name: Provision SonarQube project
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+          SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL }}
+        run: |
+          PROJECT_KEY=$(grep "^sonar.projectKey=" sonar-project.properties | cut -d= -f2)
+          PROJECT_NAME=$(grep "^sonar.projectName=" sonar-project.properties | cut -d= -f2)
+          HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
+            -u "${SONAR_TOKEN}:" \
+            -X POST \
+            --data-urlencode "name=${PROJECT_NAME}" \
+            --data-urlencode "project=${PROJECT_KEY}" \
+            "${SONAR_HOST_URL}/api/projects/create")
+          if [ "$HTTP_STATUS" -ne 200 ] && [ "$HTTP_STATUS" -ne 400 ]; then
+            echo "SonarQube project provisioning failed (HTTP $HTTP_STATUS)"
+            exit 1
+          fi
+          echo "SonarQube project ready (HTTP $HTTP_STATUS)"
+
+      - name: SonarQube scan
+        uses: SonarSource/sonarqube-scan-action@v6
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL }}
+
+      - name: SonarQube Quality Gate
+        uses: SonarSource/sonarqube-quality-gate-action@v1
+        timeout-minutes: 5
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}

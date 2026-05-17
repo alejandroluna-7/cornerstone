@@ -203,3 +203,37 @@ def test_missing_db_raises_error(app):
                 assert "graph_builder" in str(exc).lower() or "NONEXISTENT_DB" in str(exc)
 
     _run(_test())
+
+
+def test_query_graph_select_nodes(app):
+    async def _test():
+        from fastmcp import Client
+
+        async with Client(app) as client:
+            raw = await client.call_tool(
+                "query_graph", {"db_name": "FACTURACION", "sql": "SELECT id FROM nodes"}
+            )
+            result = _parse_result(raw)
+            assert "rows" in result
+            assert "row_count" in result
+            assert isinstance(result["rows"], list)
+            ids = [r["id"] for r in result["rows"]]
+            assert "sp_generar_factura" in ids
+
+    _run(_test())
+
+
+def test_query_graph_rejects_mutation(app):
+    async def _test():
+        from fastmcp import Client
+
+        async with Client(app) as client:
+            try:
+                await client.call_tool(
+                    "query_graph", {"db_name": "FACTURACION", "sql": "DELETE FROM nodes"}
+                )
+                pytest.fail("Expected rejection of DELETE query")
+            except Exception:  # pylint: disable=broad-exception-caught
+                pass  # any error is correct behaviour
+
+    _run(_test())

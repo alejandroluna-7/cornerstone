@@ -79,4 +79,20 @@ def create_mcp_app(service: GraphService) -> FastMCP:
         """Return the build status of the graph for a given database."""
         return service.get_build_status(db_name=db_name)
 
+    @mcp.tool()
+    def query_graph(db_name: str, sql: str) -> dict:
+        """
+        Run an ad-hoc SQL query over the dependency graph for the given database.
+
+        The graph is projected into two tables:
+          nodes(id)
+          edges(from_node, to_node, type, operation, schema, detail)
+
+        Only SELECT and WITH queries are accepted. Mutations (INSERT, UPDATE, DELETE,
+        DROP) are rejected by both input validation and SQLite PRAGMA query_only.
+
+        Returns: {db_name, sql, rows: [...], row_count: N}
+        """
+        return service.query_graph(db_name=db_name, sql=sql)
+
     return mcp

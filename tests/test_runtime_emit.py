@@ -64,3 +64,50 @@ def test_emit_ci_event_survives_network_error():
             adr_gate_passed=False,
             telemetry_url="http://localhost:1",
         )  # should not raise
+
+
+# ---------------------------------------------------------------------------
+# main() — CLI entrypoint
+# ---------------------------------------------------------------------------
+
+
+def test_main_exits_zero(monkeypatch):
+    """main() should call emit_ci_event and exit 0."""
+    from cornerstone.runtime.emit import main
+    import pytest
+
+    with patch("cornerstone.runtime.emit.emit_ci_event") as mock_emit:
+        with pytest.raises(SystemExit) as exc_info:
+            main(
+                [
+                    "--adr-gate-passed",
+                    "true",
+                    "--tests-passed",
+                    "true",
+                    "--lint-passed",
+                    "false",
+                    "--run-id",
+                    "123",
+                    "--ref",
+                    "refs/heads/main",
+                    "--commit-sha",
+                    "abc123",
+                    "--duration-ms",
+                    "1000",
+                    "--workflow",
+                    "CI",
+                ]
+            )
+    assert exc_info.value.code == 0
+    mock_emit.assert_called_once()
+
+
+def test_main_defaults(monkeypatch):
+    """main() works with all defaults."""
+    from cornerstone.runtime.emit import main
+    import pytest
+
+    with patch("cornerstone.runtime.emit.emit_ci_event"):
+        with pytest.raises(SystemExit) as exc_info:
+            main([])
+    assert exc_info.value.code == 0

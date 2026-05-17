@@ -15,7 +15,7 @@ graph TB
         subgraph legacy["Sistemas Legacy"]
             SQL["250+ instancias SQL Server\n2005-2019"]
             APPS["65 sistemas\n~13M líneas C#/VB.NET"]
-            BB["645 repos Bitbucket\n47 proyectos"]
+            BB["<REPO_COUNT> repos Bitbucket\n47 proyectos"]
         end
 
         subgraph modern["Plataforma Moderna (GCP)"]
@@ -37,6 +37,20 @@ graph TB
     CS -->|telemetría de agentes| OBS
     CS -->|búsqueda semántica| SQUIT_SVC
 ```
+
+---
+
+## Nomenclatura del ecosistema — convención de piedras
+
+Cada componente de la familia Cornerstone toma su nombre del vocabulario de la cantería (piedras de construcción). El nombre no es decorativo: encoda el rol arquitectónico **y** funciona como acrónimo mnemotécnico.
+
+| Nombre | Acrónimo | Backronym | Rol en el ecosistema |
+|--------|----------|-----------|----------------------|
+| **CornerStone** | **CS** | **C**entral **S**caffolder | El CLI/framework — genera y gobierna todos los proyectos |
+| **KeyStone** | **KS** | **K**nowledge **S**ystem | El servidor MCP de base de conocimiento (KDB) |
+| **Lodge** | **LODGE** | **L**ifecycle · **O**rchestration · **D**istribution · **G**overnance · **E**vents | El intendente de obra — registra actores, distribuye información need-to-know, gobierna el ecosistema |
+
+> **Por qué piedras — y por qué Lodge es diferente:** Los tres primeros componentes usan materiales de cantería (piedras pasivas). Lodge rompe intencionalmente ese patrón: en la tradición masónica, la *Lodge* (logia) no es un material — es la **institución de coordinación** donde los maestros canteros asignan roles, comparten conocimiento y controlan quién sabe qué. La progresión completa es `CornerStone (material fundacional) → KeyStone (material de conocimiento) → Lodge (institución coordinadora)`.
 
 ---
 
@@ -75,8 +89,8 @@ graph TB
     end
 
     subgraph services["Servicios centrales"]
-        OBS["Observability Service\nFastAPI + PostgreSQL\nVPS-IP-REDACTED:8000"]
-        SQUIT["SQUIT MCP\nsquit-mcp.deacero.us\n5.7M objetos SQL legacy"]
+        OBS["Observability Service\nFastAPI + PostgreSQL\n<VPS_IP>:8000"]
+        SQUIT["SQUIT MCP\nsquit-mcp.example.com\n5.7M objetos SQL legacy"]
         ATL["Atlassian MCP\nJira + Confluence\n117 espacios"]
     end
 
@@ -283,7 +297,7 @@ graph LR
 
 Microservicio central para visibilidad cross-team del uso de agentes IA en DeAcero.
 
-**Deployment:** `VPS-IP-REDACTED:8000` (Docker Compose — mismo servidor que code-server)
+**Deployment:** `<VPS_IP>:8000` (Docker Compose — mismo servidor que code-server)
 
 **6 tipos de evento y su semántica:**
 
@@ -313,11 +327,11 @@ Búsqueda semántica sobre **5.7 millones de objetos SQL legacy de DeAcero** (st
 
 | Atributo | Valor |
 |---|---|
-| URL | `https://squit-mcp.deacero.us/mcp` |
+| URL | `https://squit-mcp.example.com/mcp` |
 | Auth | `SQUIT_API_KEY` (header `X-API-Key`) |
 | Tools | `squit_search`, `squit_get_code`, `squit_dependencies` |
 | Cliente | `tools/software/discovery/squit_client.py` |
-| Infraestructura | Docker en `VPS-IP-REDACTED`, GCP credentials |
+| Infraestructura | Docker en `<VPS_IP>`, GCP credentials |
 
 SQUIT es el habilitador del **Archaeology Pipeline**: permite encontrar stored procedures por significado de negocio ("cálculo de precio mínimo", "ajuste de inventario") sin conocer el nombre del objeto.
 
@@ -401,7 +415,7 @@ Todas centralizadas en `.env`. El archivo se genera pre-llenado con los valores 
 | Variable | Requerida | Descripción |
 |---|---|---|
 | `SQUIT_API_KEY` | Para SQUIT | API key de búsqueda semántica SQL legacy |
-| `AGENTIC_TELEMETRY_URL` | Para observabilidad | URL del Observability Service (`http://VPS-IP-REDACTED:8000`) |
+| `AGENTIC_TELEMETRY_URL` | Para observabilidad | URL del Observability Service (`http://<VPS_IP>:8000`) |
 | `AGENTIC_TELEMETRY_DEBUG` | Opcional | `1` para logs de telemetría en stderr |
 | `OTEL_EXPORTER_OTLP_ENDPOINT` | Opcional | Override del endpoint OTLP (si se usa el bridge OTel) |
 
@@ -418,7 +432,7 @@ flowchart LR
     DEV -->|push/PR| CI["ci.run"]
     DEV -->|busca SPs| SQ["SQUIT MCP\n5.7M objetos"]
 
-    SK & TL & KN & CI -->|fire-and-forget\nsi URL set| OBS[("Observability\nService\nVPS-IP-REDACTED")]
+    SK & TL & KN & CI -->|fire-and-forget\nsi URL set| OBS[("Observability\nService\n<VPS_IP>")]
 
     OBS -->|cornerstone report| DASH["CLI + Dashboard\ncosto por modelo\ntop skills\nCI pass rate"]
 ```

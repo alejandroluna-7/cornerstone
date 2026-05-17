@@ -3,10 +3,36 @@
     "hostinger-mcp": {
       "type": "stdio",
       "command": "npx",
-      "args": ["hostinger-api-mcp@latest"],
+      "args": [
+        "hostinger-api-mcp@latest"
+      ],
       "env": {
-        "API_TOKEN": "REDACTED"
+        "API_TOKEN": "${HOSTINGER_API_TOKEN}"
       }
+    },
+    "cornerstone-runtime": {
+      "command": ".venv/bin/python",
+      "args": [
+        "-m",
+        "cornerstone.cli",
+        "--mode",
+        "runtime",
+        "mcp"
+      ]
+    },
+    "cornerstone-factory": {
+      "command": ".venv/bin/python",
+      "args": [
+        "-m",
+        "cornerstone.cli",
+        "--mode",
+        "factory",
+        "mcp"
+      ]
+    },
+    "cornerstone-kdb": {
+      "command": "cornerstone-kdb",
+      "args": []
     }
   }
 }

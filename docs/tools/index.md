@@ -196,33 +196,7 @@ bash tools/sync_agents.sh --force
 - Template placeholder `{{cookiecutter.project_slug}}` is used to locate skills within the cloned upstream repo.
 - Overwrites `.agents/skills/` content from upstream; local-only additions may be lost on next sync.
 
-### `cornerstone eval`
 
-```yaml
-path:         "tools/cornerstone.py"  # orchestrates tools/run_swarm_eval.py
-domain:       ci
-status:       experimental
-output:       text-stdout   # CLI progress and final Swarm report
-dependencies: [stdlib, cookiecutter]
-invoked_by:   [manual, technical committee]
-```
-
-**How to Use**
-
-```bash
-# Safely verify sandbox scaffolding
-python tools/cornerstone.py eval --dry-run --model gemini
-
-# Execute full Swarm evaluation
-python tools/cornerstone.py eval --model gemini
-```
-
-**When to Use**
-
-- When proposing profound changes to `.agents/skills` or core template architecture.
-- Evaluates the "butterfly effect" of prompt changes on the Swarm's collaborative output by dropping the AIs inside a polyglot test maze.
-
----
 
 ## Domain: `software/discovery` — Codebase Analysis
 
@@ -485,7 +459,7 @@ python tools/software/discovery/squit_client.py \
 
 **When to Use** — Semantic search over DeAcero's 5.7 M legacy SQL objects when the exact name is unknown. Consult `.agents/skills/squit.md` for full workflow.
 
-**Constraints** — Requires `SQUIT_API_KEY` (see `.env.example`) and network access to `squit-mcp.deacero.us`. Not usable in air-gapped environments.
+**Constraints** — Requires `SQUIT_API_KEY` (see `.env.example`) and network access to `squit-mcp.example.com`. Not usable in air-gapped environments.
 
 ---
 
@@ -626,15 +600,15 @@ invoked_by:   [software-archeologist, retro-engineer]
 |---|---|---|
 | FastAPI app | `services/observability/app/` | Ingest and query telemetry events |
 | Dashboard | `services/observability/dashboard/` | Visual summary of cross-team metrics |
-| CLI | `tools/cornerstone.py status` | System health check and diagnostic tool |
+| CLI | `cornerstone status` | System health check and diagnostic tool |
 | CLI | `cornerstone report` | Query summary, cost, and event data |
 
 ---
 
-### `cornerstone.py status`
+### `cornerstone status`
 
 ```yaml
-path:         "{{cookiecutter.project_slug}}/tools/cornerstone.py"
+path:         "cornerstone status"
 domain:       observability
 status:       stable
 output:       text-stdout | json-stdout
@@ -645,8 +619,8 @@ invoked_by:   [manual, CI]
 **How to Use**
 
 ```bash
-python tools/cornerstone.py status
-python tools/cornerstone.py status --json
+cornerstone status
+cornerstone status --json
 ```
 
 **When to Use**

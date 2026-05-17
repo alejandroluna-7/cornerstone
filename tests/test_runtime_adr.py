@@ -1,5 +1,7 @@
 """Tests for cornerstone.runtime.adr (Phase 5 absorption from tools/check_adr_gate.py)."""
 
+from unittest.mock import patch
+
 from cornerstone.runtime.adr import (
     _is_excluded,
     _is_guarded,
@@ -142,3 +144,147 @@ def test_run_gate_fails_when_guarded_changed_no_adr(capsys):
     )
     assert result == 1
     assert "FAILED" in capsys.readouterr().out
+
+
+# ---------------------------------------------------------------------------
+# _record_bypass — audit log
+# ---------------------------------------------------------------------------
+
+
+def test_record_bypass_writes_log(tmp_path, monkeypatch):
+    from cornerstone.runtime.adr import _record_bypass, BYPASS_LOG
+
+    monkeypatch.chdir(tmp_path)
+    _record_bypass(
+        "--skip-adr flag", ["services/a.py", "services/b.py"], "fix: something"
+    )
+    log = tmp_path / BYPASS_LOG
+    assert log.exists()
+    assert "--skip-adr" in log.read_text()
+
+
+def test_record_bypass_truncates_long_file_list(tmp_path, monkeypatch):
+    from cornerstone.runtime.adr import _record_bypass, BYPASS_LOG
+
+    monkeypatch.chdir(tmp_path)
+    files = [f"services/file{i}.py" for i in range(10)]
+    _record_bypass("--skip-adr flag", files, "fix: msg")
+    log = tmp_path / BYPASS_LOG
+    assert "+5 more" in log.read_text()
+
+
+def test_record_bypass_handles_oserror(monkeypatch):
+    from cornerstone.runtime.adr import _record_bypass
+
+    with patch("builtins.open", side_effect=OSError("no write")):
+        _record_bypass("reason", ["f.py"], "msg")  # should not raise
+
+
+# ---------------------------------------------------------------------------
+# main() — CLI entrypoint
+# ---------------------------------------------------------------------------
+
+
+def test_main_with_changed_files_arg(capsys):
+    from cornerstone.runtime.adr import main
+    import pytest
+
+    with pytest.raises(SystemExit) as exc_info:
+        main(["--changed-files", "tests/test_foo.py"])
+    assert exc_info.value.code == 0
+
+
+def test_main_reads_stdin(capsys):
+    from cornerstone.runtime.adr import main
+    import io
+    import pytest
+
+    with (
+        patch("sys.stdin", io.StringIO("tests/test_foo.py")),
+        patch("sys.stdin.isatty", return_value=False),
+    ):
+        with pytest.raises(SystemExit) as exc_info:
+            main([])
+    assert exc_info.value.code == 0
+
+
+def test_main_with_new_files_and_guarded(capsys):
+    from cornerstone.runtime.adr import main
+    import pytest
+
+    with pytest.raises(SystemExit) as exc_info:
+        main(
+            [
+                "--changed-files",
+                "services/foo.py",
+                "--new-files",
+                "docs/adr/ADR-0099-test.md",
+                "--commit-message",
+                "feat: something",
+            ]
+        )
+    assert exc_info.value.code == 0
+
+
+def test_main_with_skip_adr_flag(capsys):
+    from cornerstone.runtime.adr import main
+    import pytest
+
+    with pytest.raises(SystemExit) as exc_info:
+        main(
+            [
+                "--changed-files",
+                "services/foo.py",
+                "--skip-adr",
+            ]
+        )
+    assert exc_info.value.code == 0
+
+
+def test_main_empty_invocation(capsys):
+    from cornerstone.runtime.adr import main
+    import pytest
+
+    with patch("sys.stdin.isatty", return_value=True):
+        with pytest.raises(SystemExit) as exc_info:
+            main([])
+    assert exc_info.value.code == 0
+
+
+def test_adr_gate_blocks_org_adr_in_changed_files(capsys):
+    from cornerstone.runtime.adr import run_gate
+
+    changed_files = ["docs/adr/org/ORG-ADR-0001.md"]
+    result = run_gate(
+        changed_files=changed_files, new_files=[], commit_message="", skip_flag=False
+    )
+    assert result == 1
+    out, _ = capsys.readouterr()
+    assert "Organization ADR Modification Detected" in out
+
+
+def test_adr_gate_blocks_org_adr_in_new_files(capsys):
+    from cornerstone.runtime.adr import run_gate
+
+    new_files = ["docs/adr/org/ORG-ADR-0002.md"]
+    result = run_gate(
+        changed_files=[], new_files=new_files, commit_message="", skip_flag=False
+    )
+    assert result == 1
+    out, _ = capsys.readouterr()
+    assert "Organization ADR Modification Detected" in out
+
+
+def test_adr_gate_org_adr_ignores_skip_flag(capsys):
+    from cornerstone.runtime.adr import run_gate
+
+    changed_files = ["docs/adr/org/ORG-ADR-0001.md"]
+    result = run_gate(
+        changed_files=changed_files,
+        new_files=[],
+        commit_message="[skip-adr]",
+        skip_flag=True,
+    )
+    assert result == 1
+    out, _ = capsys.readouterr()
+    assert "Organization ADR Modification Detected" in out

@@ -35,12 +35,60 @@
 | [ADR-0031](ADR-0031-composable-capabilities-cli-migration.md) | Composable capabilities cli migration | Accepted | 2026-03-29 |
 | [ADR-0032](ADR-0032-adr-management-workflow-tool.md) | Adr management workflow tool | accepted | 2026-03-29 |
 | [ADR-0033](ADR-0033-cornerstone-doctor-and-update.md) | Cornerstone doctor and update | Proposed | 2026-03-29 |
-<<<<<<< Updated upstream
-=======
+| ADR-0034 | _Void — number reserved, no ADR written at this sequence point_ | — | — |
 | [ADR-0035](ADR-0035-common-template-inheritance.md) | Common template inheritance | Accepted | 2026-03-29 |
 | [ADR-0036](ADR-0036-github-branch-strategy.md) | GitHub branch strategy | Accepted | 2026-03-29 |
 | [ADR-0038](ADR-0038-ruflo-integration.md) | Ruflo-Inspired Agentic Infrastructure Integration | Accepted | 2026-04-01 |
 | [ADR-0039](ADR-0039-tdd-bdd-dream-team-and-archaeology-starter.md) | TDD+BDD Dream Team Skills and Archaeology Starter | Accepted | 2026-04-01 |
 | [ADR-0040](ADR-0040-pipeline-starter.md) | Pipeline Starter — Kedro + FastMCP | Accepted | 2026-04-05 |
 | [ADR-0041](ADR-0041-cookiecutter-creator-skill.md) | cookiecutter-creator Skill — Governed Starter Authoring | Accepted | 2026-04-05 |
->>>>>>> Stashed changes
+| [ADR-0042](ADR-0042-mcp-server-security-standards.md) | MCP Server Security Standards | Accepted | 2026-04-06 |
+| [ADR-0043](ADR-0043-removal-of-deprecated-artifacts.md) | Removal of Deprecated Artifacts | Accepted | 2026-04-09 |
+| [ADR-0044](ADR-0044-doctor-hooks-check.md) | Doctor hooks check | Accepted | 2026-04-14 |
+| [ADR-0045](ADR-0045-externalize-reference-implementations.md) | Externalize Reference Implementations via Git Submodules | Accepted | 2026-04-14 |
+| [ADR-0046](ADR-0046-status-doctor-alignment.md) | Align status optional-check behavior with doctor | Accepted | 2026-04-14 |
+| [ADR-0047](ADR-0047-agent-gitops-gate.md) | Agent-Level GitOps Gate: Bash Hook for Forbidden Git Operations | Proposed | 2026-04-14 |
+| [ADR-0048](ADR-0048-gemini-hook-storm.md) | Fix Gemini BeforeTool Hook Storm | Proposed | 2026-04-14 |
+| [ADR-0049](ADR-0049-templates-as-governance-delivery-vehicle.md) | Templates as Governance Delivery Vehicle | Accepted | 2026-04-14 |
+| [ADR-0050](ADR-0050-policy-gate-parity-across-starters.md) | Policy-Gate Parity Across All Starter Templates | Accepted | 2026-04-14 |
+| [ADR-0051](ADR-0051-sonarqube-multi-tool-standard-for-starters.md) | SonarQube Multi-Tool Configuration Standard for Starters | Accepted | 2026-04-14 |
+| [ADR-0052](ADR-0052-agentic-toolkit-parity-across-starters.md) | Agentic Toolkit Parity Across All Starter Templates | Accepted | 2026-04-14 |
+| [ADR-0053](ADR-0053-configurable-agent-provider.md) | Configurable Agent Provider | Accepted | 2026-04-14 |
+| [ADR-0054](ADR-0054-agents-starter-for-skill-repositories.md) | Agents Starter for Skill Repositories | Accepted | 2026-04-14 |
+| ADR-0055 | _Reserved — adopt pipeline (on feature/adopt branch)_ | — | — |
+| [ADR-0056](ADR-0056-upgrade-non-interactive-flag.md) | `cornerstone upgrade --yes` — Non-Interactive Flag | Accepted | 2026-04-20 |
+| ADR-0057 | _Reserved_ | — | — |
+| [ADR-0058](ADR-0058-rtk-integration.md) | RTK Integration | Accepted | 2026-04-20 |
+| [ADR-0059](ADR-0059-gemini-cli-full-hooks-compat.md) | Gemini CLI Full Hooks Compatibility | Accepted | 2026-04-20 |
+| [ADR-0060](ADR-0060-hook-output-caller-detection.md) | Hook Output Caller Detection | Accepted | 2026-04-20 |
+| [ADR-0061](ADR-0061-submodule-branch-sync-protocol.md) | Git Submodule Branch Sync Protocol | Accepted | 2026-04-20 |
+| [ADR-0062](ADR-0062-designmd-as-agentic-ui-contract.md) | DESIGN.md as the Agentic UI Contract | Accepted | 2026-05-12 |
+| [ADR-0063](ADR-0063-mcp-crisol-gateway-registration.md) | MCP Registration Protocol (Community Edition) | In Discussion | 2026-05-12 |
+| ADR-0064 | _Reserved — crisol-gateway VPS staging deploy_ | — | — |
+| ADR-0065 | _Reserved — ADR Gate cross-repo awareness_ | — | — |
+| [ADR-0066](ADR-0066-community-edition-public-safety.md) | Cornerstone Community Edition — Public Safety Enforcement | Accepted | 2026-05-13 |
+| [ADR-0067](ADR-0067-sonarqube-github-issues-sync.md) | SonarQube → GitHub Issues Bidirectional Sync | Accepted | 2026-05-13 |
+| [ADR-0068](ADR-0068-adr-gate-hotfix-exemption-and-precommit-enforcement.md) | ADR Gate — Hotfix Exemption and Pre-Commit Enforcement Layer | Accepted | 2026-05-13 |
+| [ADR-0069](ADR-0069-pytest-pre-push-gate.md) | Pytest Unit-Test Gate at Pre-Push | Accepted | 2026-05-13 |
+| [ADR-0070](ADR-0070-bandit-security-suppression-policy.md) | Bandit Security Finding Suppression Policy | Accepted | 2026-05-13 |
+| [ADR-0071](ADR-0071-integrate-rtk-and-archaeology-caching-for-token-optimization.md) | Integrate RTK and Archaeology Caching for Token Optimization | Accepted | 2026-04-20 |
+| [ADR-0072](ADR-0072-fix-architectural-inconsistencies.md) | Fix Architectural Inconsistencies and Generalize Branding | Accepted | 2026-05-14 |
+| [ADR-0073](ADR-0073-cornerstone-v1-architecture-promotion.md) | Cornerstone v1.x Architecture Promotion and Component Consolidation | Proposed | 2026-05-14 |
+| [ADR-0074](ADR-0074-master-as-alias-of-main-in-branch-policy.md) | `master` as Alias of `main` in Branch Policy Enforcement | Accepted | 2026-05-14 |
+| [ADR-0075](ADR-0075-sonarqube-s1172-unused-parameter-removal.md) | SonarQube S1172 — Remove Unused Function Parameters | Accepted | 2026-05-13 |
+| [ADR-0076](ADR-0076-precommit-empty-file-check.md) | Pre-Commit Empty-File Check for `docs/adr/` and `cornerstone/` | Accepted | 2026-05-14 |
+| [ADR-0077](ADR-0077-flow-publish-finish-current-branch-default.md) | `cornerstone flow publish/finish` — Default to Current Branch | Accepted | 2026-05-14 |
+| [ADR-0078](ADR-0078-sonarqube-quality-gate-enforcement.md) | SonarQube Quality Gate Enforcement and Issue Automation | Accepted | 2026-05-13 |
+| [ADR-0079](ADR-0079-crisol-gateway-vps-staging-deploy.md) | crisol-gateway VPS Staging via rsync + Docker Compose | Accepted | 2026-05-13 |
+| [ADR-0080](ADR-0080-community-v1-beta-merges.md) | Community V1 Beta Merges | Accepted | 2026-05-14 |
+| [ADR-0081](ADR-0081-sonarqube-quality-remediation.md) | SonarQube Quality Remediation | Accepted | 2026-05-14 |
+| [ADR-0082](ADR-0082-quality-excellence.md) | Quality Excellence | Accepted | 2026-05-14 |
+| [ADR-0083](ADR-0083-mandatory-rtk.md) | Mandatory RTK | Accepted | 2026-05-14 |
+| [ADR-0084](ADR-0084-mermaid-check-standard.md) | Mermaid Syntax Check as Cornerstone Standard Gate | Accepted | 2026-05-14 |
+| [ADR-0085](ADR-0085-cornerstone-v1-architecture.md) | Cornerstone v1 Community Architecture | Accepted | 2026-05-14 |
+| [ADR-0086](ADR-0086-precommit-auto-install.md) | Mandatory Auto-Installation of pre-commit Hooks | Accepted | 2026-05-14 |
+| [ADR-0087](ADR-0087-mcp-registration-protocol-community.md) | MCP Catalog and Registration Protocol (Community Edition) | Accepted | 2026-05-14 |
+| [ADR-0088](ADR-0088-sonarqube-project-inscription.md) | SonarQube Project Inscription — Template Fix and Auto-Provisioning | accepted | 2026-05-15 |
+| [ADR-0089](ADR-0089-lodge-platform-server.md) | Lodge — Cornerstone Platform Server | accepted | 2026-05-15 |
+| [ADR-0090](ADR-0090-adr-gate-repo-boundary.md) | ADR Gate: Repo-Boundary Guard | Accepted | 2026-05-15 |
+| [ADR-0091](ADR-0091-hexagonal-architecture-for-cornerstone-cli.md) | Apply Hexagonal Architecture to the Cornerstone CLI Itself | Accepted | 2026-05-16 |

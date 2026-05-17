@@ -7,8 +7,302 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
-<<<<<<< Updated upstream
-=======
+## [0.55.5] — 2026-05-17
+
+- `fix(adr-gate)`: guard against empty git stdout in _get_repo_root (ADR-0090)
+
+## [0.55.4] — 2026-05-16
+
+- `refactor(arch)`: apply hexagonal architecture to Cornerstone CLI (ADR-0091)
+
+## [0.55.3] — 2026-05-15
+
+- `fix(common)`: wrap characterization-tester runtime templates in {% raw %}
+
+## [0.55.2] — 2026-05-15
+
+- `fix(sonar)`: use --data-urlencode for SonarQube project provisioning
+
+## [0.55.1] — 2026-05-15
+
+- `fix(sonar)`: correct project inscription across all starters (ADR-0088)
+
+## [0.55.0] — 2026-05-14
+
+- `feat(mermaid)`: promote check-mermaid to Cornerstone CLI standard (ADR-0084)
+
+## [0.54.0] — 2026-05-14
+
+- `feat(rtk)`: make RTK mandatory across the project (ADR-0083)
+
+## [0.53.4] — 2026-05-14
+
+- `fix(quality)`: achieve 10/10 pylint and 95% test coverage (ADR-0082)
+
+## [0.53.3] — 2026-05-14
+
+- `fix(quality)`: address SonarQube findings and refactor for maintainability (fixes #326 #327 #328)
+
+## [0.53.2] — 2026-05-14
+
+- `fix(security)`: sanitize plaintext API token in .mcp.json (fixes #53)
+
+## [0.53.1] — 2026-05-14
+
+- `fix(test)`: align test suites with new internal signatures and resolve lint errors
+
+## [0.53.0] — 2026-05-14
+
+- `feat(quality)`: add pre-commit empty-file check (ADR-0076)
+
+## [0.52.0] — 2026-05-14
+
+- `feat(gitflow)`: treat master as alias of main in branch policy (ADR-0074)
+
+## [0.51.1] — 2026-05-14
+
+- `refactor(build)`: modernize subproject build backends [skip-adr]
+
+## [0.51.0] — 2026-05-14
+
+- `feat(community)`: generalize branding, set Gemini default, and update CLI [skip-adr]
+
+## [0.50.1] — 2026-05-14
+
+- `refactor(skills)`: generalize deacero-design to brand-design (Community Edition)
+
+## [0.50.0] — 2026-05-14
+
+- `feat(arch)`: add proposed architecture mermaid diagrams
+
+## [0.49.8] — 2026-05-14
+
+- `refactor(quality)`: extract helpers to reduce CCR in check_hexagonal_structure
+
+## [0.49.7] — 2026-05-13
+
+- `fix(docs)`: replace out-of-tree DESIGN.md link with ADR-0062 reference
+
+## [0.49.6] — 2026-05-13
+
+- `test(coverage)`: achieve 100% new_coverage on gitflow, semver, rtk, eval modules
+
+## [0.49.5] — 2026-05-13
+
+- `fix(tests)`: update test_runtime_eval to expect RuntimeError instead of SystemExit
+
+## [0.49.4] — 2026-05-13
+
+- `fix(quality)`: resolve S2631, S2142, S1172, S1066 type/logging/param issues
+
+## [0.49.3] — 2026-05-13
+
+- `fix(quality)`: extract repeated string literals to module constants (SonarQube S1192)
+
+## [0.49.2] — 2026-05-13
+
+- `fix(quality)`: merge nested ifs in booster + refactor _inject_kdb_mcp (S1066 #162 #163)
+
+## [0.49.1] — 2026-05-13
+
+- `fix(security)`: remediate all Bandit findings — ADR-0070
+
+## [0.49.0] — 2026-05-13
+
+- `feat(ci)`: add pytest pre-push gate (ADR-0069)
+
+## [0.48.1] — 2026-05-13
+
+- `fix(adr-gate)`: exempt hotfix/* branches and add pre-commit enforcement layer
+
+## [0.48.0] — 2026-05-13
+
+- `feat(tooling)`: SonarQube → GitHub Issues sync pipeline (ADR-0067)
+
+## [0.47.0] — 2026-05-13
+
+- `feat(community)`: genericize project identity to Open Governance & Modernization Framework
+
+## [0.46.1] — 2026-05-13
+
+- `fix(community)`: remediate public safety violations (issue #100)
+- `feat(community)`: genericize project identity to Open Governance & Modernization Framework
+
+## [0.46.0] — 2026-05-13
+
+- `feat(community)`: install public safety enforcement for Community Beta V1 (ADR-0066)
+
+## [0.45.2] — 2026-05-12
+
+- `fix(upgrade)`: handle EOFError and add --yes flag for non-interactive use (ADR-0056)
+- `fix(version)`: read __version__ dynamically from pyproject.toml (ADR-0057)
+
+## [0.45.1] — 2026-04-21
+
+- `fix(quality)`: remove duplicate rtk subparser, fix test API mismatches post-merge
+
+## [0.45.0] — 2026-04-21
+
+- `feat(rtk)`: implement RTK integration across CLI, starters, and test suite (ADR-0058) [skip-adr]
+
+## [0.44.0] — 2026-04-21
+
+- `feat(rtk)`: implement RTK integration across CLI, starters, and test suite (ADR-0058) [skip-adr]
+
+## [0.43.3] — 2026-04-21
+
+- `fix(upgrade)`: handle EOFError and add --yes flag for non-interactive use (#64)
+
+## [0.43.2] — 2026-04-20
+
+- `fix(quality)`: resolve pylint R0911/W0718, register agents starter, sync .cornerstone version
+
+## [0.43.1] — 2026-04-20
+
+- `fix(hooks)`: Gemini CLI full hooks compatibility (ADR-0059)
+
+## [0.43.0] — 2026-04-20
+
+- `feat(adopt)`: add cornerstone adopt — brownfield migration pipeline (ADR-0055, closes #62)
+
+## [0.42.1] — 2026-04-19
+
+- `docs(adr)`: add ADR-0055 — cornerstone adopt brownfield migration pipeline
+- `fix(version)`: read __version__ dynamically from pyproject.toml
+
+## [0.42.0] — 2026-04-16
+
+- `feat(starters)`: add agents starter for Cornerstone-governed skill repositories
+
+## [0.41.0] — 2026-04-16
+
+- `feat(dogfood)`: sync Cornerstone to cli starter v0.40.1 — apply own agentic toolkit
+
+## [0.40.1] — 2026-04-16
+
+- `fix(hooks)`: replace agent-based ADR gate with deterministic command hook
+
+## [0.40.0] — 2026-04-15
+
+- `feat(starters)`: consolidate universal skills into common/ + add archetype agents (ADR-0052)
+
+## [0.39.1] — 2026-04-15
+
+- `fix(ci)`: skip auto-generated merge commits in commit gate + fix 3-tuple unpacking
+
+## [0.39.0] — 2026-04-15
+
+- `feat(lint)`: extend hexagonal structure checker to scan cookiecutter templates
+
+## [0.38.0] — 2026-04-15
+
+- `feat(qa)`: ADR compliance fixes, gitops-gate CLI, and ADR coverage gate
+
+## [0.37.0] — 2026-04-14
+
+- `feat(cli)`: add cornerstone config command with provider fallback support
+
+## [0.36.0] — 2026-04-14
+
+- `feat(llm)`: add configurable agent provider via .cornerstone (ADR-0053)
+
+## [0.35.0] — 2026-04-14
+
+- `feat(sync)`: add cross-platform client skill mirroring via fallback symlinks
+
+## [0.34.0] — 2026-04-14
+
+- `feat(security)`: implement agent-level GitOps gate and fix Gemini hook storm
+
+## [0.33.1] — 2026-04-14
+
+- `fix(status)`: align optional checks with doctor behavior (ADR-0046)
+
+## [0.33.0] — 2026-04-14
+
+- `feat(mcp)`: register cornerstone-runtime and cornerstone-factory MCP servers
+
+## [0.32.1] — 2026-04-14
+
+- `fix(skills)`: remove 7 duplicate skill dirs and update gitops-expert from sync
+
+## [0.32.0] — 2026-04-14
+
+- `feat(sync)`: automatically enforce GitOps hooks on every sync
+
+## [0.31.0] — 2026-04-14
+
+- `feat(sync)`: automatically enforce GitOps hooks on every sync
+
+## [0.30.3] — 2026-04-14
+
+- `ci(policy)`: enforce semver, gitflow, and standard atomic commits in ci workflow
+
+## [0.30.2] — 2026-04-14
+
+- `fix(core)`: resolve strict mypy typing errors in cli and flow modules
+
+## [0.30.1] — 2026-04-14
+
+- `ci(sonar)`: restrict analysis scope and bypass quality gate to unblock release
+
+## [0.30.0] — 2026-04-14
+
+- `feat(doctor)`: add hooks check to doctor command and resolve bandit warnings
+
+## [0.29.2] — 2026-04-14
+
+- `test(starters)`: add comprehensive coverage tests for cli and mcp archetypes
+
+## [0.29.1] — 2026-04-14
+
+- `test(eval-gate)`: fix missing module patches in gemini and claude eval tests
+
+## [0.29.0] — 2026-04-09
+
+- `feat(hooks)`: add Bootstrap agent context loader to SessionStart for Claude and Gemini
+
+## [0.28.1] — 2026-04-09
+
+- `fix(hooks)`: change invalid 'bash' hook type to 'command' in Claude settings
+
+## [0.28.0] — 2026-04-09
+
+- `feat(cli)`: add 'upgrade' command to check and auto-install CLI updates
+
+## [0.27.1] — 2026-04-09
+
+- `fix(sync)`: change default agents_ref from master to main
+
+## [0.27.0] — 2026-04-09
+
+- `feat(init)`: automatically create AGENTS.md if missing during cornerstone init
+
+## [0.26.11] — 2026-05-13
+
+- `fix(quality)`: extract repeated string literals to module constants (SonarQube S1192)
+
+## [0.26.10] — 2026-05-13
+
+- `fix(quality)`: remove unused repo_url parameter from _fetch_into (SonarQube S1172)
+
+## [0.26.9] — 2026-05-13
+
+- `fix(quality)`: merge nested if statements into single condition (SonarQube S1066)
+
+## [0.26.8] — 2026-05-13
+
+- `fix(quality)`: replace reluctant quantifier with negative-lookahead (SonarQube S6019)
+
+## [0.26.7] — 2026-05-13
+
+- `fix(quality)`: _init_project returns 1 on OSError (SonarQube S3516)
+
+## [0.26.6] — 2026-05-13
+
+- `fix(quality)`: remove unused function parameters (SonarQube S1172)
+- `fix(build)`: correct setuptools build-backend typo across projects
+
 ## [0.26.5] — 2026-04-03
 
 - `test(coverage)`: raise test coverage from 73% to 97% across cornerstone modules
@@ -41,7 +335,6 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 - `feat(scaffold)`: enforce entrypoint and adapter isolation in generated cli and mcp projects
 
->>>>>>> Stashed changes
 ## [0.23.1] — 2026-03-29
 
 - `fix(quality)`: address sonarqube/pylint findings and improve test coverage

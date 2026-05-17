@@ -171,6 +171,29 @@ The capability sub-context files are dense and domain-specific. They are only
 loaded when that context is active, keeping the default session token cost to
 the root AGENTS.md plus `common/` skills only.
 
+To properly map cross-cutting and universal capabilities, the root AGENTS.md also maintains a **Common Skills** routing table. This is critical for skills that dictate structural governance (like the `architect` acting before structural changes) and the knowledge feedback loop (like the built-in `skill-creator` feeding the `learning-protocol`).
+
+```markdown
+### Common Skills
+
+| Task / Context                        | Use Agent Skill                             |
+|---------------------------------------|---------------------------------------------|
+| Architecture & System Design          | `architect`                                 |
+| Writing ADRs (`docs/adr/`)            | `adr-writer`                                |
+| Documenting Technical Decisions       | `decision-logger`                           |
+| Code Review & Tests (`tests/`)        | `code-reviewer`                             |
+| Characterization Testing              | `characterization-tester`                   |
+| Writing BDD Specs                     | `bdd-writer`                                |
+| Refactoring & Complexity              | `refactor-complexity`                       |
+| Writing Documentation                 | `technical-writer`                          |
+| Security Reviews                      | `security-expert`                           |
+| CI/CD & Infrastructure                | `gitops-expert`                             |
+| Custom Tool Creation (`tools/`)       | `tool-writer`                               |
+| Instrumentation & Telemetry           | `telemetry`                                 |
+| Learning & Pattern Sharing            | `learning-protocol`                         |
+| Creating & Updating Skills            | `skill-creator` (Built-in)                  |
+```
+
 ### 6. Named starters become capability presets
 
 Starters are no longer monolithic templates. They are **named presets** — a

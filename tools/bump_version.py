@@ -15,7 +15,7 @@ Bypass:
 """
 
 import re
-import subprocess
+import subprocess  # nosec B404
 import sys
 from datetime import date
 from pathlib import Path
@@ -33,7 +33,7 @@ BREAKING_FOOTER_RE = re.compile(r"^BREAKING[- ]CHANGE", re.MULTILINE)
 
 VERSION_RE = re.compile(r'^version\s*=\s*"(\d+)\.(\d+)\.(\d+)"', re.MULTILINE)
 
-BYPASS_TOKEN = "[skip-semver]"
+BYPASS_TOKEN = "[skip-semver]"  # nosec B105
 BYPASS_LOG = ".semver-bypasses.log"
 
 # Bump rules per commit type
@@ -195,7 +195,7 @@ def main() -> int:  # pylint: disable=too-many-locals
 
     # Find repo root and version file
     repo_root = Path(
-        subprocess.check_output(
+        subprocess.check_output(  # nosec B603, B607
             ["git", "rev-parse", "--show-toplevel"], text=True
         ).strip()
     )
@@ -216,7 +216,7 @@ def main() -> int:  # pylint: disable=too-many-locals
     append_changelog(repo_root, new_version, commit_type, scope, description)
 
     # Stage the modified files
-    subprocess.run(
+    subprocess.run(  # nosec B603, B607
         ["git", "add", str(version_file.relative_to(repo_root)), "CHANGELOG.md"],
         cwd=repo_root,
         check=True,

@@ -16,8 +16,6 @@
 |----------------------------|--------------------------------------------|
 | `{{cookiecutter.library_path}}/` | Use standard `common/` skills        |
 | `docs/` or `tests/`        | Use standard `common/` skills              |
-<<<<<<< Updated upstream
-=======
 | Starting a new feature     | `.agents/skills/software/quality/tech-lead/SKILL.md` |
 | Writing tests              | `.agents/skills/software/quality/tdd-developer/SKILL.md` |
 | Writing BDD scenarios      | `.agents/skills/software/quality/bdd-writer/SKILL.md` |
@@ -29,6 +27,11 @@
 - **3-tier model routing:** Trivial tasks (formatting, search) → no LLM; Simple tasks → Haiku; Complex (architecture, review) → Sonnet/Opus.
 - **Concurrency mandate:** Run independent sub-tasks in parallel whenever possible.
 - **Anti-drift:** After every 10 sub-tasks, verify you are still aligned with the original story goal.
+
+## 3c. Token Optimization (RTK)
+- **Global Proxy:** Use `rtk` to filter and compress CLI outputs (60-90% reduction).
+- **Mandatory Usage:** All agents MUST run commands through RTK if installed.
+- **Diagnostics:** Run `cornerstone status` to verify RTK health.
 
 ## 3b. TDD+BDD Development Workflow (mandatory for all new features)
 
@@ -50,4 +53,31 @@ but no test evidence predating it is automatically rejected.
 - **Agent Booster:** Local WASM/AST-based optimization for simple code tasks (formatting, linting).
 - **Context Autopilot:** Local session memory store and retrieval to overcome context limits.
 - **Self-Learning Intelligence:** Automated routing based on success-rate telemetry and local logs.
->>>>>>> Stashed changes
+
+## Toolkit & Governance
+- **Gates**: GitOps (pre-tool), ADR, SemVer, GitFlow, and Atomic Commits (CI).
+- **Tools**: `.swarm/` for coordination, `tools/gitops_gate.py` for safety.
+- **CLI**: Uses `cornerstone` CLI for gates instead of standalone scripts.
+{% if cookiecutter.enable_rtk %}
+
+## Token Optimisation (RTK)
+
+RTK (Rust Token Killer) is enabled for this project. It reduces LLM token consumption
+by 60–90% by filtering verbose command output before it enters the agent context window.
+
+**Activate for this session:**
+```bash
+source activate_rtk.sh   # scope=project (recommended)
+```
+*Or, if globally initialised:* ensure `cornerstone rtk init --scope global` was run.
+
+| Command | Purpose |
+|---------|---------|
+| `cornerstone rtk status` | Check installation, version, and alias state |
+| `cornerstone rtk install --method binary --version <pinned>` | Install / reinstall binary |
+| `cornerstone rtk init --scope project` | (Re-)generate `activate_rtk.sh` |
+| `cornerstone rtk uninstall` | Remove aliases and activation script |
+
+Custom RTK filters for this project live in `tools/rtk/filters/`.
+See `cornerstone rtk status --json` for machine-readable health output.
+{% endif %}

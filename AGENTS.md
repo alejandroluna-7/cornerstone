@@ -14,29 +14,30 @@ cornerstone --mode runtime sync
 
 ## 2. Project Mandate
 * **Repository:** `github.com/deagentic/cornerstone`
-* **Description:** Cornerstone — the CLI factory and runtime infrastructure for DeAcero Agentic CI.
-* **Core Objective:** Evolve and maintain the Cornerstone framework, CLI, and reference archetypes.
+* **Description:** Cornerstone — the Open Governance & Modernization Framework for Agentic Software Engineering.
+* **Core Objective:** Evolve and maintain the Cornerstone framework, CLI, and universal modernization archetypes.
 
 ## 3. Universal Rules
 - **ADR-First:** Write an ADR before changing any core logic or template structure. CI enforces this.
 - **Dogfooding:** Use `PYTHONPATH=. python3 -m cornerstone.cli` to test CLI changes locally before committing.
 - **Quality Gate:** Every starter MUST have 100% test coverage and pass the live generation test.
 
-<<<<<<< Updated upstream
-## 3. Context Routing (ADR-0029)
-=======
+### Dev Commands
+```bash
+pytest tests/ --cov=cornerstone --cov-report=xml   # full suite
+pytest tests/test_cli.py::test_name -v              # single test
+pytest tests/ -m slow                               # subprocess-heavy tests (skipped by default)
+ruff check cornerstone/ tools/ tests/               # lint
+mkdocs build --strict                               # docs (strict catches broken links)
+```
+
 ## 4. Context Routing (ADR-0029)
 
 ### Domains & Capabilities
->>>>>>> Stashed changes
 | Working in...              | Load before acting                         |
 |----------------------------|--------------------------------------------|
 | `cornerstone/`             | READ `.agents/AGENTS.cli.md`               |
 | `services/`                | READ `.agents/AGENTS.server.md`            |
-<<<<<<< Updated upstream
-| `docs/adr/`                | Use `adr-writer` from `common/`            |
-| `tests/`                   | Use `code-reviewer` from `common/`         |
-=======
 | Legacy code / Discovery    | READ `.agents/AGENTS.archaeology.md`       |
 
 ### Common Skills
@@ -58,8 +59,14 @@ cornerstone --mode runtime sync
 | Creating & Updating Skills            | `skill-creator` (Built-in)                  |
 | Complex feature development           | `sparc-methodology`                         |
 | Multi-agent coordination / anti-drift | `swarm-anti-drift`                          |
+| CLI command / flag / UX design        | `cli-ux-expert`                             |
+| PyPI packaging, entry points, release | `distribution-expert`                       |
+| DB schema, migrations, queries        | `database-expert`                           |
+| Reverse-engineer legacy code          | `software-archeologist`                     |
+| BDD characterization of legacy        | `characterization-tester`                   |
+| brand-design                          | UI generation, brand prototypes             | `brand-design`                            |
 
-## 4a. Universal Agent Runtime Rules (ADR-0038)
+## 5. Universal Agent Runtime Rules (ADR-0038)
 
 These rules apply to **every agent, every session**.
 
@@ -81,7 +88,24 @@ One message = ALL related independent operations. Batch all parallel agent spawn
 
 ### Anti-Drift Rule
 When 2+ agents work in parallel: use `swarm-anti-drift` skill. Checkpoint every 10 sub-tasks. Max 6 concurrent agents.
->>>>>>> Stashed changes
 
-## 5. DEDUPLICATION MANDATE
+## 6. Repository Map — dónde vive cada componente
+
+Antes de crear o modificar cualquier artefacto, verifica que estás en el repositorio correcto.
+**Crear un componente en el repo equivocado es un error de arquitectura, no un error de código.**
+
+| Repositorio | Contenido canónico |
+|---|---|
+| `deagentic/cornerstone` ← **este repo** | CLI (factory + runtime), starters (`cornerstone/data/starters/`), quality gates (`tools/`), cliente telemetría (`.telemetry/`), receptor telemetría (`services/observability/`), CI/CD, ADRs |
+| `deagentic/cornerstone-agents` | Biblioteca de skills — `common/`, `capabilities/<cap>/`, `integrations/<a+b>/`. Solo aquí viven los skills que `cornerstone sync` distribuye |
+| `deagentic/crisol-gateway` | Gateway MCP OSS: Pomerium + AgentGateway + `catalog/<nombre>-mcp.yaml` |
+| `deagentic/crisol-mcp-github` | Backend MCP GitHub (`github-mcp-server` + `supergateway`) |
+| `deagentic/crisol-context-mcp` | Backend MCP de contexto corporativo |
+| `deagentic/crisol-bigquery-mcp` | Backend MCP BigQuery *(planned)* |
+| `keystone/` *(submodule)* | KDB centralizada: dominio `WikiPage`, search engine BM25+semántico, adaptadores, surface MCP |
+| `<org>/<nombre>` *(repos generados)* | Proyectos creados con `cornerstone new` — **territorio del cliente, fuera de la jurisdicción de Cornerstone** |
+
+Diagramas Mermaid completos: `proposed_architecture/` (14 diagramas, L0–L4).
+
+## 7. DEDUPLICATION MANDATE
 Consult `AGENTS.md` and `docs/index.md` before adding tools. Reuse capabilities from the shared brain (`deagentic/cornerstone-agents`).

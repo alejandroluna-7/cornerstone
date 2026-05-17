@@ -132,7 +132,7 @@ Análisis de Dependencias:
 ## Arquitectura del Servidor MCP
 
 ┌─────────────────┐     HTTPS + API Key     ┌──────────────────────┐
-│  Claude Code    │ ◄──────────────────────► │  squit-mcp.deacero.us │
+│  Claude Code    │ ◄──────────────────────► │  squit-mcp.example.com │
 │  Cursor         │                          │  (nginx + SSL)        │
 │  Claude Desktop │                          └──────────┬─────────────┘
 └─────────────────┘                                     │
@@ -223,7 +223,7 @@ json
       "args": [
         "-y",
         "mcp-remote",
-        "https://squit-mcp.deacero.us/mcp",
+        "https://squit-mcp.example.com/mcp",
         "--header",
         "X-API-Key: TU_API_KEY_AQUI"
       ],
@@ -243,7 +243,7 @@ json
     "args": [
       "-y",
       "mcp-remote",
-      "https://squit-mcp.deacero.us/mcp",
+      "https://squit-mcp.example.com/mcp",
       "--header",
       "X-API-Key: TU_API_KEY_AQUI"
     ]
@@ -323,12 +323,12 @@ Los objetos SQL están clasificados en dominios:
 ### MCP no conecta
 
 - Verifica tu conexión a internet
-- Prueba: curl <https://squit-mcp.deacero.us/health>
+- Prueba: curl <https://squit-mcp.example.com/health>
 - Debe responder: {"status":"healthy","service":"squit-mcp"}
 
 ## Soporte
 
-- *Servidor:* node-worker-1 (VPS-IP-REDACTED)
-- *URL:* <https://squit-mcp.deacero.us>
-- *Health check:* <https://squit-mcp.deacero.us/health>
+- *Servidor:* node-worker-1 (<WORKER_IP>)
+- *URL:* <https://squit-mcp.example.com>
+- *Health check:* <https://squit-mcp.example.com/health>
 - *Contacto:* [Karim]

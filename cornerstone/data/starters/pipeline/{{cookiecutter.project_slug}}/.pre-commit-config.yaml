@@ -54,3 +54,10 @@ repos:
         stages: [commit-msg]
         entry: cornerstone
         args: ["commit-gate"]
+
+      - id: check-mermaid
+        name: "Mermaid Syntax Check"
+        language: system
+        entry: cornerstone check-mermaid
+        files: \.mermaid$
+        pass_filenames: true

@@ -37,3 +37,10 @@ repos:
             types: [python]
             pass_filenames: false
             args: ["src/"]
+
+          - id: check-mermaid
+            name: "Mermaid Syntax Check"
+            language: system
+            entry: cornerstone check-mermaid
+            files: \.mermaid$
+            pass_filenames: true

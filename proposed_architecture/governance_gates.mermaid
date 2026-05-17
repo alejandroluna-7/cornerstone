@@ -1,0 +1,175 @@
+flowchart TB
+
+    %% =========================================================================
+    %% Cornerstone v1.x — Governance Quality Gates
+    %% (scope: gates that decide pass/fail per commit/push/PR.
+    %%  Deployment promotion lives in gitops_deployment.mermaid.)
+    %%
+    %% Source of truth:
+    %%   - .pre-commit-config.yaml           (local hooks)
+    %%   - .github/workflows/ci.yml          (CI jobs)
+    %%   - .github/workflows/build.yml       (SonarQube gate on main)
+    %%   - .github/workflows/sonar-gh-sync.yml (issue sync · ADR-0067)
+    %%   - tools/*.py                        (gate implementations)
+    %%   - ADR-0014 (atomic commits) · ADR-0022 (cognitive complexity)
+    %%   - ADR-0027/0051 (sonar) · ADR-0047 (gitops-gate)
+    %%   - ADR-0050 (policy parity) · ADR-0066 (public-safety)
+    %%   - ADR-0068 (adr-gate hotfix exemption) · ADR-0069 (pytest pre-push)
+    %% =========================================================================
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    EV(["📍 Git event"])
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph LOCAL["① LOCAL — pre-commit / pre-push (developer machine)"]
+        direction TB
+
+        subgraph PC["pre-commit (stage: pre-commit)"]
+            direction LR
+            R1["ruff · ruff-format<br/>style + auto-fix"]
+            R2["pre-commit-hooks<br/>trailing-ws · EOF · yaml ·<br/>json · large-files · case ·<br/>merge-conflict · debug-stmt"]
+            R3["flake8-cognitive-complexity<br/>max-cognitive-complexity=11<br/>(ADR-0022 · CCR001)"]
+            R4["check_hexagonal_structure<br/>domain ↛ adapters<br/>ports ↛ adapters<br/>(ADR-0013)"]
+            R5["check_public_safety --mode staged<br/>bloquea secrets / PII / hostnames<br/>(ADR-0066)"]
+            R6["adr_gate --pre-commit<br/>ADR-first mandate<br/>(ADR-0068)"]
+        end
+
+        subgraph PP["pre-push (stage: pre-push)"]
+            direction LR
+            R7["pytest tests/ -q<br/>ADR-0069 · pre-push gate"]
+        end
+
+        subgraph AGT["agent-level (PreToolUse&#91;Bash&#93;)"]
+            direction LR
+            R8["gitops_gate.py<br/>WARN si comandos<br/>git/gh peligrosos · &#91;skip-gitops&#93;<br/>(ADR-0047)"]
+            R9["session_start.py<br/>load AGENTS.md + context<br/>(ADR-0005)"]
+        end
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph CI["② CI — GitHub Actions (push/PR a main o staging)"]
+        direction TB
+
+        subgraph J_PG["policy-gates"]
+            direction LR
+            C1["enforce_gitflow<br/>base/head ramas válidas"]
+            C2["enforce_semver<br/>bump correcto en pyproject"]
+            C3["check_adr_coverage<br/>ADR para cada commit no trivial"]
+            C4["check_atomic_commit<br/>un cambio lógico por commit<br/>(ADR-0014)"]
+        end
+
+        subgraph J_PS["public-safety (community edition)"]
+            direction LR
+            C5["check_public_safety --mode all<br/>full-repo scan"]
+        end
+
+        subgraph J_TEST["test"]
+            direction LR
+            C6["pytest --cov · --cov-report=xml"]
+            C7["ruff check cornerstone/ tools/ tests/"]
+            C8["mkdocs build --strict<br/>rompe en links rotos"]
+            C9["6 reportes Sonar input<br/>(bandit · flake8 · mypy ·<br/>pylint · ruff · pytest-cov)"]
+        end
+
+        subgraph J_RT["roundtrip"]
+            direction LR
+            C10["genera proyectos desde<br/>cada starter · valida que<br/>todos los gates pasen<br/>in-the-box (ADR-0019 · ADR-0050)"]
+        end
+
+        subgraph J_SQ["sonar (PR scope)"]
+            direction LR
+            C11["upload reports a SonarQube<br/>ADR-0027 · ADR-0051"]
+            C12["sonar-gh-sync.yml<br/>issues SQ → GitHub Issues<br/>ADR-0067"]
+        end
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph BUILD["③ BUILD-ON-MAIN — gate adicional (build.yml)"]
+        direction LR
+        B1["SonarQube Quality Gate<br/>timeout 5 min<br/>falla → bloquea merge"]
+        B2["fetch-depth: 0 (full history)<br/>requerido por analyzer"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph BYPASS["④ BYPASS AUDIT — toda evasión se registra"]
+        direction LR
+        A1[".adr-gate-bypasses.log"]
+        A2[".atomic-commit-bypasses.log"]
+        A3[".gitops-gate.log"]
+        A4["Telemetría:<br/>bypass.recorded event<br/>→ AGENTIC_TELEMETRY_URL"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph OUT["⑤ RESULTADOS"]
+        direction LR
+        OK_["✅ All gates green<br/>→ commit / PR proceed"]
+        KO["⛔ Gate failed<br/>→ desarrollador corrige<br/>→ no se evade (root-cause fix)"]
+        HOTFIX_EXEMPT["⚠️ hotfix/* exemption<br/>ADR-0068 · ADR puede diferirse<br/>pero queda en log de retroactivos"]
+    end
+
+    %% ─── EVENTOS → GATES ─────────────────────────────────────────────────────
+    EV -->|"git commit"| PC
+    EV -->|"git push"| PP
+    EV -->|"Bash tool call<br/>(agente)"| AGT
+    EV -->|"push/PR<br/>→ main · staging"| J_PG
+
+    PC --> R1 & R2 & R3 & R4 & R5 & R6
+    PP --> R7
+    AGT --> R8 & R9
+
+    J_PG --> C1 & C2 & C3 & C4
+    J_PG --> J_PS
+    J_PS --> C5
+    J_PS --> J_TEST
+    J_TEST --> C6 & C7 & C8 & C9
+    J_TEST --> J_RT
+    J_RT --> C10
+    J_RT --> J_SQ
+    J_SQ --> C11 & C12
+
+    EV -->|"push a main"| B1
+    B1 --> B2
+
+    %% Outcomes
+    PC -->|"all green"| OK_
+    PP -->|"all green"| OK_
+    AGT --> OK_
+    J_SQ -->|"all green"| OK_
+    B1 -->|"green"| OK_
+
+    PC -->|"any red"| KO
+    PP -->|"any red"| KO
+    J_PG -->|"any red"| KO
+    J_PS -->|"any red"| KO
+    J_TEST -->|"any red"| KO
+    J_RT -->|"any red"| KO
+    J_SQ -->|"any red"| KO
+    B1 -->|"red"| KO
+
+    %% Hotfix exemption + bypass paper trail
+    EV -.->|"hotfix/* branch"| HOTFIX_EXEMPT
+    HOTFIX_EXEMPT -.-> A1
+    R6 -.->|"--skip-adr"| A1
+    C4 -.->|"--allow-non-atomic"| A2
+    R8 -.->|"&#91;skip-gitops&#93;"| A3
+    A1 --> A4
+    A2 --> A4
+    A3 --> A4
+
+    %% ─── ESTILOS ─────────────────────────────────────────────────────────────
+    classDef event      fill:#0d3b6e,color:#d0eaff,stroke:#1e6abf,stroke-width:3px
+    classDef local      fill:#1a3300,color:#c8f0a0,stroke:#4a8800,stroke-width:2px
+    classDef ci_job     fill:#1a0d4d,color:#d8c0ff,stroke:#5a3daf,stroke-width:2px
+    classDef build      fill:#3d2a00,color:#ffe0a0,stroke:#9a6500,stroke-width:2px
+    classDef bypass     fill:#5c1500,color:#ffd0a0,stroke:#b03000,stroke-width:1px
+    classDef ok         fill:#0a4d20,color:#a0ffb8,stroke:#1a8040,stroke-width:2px
+    classDef block      fill:#3d0d00,color:#ffc8b0,stroke:#8a2500,stroke-width:2px
+    classDef warn       fill:#4a2a00,color:#ffe0a0,stroke:#9a5500,stroke-width:2px
+
+    class R1,R2,R3,R4,R5,R6,R7,R8,R9 local
+    class C1,C2,C3,C4,C5,C6,C7,C8,C9,C10,C11,C12 ci_job
+    class B1,B2 build
+    class A1,A2,A3,A4 bypass
+    class OK_ ok
+    class KO block
+    class HOTFIX_EXEMPT warn

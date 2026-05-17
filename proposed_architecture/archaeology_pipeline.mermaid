@@ -1,0 +1,195 @@
+flowchart TD
+    USER(["👤 Usuario / Dev<br/>pregunta de negocio"])
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph INTAKE["⓪ INTAKE — Source Acquisition"]
+        direction LR
+        GH_URL["🌐 GitHub URL<br/>git clone --depth=1"]
+        LOCAL_DIR["📂 Local Directory<br/>(clon previo / monorepo)"]
+        SOURCE["📁 .agents/_archaeology_source/<br/>(Read-only workbench copy)"]
+        GH_URL --> SOURCE
+        LOCAL_DIR --> SOURCE
+    end
+
+    subgraph P0["① CONTEXT — problem-intake"]
+        direction TB
+        PI["problem-intake<br/>Arqueología Brief Generator"]
+        SQUITS["SQUIT MCP<br/>search_objects · get_object_definition<br/>5.7M objetos SQL indexados"]
+        BRIEF["📋 Archaeology Brief<br/>entry points · scope · intent · handoff prompt"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph P1["② FAST SCAN — retro-engineer"]
+        direction TB
+        RE["retro-engineer<br/>(Full Project Scan)"]
+        RTOOL["tools/retro/main.py<br/>--path _archaeology_source/"]
+        RRPT["📄 retro-report.md<br/>(Module Map · Structural Inventory)"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph P2["③ ARQUEOLOGÍA PROFUNDA — software-archeologist"]
+        direction TB
+        SA["software-archeologist<br/>Tier-1 Specialist"]
+
+        subgraph BINDET["Step 1b · Detección de Binarios"]
+            direction LR
+            BD1["*.dll · *.exe<br/>→ ilspycmd<br/>(C# · VB.NET)"]
+            BD2["*.jar · *.class<br/>→ CFR · Procyon<br/>(Java · Kotlin)"]
+            BD3["*.pyc<br/>→ decompyle3 · uncompyle6<br/>(Python)"]
+        end
+        DECO["📁 output/decompiled/<br/>(fuente read-only)"]
+
+        subgraph SPEC["Delegación a Especialistas"]
+            direction LR
+            GS{"Stack<br/>Desconocido?"}
+            TW["tool-writer<br/>→ tools/ generalizables<br/>→ docs/tools/index.md"]
+            GP{"Protocolo<br/>Desconocido?"}
+            UDP["unknown-domain-protocol<br/>Std · Research · Experimento científico"]
+            GC{"COBOL<br/>Copybook?"}
+            CA["cobol-analyst"]
+        end
+
+        STEPS["Steps 1 → 7<br/>① Tech Detection<br/>② Structure Map · Module Graph<br/>③ Executions Graph · Call Tree<br/>④ External API Inventory<br/>⑤ Backtrack behaviors<br/>⑥ Software Decision Log<br/>⑦ BDD Feature Stubs"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph ARTS["ARTEFACTOS — Flujo de Conocimiento (Chunk & Index)"]
+        direction LR
+        FND["📄 docs/findings/FINDINGS.md<br/>F-001 · F-002 … (fuente de verdad)"]
+        CTX["📄 context/run_context.md<br/>Hechos arquitectónicos confirmados"]
+        KNW["📁 docs/knowledge/<br/>Patrones · Estándares · Reverse-Eng"]
+        IDX["📄 archeology/index.md<br/>Chunk Index — no monolito"]
+        EG["📊 archeology/executions-graph.dot<br/>Call Tree · Graphviz"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph P3["④ ESPECIFICACIÓN BDD — bdd-writer"]
+        direction TB
+        BDD["bdd-writer<br/>Tier-3 Cross-cutting<br/>Behavior Extraction → Gherkin"]
+        FH["📄 output/bdd/features/*.feature<br/># status: hypothesis"]
+        STP["📄 output/bdd/steps/*.py<br/>pytest-bdd stubs"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph P4["⑤ CHARACTERIZATION TESTING — characterization-tester"]
+        direction TB
+        CT["characterization-tester<br/>Tier-3 Cross-cutting<br/>Hipótesis → Evidencia real"]
+        TR{"Clasificar<br/>Escenario"}
+
+        subgraph ADP["Adaptadores — corren contra el sistema ORIGINAL"]
+            direction LR
+            ASQL["SQL Server<br/>SQUIT execute_query<br/>BEGIN TRAN … ROLLBACK"]
+            ANET[".NET / VB.NET<br/>xUnit · DLL original<br/>TransactionScope"]
+            AJVM["JVM · Java · Kotlin<br/>JUnit 5 · JAR original<br/>transaction rollback"]
+        end
+
+        VD{"¿Hipótesis<br/>correcta?"}
+        VER["✅ VERIFIED<br/># status: verified<br/># evidence: …"]
+        CON["⚡ CONFLICT<br/># status: conflict<br/>Regla de negocio oculta descubierta"]
+        UNT["🔲 UNTESTABLE<br/># status: untestable<br/>(dep externa · no reversible · UI)"]
+        REPT["📄 characterization_tests/REPORT.md<br/>Regression Suite Summary"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph P5["⑥ LEARNING PROTOCOL — aprendizaje persistente"]
+        direction LR
+        LP["learning-protocol<br/>(cross-cutting · todos los agentes)"]
+        LLG["📄 docs/knowledge/learning_log.md"]
+        UPS["📤 Push → deagentic/cornerstone-agents<br/>patrones generalizables upstream"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph OUT["⑦ HANDOFF → cornerstone-builder"]
+        direction LR
+        CDIR["📁 characterization_tests/<br/>REPORT.md · test files"]
+        FVER["📄 features/*.feature<br/>verified · conflict · untestable"]
+        CB["🚀 cornerstone-builder<br/>Re-implementación Moderna<br/>(dbt · FastAPI · Kedro …)"]
+    end
+
+    %% ─── FLUJOS PRINCIPALES ──────────────────────────────────────────────────
+    USER -->|"pregunta vaga<br/>de negocio"| PI
+    PI -->|"búsqueda semántica<br/>2-3 queries"| SQUITS
+    SQUITS -->|"entry points<br/>candidatos"| PI
+    PI --> BRIEF
+
+    BRIEF -->|"fast path<br/>(herramienta disponible)"| RE
+    RE --> RTOOL --> RRPT
+
+    BRIEF -->|"deep path<br/>(análisis completo)"| SA
+
+    SA -->|"Step 1b: scan<br/>binarios primero"| BINDET
+    BD1 --> DECO
+    BD2 --> DECO
+    BD3 --> DECO
+    DECO -->|"fuente descompilada<br/>(read-only)"| SA
+
+    SA -->|"stack nuevo<br/>detectado"| GS
+    GS -->|"Sí"| TW
+    TW -->|"herramienta<br/>generalizable lista"| SA
+
+    SA -->|"protocolo<br/>desconocido"| GP
+    GP -->|"Sí"| UDP
+    UDP -->|"hallazgo documentado"| KNW
+
+    SA -->|"copybook<br/>encontrado"| GC
+    GC -->|"Sí"| CA
+    CA -->|"análisis completado"| STEPS
+
+    SA --> STEPS
+    STEPS --> FND
+    FND --> CTX --> KNW
+    STEPS --> IDX
+    STEPS --> EG
+
+    RRPT -->|"report estructurado"| BDD
+    EG -->|"call tree"| BDD
+    STEPS -->|"BDD stubs<br/>(Step 7)"| BDD
+
+    BDD --> FH
+    BDD --> STP
+
+    FH -->|"hipótesis<br/>para verificar"| CT
+    CT --> TR
+    TR -->|"determinista<br/>reversible"| ADP
+    TR -->|"dep externa<br/>no reversible"| UNT
+
+    ASQL --> VD
+    ANET --> VD
+    AJVM --> VD
+    VD -->|"coincide"| VER
+    VD -->|"diverge"| CON
+
+    CT --> REPT
+
+    VER --> FVER
+    CON --> FVER
+    UNT --> FVER
+    REPT --> CDIR
+
+    FVER --> CB
+    CDIR --> CB
+    CON -->|"⚠ resolver conflicto<br/>antes de portar"| CB
+
+    %% ─── LEARNING (cross-cutting) ────────────────────────────────────────────
+    SA -->|"nuevo patrón<br/>o herramienta"| LP
+    CT -->|"nuevo hallazgo<br/>o conflicto"| LP
+    LP --> LLG
+    LP --> UPS
+
+    %% ─── ESTILOS ─────────────────────────────────────────────────────────────
+    classDef agent      fill:#0d3b6e,color:#d0eaff,stroke:#1e6abf,stroke-width:2px
+    classDef artifact   fill:#0a3d2b,color:#b8f0d0,stroke:#1a7a50,stroke-width:1px
+    classDef decision   fill:#4a2a00,color:#ffe0a0,stroke:#9a5500,stroke-width:2px
+    classDef external   fill:#3d0d00,color:#ffc8b0,stroke:#8a2500,stroke-width:1px
+    classDef ok         fill:#0a4d20,color:#a0ffb8,stroke:#1a8040,stroke-width:2px
+    classDef conflict   fill:#5c1500,color:#ffd0a0,stroke:#b03000,stroke-width:2px
+    classDef neutral    fill:#2a2a3a,color:#c8c8d8,stroke:#555570,stroke-width:1px
+
+    class PI,RE,SA,BDD,CT,LP,TW,UDP,CA agent
+    class BRIEF,RRPT,FND,CTX,KNW,IDX,EG,FH,STP,REPT,CDIR,FVER,DECO,LLG,UPS artifact
+    class GS,GP,GC,TR,VD decision
+    class SQUITS,RTOOL,ASQL,ANET,AJVM external
+    class VER,CB ok
+    class CON conflict
+    class UNT neutral

@@ -1,7 +1,7 @@
 [project]
 name = "cornerstone-agentic-ci"
-version = "0.26.5"
-description = "Agentic CI template infrastructure for DeAcero"
+version = "0.55.5"
+description = "Open Governance & Modernization Framework for Agentic Software Engineering"
 requires-python = ">=3.11"
 dependencies = [
     "PyYAML>=6.0",
@@ -26,15 +26,10 @@ lint = [
     "flake8",
     "flake8-cognitive-complexity",
     "fastmcp",              # graph-service (mcp-only archetype)
-    "fastapi",              # observability (api archetype)
-    "sqlalchemy",           # observability (api archetype)
-    "alembic",              # observability (api archetype)
-    "pydantic",             # observability (api archetype)
-    "pydantic-settings",    # observability (api archetype)
 ]
 
 [project.scripts]
-cornerstone = "cornerstone.cli:main"
+cornerstone = "cornerstone.adapters.inbound.cli:main"
 
 [build-system]
 requires = ["setuptools>=68"]
@@ -64,8 +59,7 @@ omit = [
 ]
 
 [tool.pylint.master]
-init-hook='import sys; sys.path.extend(["services/observability", "services/graph-service/src", "cornerstone"])'
-ignore-paths = ["services/observability/alembic/"]
+init-hook='import sys; sys.path.extend(["services/graph-service/src", "cornerstone"])'
 
 [tool.pylint.format]
 max-line-length = 200
@@ -98,3 +92,21 @@ exclude = [
     "cornerstone/data/starters"
 ]
 force-exclude = true
+
+[tool.ruff.lint]
+external = ["CCR001"]
+
+[tool.importlinter]
+root_packages = ["cornerstone"]
+
+[[tool.importlinter.contracts]]
+name = "domain does not import adapters"
+type = "forbidden"
+source_modules = ["cornerstone.domain"]
+forbidden_modules = ["cornerstone.adapters"]
+
+[[tool.importlinter.contracts]]
+name = "ports does not import adapters"
+type = "forbidden"
+source_modules = ["cornerstone.ports"]
+forbidden_modules = ["cornerstone.adapters"]

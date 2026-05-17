@@ -1,0 +1,182 @@
+flowchart TD
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph TRIGGER["CUALQUIER AGENTE — dispara el protocolo"]
+        direction LR
+        AG1["software-archeologist<br/>descubre patrón legacy"]
+        AG2["characterization-tester<br/>descubre regla de negocio oculta"]
+        AG3["tool-writer<br/>crea herramienta nueva"]
+        AG4["retro-engineer · bdd-writer<br/>cualquier otro agente"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph LP_CORE["LEARNING PROTOCOL — decisión y control"]
+        direction TB
+
+        CB{"Iteraciones<br/>entre agentes<br/>&gt; 3?"}
+        HALT["⛔ CIRCUIT BREAKER<br/>HALT — no loop infinito<br/>Pedir tie-breaker al usuario"]
+
+        DEDUP{"¿Existe ya en<br/>AGENTS.md o<br/>docs/tools/index.md?"}
+        MERGE["MERGE · REFINE<br/>en artefacto existente<br/>(no duplicar)"]
+
+        GTYPE{"¿Tipo de<br/>conocimiento?"}
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph LOCAL["PERSISTENCIA LOCAL — project-scoped"]
+        direction TB
+        FND["📄 docs/findings/FINDINGS.md<br/>F-XXX · captura raw · primer punto obligatorio"]
+        CTX["📄 context/run_context.md<br/>solo hechos cross-referenciados<br/>(nunca especulación)"]
+        KNW_L["📁 docs/knowledge/<br/>nunca project-specific dentro de tools/"]
+        ADR_G{"¿Implica<br/>decisión<br/>arquitectónica?"}
+        ADR_FILE["📄 docs/adr/ADR-XXXX<br/>adr-writer skill<br/>(solo para decisiones)"]
+        LLOG["📄 docs/knowledge/learning_log.md<br/>&#91;fecha&#93; · acción · impacto"]
+        COMMIT["git commit<br/>docs("learning"): short title"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph CREATE["CREACIÓN — habilidades y herramientas"]
+        direction LR
+        SC["skill-creator workflow<br/>SKILL.md + YAML frontmatter<br/>evals/evals.json (≥2 evals)<br/>AGENTS.md updated"]
+        TW_C["tool-writer agent<br/>script generalizable y cross-platform<br/>docs/tools/index.md updated"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph UP["UPSTREAM — deagentic/cornerstone-agents (shared brain)"]
+        direction LR
+        DOC_UP["📄 docs/upstream_contributions/<br/>documentación de versión genérica"]
+        PUSH["📤 git push<br/>feat("agents"): update &lt;name&gt;"]
+        AGENT_REPO["🌐 deagentic/cornerstone-agents<br/>patrones disponibles globalmente"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph KDB_IN["KEYSTONE KDB — Ingesta (kdb-ingestor skill)"]
+        direction TB
+
+        KDB_ING["kdb-ingestor<br/>structure · validate · ingest"]
+
+        subgraph SCHEMA["WikiPage — Pydantic schema (extra=forbid)"]
+            direction LR
+            SCO["scope<br/>org · project · team"]
+            CON["confidence<br/>verified · hypothesis · deprecated"]
+            DOM_TAG["domain<br/>ot-ics · security · data-platform · …"]
+            STACK_TAG["stack<br/>&#91;Python, dbt, SQL Server …&#93;"]
+        end
+
+        subgraph KDB_HEX["Keystone — Arquitectura Hexagonal"]
+            direction LR
+            DOMAIN["domain/wiki.py<br/>WikiPage · ADR<br/>AdoptionPattern · ProjectProfile"]
+            FS_AD["fs_adapter.py<br/>→ wiki/kb-XXXX.md<br/>(disco)"]
+            GEM_AD["gemini_embed_adapter.py<br/>→ vector&#91;3072&#93;<br/>Gemini text-embedding-004"]
+            SE["domain/search.py<br/>SearchEngine<br/>hybrid_search("BM25 + semantic")"]
+        end
+
+        RBAC{"RBAC<br/>scope-check"}
+        STORED["📁 wiki/ + SearchEngine<br/>conocimiento persistido<br/>y buscable en tiempo real"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph KDB_Q["KEYSTONE KDB — Superficie de consulta (MCP tools)"]
+        direction LR
+        Q1["kdb_search<br/>hybrid BM25 + semántico<br/>→ top-5 WikiPages"]
+        Q2["kdb_get_project_context<br/>stack · dominios · páginas<br/>de un proyecto legacy"]
+        Q3["kdb_get_org_adr<br/>Org ADR por ID<br/>(scope=org · domain=architecture)"]
+        Q4["kdb_list_patterns<br/>brown-field patterns<br/>por fingerprint de stack"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph FUTURE["AGENTES FUTUROS — consumen el conocimiento acumulado"]
+        direction LR
+        FA1["problem-intake<br/>descubrimiento de entry-points<br/>sin re-buscar en SQUIT"]
+        FA2["software-archeologist<br/>no re-derivar lo ya arqueologizado"]
+        FA3["architect<br/>decisiones informadas<br/>por ADRs organizacionales"]
+        FA4["cornerstone-builder<br/>aplicar patrones brownfield<br/>en re-implementación moderna"]
+    end
+
+    %% ─── FLOWS ───────────────────────────────────────────────────────────────
+
+    %% Trigger → Circuit Breaker
+    TRIGGER --> CB
+    CB -->|"&gt; 3 iteraciones<br/>sin acuerdo"| HALT
+    CB -->|"≤ 3"| DEDUP
+
+    %% Dedup gate
+    DEDUP -->|"Sí — ya existe"| MERGE
+    DEDUP -->|"No — gap genuino"| GTYPE
+
+    %% Type routing
+    GTYPE -->|"conocimiento<br/>de dominio"| FND
+    GTYPE -->|"nuevo<br/>sub-agente"| SC
+    GTYPE -->|"nueva<br/>herramienta"| TW_C
+
+    %% Local persistence chain
+    FND --> CTX --> KNW_L
+    KNW_L --> ADR_G
+    ADR_G -->|"Sí"| ADR_FILE
+    ADR_G -->|"No"| LLOG
+    ADR_FILE --> LLOG
+    LLOG --> COMMIT
+
+    %% Skill / Tool → generalizable check
+    SC --> UP_GATE{"&#123;"¿Generalizable&lt;br/&gt;a cualquier proyecto?""}}
+    TW_C --> UP_GATE
+    UP_GATE -->|"Sí"| DOC_UP
+    UP_GATE -->|"No (project-only)"| LLOG
+    DOC_UP --> PUSH --> AGENT_REPO
+
+    %% KDB ingestion paths
+    KNW_L -->|"scope=org<br/>conocimiento transversal"| KDB_ING
+    ADR_FILE -->|"ORG-ADR"| KDB_ING
+    AG2 -->|"comportamiento<br/>verificado directo"| KDB_ING
+
+    %% KDB internal flow
+    KDB_ING --> SCHEMA
+    SCO --> DOMAIN
+    CON --> DOMAIN
+    DOM_TAG --> DOMAIN
+    STACK_TAG --> DOMAIN
+    DOMAIN --> FS_AD
+    DOMAIN --> GEM_AD --> SE
+    FS_AD --> STORED
+    SE --> STORED
+    STORED --> RBAC
+
+    %% Query surface
+    RBAC -->|"authorized"| Q1
+    RBAC -->|"authorized"| Q2
+    RBAC -->|"authorized"| Q3
+    RBAC -->|"authorized"| Q4
+
+    %% Future consumption
+    Q1 --> FA1
+    Q1 --> FA2
+    Q2 --> FA2
+    Q2 --> FA3
+    Q3 --> FA3
+    Q4 --> FA4
+
+    %% Feedback loop: future agents also trigger learning
+    FA2 -->|"nueva discovery<br/>en sesión futura"| CB
+    FA4 -->|"patrón validado<br/>en migración real"| CB
+
+    %% ─── ESTILOS ─────────────────────────────────────────────────────────────
+    classDef agent      fill:#0d3b6e,color:#d0eaff,stroke:#1e6abf,stroke-width:2px
+    classDef artifact   fill:#0a3d2b,color:#b8f0d0,stroke:#1a7a50,stroke-width:1px
+    classDef decision   fill:#4a2a00,color:#ffe0a0,stroke:#9a5500,stroke-width:2px
+    classDef warn       fill:#5c1500,color:#ffd0a0,stroke:#b03000,stroke-width:2px
+    classDef kdb_node   fill:#1a0d4d,color:#d8c0ff,stroke:#5a3daf,stroke-width:2px
+    classDef kdb_tool   fill:#2a0d4d,color:#e8d0ff,stroke:#7a5dbf,stroke-width:1px
+    classDef upstream   fill:#3d0d00,color:#ffc8b0,stroke:#8a2500,stroke-width:1px
+    classDef ok         fill:#0a4d20,color:#a0ffb8,stroke:#1a8040,stroke-width:2px
+
+    class AG1,AG2,AG3,AG4 agent
+    class FA1,FA2,FA3,FA4 agent
+    class SC,TW_C,KDB_ING agent
+    class FND,CTX,KNW_L,ADR_FILE,LLOG,COMMIT,DOC_UP,STORED artifact
+    class CB,DEDUP,GTYPE,ADR_G,RBAC decision
+    class UP_GATE decision
+    class HALT,MERGE warn
+    class DOMAIN,FS_AD,GEM_AD,SE kdb_node
+    class Q1,Q2,Q3,Q4 kdb_tool
+    class SCO,CON,DOM_TAG,STACK_TAG kdb_node
+    class PUSH,AGENT_REPO upstream
