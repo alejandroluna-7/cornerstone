@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.59.1] — 2026-05-19
+
+- `fix(ci)`: connect via Tailscale before SonarQube scan (closes #376) [skip-adr]
+
 ## [0.59.0] — 2026-05-19
 
 - `feat(ci)`: auto-sync docs/adr to adrs branch on push to staging/main (ADR-0098)

@@ -245,15 +245,15 @@ jobs:
           fetch-depth: 0
 
       - name: Connect to Tailscale
-        if: ${{ secrets.TS_OAUTH_CLIENT_ID != '' && secrets.TS_OAUTH_SECRET != '' }}
+        if: ${{ vars.TS_OAUTH_CLIENT_ID != '' && secrets.TS_OAUTH_SECRET != '' }}
         uses: tailscale/github-action@v3
         with:
-          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-client-id: ${{ vars.TS_OAUTH_CLIENT_ID }}
           oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
           tags: tag:ci
 
       - name: Resolve SonarQube host via Tailscale
-        if: ${{ secrets.TS_OAUTH_CLIENT_ID != '' && vars.SONAR_TAILSCALE_HOST != '' }}
+        if: ${{ vars.TS_OAUTH_CLIENT_ID != '' && vars.SONAR_TAILSCALE_HOST != '' }}
         run: echo "SONAR_RESOLVED_HOST=${{ vars.SONAR_TAILSCALE_HOST }}" >> "$GITHUB_ENV"
 
       - name: Fallback to public SONAR_HOST_URL
