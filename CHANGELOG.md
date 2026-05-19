@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.55.6] — 2026-05-18
+
+- `fix(tests)`: align google.generativeai mock with Python 3.14 import resolution
+
 ## [0.55.5] — 2026-05-17
 
 - `fix(adr-gate)`: guard against empty git stdout in _get_repo_root (ADR-0090)

@@ -21,9 +21,9 @@ If you only want a quick scaffold, see [Getting Started](getting_started.md). If
 11. [Hotfix path (emergency only)](#11-hotfix-path-emergency-only)
 12. [Post-merge cleanup](#12-post-merge-cleanup)
 13. [Maintenance & troubleshooting](#13-maintenance--troubleshooting)
-14. [Appendix A — Brownfield adoption](#appendix-a--brownfield-adoption)
-15. [Appendix B — Telemetry (org deployments)](#appendix-b--telemetry-org-deployments)
-16. [Appendix C — Command quick reference](#appendix-c--command-quick-reference)
+14. [Appendix A — Brownfield adoption](#appendix-a-brownfield-adoption)
+15. [Appendix B — Telemetry (org deployments)](#appendix-b-telemetry-org-deployments)
+16. [Appendix C — Command quick reference](#appendix-c-command-quick-reference)
 
 ---
 
