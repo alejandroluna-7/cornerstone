@@ -47,6 +47,9 @@ jobs:
       - name: Commit gate
         run: cornerstone commit-gate --message "${{ github.event.head_commit.message }}"
 
+      - name: Validate Mermaid Diagrams
+        run: cornerstone check-mermaid
+
   # ─────────────────────────────────────────────
   # 2. Skill Validation Gates
   # ─────────────────────────────────────────────
@@ -167,11 +170,30 @@ jobs:
           name: tool-reports
           path: .
 
+      - name: Provision SonarQube project
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL }}
+        run: |
+          PROJECT_KEY=$(grep "^sonar.projectKey=" sonar-project.properties | cut -d= -f2)
+          PROJECT_NAME=$(grep "^sonar.projectName=" sonar-project.properties | cut -d= -f2)
+          HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
+            -u "${SONAR_TOKEN}:" \
+            -X POST \
+            --data-urlencode "name=${PROJECT_NAME}" \
+            --data-urlencode "project=${PROJECT_KEY}" \
+            "${SONAR_HOST_URL}/api/projects/create")
+          if [ "$HTTP_STATUS" -ne 200 ] && [ "$HTTP_STATUS" -ne 400 ]; then
+            echo "SonarQube project provisioning failed (HTTP $HTTP_STATUS)"
+            exit 1
+          fi
+          echo "SonarQube project ready (HTTP $HTTP_STATUS)"
+
       - name: SonarQube Scan
         uses: SonarSource/sonarqube-scan-action@v6
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+          SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL }}
 
       - name: SonarQube Quality Gate
         uses: SonarSource/sonarqube-quality-gate-action@v1

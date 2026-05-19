@@ -1,6 +1,6 @@
 [project]
 name = "cornerstone-agentic-ci"
-version = "0.53.4"
+version = "0.55.5"
 description = "Open Governance & Modernization Framework for Agentic Software Engineering"
 requires-python = ">=3.11"
 dependencies = [
@@ -29,7 +29,7 @@ lint = [
 ]
 
 [project.scripts]
-cornerstone = "cornerstone.cli:main"
+cornerstone = "cornerstone.adapters.inbound.cli:main"
 
 [build-system]
 requires = ["setuptools>=68"]
@@ -95,3 +95,18 @@ force-exclude = true
 
 [tool.ruff.lint]
 external = ["CCR001"]
+
+[tool.importlinter]
+root_packages = ["cornerstone"]
+
+[[tool.importlinter.contracts]]
+name = "domain does not import adapters"
+type = "forbidden"
+source_modules = ["cornerstone.domain"]
+forbidden_modules = ["cornerstone.adapters"]
+
+[[tool.importlinter.contracts]]
+name = "ports does not import adapters"
+type = "forbidden"
+source_modules = ["cornerstone.ports"]
+forbidden_modules = ["cornerstone.adapters"]

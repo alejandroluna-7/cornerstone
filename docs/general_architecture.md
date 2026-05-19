@@ -40,6 +40,20 @@ graph TB
 
 ---
 
+## Nomenclatura del ecosistema — convención de piedras
+
+Cada componente de la familia Cornerstone toma su nombre del vocabulario de la cantería (piedras de construcción). El nombre no es decorativo: encoda el rol arquitectónico **y** funciona como acrónimo mnemotécnico.
+
+| Nombre | Acrónimo | Backronym | Rol en el ecosistema |
+|--------|----------|-----------|----------------------|
+| **CornerStone** | **CS** | **C**entral **S**caffolder | El CLI/framework — genera y gobierna todos los proyectos |
+| **KeyStone** | **KS** | **K**nowledge **S**ystem | El servidor MCP de base de conocimiento (KDB) |
+| **Lodge** | **LODGE** | **L**ifecycle · **O**rchestration · **D**istribution · **G**overnance · **E**vents | El intendente de obra — registra actores, distribuye información need-to-know, gobierna el ecosistema |
+
+> **Por qué piedras — y por qué Lodge es diferente:** Los tres primeros componentes usan materiales de cantería (piedras pasivas). Lodge rompe intencionalmente ese patrón: en la tradición masónica, la *Lodge* (logia) no es un material — es la **institución de coordinación** donde los maestros canteros asignan roles, comparten conocimiento y controlan quién sabe qué. La progresión completa es `CornerStone (material fundacional) → KeyStone (material de conocimiento) → Lodge (institución coordinadora)`.
+
+---
+
 ## Los 7 Pilares de Cornerstone
 
 La arquitectura de Cornerstone se fundamenta en siete pilares estratégicos que garantizan la escalabilidad, gobernanza y eficiencia de la ingeniería agentic en DeAcero:

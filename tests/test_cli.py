@@ -121,3 +121,39 @@ def test_runtime_command_errors_without_context(tmp_path):
     """Runtime-only commands (status) still require a .cornerstone marker."""
     result = _run("status", cwd=str(tmp_path))
     assert result.returncode != 0
+
+
+# ---------------------------------------------------------------------------
+# check-mermaid command (ADR-0084)
+# ---------------------------------------------------------------------------
+
+
+def test_cli_check_mermaid_no_files(tmp_path):
+    """check-mermaid exits 0 when no .mermaid files are present."""
+    result = _run("check-mermaid", cwd=str(tmp_path))
+    assert result.returncode == 0
+
+
+def test_cli_check_mermaid_valid_file(tmp_path):
+    """check-mermaid exits 0 for a syntactically clean .mermaid file."""
+    (tmp_path / "arch.mermaid").write_text("graph LR\n  A --> B\n")
+    result = _run("check-mermaid", cwd=str(tmp_path))
+    assert result.returncode == 0
+    assert "OK" in result.stdout
+
+
+def test_cli_check_mermaid_backtick_error(tmp_path):
+    """check-mermaid exits 1 when a file contains backticks."""
+    (tmp_path / "bad.mermaid").write_text("graph LR\n  A[`node`] --> B\n")
+    result = _run("check-mermaid", cwd=str(tmp_path))
+    assert result.returncode == 1
+    assert "FAILED" in result.stdout
+
+
+def test_cli_check_mermaid_explicit_file(tmp_path):
+    """check-mermaid accepts explicit file paths as positional arguments."""
+    good = tmp_path / "ok.mermaid"
+    good.write_text("graph TD\n  X --> Y\n")
+    result = _run("check-mermaid", str(good), cwd=str(tmp_path))
+    assert result.returncode == 0
+    assert "OK" in result.stdout

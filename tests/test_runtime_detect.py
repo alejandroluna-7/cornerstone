@@ -211,6 +211,7 @@ def test_detect_project_returns_all_keys(tmp_path):
         "has_tests",
         "has_ci",
         "has_adr",
+        "has_rtk",
         "has_cornerstone",
         "architecture_style",
         "recommended_starter",

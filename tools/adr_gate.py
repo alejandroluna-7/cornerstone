@@ -97,7 +97,30 @@ def _needs_adr(file_path: str) -> bool:
     if p.suffix == ".md":
         return False
 
+    # ADR-0090: only apply mandate to files within this repository
+    repo_root = _get_repo_root()
+    if repo_root is not None:
+        try:
+            Path(file_path).resolve().relative_to(repo_root)
+        except ValueError:
+            return False  # file is outside our repo — no jurisdiction
+
     return p.suffix in _ADR_REQUIRED_EXTENSIONS
+
+
+def _get_repo_root() -> "Path | None":
+    """Return the absolute path of the current git repository root, or None."""
+    try:
+        result = subprocess.run(  # nosec B603, B607
+            ["git", "rev-parse", "--show-toplevel"],
+            capture_output=True,
+            text=True,
+            timeout=5,
+        )
+        root = result.stdout.strip()
+        return Path(root) if result.returncode == 0 and root else None
+    except Exception:
+        return None
 
 
 def _current_branch() -> str:

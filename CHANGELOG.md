@@ -7,6 +7,34 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.55.5] — 2026-05-17
+
+- `fix(adr-gate)`: guard against empty git stdout in _get_repo_root (ADR-0090)
+
+## [0.55.4] — 2026-05-16
+
+- `refactor(arch)`: apply hexagonal architecture to Cornerstone CLI (ADR-0091)
+
+## [0.55.3] — 2026-05-15
+
+- `fix(common)`: wrap characterization-tester runtime templates in {% raw %}
+
+## [0.55.2] — 2026-05-15
+
+- `fix(sonar)`: use --data-urlencode for SonarQube project provisioning
+
+## [0.55.1] — 2026-05-15
+
+- `fix(sonar)`: correct project inscription across all starters (ADR-0088)
+
+## [0.55.0] — 2026-05-14
+
+- `feat(mermaid)`: promote check-mermaid to Cornerstone CLI standard (ADR-0084)
+
+## [0.54.0] — 2026-05-14
+
+- `feat(rtk)`: make RTK mandatory across the project (ADR-0083)
+
 ## [0.53.4] — 2026-05-14
 
 - `fix(quality)`: achieve 10/10 pylint and 95% test coverage (ADR-0082)

@@ -89,5 +89,23 @@ One message = ALL related independent operations. Batch all parallel agent spawn
 ### Anti-Drift Rule
 When 2+ agents work in parallel: use `swarm-anti-drift` skill. Checkpoint every 10 sub-tasks. Max 6 concurrent agents.
 
-## 6. DEDUPLICATION MANDATE
+## 6. Repository Map — dónde vive cada componente
+
+Antes de crear o modificar cualquier artefacto, verifica que estás en el repositorio correcto.
+**Crear un componente en el repo equivocado es un error de arquitectura, no un error de código.**
+
+| Repositorio | Contenido canónico |
+|---|---|
+| `deagentic/cornerstone` ← **este repo** | CLI (factory + runtime), starters (`cornerstone/data/starters/`), quality gates (`tools/`), cliente telemetría (`.telemetry/`), receptor telemetría (`services/observability/`), CI/CD, ADRs |
+| `deagentic/cornerstone-agents` | Biblioteca de skills — `common/`, `capabilities/<cap>/`, `integrations/<a+b>/`. Solo aquí viven los skills que `cornerstone sync` distribuye |
+| `deagentic/crisol-gateway` | Gateway MCP OSS: Pomerium + AgentGateway + `catalog/<nombre>-mcp.yaml` |
+| `deagentic/crisol-mcp-github` | Backend MCP GitHub (`github-mcp-server` + `supergateway`) |
+| `deagentic/crisol-context-mcp` | Backend MCP de contexto corporativo |
+| `deagentic/crisol-bigquery-mcp` | Backend MCP BigQuery *(planned)* |
+| `keystone/` *(submodule)* | KDB centralizada: dominio `WikiPage`, search engine BM25+semántico, adaptadores, surface MCP |
+| `<org>/<nombre>` *(repos generados)* | Proyectos creados con `cornerstone new` — **territorio del cliente, fuera de la jurisdicción de Cornerstone** |
+
+Diagramas Mermaid completos: `proposed_architecture/` (14 diagramas, L0–L4).
+
+## 7. DEDUPLICATION MANDATE
 Consult `AGENTS.md` and `docs/index.md` before adding tools. Reuse capabilities from the shared brain (`deagentic/cornerstone-agents`).

@@ -81,3 +81,14 @@
 | [ADR-0078](ADR-0078-sonarqube-quality-gate-enforcement.md) | SonarQube Quality Gate Enforcement and Issue Automation | Accepted | 2026-05-13 |
 | [ADR-0079](ADR-0079-crisol-gateway-vps-staging-deploy.md) | crisol-gateway VPS Staging via rsync + Docker Compose | Accepted | 2026-05-13 |
 | [ADR-0080](ADR-0080-community-v1-beta-merges.md) | Community V1 Beta Merges | Accepted | 2026-05-14 |
+| [ADR-0081](ADR-0081-sonarqube-quality-remediation.md) | SonarQube Quality Remediation | Accepted | 2026-05-14 |
+| [ADR-0082](ADR-0082-quality-excellence.md) | Quality Excellence | Accepted | 2026-05-14 |
+| [ADR-0083](ADR-0083-mandatory-rtk.md) | Mandatory RTK | Accepted | 2026-05-14 |
+| [ADR-0084](ADR-0084-mermaid-check-standard.md) | Mermaid Syntax Check as Cornerstone Standard Gate | Accepted | 2026-05-14 |
+| [ADR-0085](ADR-0085-cornerstone-v1-architecture.md) | Cornerstone v1 Community Architecture | Accepted | 2026-05-14 |
+| [ADR-0086](ADR-0086-precommit-auto-install.md) | Mandatory Auto-Installation of pre-commit Hooks | Accepted | 2026-05-14 |
+| [ADR-0087](ADR-0087-mcp-registration-protocol-community.md) | MCP Catalog and Registration Protocol (Community Edition) | Accepted | 2026-05-14 |
+| [ADR-0088](ADR-0088-sonarqube-project-inscription.md) | SonarQube Project Inscription — Template Fix and Auto-Provisioning | accepted | 2026-05-15 |
+| [ADR-0089](ADR-0089-lodge-platform-server.md) | Lodge — Cornerstone Platform Server | accepted | 2026-05-15 |
+| [ADR-0090](ADR-0090-adr-gate-repo-boundary.md) | ADR Gate: Repo-Boundary Guard | Accepted | 2026-05-15 |
+| [ADR-0091](ADR-0091-hexagonal-architecture-for-cornerstone-cli.md) | Apply Hexagonal Architecture to the Cornerstone CLI Itself | Accepted | 2026-05-16 |
