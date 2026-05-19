@@ -1,0 +1,148 @@
+flowchart LR
+
+    %% =========================================================================
+    %% Cornerstone v1.x — Telemetry Pipeline
+    %% Source of truth:
+    %%   - .telemetry/decorators.py  (@skill_span · @tool_span · track_*)
+    %%   - .telemetry/client.py      (fire-and-forget POST · threaded · no-op)
+    %%   - .telemetry/schema.py      (event envelope)
+    %%   - .telemetry/cost_rates.py  (cost computation)
+    %%   - .telemetry/otel.py        (OpenTelemetry adapter)
+    %%   - services/observability/   (FastAPI receiver · Postgres + JSONB)
+    %%   - ADR-0001 (observability system) · ADR-0002 (JSONB schema)
+    %%   - ADR-0003 (opt-in via env var · silencioso si no configurado)
+    %% =========================================================================
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph SRC["① CALLERS — código instrumentado"]
+        direction TB
+        SR1["@skill_span(skill_name, skill_path)<br/>→ función envuelta<br/>→ skill.invoked"]
+        SR2["@tool_span(tool_name, tool_path)<br/>→ función envuelta<br/>→ tool.executed"]
+        SR3["track_knowledge_used(kind, path, ctx)<br/>→ knowledge.used"]
+        SR4["track_knowledge_created(kind, path, sha)<br/>→ knowledge.created"]
+        SR5["cornerstone emit-event<br/>→ ci.run<br/>(args desde GitHub Actions)"]
+        SR6["cornerstone factory new<br/>→ project.generated"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph SCHEMA["② SCHEMA — event envelope (.telemetry/schema.py)"]
+        direction TB
+        ENV["{ event_type · project_slug ·<br/>  github_username · schema_version=1.0 ·<br/>  event_ts (ISO 8601 UTC) ·<br/>  payload: { ...campos específicos... } }"]
+        ETYPES["6 event types<br/>  · skill.invoked<br/>  · tool.executed<br/>  · ci.run<br/>  · knowledge.used<br/>  · knowledge.created<br/>  · project.generated"]
+        COST["cost_rates.py<br/>attach cost ($USD) por tokens<br/>· input_tokens · output_tokens<br/>· model · provider"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph CLIENT["③ CLIENT — .telemetry/client.py"]
+        direction TB
+        TG{"AGENTIC_TELEMETRY_URL<br/>seteado?"}
+        NOP["🟦 NO-OP<br/>silencioso · 0 ms<br/>(ADR-0003 · ningún side-effect<br/>si no configurado)"]
+        FIRE["fire-and-forget<br/>threading.Thread(target=_fire)<br/>start() · no join<br/>timeout=3s · swallow exceptions"]
+        DBG["AGENTIC_TELEMETRY_DEBUG=1<br/>→ print a stderr"]
+        OTEL["otel.py (opcional)<br/>emite a OTLP collector<br/>(traces + metrics)"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph TRANSPORT["④ TRANSPORT — HTTP"]
+        direction LR
+        POST["POST <url>/v1/events<br/>Content-Type: application/json<br/>TLS · (opt) Bearer token<br/>(community: anónimo · org: scoped)"]
+        QUEUE["(opcional · futuro)<br/>buffer local<br/>si receiver no responde<br/>→ retry exponential"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph RECV["⑤ RECEIVER — services/observability/"]
+        direction TB
+        FAST["FastAPI app<br/>main.py · routers/"]
+        H_ING["routers/ingest.py<br/>POST /v1/events<br/>valida schema · acepta batch"]
+        H_QRY["routers/query.py<br/>GET /v1/events · filter · agg"]
+        H_HC["routers/health.py<br/>GET /v1/healthz"]
+        DBMOD["db.py + models.py<br/>SQLAlchemy + asyncpg"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph STORE["⑥ STORAGE — Postgres JSONB (ADR-0002)"]
+        direction TB
+        TBL["events table<br/>  id UUID PK<br/>  event_type VARCHAR(64)<br/>  project_slug VARCHAR(128)<br/>  github_username VARCHAR(128)<br/>  schema_version VARCHAR(16)<br/>  received_at TIMESTAMPTZ<br/>  event_ts TIMESTAMPTZ<br/>  payload JSONB"]
+        IDX["Indexes<br/>  idx_events_event_type<br/>  idx_events_project_slug<br/>  idx_events_received_at<br/>  idx_events_type_project"]
+        ALEMBIC["alembic/<br/>migraciones versionadas"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph CONSUME["⑦ CONSUMERS — análisis y observabilidad"]
+        direction LR
+        DASH["dashboard/<br/>(react · gráficos básicos)"]
+        CLI_OBS["services/observability/cli/<br/>consultas ad-hoc"]
+        GRAFANA["Grafana / Looker / Metabase<br/>stack externo a discreción del deployer"]
+        EXPORT["exporters<br/>• Prometheus remote-write<br/>• BigQuery batch loader<br/>• OpenSearch / Elastic"]
+        ALERTS["alerting<br/>• gate failure storm<br/>• cost burn rate<br/>• skill regression"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph DEPLOY_M["DEPLOYMENT MODES"]
+        direction LR
+        D_COMM["community edition<br/>• AGENTIC_TELEMETRY_URL vacío<br/>  → todo no-op<br/>• o self-host vía<br/>  services/observability/<br/>  docker-compose.yml"]
+        D_ORG["org / enterprise<br/>• receiver dedicado · TLS · authn<br/>• retention policy<br/>• PII redaction adapter<br/>• exporters a stack corporativo"]
+    end
+
+    %% ─── FLUJO PRINCIPAL ─────────────────────────────────────────────────────
+    SR1 --> ENV
+    SR2 --> ENV
+    SR3 --> ENV
+    SR4 --> ENV
+    SR5 --> ENV
+    SR6 --> ENV
+
+    ENV --> ETYPES
+    ENV --> COST
+
+    ETYPES --> TG
+    TG -->|"no"| NOP
+    TG -->|"sí"| FIRE
+    FIRE -.->|"debug=1"| DBG
+    FIRE --> OTEL
+    FIRE --> POST
+    POST -.->|"falla red"| QUEUE
+    QUEUE -.->|"retry"| POST
+
+    POST --> FAST
+    FAST --> H_ING
+    FAST --> H_QRY
+    FAST --> H_HC
+    H_ING --> DBMOD
+    H_QRY --> DBMOD
+    DBMOD --> TBL
+    TBL --> IDX
+    ALEMBIC -.->|"schema migrations"| TBL
+
+    TBL --> DASH
+    TBL --> CLI_OBS
+    TBL --> GRAFANA
+    TBL --> EXPORT
+    EXPORT --> ALERTS
+
+    %% Deployment selection
+    TG -.->|"community = vacío"| D_COMM
+    TG -.->|"org = receiver"| D_ORG
+
+    %% ─── ESTILOS ─────────────────────────────────────────────────────────────
+    classDef caller     fill:#0d3b6e,color:#d0eaff,stroke:#1e6abf,stroke-width:2px
+    classDef schema     fill:#1a3300,color:#c8f0a0,stroke:#4a8800,stroke-width:2px
+    classDef client     fill:#1a0d4d,color:#d8c0ff,stroke:#5a3daf,stroke-width:2px
+    classDef transport  fill:#4a2a00,color:#ffe0a0,stroke:#9a5500,stroke-width:2px
+    classDef receiver   fill:#3d0d00,color:#ffc8b0,stroke:#8a2500,stroke-width:2px
+    classDef store      fill:#0a3d2b,color:#b8f0d0,stroke:#1a7a50,stroke-width:2px
+    classDef consumer   fill:#0a4d20,color:#a0ffb8,stroke:#1a8040,stroke-width:2px
+    classDef deploy     fill:#2a2a3a,color:#c8c8d8,stroke:#555570,stroke-width:1px
+    classDef decision   fill:#4a2a00,color:#ffe0a0,stroke:#9a5500,stroke-width:2px
+    classDef noop       fill:#3d2a00,color:#ffe0a0,stroke:#9a6500,stroke-width:1px,stroke-dasharray:5 5
+
+    class SR1,SR2,SR3,SR4,SR5,SR6 caller
+    class ENV,ETYPES,COST schema
+    class FIRE,DBG,OTEL client
+    class POST,QUEUE transport
+    class FAST,H_ING,H_QRY,H_HC,DBMOD receiver
+    class TBL,IDX,ALEMBIC store
+    class DASH,CLI_OBS,GRAFANA,EXPORT,ALERTS consumer
+    class D_COMM,D_ORG deploy
+    class TG decision
+    class NOP noop
