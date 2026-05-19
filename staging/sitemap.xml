@@ -409,6 +409,10 @@
          <lastmod>2026-05-19</lastmod>
     </url>
     <url>
+         <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0094-adr-reserve-first-and-precommit-bypass-parity/</loc>
+         <lastmod>2026-05-19</lastmod>
+    </url>
+    <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0095-ci-cornerstone-command-path/</loc>
          <lastmod>2026-05-19</lastmod>
     </url>
