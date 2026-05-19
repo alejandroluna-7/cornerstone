@@ -246,6 +246,14 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Connect to Tailscale
+        if: ${{ vars.TS_OAUTH_CLIENT_ID != '' }}
+        uses: tailscale/github-action@v3
+        with:
+          oauth-client-id: ${{ vars.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:ci
+
       - name: Download reports and coverage
         uses: actions/download-artifact@v4
         with:
