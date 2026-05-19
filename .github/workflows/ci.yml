@@ -139,7 +139,7 @@ jobs:
         run: mkdocs build --strict
 
       - name: Validate Mermaid Diagrams
-        run: .venv/bin/cornerstone check-mermaid
+        run: cornerstone check-mermaid
 
       - name: Static Analysis
         run: ruff check cornerstone/ tests/ || true

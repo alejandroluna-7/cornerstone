@@ -92,3 +92,4 @@
 | [ADR-0089](ADR-0089-lodge-platform-server.md) | Lodge — Cornerstone Platform Server | accepted | 2026-05-15 |
 | [ADR-0090](ADR-0090-adr-gate-repo-boundary.md) | ADR Gate: Repo-Boundary Guard | Accepted | 2026-05-15 |
 | [ADR-0091](ADR-0091-hexagonal-architecture-for-cornerstone-cli.md) | Apply Hexagonal Architecture to the Cornerstone CLI Itself | Accepted | 2026-05-16 |
+| [ADR-0095](ADR-0095-ci-cornerstone-command-path.md) | Use PATH-resolved `cornerstone` in CI Workflow Steps | accepted | 2026-05-18 |
