@@ -239,6 +239,8 @@ jobs:
     runs-on: ubuntu-latest
     needs: test
     if: ${{ vars.SONAR_HOST_URL != '' }}
+    # continue-on-error: remove once snr.kronosb.com is reachable from GitHub-hosted runners (issue #376) [skip-adr]
+    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
         with:
