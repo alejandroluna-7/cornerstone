@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.55.8] — 2026-05-18
+
+- `fix(ci)`: use PATH-resolved cornerstone in Mermaid validation step (ADR-0095)
+
 ## [0.55.7] — 2026-05-18
 
 - `fix(docs)`: repair mkdocs strict-mode failures — anchor slugs and missing ADRs
