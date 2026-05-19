@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.59.0] — 2026-05-19
+
+- `feat(ci)`: auto-sync docs/adr to adrs branch on push to staging/main (ADR-0098)
+
 ## [0.58.0] — 2026-05-19
 
 - `feat(agents)`: integrate sonarqube-mgmt skill from cornerstone-agents
