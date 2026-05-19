@@ -96,3 +96,4 @@
 | [ADR-0093](ADR-0093-importlib-metadata-as-primary-version-source.md) | `importlib.metadata` as Primary Version Source | Accepted | 2026-05-18 |
 | [ADR-0094](ADR-0094-adr-reserve-first-and-precommit-bypass-parity.md) | ADR Reserve-First Protocol and Pre-commit Bypass Parity | Accepted | 2026-05-18 |
 | [ADR-0095](ADR-0095-ci-cornerstone-command-path.md) | Use PATH-resolved `cornerstone` in CI Workflow Steps | accepted | 2026-05-18 |
+| [ADR-0097](ADR-0097-sonarqube-mgmt-skill-integration.md) | sonarqube-mgmt Skill Integration into cornerstone-agents | Accepted | 2026-05-19 |
