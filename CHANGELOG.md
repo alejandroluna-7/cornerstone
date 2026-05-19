@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.59.2] — 2026-05-19
+
+- `fix(ci)`: use vars.TS_OAUTH_CLIENT_ID in Tailscale step conditions [skip-adr]
+
 ## [0.59.1] — 2026-05-19
 
 - `fix(ci)`: connect via Tailscale before SonarQube scan (closes #376) [skip-adr]
