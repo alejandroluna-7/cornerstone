@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.57.0] — 2026-05-18
+
+- `feat(adr)`: reserve-first protocol + pre-commit bypass parity across all starters (ADR-0094)
+
 ## [0.56.1] — 2026-05-18
 
 - `fix(version)`: swap _read_version() lookup order — importlib.metadata first (ADR-0093)

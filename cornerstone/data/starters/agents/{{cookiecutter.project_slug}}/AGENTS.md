@@ -8,6 +8,17 @@
 
 ## 2. Skill Repository Rules
 - **ADR-First:** Write an ADR before adding a new skill domain, changing path conventions, or restructuring capabilities.
+- **ADR Reserve-First Protocol:** Before writing an ADR, reserve its number on the `adrs` ledger branch first:
+  ```bash
+  git worktree add /tmp/adrs-ledger adrs
+  echo "# ADR-NNNN — reserved" > /tmp/adrs-ledger/docs/adr/ADR-NNNN-<title>.md
+  git -C /tmp/adrs-ledger add docs/adr/ADR-NNNN-<title>.md
+  git -C /tmp/adrs-ledger commit --no-verify -m "chore: reserve ADR-NNNN — <title>"
+  git push origin adrs          # fast-forward rejection = number taken — bump and retry
+  git worktree remove /tmp/adrs-ledger
+  ```
+  Then write the full ADR on your feature branch using the reserved number.
+- **ADR Gate Bypass:** For trivial fixes (bug, typo, formatting), add `[skip-adr]` as a comment in your staged change to bypass the gate. Every bypass is logged to `.adr-gate-bypasses.log`.
 - **Eval-First:** Write `evals/evals.json` before or alongside any new `SKILL.md`. CI blocks skills with no evals.
 - **Path Convention (ADR-0052):** `common/<domain>/<skill>/SKILL.md` for universal skills. `capabilities/<cap>/<domain>/<skill>/SKILL.md` for capability-specific skills.
 - **Universal vs. Capability-Specific:** A skill used by >1 capability belongs in `common/`. Doubt? Put it in `common/`.

@@ -94,4 +94,5 @@
 | [ADR-0091](ADR-0091-hexagonal-architecture-for-cornerstone-cli.md) | Apply Hexagonal Architecture to the Cornerstone CLI Itself | Accepted | 2026-05-16 |
 | [ADR-0092](ADR-0092-adrs-branch-bootstrap-in-cornerstone-init.md) | Bootstrap `adrs` Orphan Branch During `cornerstone init` | Accepted | 2026-05-18 |
 | [ADR-0093](ADR-0093-importlib-metadata-as-primary-version-source.md) | `importlib.metadata` as Primary Version Source | Accepted | 2026-05-18 |
+| [ADR-0094](ADR-0094-adr-reserve-first-and-precommit-bypass-parity.md) | ADR Reserve-First Protocol and Pre-commit Bypass Parity | Accepted | 2026-05-18 |
 | [ADR-0095](ADR-0095-ci-cornerstone-command-path.md) | Use PATH-resolved `cornerstone` in CI Workflow Steps | accepted | 2026-05-18 |

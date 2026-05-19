@@ -179,11 +179,25 @@ def _precommit_check() -> int:
         return 0
     if _has_pending_adr():
         return 0
+    # Bypass parity with PreToolUse hook (ADR-0094): [skip-adr] in staged diff allows.
+    try:
+        diff = subprocess.run(  # nosec B603, B607
+            ["git", "diff", "--cached"],
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+        if _BYPASS_TOKEN in diff.stdout or _BYPASS_ALT in diff.stdout:
+            _log_bypass(_BYPASS_TOKEN, ",".join(staged), diff.stdout[:80])
+            return 0
+    except Exception:
+        pass
     branch = _current_branch()
     print(
         f"ADR MANDATE: staged files on '{branch}' require an ADR.\n"
         f"  Write docs/adr/ADR-NNNN-<title>.md and stage it.\n"
         f"  See docs/adr/index.md for the next ADR number.\n"
+        f"  Trivial fix? Add [skip-adr] as a comment in your staged changes.\n"
         f"  Exempt branches: hotfix/*",
         file=sys.stderr,
     )
