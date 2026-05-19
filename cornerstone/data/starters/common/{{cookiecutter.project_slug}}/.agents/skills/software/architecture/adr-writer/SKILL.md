@@ -37,6 +37,37 @@ Numbering is sequential, zero-padded to 4 digits: `ADR-0001`, `ADR-0002`, etc.
 
 ---
 
+## Reserve-First Numbering Protocol (mandatory on concurrent branches)
+
+ADR numbers must be reserved on the `adrs` orphan branch **before** writing the full document.
+The `adrs` branch is the mutex — git's fast-forward-only push rule makes the reservation atomic.
+
+```bash
+# Step 1 — open a working-tree-safe worktree on the ledger branch
+git worktree add /tmp/adrs-ledger adrs
+
+# Step 2 — claim the number with a placeholder
+NEXT=$(ls /tmp/adrs-ledger/docs/adr/ADR-*.md 2>/dev/null \
+       | grep -oP 'ADR-\K\d+' | sort -n | tail -1 | xargs -I{} printf '%04d' $(({} + 1)))
+echo "# ADR-${NEXT} — reserved" \
+  > /tmp/adrs-ledger/docs/adr/ADR-${NEXT}-<kebab-title>.md
+git -C /tmp/adrs-ledger add docs/adr/ADR-${NEXT}-<kebab-title>.md
+git -C /tmp/adrs-ledger commit --no-verify \
+  -m "chore: reserve ADR-${NEXT} — <title>"
+
+# Step 3 — push immediately; rejection = number taken, bump NEXT and retry
+git push origin adrs
+
+# Step 4 — clean up and write the full ADR on your feature branch
+git worktree remove /tmp/adrs-ledger
+```
+
+Then write `docs/adr/ADR-${NEXT}-<kebab-title>.md` on your feature branch with the full content.
+
+**Recovery on rejection:** if `git push origin adrs` is rejected (non-fast-forward), someone else claimed the number first. Increment `NEXT`, rename the placeholder, amend the commit, and push again.
+
+---
+
 ## ADR Template
 
 Every ADR uses this exact structure. Fill ALL sections — never leave a section blank.

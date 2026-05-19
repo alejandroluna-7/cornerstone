@@ -20,6 +20,17 @@ cornerstone --mode runtime sync
 ## 3. Universal Rules
 
 - **ADR-First:** Write an ADR before changing any file in `src/{{cookiecutter.package_name}}/`. CI enforces this via `cornerstone adr-gate`.
+- **ADR Reserve-First Protocol:** Before writing an ADR, reserve its number on the `adrs` ledger branch first:
+  ```bash
+  git worktree add /tmp/adrs-ledger adrs
+  echo "# ADR-NNNN — reserved" > /tmp/adrs-ledger/docs/adr/ADR-NNNN-<title>.md
+  git -C /tmp/adrs-ledger add docs/adr/ADR-NNNN-<title>.md
+  git -C /tmp/adrs-ledger commit --no-verify -m "chore: reserve ADR-NNNN — <title>"
+  git push origin adrs          # fast-forward rejection = number taken — bump and retry
+  git worktree remove /tmp/adrs-ledger
+  ```
+  Then write the full ADR on your feature branch using the reserved number.
+- **ADR Gate Bypass:** For trivial fixes (bug, typo, formatting), add `[skip-adr]` as a comment in your staged change to bypass the gate. Every bypass is logged to `.adr-gate-bypasses.log`.
 - **BDD-First:** All pipeline behaviors driven by `.feature` files in `tests/features/`.
 - **100% Coverage:** No merge without `--cov-fail-under=100`. Tests test USAGE (given inputs → expected outputs), not implementation internals.
 - **Kedronic:** Nodes are pure functions. The DataCatalog handles ALL I/O. Parameters come from `conf/base/parameters.yml` via `params:key`. Never put I/O inside a node.

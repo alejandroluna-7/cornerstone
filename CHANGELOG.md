@@ -7,6 +7,62 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.59.5] — 2026-05-19
+
+- `fix(ci)`: bisect step 2 — add only Tailscale connect step [skip-adr]
+
+## [0.59.4] — 2026-05-19
+
+- `fix(ci)`: revert sonar job to staging baseline for bisect [skip-adr]
+
+## [0.59.3] — 2026-05-19
+
+- `fix(ci)`: set SONAR_HOST_URL at job env level, restore continue-on-error [skip-adr]
+
+## [0.59.2] — 2026-05-19
+
+- `fix(ci)`: use vars.TS_OAUTH_CLIENT_ID in Tailscale step conditions [skip-adr]
+
+## [0.59.1] — 2026-05-19
+
+- `fix(ci)`: connect via Tailscale before SonarQube scan (closes #376) [skip-adr]
+
+## [0.59.0] — 2026-05-19
+
+- `feat(ci)`: auto-sync docs/adr to adrs branch on push to staging/main (ADR-0098)
+
+## [0.58.0] — 2026-05-19
+
+- `feat(agents)`: integrate sonarqube-mgmt skill from cornerstone-agents
+
+## [0.57.0] — 2026-05-18
+
+- `feat(adr)`: reserve-first protocol + pre-commit bypass parity across all starters (ADR-0094)
+
+## [0.56.1] — 2026-05-18
+
+- `fix(version)`: swap _read_version() lookup order — importlib.metadata first (ADR-0093)
+
+## [0.56.0] — 2026-05-18
+
+- `feat(init)`: bootstrap adrs orphan branch during cornerstone init (ADR-0092)
+
+## [0.55.9] — 2026-05-18
+
+- `fix(mermaid)`: replace backticks with quotes in authentication diagram [skip-adr]
+
+## [0.55.8] — 2026-05-18
+
+- `fix(ci)`: use PATH-resolved cornerstone in Mermaid validation step (ADR-0095)
+
+## [0.55.7] — 2026-05-18
+
+- `fix(docs)`: repair mkdocs strict-mode failures — anchor slugs and missing ADRs
+
+## [0.55.6] — 2026-05-18
+
+- `fix(tests)`: align google.generativeai mock with Python 3.14 import resolution
+
 ## [0.55.5] — 2026-05-17
 
 - `fix(adr-gate)`: guard against empty git stdout in _get_repo_root (ADR-0090)
@@ -50,6 +106,15 @@ Entries are generated automatically by `tools/bump_version.py`.
 ## [0.53.1] — 2026-05-14
 
 - `fix(test)`: align test suites with new internal signatures and resolve lint errors
+- `fix(quality)`: sanitize public safety violations (ADR-0066)
+- `fix(quality)`: extract repeated string literals to module constants (SonarQube S1192)
+- `fix(quality)`: remove unused repo_url parameter from _fetch_into (SonarQube S1172)
+- `fix(quality)`: merge nested if statements into single condition (SonarQube S1066)
+- `fix(quality)`: replace reluctant quantifier with negative-lookahead (SonarQube S6019)
+- `fix(quality)`: _init_project returns 1 on OSError (SonarQube S3516)
+- `fix(quality)`: remove unused function parameters (SonarQube S1172)
+- `feat(design)`: add DeAcero DESIGN.md spec as agent skill (ADR-0062)
+- `docs(adr)`: ADR-0063 — MCP Registration Protocol with crisol-gateway
 
 ## [0.53.0] — 2026-05-14
 
@@ -131,6 +196,18 @@ Entries are generated automatically by `tools/bump_version.py`.
 ## [0.46.0] — 2026-05-13
 
 - `feat(community)`: install public safety enforcement for Community Beta V1 (ADR-0066)
+
+## [0.45.3] — 2026-05-14
+
+- `fix(quality)`: sanitize public safety violations (ADR-0066)
+- `fix(quality)`: extract repeated string literals to module constants (SonarQube S1192)
+- `fix(quality)`: remove unused repo_url parameter from _fetch_into (SonarQube S1172)
+- `fix(quality)`: merge nested if statements into single condition (SonarQube S1066)
+- `fix(quality)`: replace reluctant quantifier with negative-lookahead (SonarQube S6019)
+- `fix(quality)`: _init_project returns 1 on OSError (SonarQube S3516)
+- `fix(quality)`: remove unused function parameters (SonarQube S1172)
+- `feat(design)`: add DeAcero DESIGN.md spec as agent skill (ADR-0062)
+- `docs(adr)`: ADR-0063 — MCP Registration Protocol with crisol-gateway
 
 ## [0.45.2] — 2026-05-12
 
@@ -493,7 +570,7 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ## [0.4.3] — 2026-03-27
 
-- `fix(lint)`: enforce cognitive complexity < 12 across all python files
+- `fix(quality)`: enforce cognitive complexity < 12 across all python files
 
 ## [0.4.2] — 2026-03-27
 

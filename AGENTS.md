@@ -52,6 +52,7 @@ mkdocs build --strict                               # docs (strict catches broke
 | Refactoring & Complexity              | `refactor-complexity`                       |
 | Writing Documentation                 | `technical-writer`                          |
 | Security Reviews                      | `security-expert`                           |
+| SonarQube issues & code quality       | `sonarqube-mgmt`                            |
 | CI/CD & Infrastructure                | `gitops-expert`                             |
 | Custom Tool Creation (`tools/`)       | `tool-writer`                               |
 | Instrumentation & Telemetry           | `telemetry`                                 |
