@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.56.1] — 2026-05-18
+
+- `fix(version)`: swap _read_version() lookup order — importlib.metadata first (ADR-0093)
+
 ## [0.56.0] — 2026-05-18
 
 - `feat(init)`: bootstrap adrs orphan branch during cornerstone init (ADR-0092)
