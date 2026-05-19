@@ -373,6 +373,18 @@
          <lastmod>2026-05-19</lastmod>
     </url>
     <url>
+         <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0085-cornerstone-v1-architecture/</loc>
+         <lastmod>2026-05-19</lastmod>
+    </url>
+    <url>
+         <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0086-precommit-auto-install/</loc>
+         <lastmod>2026-05-19</lastmod>
+    </url>
+    <url>
+         <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0087-mcp-registration-protocol-community/</loc>
+         <lastmod>2026-05-19</lastmod>
+    </url>
+    <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0088-sonarqube-project-inscription/</loc>
          <lastmod>2026-05-19</lastmod>
     </url>
