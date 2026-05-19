@@ -2,342 +2,450 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://cornerstone.kronosb.com/staging/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/CORNERSTONE_CLI_MIGRATION_PLAN/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adopt/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/cli_reference/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/future/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/general_architecture/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/getting_started/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
+    </url>
+    <url>
+         <loc>https://cornerstone.kronosb.com/staging/hotfix-quality-tracker/</loc>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/mcp_guide/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/rtk/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
+    </url>
+    <url>
+         <loc>https://cornerstone.kronosb.com/staging/runtime-dependency-graph/</loc>
+         <lastmod>2026-05-19</lastmod>
+    </url>
+    <url>
+         <loc>https://cornerstone.kronosb.com/staging/user_manual/</loc>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0001-observability-system/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0002-postgresql-jsonb-event-schema/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0003-opt-in-telemetry-via-env-var/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0004-project-level-claude-settings/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0005-session-start-skill-sync/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0006-env-scaffold-and-secrets-at-generation-time/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0007-owasp-cicd-security-posture/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0008-stitch-skills-replace-ux-expert/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0009-problem-intake-skill/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0010-graph-service-centralized-mcp/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0011-cornerstone-builder-spec-driven-pipeline/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0012-characterization-tester-skill/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0013-hexagonal-architecture-standard/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0014-atomic-commit-policy/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0015-kubernetes-ecosystem-environments/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0016-cornerstone-status-command/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0017-root-pyproject-toml-dependency-management/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0018-mkdocs-and-technical-writer/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0019-swarm-e2e-evaluations/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0020-agentic-semantic-versioning/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0021-skill-files-as-executable-prompt-logic/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0022-cognitive-complexity-gate/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0023-services-as-reference-implementations/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0024-cornerstone-starters-system/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0025-cornerstone-pip-first-dual-mode-cli/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0026-cornerstone-cli-implementation-plan/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0027-sonarqube-self-hosted-quality-gate/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0028-cornerstone-eval-command/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0029-composable-capability-agents-repo/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0030-agentic-skill-evolution/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0031-composable-capabilities-cli-migration/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0032-adr-management-workflow-tool/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0033-cornerstone-doctor-and-update/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0035-common-template-inheritance/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0036-github-branch-strategy/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0038-ruflo-integration/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0039-tdd-bdd-dream-team-and-archaeology-starter/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0040-pipeline-starter/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0041-cookiecutter-creator-skill/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0042-mcp-server-security-standards/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0043-removal-of-deprecated-artifacts/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0044-doctor-hooks-check/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0045-externalize-reference-implementations/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0046-status-doctor-alignment/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0047-agent-gitops-gate/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0048-gemini-hook-storm/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0049-templates-as-governance-delivery-vehicle/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0050-policy-gate-parity-across-starters/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0051-sonarqube-multi-tool-standard-for-starters/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0052-agentic-toolkit-parity-across-starters/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0053-configurable-agent-provider/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0054-agents-starter-for-skill-repositories/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0055-cornerstone-adopt-brownfield-migration/</loc>
-         <lastmod>2026-05-13</lastmod>
-    </url>
-    <url>
-         <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0056-integrate-rtk-and-archaeology-caching-for-token-optimization/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0056-upgrade-non-interactive-flag/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0057-dynamic-version-from-pyproject/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0058-rtk-integration/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0059-gemini-cli-full-hooks-compat/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0060-hook-output-caller-detection/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0061-submodule-branch-sync-protocol/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
+    </url>
+    <url>
+         <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0062-designmd-as-agentic-ui-contract/</loc>
+         <lastmod>2026-05-19</lastmod>
+    </url>
+    <url>
+         <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0063-mcp-crisol-gateway-registration/</loc>
+         <lastmod>2026-05-19</lastmod>
+    </url>
+    <url>
+         <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0066-community-edition-public-safety/</loc>
+         <lastmod>2026-05-19</lastmod>
+    </url>
+    <url>
+         <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0067-sonarqube-github-issues-sync/</loc>
+         <lastmod>2026-05-19</lastmod>
+    </url>
+    <url>
+         <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0068-adr-gate-hotfix-exemption-and-precommit-enforcement/</loc>
+         <lastmod>2026-05-19</lastmod>
+    </url>
+    <url>
+         <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0069-pytest-pre-push-gate/</loc>
+         <lastmod>2026-05-19</lastmod>
+    </url>
+    <url>
+         <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0070-bandit-security-suppression-policy/</loc>
+         <lastmod>2026-05-19</lastmod>
+    </url>
+    <url>
+         <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0071-integrate-rtk-and-archaeology-caching-for-token-optimization/</loc>
+         <lastmod>2026-05-19</lastmod>
+    </url>
+    <url>
+         <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0072-fix-architectural-inconsistencies/</loc>
+         <lastmod>2026-05-19</lastmod>
+    </url>
+    <url>
+         <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0073-cornerstone-v1-architecture-promotion/</loc>
+         <lastmod>2026-05-19</lastmod>
+    </url>
+    <url>
+         <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0074-master-as-alias-of-main-in-branch-policy/</loc>
+         <lastmod>2026-05-19</lastmod>
+    </url>
+    <url>
+         <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0075-sonarqube-s1172-unused-parameter-removal/</loc>
+         <lastmod>2026-05-19</lastmod>
+    </url>
+    <url>
+         <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0076-precommit-empty-file-check/</loc>
+         <lastmod>2026-05-19</lastmod>
+    </url>
+    <url>
+         <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0077-flow-publish-finish-current-branch-default/</loc>
+         <lastmod>2026-05-19</lastmod>
+    </url>
+    <url>
+         <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0078-sonarqube-quality-gate-enforcement/</loc>
+         <lastmod>2026-05-19</lastmod>
+    </url>
+    <url>
+         <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0079-crisol-gateway-vps-staging-deploy/</loc>
+         <lastmod>2026-05-19</lastmod>
+    </url>
+    <url>
+         <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0080-community-v1-beta-merges/</loc>
+         <lastmod>2026-05-19</lastmod>
+    </url>
+    <url>
+         <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0081-sonarqube-quality-remediation/</loc>
+         <lastmod>2026-05-19</lastmod>
+    </url>
+    <url>
+         <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0082-quality-excellence/</loc>
+         <lastmod>2026-05-19</lastmod>
+    </url>
+    <url>
+         <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0083-mandatory-rtk/</loc>
+         <lastmod>2026-05-19</lastmod>
+    </url>
+    <url>
+         <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0084-mermaid-check-standard/</loc>
+         <lastmod>2026-05-19</lastmod>
+    </url>
+    <url>
+         <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0088-sonarqube-project-inscription/</loc>
+         <lastmod>2026-05-19</lastmod>
+    </url>
+    <url>
+         <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0089-lodge-platform-server/</loc>
+         <lastmod>2026-05-19</lastmod>
+    </url>
+    <url>
+         <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0090-adr-gate-repo-boundary/</loc>
+         <lastmod>2026-05-19</lastmod>
+    </url>
+    <url>
+         <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0091-hexagonal-architecture-for-cornerstone-cli/</loc>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/archeology/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/findings/FINDINGS/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/knowledge/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/knowledge/E-MCP-MOD-2026/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/knowledge/agentic-skill-evolution/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/knowledge/atomic-commit-gate/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/knowledge/collaboration-mandate-injection/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/knowledge/cornerstone-cli-status-command/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/knowledge/hexagonal-architecture-stub-generator/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/knowledge/knowledge-bridge-protocol/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/knowledge/learning_log/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/knowledge/sql-stored-procedure-naming-convention/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/knowledge/tdd-bdd-pipeline/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/knowledge/windows-developer-guide/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/staging/tools/</loc>
-         <lastmod>2026-05-13</lastmod>
+         <lastmod>2026-05-19</lastmod>
     </url>
 </urlset>

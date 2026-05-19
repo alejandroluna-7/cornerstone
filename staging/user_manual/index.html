@@ -1,0 +1,7549 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://cornerstone.kronosb.com/staging/user_manual/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Cornerstone User Manual - Cornerstone Agentic CI</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cornerstone-user-manual" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Cornerstone Agentic CI" class="md-header__button md-logo" aria-label="Cornerstone Agentic CI" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Cornerstone Agentic CI
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cornerstone User Manual
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../getting_started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../cli_reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  CLI Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../CORNERSTONE_CLI_MIGRATION_PLAN/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Migration Plan
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../mcp_guide/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  MCP Guide
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../rtk/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  RTK Integration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../general_architecture/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Architecture
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../runtime-dependency-graph/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runtime Dependency Graph
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../adopt/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Brownfield Adoption
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../future/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Roadmap
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../archeology/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Software Archeology
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../findings/FINDINGS/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Findings Ledger
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../adr/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Architecture Decision Records
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../knowledge/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Knowledge Base
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../tools/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Tools
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Cornerstone Agentic CI" class="md-nav__button md-logo" aria-label="Cornerstone Agentic CI" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Cornerstone Agentic CI
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli_reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CORNERSTONE_CLI_MIGRATION_PLAN/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration Plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mcp_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rtk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTK Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../general_architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/cli_dual_mode.mermaid" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dual-Mode CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/governance_gates.mermaid" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Governance Gates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/gitops_deployment.mermaid" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitOps Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/telemetry_pipeline.mermaid" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Telemetry Pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/archaeology_pipeline.mermaid" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Archaeology Pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/tdd_bdd_forward.mermaid" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TDD+BDD Forward
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/starter_inheritance.mermaid" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Starter Inheritance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/skills_sync_eval_gate.mermaid" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Skills Sync & Eval
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/learning_protocol_kdb.mermaid" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learning Protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/crisol_gateway.mermaid" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crisol Gateway
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../runtime-dependency-graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runtime Dependency Graph
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adopt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brownfield Adoption
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../future/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../archeology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software Archeology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../findings/FINDINGS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Findings Ledger
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../adr/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Decision Records
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_13" id="__nav_13_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture Decision Records
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0001-observability-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0001: Observability system
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0002-postgresql-jsonb-event-schema/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0002: Postgresql jsonb event schema
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0003-opt-in-telemetry-via-env-var/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0003: Opt in telemetry via env var
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0004-project-level-claude-settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0004: Project level claude settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0005-session-start-skill-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0005: Session start skill sync
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0006-env-scaffold-and-secrets-at-generation-time/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0006: Env scaffold and secrets at generation time
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0007-owasp-cicd-security-posture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0007: Owasp cicd security posture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0008-stitch-skills-replace-ux-expert/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0008: Stitch skills replace ux expert
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0009-problem-intake-skill/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0009: Problem intake skill
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0010-graph-service-centralized-mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0010: Graph service centralized mcp
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0011-cornerstone-builder-spec-driven-pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0011: Cornerstone builder spec driven pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0012-characterization-tester-skill/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0012: Characterization tester skill
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0013-hexagonal-architecture-standard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0013: Hexagonal architecture standard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0014-atomic-commit-policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0014: Atomic commit policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0015-kubernetes-ecosystem-environments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0015: Kubernetes ecosystem environments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0016-cornerstone-status-command/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0016: Cornerstone status command
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0017-root-pyproject-toml-dependency-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0017: Root pyproject toml dependency management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0018-mkdocs-and-technical-writer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0018: Mkdocs and technical writer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0019-swarm-e2e-evaluations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0019: Swarm e2e evaluations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0020-agentic-semantic-versioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0020: Agentic semantic versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0021-skill-files-as-executable-prompt-logic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0021: Skill files as executable prompt logic
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0022-cognitive-complexity-gate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0022: Cognitive complexity gate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0023-services-as-reference-implementations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0023: Services as reference implementations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0024-cornerstone-starters-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0024: Cornerstone starters system
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0025-cornerstone-pip-first-dual-mode-cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0025: Cornerstone pip first dual mode cli
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0026-cornerstone-cli-implementation-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0026: Cornerstone cli implementation plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0027-sonarqube-self-hosted-quality-gate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0027: Sonarqube self hosted quality gate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0028-cornerstone-eval-command/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0028: Cornerstone eval command
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0029-composable-capability-agents-repo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0029: Composable capability agents repo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0030-agentic-skill-evolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0030: Agentic skill evolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0031-composable-capabilities-cli-migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0031: Composable capabilities cli migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0032-adr-management-workflow-tool/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0032: Adr management workflow tool
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0033-cornerstone-doctor-and-update/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0033: Cornerstone doctor and update
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0035-common-template-inheritance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0035: Common template inheritance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0036-github-branch-strategy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0036: Github branch strategy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0038-ruflo-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0038: Ruflo integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0039-tdd-bdd-dream-team-and-archaeology-starter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0039: Tdd bdd dream team and archaeology starter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0040-pipeline-starter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0040: Pipeline starter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0041-cookiecutter-creator-skill/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0041: Cookiecutter creator skill
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0042-mcp-server-security-standards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0042: Mcp server security standards
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0043-removal-of-deprecated-artifacts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0043: Removal of deprecated artifacts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0044-doctor-hooks-check/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0044: Doctor hooks check
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0045-externalize-reference-implementations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0045: Externalize reference implementations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0046-status-doctor-alignment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0046: Status doctor alignment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0047-agent-gitops-gate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047: Agent gitops gate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0048-gemini-hook-storm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0048: Gemini hook storm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0049-templates-as-governance-delivery-vehicle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0049: Templates as governance delivery vehicle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0050-policy-gate-parity-across-starters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0050: Policy gate parity across starters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0051-sonarqube-multi-tool-standard-for-starters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0051: Sonarqube multi tool standard for starters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0052-agentic-toolkit-parity-across-starters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0052: Agentic toolkit parity across starters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0053-configurable-agent-provider/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0053: Configurable agent provider
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0054-agents-starter-for-skill-repositories/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0054: Agents starter for skill repositories
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0055-cornerstone-adopt-brownfield-migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0055: Cornerstone adopt brownfield migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0056-upgrade-non-interactive-flag/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0056: Upgrade non interactive flag
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0057-dynamic-version-from-pyproject/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0057: Dynamic version from pyproject
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0058-rtk-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0058: Rtk integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0059-gemini-cli-full-hooks-compat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0059: Gemini cli full hooks compat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0060-hook-output-caller-detection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0060: Hook output caller detection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0061-submodule-branch-sync-protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0061: Submodule branch sync protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0062-designmd-as-agentic-ui-contract/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0062: Designmd as agentic ui contract
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0063-mcp-crisol-gateway-registration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0063: Mcp crisol gateway registration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0066-community-edition-public-safety/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0066: Community edition public safety
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0067-sonarqube-github-issues-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0067: Sonarqube github issues sync
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0068-adr-gate-hotfix-exemption-and-precommit-enforcement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0068: Adr gate hotfix exemption and precommit enforcement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0069-pytest-pre-push-gate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0069: Pytest pre push gate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0070-bandit-security-suppression-policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0070: Bandit security suppression policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0071-integrate-rtk-and-archaeology-caching-for-token-optimization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0071: Integrate rtk and archaeology caching for token optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0072-fix-architectural-inconsistencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0072: Fix architectural inconsistencies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0073-cornerstone-v1-architecture-promotion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0073: Cornerstone v1 architecture promotion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0074-master-as-alias-of-main-in-branch-policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0074: Master as alias of main in branch policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0075-sonarqube-s1172-unused-parameter-removal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0075: Sonarqube s1172 unused parameter removal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0076-precommit-empty-file-check/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0076: Precommit empty file check
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0077-flow-publish-finish-current-branch-default/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0077: Flow publish finish current branch default
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0078-sonarqube-quality-gate-enforcement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0078: Sonarqube quality gate enforcement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0079-crisol-gateway-vps-staging-deploy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0079: Crisol gateway vps staging deploy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0080-community-v1-beta-merges/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0080: Community v1 beta merges
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0081-sonarqube-quality-remediation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0081: Sonarqube quality remediation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0082-quality-excellence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0082: Quality excellence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0083-mandatory-rtk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0083: Mandatory rtk
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0084-mermaid-check-standard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0084: Mermaid check standard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0088-sonarqube-project-inscription/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0088: Sonarqube project inscription
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0089-lodge-platform-server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0089: Lodge platform server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0090-adr-gate-repo-boundary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0090: Adr gate repo boundary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0091-hexagonal-architecture-for-cornerstone-cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0091: Hexagonal architecture for cornerstone cli
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0001-observability-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0001: Observability system
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0002-postgresql-jsonb-event-schema/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0002: Postgresql jsonb event schema
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0003-opt-in-telemetry-via-env-var/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0003: Opt in telemetry via env var
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0004-project-level-claude-settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0004: Project level claude settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0005-session-start-skill-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0005: Session start skill sync
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0006-env-scaffold-and-secrets-at-generation-time/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0006: Env scaffold and secrets at generation time
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0007-owasp-cicd-security-posture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0007: Owasp cicd security posture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0008-stitch-skills-replace-ux-expert/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0008: Stitch skills replace ux expert
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0009-problem-intake-skill/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0009: Problem intake skill
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0010-graph-service-centralized-mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0010: Graph service centralized mcp
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0011-cornerstone-builder-spec-driven-pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0011: Cornerstone builder spec driven pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0012-characterization-tester-skill/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0012: Characterization tester skill
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0013-hexagonal-architecture-standard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0013: Hexagonal architecture standard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0014-atomic-commit-policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0014: Atomic commit policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0015-kubernetes-ecosystem-environments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0015: Kubernetes ecosystem environments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0016-cornerstone-status-command/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0016: Cornerstone status command
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0017-root-pyproject-toml-dependency-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0017: Root pyproject toml dependency management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0018-mkdocs-and-technical-writer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0018: Mkdocs and technical writer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0019-swarm-e2e-evaluations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0019: Swarm e2e evaluations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0020-agentic-semantic-versioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0020: Agentic semantic versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0021-skill-files-as-executable-prompt-logic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0021: Skill files as executable prompt logic
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0022-cognitive-complexity-gate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0022: Cognitive complexity gate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0023-services-as-reference-implementations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0023: Services as reference implementations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0024-cornerstone-starters-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0024: Cornerstone starters system
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0025-cornerstone-pip-first-dual-mode-cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0025: Cornerstone pip first dual mode cli
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0026-cornerstone-cli-implementation-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0026: Cornerstone cli implementation plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0027-sonarqube-self-hosted-quality-gate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0027: Sonarqube self hosted quality gate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0028-cornerstone-eval-command/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0028: Cornerstone eval command
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0029-composable-capability-agents-repo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0029: Composable capability agents repo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0030-agentic-skill-evolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0030: Agentic skill evolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0031-composable-capabilities-cli-migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0031: Composable capabilities cli migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0032-adr-management-workflow-tool/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0032: Adr management workflow tool
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0033-cornerstone-doctor-and-update/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0033: Cornerstone doctor and update
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0035-common-template-inheritance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0035: Common template inheritance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0036-github-branch-strategy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0036: Github branch strategy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0038-ruflo-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0038: Ruflo integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0039-tdd-bdd-dream-team-and-archaeology-starter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0039: Tdd bdd dream team and archaeology starter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0040-pipeline-starter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0040: Pipeline starter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0041-cookiecutter-creator-skill/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0041: Cookiecutter creator skill
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0042-mcp-server-security-standards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0042: Mcp server security standards
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0043-removal-of-deprecated-artifacts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0043: Removal of deprecated artifacts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0044-doctor-hooks-check/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0044: Doctor hooks check
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0045-externalize-reference-implementations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0045: Externalize reference implementations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0046-status-doctor-alignment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0046: Status doctor alignment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0047-agent-gitops-gate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047: Agent gitops gate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0048-gemini-hook-storm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0048: Gemini hook storm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0049-templates-as-governance-delivery-vehicle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0049: Templates as governance delivery vehicle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0050-policy-gate-parity-across-starters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0050: Policy gate parity across starters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0051-sonarqube-multi-tool-standard-for-starters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0051: Sonarqube multi tool standard for starters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0052-agentic-toolkit-parity-across-starters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0052: Agentic toolkit parity across starters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0053-configurable-agent-provider/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0053: Configurable agent provider
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0054-agents-starter-for-skill-repositories/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0054: Agents starter for skill repositories
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0058-rtk-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0058: Rtk integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0059-gemini-cli-full-hooks-compat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0059: Gemini cli full hooks compat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0060-hook-output-caller-detection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0060: Hook output caller detection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0061-submodule-branch-sync-protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0061: Submodule branch sync protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0062-designmd-as-agentic-ui-contract/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0062: Designmd as agentic ui contract
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0063-mcp-crisol-gateway-registration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0063: Mcp crisol gateway registration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0066-community-edition-public-safety/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0066: Community edition public safety
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0067-sonarqube-github-issues-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0067: Sonarqube github issues sync
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0068-adr-gate-hotfix-exemption-and-precommit-enforcement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0068: Adr gate hotfix exemption and precommit enforcement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0069-pytest-pre-push-gate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0069: Pytest pre push gate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0070-bandit-security-suppression-policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0070: Bandit security suppression policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0071-integrate-rtk-and-archaeology-caching-for-token-optimization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0071: Integrate rtk and archaeology caching for token optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0072-fix-architectural-inconsistencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0072: Fix architectural inconsistencies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0073-cornerstone-v1-architecture-promotion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0073: Cornerstone v1 architecture promotion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../knowledge/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Knowledge Base
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_14" id="__nav_14_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Knowledge Base
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../knowledge/agentic-skill-evolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agentic Skill Evolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../knowledge/atomic-commit-gate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atomic Commit Gate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../knowledge/collaboration-mandate-injection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collaboration Mandate Injection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../knowledge/cornerstone-cli-status-command/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Status Command
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../knowledge/hexagonal-architecture-stub-generator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hexagonal Architecture Stub Generator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../knowledge/knowledge-bridge-protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Knowledge Bridge Protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../knowledge/learning_log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learning Log
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../knowledge/sql-stored-procedure-naming-convention/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SQL Stored Procedure Naming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../knowledge/tdd-bdd-pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TDD+BDD Pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../knowledge/windows-developer-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows Developer Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_15" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../tools/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_15_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_15">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tools
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#table-of-contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Table of contents
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-install-cornerstone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Install Cornerstone
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Install Cornerstone">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prerequisites
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#install-the-cli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install the CLI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verify" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verify
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-authenticate-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Authenticate (optional)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-scaffold-a-new-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Scaffold a new project
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Scaffold a new project">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pick-an-archetype" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pick an archetype
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Generate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#move-into-the-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Move into the project
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-first-time-project-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. First-time project setup
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. First-time project setup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#create-the-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create the environment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sync-agent-skills" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sync agent skills
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wire-up-local-hooks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wire up local hooks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verify-project-health" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verify project health
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#initialize-gitflow-base-branches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Initialize Gitflow base branches
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-start-a-feature" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Start a feature
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-the-development-cycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. The development cycle
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. The development cycle">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#6a-make-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6a. Make changes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6b-write-or-update-an-adr-when-applicable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6b. Write or update an ADR (when applicable)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6c-commit-atomically" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6c. Commit atomically
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-pre-commit-gates-what-fires-and-why" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Pre-commit gates: what fires and why
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Pre-commit gates: what fires and why">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#recovering-from-a-blocked-commit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recovering from a blocked commit
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-publish-your-feature-pr-to-staging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Publish your feature → PR to staging
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Publish your feature → PR to staging">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#open-the-pr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Open the PR
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-ci-runs-on-the-pr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What CI runs on the PR
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-code-review-and-merge-to-staging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Code review and merge to staging
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Code review and merge to staging">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reviewer-checklist-driven-by-the-gates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reviewer checklist (driven by the gates)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#merge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Merge
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-promote-staging-main-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Promote staging → main (release)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Promote staging → main (release)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#10a-release-branch-flow-preferred-for-versioned-releases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10a. Release-branch flow (preferred for versioned releases)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10b-direct-staging-main-pr-for-trivial-releases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10b. Direct staging → main PR (for trivial releases)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-hotfix-path-emergency-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Hotfix path (emergency only)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-post-merge-cleanup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Post-merge cleanup
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-maintenance-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Maintenance &amp; troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13. Maintenance &amp; troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#health-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Health checks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keep-skills-current" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keep skills current
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configure-agent-provider" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configure agent provider
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#common-errors-and-fixes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common errors and fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#self-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Self-update
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-a-brownfield-adoption" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix A — Brownfield adoption
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-b-telemetry-org-deployments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix B — Telemetry (org deployments)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-c-command-quick-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix C — Command quick reference
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Appendix C — Command quick reference">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lifecycle-in-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lifecycle, in order
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#one-liner-index" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One-liner index
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-to-go-next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where to go next
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cornerstone-user-manual">Cornerstone User Manual</h1>
+<blockquote>
+<p><strong>Scope:</strong> End-to-end walkthrough of every step from <strong>first install</strong> to <strong>a feature landing on <code>main</code></strong> through the canonical Gitflow path. Every command shown below is a real, current command. Every reference to a gate, branch rule, or governance check links back to its ADR and the architecture diagram that documents it.</p>
+</blockquote>
+<p>If you only want a quick scaffold, see <a href="../getting_started/">Getting Started</a>. If you want a flag-by-flag reference, see <a href="../cli_reference/">CLI Reference</a>. This manual is the <em>guided tour</em>.</p>
+<hr />
+<h2 id="table-of-contents">Table of contents</h2>
+<ol>
+<li><a href="#1-install-cornerstone">Install Cornerstone</a></li>
+<li><a href="#2-authenticate-optional">Authenticate (optional)</a></li>
+<li><a href="#3-scaffold-a-new-project">Scaffold a new project</a></li>
+<li><a href="#4-first-time-project-setup">First-time project setup</a></li>
+<li><a href="#5-start-a-feature">Start a feature</a></li>
+<li><a href="#6-the-development-cycle">The development cycle</a></li>
+<li><a href="#7-pre-commit-gates-what-fires-and-why">Pre-commit gates: what fires and why</a></li>
+<li><a href="#8-publish-your-feature--pr-to-staging">Publish your feature → PR to <code>staging</code></a></li>
+<li><a href="#9-code-review-and-merge-to-staging">Code review and merge to <code>staging</code></a></li>
+<li><a href="#10-promote-staging--main-release">Promote <code>staging</code> → <code>main</code> (release)</a></li>
+<li><a href="#11-hotfix-path-emergency-only">Hotfix path (emergency only)</a></li>
+<li><a href="#12-post-merge-cleanup">Post-merge cleanup</a></li>
+<li><a href="#13-maintenance--troubleshooting">Maintenance &amp; troubleshooting</a></li>
+<li><a href="#appendix-a--brownfield-adoption">Appendix A — Brownfield adoption</a></li>
+<li><a href="#appendix-b--telemetry-org-deployments">Appendix B — Telemetry (org deployments)</a></li>
+<li><a href="#appendix-c--command-quick-reference">Appendix C — Command quick reference</a></li>
+</ol>
+<hr />
+<h2 id="1-install-cornerstone">1. Install Cornerstone</h2>
+<h3 id="prerequisites">Prerequisites</h3>
+<ul>
+<li><strong>Python 3.11+</strong> — required for the CLI and runtime tools.</li>
+<li><strong>Git 2.30+</strong> — sparse-checkout and gitflow wrappers depend on modern git.</li>
+<li><strong>GitHub CLI (<code>gh</code>)</strong> — required for authentication, PR creation, and skill sync.</li>
+<li><strong>Docker</strong> — optional, only needed if you self-host the observability service.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="c1"># Verify prerequisites</span>
+python3<span class="w"> </span>--version<span class="w">    </span><span class="c1"># 3.11.x or newer</span>
+git<span class="w"> </span>--version<span class="w">        </span><span class="c1"># 2.30.x or newer</span>
+gh<span class="w"> </span>--version<span class="w">         </span><span class="c1"># any recent version</span>
+gh<span class="w"> </span>auth<span class="w"> </span>login<span class="w">        </span><span class="c1"># once, if you haven&#39;t already</span>
+</code></pre></div>
+<h3 id="install-the-cli">Install the CLI</h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># Recommended: pipx (isolated, on PATH)</span>
+pipx<span class="w"> </span>install<span class="w"> </span>git+https://github.com/deagentic/cornerstone
+
+<span class="c1"># Or pip into the active venv</span>
+pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/deagentic/cornerstone
+</code></pre></div>
+<h3 id="verify">Verify</h3>
+<div class="highlight"><pre><span></span><code>cornerstone<span class="w"> </span>--version
+<span class="c1"># → cornerstone 0.53.x</span>
+</code></pre></div>
+<p>The CLI is <strong>dual-mode</strong> (factory + runtime). Outside a generated project it acts as a scaffold factory; inside, it acts as a runtime toolkit. Auto-detection happens through the <code>.cornerstone</code> marker file. See <a href="../architecture/cli_dual_mode.mermaid"><code>cli_dual_mode.mermaid</code></a> and <a href="../adr/ADR-0025-cornerstone-pip-first-dual-mode-cli/">ADR-0025</a>.</p>
+<hr />
+<h2 id="2-authenticate-optional">2. Authenticate (optional)</h2>
+<p>Authentication is <strong>only required</strong> if your organization runs a private Cornerstone server (skills, templates, RBAC). Community-edition users can skip this section.</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Point the CLI at your org&#39;s Cornerstone server</span>
+cornerstone<span class="w"> </span>config<span class="w"> </span>set-url<span class="w"> </span>https://cs.&lt;org-domain&gt;
+
+<span class="c1"># Device-flow login (browser opens automatically)</span>
+cornerstone<span class="w"> </span>login
+</code></pre></div>
+<p>The CLI prints an authorization URL, your browser opens, and after corporate SSO completes, the API key is written to <code>~/.cornerstone/credentials</code> with <code>chmod 600</code>. See <a href="../architecture/device_enrolement.mermaid"><code>device_enrolement.mermaid</code></a>.</p>
+<hr />
+<h2 id="3-scaffold-a-new-project">3. Scaffold a new project</h2>
+<h3 id="pick-an-archetype">Pick an archetype</h3>
+<div class="highlight"><pre><span></span><code>cornerstone<span class="w"> </span>starters
+</code></pre></div>
+<p>Output (current archetypes):</p>
+<table>
+<thead>
+<tr>
+<th>Archetype</th>
+<th>Use when you need</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>base</code></td>
+<td>Hexagonal skeleton with no specific runtime — start lean</td>
+</tr>
+<tr>
+<td><code>cli</code></td>
+<td>Typer/Click command-line app with BDD scaffolding</td>
+</tr>
+<tr>
+<td><code>api</code></td>
+<td>FastAPI/Litestar service with OpenAPI and DI-by-ports</td>
+</tr>
+<tr>
+<td><code>mcp</code></td>
+<td>MCP server (stdio + HTTP) with <code>mcp-catalog.yaml</code> and gateway registration</td>
+</tr>
+<tr>
+<td><code>pipeline</code></td>
+<td>Batch/streaming pipeline (Kedro/dbt/Prefect-style)</td>
+</tr>
+<tr>
+<td><code>archaeology</code></td>
+<td>Legacy reverse-engineering — <code>problem-intake</code>, <code>software-archeologist</code>, SQUIT preinstalled</td>
+</tr>
+<tr>
+<td><code>agents</code></td>
+<td>Repository to host shared skills (source for <code>cornerstone sync</code>)</td>
+</tr>
+<tr>
+<td><code>rtk</code></td>
+<td>Token-compression integration (ADR-0058)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="generate">Generate</h3>
+<div class="highlight"><pre><span></span><code>cornerstone<span class="w"> </span>new<span class="w"> </span>--starter<span class="w"> </span>api<span class="w"> </span>--name<span class="w"> </span>my-service
+<span class="c1"># Or with short flags</span>
+cornerstone<span class="w"> </span>new<span class="w"> </span>-s<span class="w"> </span>api<span class="w"> </span>-n<span class="w"> </span>my-service
+</code></pre></div>
+<p>What happens behind the scenes (see <a href="../architecture/bootstrap.mermaid"><code>bootstrap.mermaid</code></a> and <a href="../architecture/starter_inheritance.mermaid"><code>starter_inheritance.mermaid</code></a>):</p>
+<ol>
+<li>Factory mode detected (no <code>.cornerstone</code> in CWD).</li>
+<li>Cookiecutter renders the chosen archetype (<code>base</code>/<code>cli</code>/<code>api</code>/…) + overlays the <code>common/</code> mixin.</li>
+<li><code>hooks/post_gen_project.py</code> runs inside the new project directory:</li>
+<li>Writes <code>.cornerstone</code> (marker + capability declaration).</li>
+<li>Writes <code>.env</code> scaffold (secrets empty per ADR-0006).</li>
+<li>Writes <code>.mcp.json</code> (wires the runtime MCP).</li>
+<li>Patches placeholders (project slug, package name, ADR paths).</li>
+<li>Git is initialized; the first commit is atomic and conventional.</li>
+</ol>
+<h3 id="move-into-the-project">Move into the project</h3>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>my-service
+</code></pre></div>
+<p>From now on, every <code>cornerstone</code> invocation auto-detects <strong>runtime mode</strong> because <code>.cornerstone</code> exists in CWD.</p>
+<hr />
+<h2 id="4-first-time-project-setup">4. First-time project setup</h2>
+<h3 id="create-the-environment">Create the environment</h3>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+<span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;.[dev]&quot;</span>
+</code></pre></div>
+<h3 id="sync-agent-skills">Sync agent skills</h3>
+<div class="highlight"><pre><span></span><code>cornerstone<span class="w"> </span>sync
+</code></pre></div>
+<p>This pulls the capability skills declared in <code>.cornerstone</code> from <code>github.com/deagentic/cornerstone-agents</code> via sparse-checkout. The <a href="../architecture/skills_sync_eval_gate.mermaid">eval gate</a> (ADR-0030) decides for each skill whether the incoming version is <strong>accepted</strong>, <strong>rejected</strong> as a regression, or <strong>speciated</strong> into two specialized sub-agents.</p>
+<h3 id="wire-up-local-hooks">Wire up local hooks</h3>
+<div class="highlight"><pre><span></span><code>pre-commit<span class="w"> </span>install<span class="w">                </span><span class="c1"># commit-time hooks</span>
+pre-commit<span class="w"> </span>install<span class="w"> </span>--hook-type<span class="w"> </span>pre-push<span class="w">   </span><span class="c1"># push-time hooks (pytest gate)</span>
+</code></pre></div>
+<h3 id="verify-project-health">Verify project health</h3>
+<div class="highlight"><pre><span></span><code>cornerstone<span class="w"> </span>status
+<span class="c1"># → checks .env completeness, observability reachability, skills freshness, GH auth</span>
+
+cornerstone<span class="w"> </span>doctor
+<span class="c1"># → diagnoses Claude/Gemini hooks, .mcp.json, settings.json (ADR-0033, ADR-0044)</span>
+
+cornerstone<span class="w"> </span>doctor<span class="w"> </span>--fix
+<span class="c1"># → auto-repairs the issues doctor flagged</span>
+</code></pre></div>
+<h3 id="initialize-gitflow-base-branches">Initialize Gitflow base branches</h3>
+<div class="highlight"><pre><span></span><code>cornerstone<span class="w"> </span>flow<span class="w"> </span>init
+</code></pre></div>
+<p>This creates local <code>main</code> and <code>staging</code> refs if they don't exist. Per <a href="../adr/ADR-0036-github-branch-strategy/">ADR-0036</a>, all feature work targets <code>staging</code>; <code>main</code> is release-only. Per <a href="../adr/ADR-0074-master-as-alias-of-main-in-branch-policy/">ADR-0074</a>, <code>master</code> is treated as an alias of <code>main</code> everywhere — the rules apply equally.</p>
+<hr />
+<h2 id="5-start-a-feature">5. Start a feature</h2>
+<div class="highlight"><pre><span></span><code>cornerstone<span class="w"> </span>flow<span class="w"> </span>feature<span class="w"> </span>start<span class="w"> </span>payments-refactor
+</code></pre></div>
+<p>What this does:</p>
+<ol>
+<li>Switches to <code>staging</code>.</li>
+<li>Pulls latest <code>origin/staging</code>.</li>
+<li>Creates and checks out <code>feature/payments-refactor</code> from staging.</li>
+</ol>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>branch<span class="w"> </span>--show-current
+<span class="c1"># → feature/payments-refactor</span>
+</code></pre></div>
+<blockquote>
+<p><strong>Never</strong> branch from <code>main</code> for feature work. The gates (<a href="../architecture/governance_gates.mermaid"><code>governance_gates.mermaid</code></a>) will reject a PR that targets <code>main</code> or <code>master</code> from a feature branch with a clear ADR-cited error message.</p>
+</blockquote>
+<hr />
+<h2 id="6-the-development-cycle">6. The development cycle</h2>
+<h3 id="6a-make-changes">6a. Make changes</h3>
+<p>Edit the code in your preferred editor or with an AI agent. Cornerstone-generated projects ship with <code>AGENTS.md</code> + per-platform wrappers (<code>CLAUDE.md</code>, <code>GEMINI.md</code>, <code>.cursorrules</code>) so any agentic tool inherits the same context.</p>
+<h3 id="6b-write-or-update-an-adr-when-applicable">6b. Write or update an ADR (when applicable)</h3>
+<p>The <strong>ADR-first mandate</strong> (<a href="../adr/ADR-0014-atomic-commit-policy/">ADR-0014</a>, <a href="../adr/ADR-0068-adr-gate-hotfix-exemption-and-precommit-enforcement/">ADR-0068</a>) requires a binding architectural decision to be documented <strong>before</strong> the code that implements it. The pre-commit hook enforces this on every commit to <code>feature/*</code>, <code>staging</code>, and release branches.</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Create a new ADR shell with a title</span>
+cornerstone<span class="w"> </span>adr<span class="w"> </span>new<span class="w"> </span><span class="s2">&quot;Migrate from SQLAlchemy to SQLModel&quot;</span>
+
+<span class="c1"># Edit the file it creates (docs/adr/ADR-NNNN-migrate-from-sqlalchemy-to-sqlmodel.md)</span>
+<span class="nv">$EDITOR</span><span class="w"> </span>docs/adr/ADR-00**-*.md
+
+<span class="c1"># Stage the ADR alongside your code change</span>
+git<span class="w"> </span>add<span class="w"> </span>docs/adr/ADR-00*-*<span class="w"> </span>&lt;your-code-file&gt;
+
+<span class="c1"># List all ADRs</span>
+cornerstone<span class="w"> </span>adr<span class="w"> </span>list
+
+<span class="c1"># Mark an old ADR as superseded</span>
+cornerstone<span class="w"> </span>adr<span class="w"> </span>supersede<span class="w"> </span><span class="m">0033</span><span class="w"> </span><span class="m">0044</span>
+</code></pre></div>
+<p>The pre-commit ADR gate checks: if your staged commit touches code (<code>.py</code>, <code>.sh</code>, <code>.yml</code>, <code>.yaml</code>) and you're on a long-lived branch, <strong>a new or modified ADR must be in the same stage</strong>. Without it, the commit is blocked.</p>
+<h3 id="6c-commit-atomically">6c. Commit atomically</h3>
+<p>One logical change per commit (<a href="../adr/ADR-0014-atomic-commit-policy/">ADR-0014</a>). Conventional Commits format. Example:</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>add<span class="w"> </span>cornerstone/runtime/example.py<span class="w"> </span>docs/adr/ADR-0080-example-decision.md
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;feat(runtime): add example handler (ADR-0080)&quot;</span>
+</code></pre></div>
+<p>The pre-commit gate runs <strong>automatically</strong> at this point. See section 7 for what fires.</p>
+<hr />
+<h2 id="7-pre-commit-gates-what-fires-and-why">7. Pre-commit gates: what fires and why</h2>
+<p>When you run <code>git commit</code>, the local hook orchestrator runs <strong>eleven gates in order</strong>. Solid green across all of them is required for the commit to land. The full lattice is <a href="../architecture/governance_gates.mermaid"><code>governance_gates.mermaid</code></a>.</p>
+<table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>What it checks</th>
+<th>Blocks on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ruff</code></td>
+<td>Style violations</td>
+<td>Style errors; auto-fixes simple ones</td>
+</tr>
+<tr>
+<td><code>ruff-format</code></td>
+<td>Formatting</td>
+<td>Re-formats and re-stages; commit re-runs</td>
+</tr>
+<tr>
+<td><code>trailing-whitespace</code> / <code>end-of-file-fixer</code></td>
+<td>Whitespace hygiene</td>
+<td>Bad endings</td>
+</tr>
+<tr>
+<td><code>check-yaml</code> / <code>check-json</code></td>
+<td>Syntax</td>
+<td>Malformed config files</td>
+</tr>
+<tr>
+<td><code>check-added-large-files</code></td>
+<td>File size</td>
+<td>Files &gt; 500 KB</td>
+</tr>
+<tr>
+<td><code>check-merge-conflict</code></td>
+<td>Leftover <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> markers</td>
+<td>Conflict residue</td>
+</tr>
+<tr>
+<td><code>debug-statements</code></td>
+<td><code>pdb</code>, <code>breakpoint()</code>, etc.</td>
+<td>Accidental debug code</td>
+</tr>
+<tr>
+<td><code>flake8-cognitive-complexity</code> (<code>CCR001</code>)</td>
+<td>Function complexity</td>
+<td>CC &gt; 11 (<a href="../adr/ADR-0022-cognitive-complexity-gate/">ADR-0022</a>)</td>
+</tr>
+<tr>
+<td><code>check-hexagonal-structure</code></td>
+<td>Layer invariants</td>
+<td>domain ↛ adapters, ports ↛ adapters (<a href="../adr/ADR-0013-hexagonal-architecture-standard/">ADR-0013</a>)</td>
+</tr>
+<tr>
+<td><code>check-public-safety</code></td>
+<td>Secret/PII patterns in community-edition</td>
+<td>Hostnames, tokens, PII (<a href="../adr/ADR-0066-community-edition-public-safety/">ADR-0066</a>)</td>
+</tr>
+<tr>
+<td><code>check-empty-files</code></td>
+<td>Zero-byte files in <code>docs/adr/</code>, <code>cornerstone/</code></td>
+<td>Empty <code>.md</code>/<code>.py</code> files (<a href="../adr/ADR-0076-precommit-empty-file-check/">ADR-0076</a>)</td>
+</tr>
+<tr>
+<td><code>adr-gate</code></td>
+<td>ADR-first mandate</td>
+<td>Code change without staged/recent ADR (<a href="../adr/ADR-0068-adr-gate-hotfix-exemption-and-precommit-enforcement/">ADR-0068</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>When you <code>git push</code>, an extra gate fires:</p>
+<table>
+<thead>
+<tr>
+<th>Pre-push gate</th>
+<th>What it checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pytest</code></td>
+<td>Full unit test suite (<a href="../adr/ADR-0069-pytest-pre-push-gate/">ADR-0069</a>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="recovering-from-a-blocked-commit">Recovering from a blocked commit</h3>
+<p><strong>Do not bypass.</strong> The project policy is to fix the root cause. Concretely:</p>
+<ul>
+<li><code>ruff-format</code> reformatted my file → re-stage and re-commit. The format change is intentional.</li>
+<li><code>check-hexagonal-structure</code> rejected an import → move the import to the correct layer, not silence the gate.</li>
+<li><code>adr-gate</code> blocked because no ADR is staged → write the ADR (<code>cornerstone adr new "..."</code>), then stage both files.</li>
+<li><code>check-public-safety</code> flagged a secret → move it to <code>.env</code> (which is gitignored) and reference it by env var.</li>
+<li><code>pytest</code> failed on push → fix the test or the code; do not push.</li>
+</ul>
+<p>The <code>[skip-adr]</code> token in a commit message is reserved for <strong>documentation-only changes</strong> that legitimately don't need an ADR. Don't use it as a bypass for real code changes.</p>
+<hr />
+<h2 id="8-publish-your-feature-pr-to-staging">8. Publish your feature → PR to <code>staging</code></h2>
+<p>When the feature is ready, publish the branch:</p>
+<div class="highlight"><pre><span></span><code>cornerstone<span class="w"> </span>flow<span class="w"> </span>feature<span class="w"> </span>publish
+</code></pre></div>
+<p>Per <a href="../adr/ADR-0077-flow-publish-finish-current-branch-default/">ADR-0077</a>, the <code>name</code> argument <strong>defaults to the current branch suffix</strong>. The command above is equivalent to <code>cornerstone flow feature publish payments-refactor</code> if you're on <code>feature/payments-refactor</code>. If you pass an explicit name with spaces or invalid characters, the command rejects it up-front before any git operation runs.</p>
+<p>What happens:</p>
+<ol>
+<li>The CLI runs <code>git push -u origin feature/payments-refactor</code>.</li>
+<li>It prints the next step: <em>"Open a Pull Request against 'staging'."</em></li>
+</ol>
+<h3 id="open-the-pr">Open the PR</h3>
+<div class="highlight"><pre><span></span><code>gh<span class="w"> </span>pr<span class="w"> </span>create<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--base<span class="w"> </span>staging<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--head<span class="w"> </span>feature/payments-refactor<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--title<span class="w"> </span><span class="s2">&quot;feat(payments): refactor processor for SQLModel&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--body<span class="w"> </span><span class="s2">&quot;Implements ADR-0080. Closes #142.&quot;</span>
+</code></pre></div>
+<blockquote>
+<p><strong>The base MUST be <code>staging</code></strong>. Targeting <code>main</code> or <code>master</code> from a <code>feature/*</code> branch fails the gitflow gate (per ADR-0036 + ADR-0074) and the PR will not pass CI.</p>
+</blockquote>
+<h3 id="what-ci-runs-on-the-pr">What CI runs on the PR</h3>
+<p>See <a href="../architecture/governance_gates.mermaid"><code>governance_gates.mermaid</code></a>. The five jobs in <code>.github/workflows/ci.yml</code> execute in this order:</p>
+<ol>
+<li><strong>policy-gates</strong> — ADR coverage, SemVer bump validity, Gitflow base/head, atomic-commit format.</li>
+<li><strong>public-safety</strong> — full-repo scan for secrets/PII.</li>
+<li><strong>test</strong> — <code>pytest --cov</code>, ruff, mkdocs build, 6 SonarQube input reports.</li>
+<li><strong>roundtrip</strong> — generates a project from each starter and runs all gates against it (catches regressions in the templates themselves).</li>
+<li><strong>sonar</strong> — uploads to SonarQube; the quality gate (<code>build.yml</code>) decides pass/fail.</li>
+</ol>
+<p>If any gate fails, the PR shows a red check and the merge button is locked.</p>
+<hr />
+<h2 id="9-code-review-and-merge-to-staging">9. Code review and merge to <code>staging</code></h2>
+<p>This is the <strong>integration step</strong>, not the release. The feature lands on <code>staging</code> first and is exposed to other in-flight work for at least one CI cycle.</p>
+<h3 id="reviewer-checklist-driven-by-the-gates">Reviewer checklist (driven by the gates)</h3>
+<ul>
+<li>All CI checks green</li>
+<li>At least one approval from a designated code owner (<code>@elcubonegro</code>, <code>@cvlechia</code> per <a href="../adr/ADR-0036-github-branch-strategy/">ADR-0036</a>)</li>
+<li>ADR(s) referenced in the PR body</li>
+<li>Tests cover the new behavior (BDD <code>.feature</code> files for cross-cutting features)</li>
+</ul>
+<h3 id="merge">Merge</h3>
+<div class="highlight"><pre><span></span><code>gh<span class="w"> </span>pr<span class="w"> </span>merge<span class="w"> </span>&lt;PR#&gt;<span class="w"> </span>--merge<span class="w">       </span><span class="c1"># merge commit, preserves feature history</span>
+<span class="c1"># or</span>
+gh<span class="w"> </span>pr<span class="w"> </span>merge<span class="w"> </span>&lt;PR#&gt;<span class="w"> </span>--squash<span class="w">      </span><span class="c1"># one commit on staging, cleaner history</span>
+</code></pre></div>
+<p>After merge, the local feature branch can be cleaned up (see <a href="#12-post-merge-cleanup">§12</a>).</p>
+<hr />
+<h2 id="10-promote-staging-main-release">10. Promote <code>staging</code> → <code>main</code> (release)</h2>
+<p>In Cornerstone's Gitflow, <strong>a feature does not "land on <code>main</code>" directly</strong> — features land on <code>staging</code>, then <code>staging</code> is <em>promoted</em> to <code>main</code> as a release event. This is the entire point of ADR-0036 + ADR-0074: <code>main</code> represents the stable release state, never integration work.</p>
+<p>There are two ways to do the promotion:</p>
+<h3 id="10a-release-branch-flow-preferred-for-versioned-releases">10a. Release-branch flow (preferred for versioned releases)</h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># 1. From staging, create a release branch with an automatic version bump</span>
+git<span class="w"> </span>checkout<span class="w"> </span>staging
+git<span class="w"> </span>pull<span class="w"> </span>origin<span class="w"> </span>staging
+cornerstone<span class="w"> </span>flow<span class="w"> </span>release<span class="w"> </span>start<span class="w"> </span>--bump<span class="w"> </span>minor
+<span class="c1"># → creates release/0.54.0 from staging</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1"># 2. (Optional) Final pre-release verification: update CHANGELOG, smoke-test, etc.</span>
+<span class="nv">$EDITOR</span><span class="w"> </span>CHANGELOG.md
+
+git<span class="w"> </span>add<span class="w"> </span>CHANGELOG.md
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;docs(release): finalize CHANGELOG for 0.54.0&quot;</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1"># 3. Publish the release branch</span>
+cornerstone<span class="w"> </span>flow<span class="w"> </span>release<span class="w"> </span>publish
+<span class="c1"># → pushes release/0.54.0 to origin</span>
+<span class="c1"># → prints: &quot;Open Pull Requests against &#39;main&#39; and &#39;staging&#39;.&quot;</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1"># 4. Open both PRs</span>
+gh<span class="w"> </span>pr<span class="w"> </span>create<span class="w"> </span>--base<span class="w"> </span>main<span class="w">    </span>--head<span class="w"> </span>release/0.54.0<span class="w"> </span>--title<span class="w"> </span><span class="s2">&quot;release: 0.54.0&quot;</span>
+gh<span class="w"> </span>pr<span class="w"> </span>create<span class="w"> </span>--base<span class="w"> </span>staging<span class="w"> </span>--head<span class="w"> </span>release/0.54.0<span class="w"> </span>--title<span class="w"> </span><span class="s2">&quot;release: 0.54.0 (back-merge)&quot;</span>
+</code></pre></div>
+<ol>
+<li>
+<p>CI runs on both PRs. The SonarQube <strong>Quality Gate</strong> (<code>build.yml</code>, ADR-0027) fires on the main-bound PR — this gate is stricter than PR-scope sonar and is your last safety net before production.</p>
+</li>
+<li>
+<p>Once approved + green, <strong>merge to <code>main</code> first</strong>, then merge back to <code>staging</code>. Both merges are governance-gated.</p>
+</li>
+<li>
+<p>Tag the release on <code>main</code>:
+   <div class="highlight"><pre><span></span><code>cornerstone<span class="w"> </span>flow<span class="w"> </span>tag<span class="w"> </span>bump<span class="w"> </span>minor
+<span class="c1"># → prints the next semver</span>
+git<span class="w"> </span>tag<span class="w"> </span>-a<span class="w"> </span>v0.54.0<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;Release 0.54.0&quot;</span>
+git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>v0.54.0
+</code></pre></div></p>
+</li>
+</ol>
+<blockquote>
+<p><strong>Why the back-merge to <code>staging</code>?</strong> Without it, the bumps that happened on <code>release/0.54.0</code> (CHANGELOG, version) won't be present on <code>staging</code>, and the next <code>staging → main</code> PR will look like it's "removing" them. The back-merge keeps the branches aligned. See <a href="../architecture/gitops_deployment.mermaid"><code>gitops_deployment.mermaid</code></a> step ⑦ for the visual.</p>
+</blockquote>
+<h3 id="10b-direct-staging-main-pr-for-trivial-releases">10b. Direct <code>staging → main</code> PR (for trivial releases)</h3>
+<p>For very small releases that don't need a release-branch ceremony:</p>
+<div class="highlight"><pre><span></span><code>gh<span class="w"> </span>pr<span class="w"> </span>create<span class="w"> </span>--base<span class="w"> </span>main<span class="w"> </span>--head<span class="w"> </span>staging<span class="w"> </span>--title<span class="w"> </span><span class="s2">&quot;release: rollup 2026-05-14&quot;</span>
+</code></pre></div>
+<p>The gitflow gate accepts this (<code>staging → main</code> is a valid promotion). You still need code-owner approval and a green Quality Gate before merging.</p>
+<hr />
+<h2 id="11-hotfix-path-emergency-only">11. Hotfix path (emergency only)</h2>
+<p>A <strong>hotfix</strong> is a fix for a production bug that cannot wait for the normal staging cycle. It branches from <code>main</code> directly, lands on <code>main</code> directly, and is back-merged to <code>staging</code> to keep the branches aligned.</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Start a hotfix from main (auto-bumps patch version if --bump is given)</span>
+cornerstone<span class="w"> </span>flow<span class="w"> </span>hotfix<span class="w"> </span>start<span class="w"> </span>--bump<span class="w"> </span>patch
+<span class="c1"># → creates hotfix/0.54.1 from main</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1"># Fix the bug</span>
+<span class="nv">$EDITOR</span><span class="w"> </span>cornerstone/runtime/example.py
+git<span class="w"> </span>add<span class="w"> </span>cornerstone/runtime/example.py
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;fix(runtime): null-check in handler&quot;</span>
+</code></pre></div>
+<blockquote>
+<p><strong>Hotfix exemption:</strong> Per <a href="../adr/ADR-0068-adr-gate-hotfix-exemption-and-precommit-enforcement/">ADR-0068</a>, the ADR gate <strong>does not block hotfix commits</strong>. The reasoning is in the ADR: hotfix urgency outweighs ADR overhead, and the back-merge is the audit trail. You can still write an ADR retrospectively if the fix involved a real decision; just don't let the gate block the patch.</p>
+</blockquote>
+<div class="highlight"><pre><span></span><code><span class="c1"># Publish + open PRs to both main and staging</span>
+cornerstone<span class="w"> </span>flow<span class="w"> </span>hotfix<span class="w"> </span>publish
+<span class="c1"># → pushes hotfix/0.54.1</span>
+gh<span class="w"> </span>pr<span class="w"> </span>create<span class="w"> </span>--base<span class="w"> </span>main<span class="w">    </span>--head<span class="w"> </span>hotfix/0.54.1<span class="w"> </span>--title<span class="w"> </span><span class="s2">&quot;fix: hotfix 0.54.1&quot;</span>
+gh<span class="w"> </span>pr<span class="w"> </span>create<span class="w"> </span>--base<span class="w"> </span>staging<span class="w"> </span>--head<span class="w"> </span>hotfix/0.54.1<span class="w"> </span>--title<span class="w"> </span><span class="s2">&quot;fix: hotfix 0.54.1 (back-merge)&quot;</span>
+</code></pre></div>
+<p>Merge to <code>main</code> first (gates: code-owner approval + Quality Gate), then to <code>staging</code>.</p>
+<hr />
+<h2 id="12-post-merge-cleanup">12. Post-merge cleanup</h2>
+<div class="highlight"><pre><span></span><code><span class="c1"># Delete the local feature branch</span>
+git<span class="w"> </span>branch<span class="w"> </span>-d<span class="w"> </span>feature/payments-refactor
+
+<span class="c1"># Delete the remote feature branch (most repos do this automatically on merge)</span>
+git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>:feature/payments-refactor
+
+<span class="c1"># Update your local staging</span>
+git<span class="w"> </span>checkout<span class="w"> </span>staging<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>pull<span class="w"> </span>origin<span class="w"> </span>staging
+</code></pre></div>
+<hr />
+<h2 id="13-maintenance-troubleshooting">13. Maintenance &amp; troubleshooting</h2>
+<h3 id="health-checks">Health checks</h3>
+<div class="highlight"><pre><span></span><code>cornerstone<span class="w"> </span>status<span class="w">                </span><span class="c1"># quick check</span>
+cornerstone<span class="w"> </span>status<span class="w"> </span>--json<span class="w">         </span><span class="c1"># machine-readable</span>
+cornerstone<span class="w"> </span>doctor<span class="w">                </span><span class="c1"># deep diagnostic</span>
+cornerstone<span class="w"> </span>doctor<span class="w"> </span>--fix<span class="w">          </span><span class="c1"># auto-repair hooks, .mcp.json, settings.json</span>
+</code></pre></div>
+<h3 id="keep-skills-current">Keep skills current</h3>
+<div class="highlight"><pre><span></span><code>cornerstone<span class="w"> </span>sync<span class="w">                  </span><span class="c1"># pull latest declared capabilities</span>
+cornerstone<span class="w"> </span>sync<span class="w"> </span>--upgrade<span class="w">        </span><span class="c1"># bump agents_ref to latest tag first</span>
+cornerstone<span class="w"> </span>sync<span class="w"> </span>--local<span class="w"> </span>/path/to/cornerstone-agents<span class="w">   </span><span class="c1"># offline</span>
+</code></pre></div>
+<h3 id="configure-agent-provider">Configure agent provider</h3>
+<div class="highlight"><pre><span></span><code>cornerstone<span class="w"> </span>config<span class="w"> </span>--provider<span class="w"> </span>claude
+cornerstone<span class="w"> </span>config<span class="w"> </span>--provider<span class="w"> </span>gemini<span class="w"> </span>--model<span class="w"> </span>gemini-2.0-flash
+cornerstone<span class="w"> </span>config<span class="w"> </span>--fallback<span class="w"> </span><span class="nb">true</span><span class="w">   </span><span class="c1"># allow alternate provider on failure</span>
+</code></pre></div>
+<h3 id="common-errors-and-fixes">Common errors and fixes</h3>
+<table>
+<thead>
+<tr>
+<th>Error</th>
+<th>Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cornerstone flow feature publish: error: the following arguments are required: name</code></td>
+<td>Old CLI before ADR-0077</td>
+<td>Upgrade: <code>pipx upgrade cornerstone-agentic-ci</code>.</td>
+</tr>
+<tr>
+<td><code>Error: feature name '...' contains whitespace.</code></td>
+<td>Bad explicit name</td>
+<td>Pass a name without spaces, or omit it on a feature branch.</td>
+</tr>
+<tr>
+<td><code>Error: no feature name supplied and current branch (main) does not start with 'feature/'.</code></td>
+<td>You ran <code>flow feature publish</code> from <code>main</code>/<code>staging</code></td>
+<td><code>git switch feature/&lt;name&gt;</code> first, or supply the name explicitly.</td>
+</tr>
+<tr>
+<td><code>Error: PR to 'master' (release branch) must be from staging, release/*, or hotfix/*.</code></td>
+<td>A feature branch tried to PR directly to <code>main</code> or <code>master</code></td>
+<td>Re-target the PR to <code>staging</code>.</td>
+</tr>
+<tr>
+<td><code>[ERROR] Your pre-commit configuration is unstaged.</code></td>
+<td>You're committing while <code>.pre-commit-config.yaml</code> itself has uncommitted edits</td>
+<td>Stage and include <code>.pre-commit-config.yaml</code> in the same commit, or stash it.</td>
+</tr>
+<tr>
+<td><code>ADR MANDATE: staged files on '...' require an ADR.</code></td>
+<td>You staged a code change without a paired ADR</td>
+<td>Run <code>cornerstone adr new "Title"</code>, edit, stage, retry.</td>
+</tr>
+<tr>
+<td><code>Empty file(s) detected in protected directories (ADR-0076)</code></td>
+<td>A zero-byte file is staged under <code>docs/adr/</code> or <code>cornerstone/</code></td>
+<td>Write content, or remove the file.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="self-update">Self-update</h3>
+<div class="highlight"><pre><span></span><code>cornerstone<span class="w"> </span>upgrade<span class="w">            </span><span class="c1"># interactive</span>
+cornerstone<span class="w"> </span>upgrade<span class="w"> </span>--yes<span class="w">      </span><span class="c1"># non-interactive (CI / hooks) per ADR-0056</span>
+</code></pre></div>
+<hr />
+<h2 id="appendix-a-brownfield-adoption">Appendix A — Brownfield adoption</h2>
+<p>If you have an existing repository that wasn't generated from a Cornerstone starter, you can adopt it incrementally with <code>cornerstone adopt</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Inside the existing repo</span>
+cornerstone<span class="w"> </span>adopt<span class="w"> </span>--plan-only<span class="w">       </span><span class="c1"># show the migration plan, change nothing</span>
+cornerstone<span class="w"> </span>adopt<span class="w">                   </span><span class="c1"># interactive walkthrough (5 phases)</span>
+cornerstone<span class="w"> </span>adopt<span class="w"> </span>--yes<span class="w">             </span><span class="c1"># non-interactive (CI)</span>
+cornerstone<span class="w"> </span>adopt<span class="w"> </span>--branch<span class="w"> </span>adopt/payments<span class="w">  </span><span class="c1"># custom branch name</span>
+</code></pre></div>
+<p>The five phases are:</p>
+<ol>
+<li><strong>Archaeology</strong> — analyze the existing structure with <code>software-archeologist</code>.</li>
+<li><strong>Target design</strong> — propose the hexagonal layout.</li>
+<li><strong>Migration plan</strong> — print the diff and pause for human approval.</li>
+<li><strong>Apply</strong> — restructure files; create <code>.cornerstone</code>, <code>.mcp.json</code>, etc.</li>
+<li><strong>Verify</strong> — run the full local gate set.</li>
+</ol>
+<p>See <a href="../adopt/"><code>adopt.md</code></a> and <a href="../adr/ADR-0055-cornerstone-adopt-brownfield-migration/">ADR-0055</a> for details.</p>
+<hr />
+<h2 id="appendix-b-telemetry-org-deployments">Appendix B — Telemetry (org deployments)</h2>
+<p>Cornerstone ships with an opt-in observability stack (community: silent no-op; org: full receiver). Activate by exporting:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">AGENTIC_TELEMETRY_URL</span><span class="o">=</span>https://observability.&lt;org-domain&gt;
+<span class="nb">export</span><span class="w"> </span><span class="nv">AGENTIC_TELEMETRY_DEBUG</span><span class="o">=</span><span class="m">1</span><span class="w">   </span><span class="c1"># log emissions to stderr (debugging)</span>
+</code></pre></div>
+<p>When set, every skill invocation, tool execution, CI run, knowledge use/creation, and project generation emits a JSONB event to the receiver (see <a href="../architecture/telemetry_pipeline.mermaid"><code>telemetry_pipeline.mermaid</code></a> and ADRs <a href="../adr/ADR-0001-observability-system/">0001</a>, <a href="../adr/ADR-0002-postgresql-jsonb-event-schema/">0002</a>, <a href="../adr/ADR-0003-opt-in-telemetry-via-env-var/">0003</a>).</p>
+<p>When unset, <strong>all telemetry calls are silent no-ops</strong> — zero ms cost, zero side-effects. You can run Cornerstone forever without ever enabling telemetry.</p>
+<p>To self-host the receiver (Postgres + FastAPI):</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>services/observability
+docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
+<span class="c1"># Receiver at http://localhost:8000, dashboard at http://localhost:8000/ui/</span>
+</code></pre></div>
+<hr />
+<h2 id="appendix-c-command-quick-reference">Appendix C — Command quick reference</h2>
+<h3 id="lifecycle-in-order">Lifecycle, in order</h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># Install once</span>
+pipx<span class="w"> </span>install<span class="w"> </span>git+https://github.com/deagentic/cornerstone
+
+<span class="c1"># Generate a project</span>
+cornerstone<span class="w"> </span>new<span class="w"> </span>--starter<span class="w"> </span>api<span class="w"> </span>--name<span class="w"> </span>my-service
+<span class="nb">cd</span><span class="w"> </span>my-service
+python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;.[dev]&quot;</span>
+cornerstone<span class="w"> </span>sync
+pre-commit<span class="w"> </span>install
+pre-commit<span class="w"> </span>install<span class="w"> </span>--hook-type<span class="w"> </span>pre-push
+cornerstone<span class="w"> </span>doctor
+cornerstone<span class="w"> </span>flow<span class="w"> </span>init
+
+<span class="c1"># Daily loop</span>
+cornerstone<span class="w"> </span>flow<span class="w"> </span>feature<span class="w"> </span>start<span class="w"> </span>&lt;slug&gt;
+<span class="c1"># ... edits, ADRs, commits ...</span>
+cornerstone<span class="w"> </span>flow<span class="w"> </span>feature<span class="w"> </span>publish
+gh<span class="w"> </span>pr<span class="w"> </span>create<span class="w"> </span>--base<span class="w"> </span>staging<span class="w"> </span>--head<span class="w"> </span>feature/&lt;slug&gt;
+
+<span class="c1"># Release</span>
+git<span class="w"> </span>checkout<span class="w"> </span>staging<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>pull<span class="w"> </span>origin<span class="w"> </span>staging
+cornerstone<span class="w"> </span>flow<span class="w"> </span>release<span class="w"> </span>start<span class="w"> </span>--bump<span class="w"> </span>minor
+cornerstone<span class="w"> </span>flow<span class="w"> </span>release<span class="w"> </span>publish
+gh<span class="w"> </span>pr<span class="w"> </span>create<span class="w"> </span>--base<span class="w"> </span>main<span class="w"> </span>--head<span class="w"> </span>release/&lt;version&gt;
+gh<span class="w"> </span>pr<span class="w"> </span>create<span class="w"> </span>--base<span class="w"> </span>staging<span class="w"> </span>--head<span class="w"> </span>release/&lt;version&gt;
+
+<span class="c1"># Hotfix</span>
+cornerstone<span class="w"> </span>flow<span class="w"> </span>hotfix<span class="w"> </span>start<span class="w"> </span>--bump<span class="w"> </span>patch
+<span class="c1"># ... fix, commit ...</span>
+cornerstone<span class="w"> </span>flow<span class="w"> </span>hotfix<span class="w"> </span>publish
+gh<span class="w"> </span>pr<span class="w"> </span>create<span class="w"> </span>--base<span class="w"> </span>main<span class="w"> </span>--head<span class="w"> </span>hotfix/&lt;version&gt;
+gh<span class="w"> </span>pr<span class="w"> </span>create<span class="w"> </span>--base<span class="w"> </span>staging<span class="w"> </span>--head<span class="w"> </span>hotfix/&lt;version&gt;
+
+<span class="c1"># Health</span>
+cornerstone<span class="w"> </span>status
+cornerstone<span class="w"> </span>doctor<span class="w"> </span><span class="o">[</span>--fix<span class="o">]</span>
+</code></pre></div>
+<h3 id="one-liner-index">One-liner index</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cornerstone starters</code></td>
+<td>List archetypes</td>
+</tr>
+<tr>
+<td><code>cornerstone new -s &lt;archetype&gt; -n &lt;name&gt;</code></td>
+<td>Scaffold a project</td>
+</tr>
+<tr>
+<td><code>cornerstone init</code></td>
+<td>Write <code>.cornerstone</code> marker (only if missing)</td>
+</tr>
+<tr>
+<td><code>cornerstone sync [--upgrade] [--local PATH]</code></td>
+<td>Pull skills</td>
+</tr>
+<tr>
+<td><code>cornerstone status [--json]</code></td>
+<td>Health check</td>
+</tr>
+<tr>
+<td><code>cornerstone doctor [--fix]</code></td>
+<td>Diagnostics + self-heal</td>
+</tr>
+<tr>
+<td><code>cornerstone config --provider {claude\|gemini}</code></td>
+<td>Set agent provider</td>
+</tr>
+<tr>
+<td><code>cornerstone flow init</code></td>
+<td>Create base branches</td>
+</tr>
+<tr>
+<td><code>cornerstone flow feature start &lt;name&gt;</code></td>
+<td>Branch from staging</td>
+</tr>
+<tr>
+<td><code>cornerstone flow feature publish [name]</code></td>
+<td>Push + open PR</td>
+</tr>
+<tr>
+<td><code>cornerstone flow feature finish [name]</code></td>
+<td>Local merge to staging</td>
+</tr>
+<tr>
+<td><code>cornerstone flow release start [--bump &lt;level&gt;]</code></td>
+<td>Branch from staging</td>
+</tr>
+<tr>
+<td><code>cornerstone flow release publish [name]</code></td>
+<td>Push release branch</td>
+</tr>
+<tr>
+<td><code>cornerstone flow hotfix start [--bump patch]</code></td>
+<td>Branch from main</td>
+</tr>
+<tr>
+<td><code>cornerstone flow hotfix publish [name]</code></td>
+<td>Push hotfix</td>
+</tr>
+<tr>
+<td><code>cornerstone flow tag {latest,bump &lt;level&gt;}</code></td>
+<td>Manage version tags</td>
+</tr>
+<tr>
+<td><code>cornerstone adr {init,new &lt;title&gt;,list,refresh,supersede}</code></td>
+<td>ADR management</td>
+</tr>
+<tr>
+<td><code>cornerstone adopt [--plan-only] [--yes]</code></td>
+<td>Brownfield migration</td>
+</tr>
+<tr>
+<td><code>cornerstone eval [--starter] [--dry-run]</code></td>
+<td>E2E swarm evaluation</td>
+</tr>
+<tr>
+<td><code>cornerstone rtk {install,init,status,uninstall}</code></td>
+<td>RTK integration</td>
+</tr>
+<tr>
+<td><code>cornerstone mcp</code></td>
+<td>Start MCP server (factory or runtime)</td>
+</tr>
+<tr>
+<td><code>cornerstone upgrade [--yes]</code></td>
+<td>Self-update</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="where-to-go-next">Where to go next</h2>
+<ul>
+<li><strong>Architecture deep-dive</strong> — read <a href="../architecture/cli_dual_mode.mermaid"><code>cli_dual_mode.mermaid</code></a>, <a href="../architecture/starter_inheritance.mermaid"><code>starter_inheritance.mermaid</code></a>, <a href="../architecture/governance_gates.mermaid"><code>governance_gates.mermaid</code></a>, and <a href="../architecture/gitops_deployment.mermaid"><code>gitops_deployment.mermaid</code></a> in that order.</li>
+<li><strong>Reverse-engineering legacy systems</strong> — see the <a href="../architecture/archaeology_pipeline.mermaid">archaeology pipeline</a> and <a href="../adopt/">adopt guide</a>.</li>
+<li><strong>CLI flag reference</strong> — see <a href="../cli_reference/"><code>cli_reference.md</code></a>.</li>
+<li><strong>MCP integration</strong> — see <a href="../mcp_guide/"><code>mcp_guide.md</code></a> and <a href="../architecture/crisol_gateway.mermaid"><code>crisol_gateway.mermaid</code></a>.</li>
+<li><strong>All binding decisions</strong> — see <a href="../adr/"><code>adr/index.md</code></a>.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.indexes", "search.suggest"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      
+        <script src="../javascripts/mermaid.js"></script>
+      
+    
+  </body>
+</html>
