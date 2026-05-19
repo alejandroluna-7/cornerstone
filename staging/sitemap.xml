@@ -405,6 +405,10 @@
          <lastmod>2026-05-19</lastmod>
     </url>
     <url>
+         <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0093-importlib-metadata-as-primary-version-source/</loc>
+         <lastmod>2026-05-19</lastmod>
+    </url>
+    <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0095-ci-cornerstone-command-path/</loc>
          <lastmod>2026-05-19</lastmod>
     </url>
