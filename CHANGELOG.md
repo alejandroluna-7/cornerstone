@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.58.0] — 2026-05-19
+
+- `feat(agents)`: integrate sonarqube-mgmt skill from cornerstone-agents
+
 ## [0.57.0] — 2026-05-18
 
 - `feat(adr)`: reserve-first protocol + pre-commit bypass parity across all starters (ADR-0094)
