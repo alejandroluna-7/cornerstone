@@ -93,3 +93,4 @@
 | [ADR-0090](ADR-0090-adr-gate-repo-boundary.md) | ADR Gate: Repo-Boundary Guard | Accepted | 2026-05-15 |
 | [ADR-0091](ADR-0091-hexagonal-architecture-for-cornerstone-cli.md) | Apply Hexagonal Architecture to the Cornerstone CLI Itself | Accepted | 2026-05-16 |
 | [ADR-0096](ADR-0096-regex-quantifier-bounds-redos-mitigation.md) | Regex Quantifier Bounds for ReDoS Mitigation | Accepted | 2026-05-18 |
+| [ADR-0097](ADR-0097-sonarqube-mgmt-skill-integration.md) | sonarqube-mgmt Skill Integration into cornerstone-agents | Accepted | 2026-05-19 |
