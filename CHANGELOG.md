@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.55.7] — 2026-05-18
+
+- `fix(docs)`: repair mkdocs strict-mode failures — anchor slugs and missing ADRs
+
 ## [0.55.6] — 2026-05-18
 
 - `fix(tests)`: align google.generativeai mock with Python 3.14 import resolution
