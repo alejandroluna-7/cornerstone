@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.56.0] — 2026-05-18
+
+- `feat(init)`: bootstrap adrs orphan branch during cornerstone init (ADR-0092)
+
 ## [0.55.9] — 2026-05-18
 
 - `fix(mermaid)`: replace backticks with quotes in authentication diagram [skip-adr]
