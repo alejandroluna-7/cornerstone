@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.59.5] — 2026-05-19
+
+- `fix(ci)`: bisect step 2 — add only Tailscale connect step [skip-adr]
+
 ## [0.59.4] — 2026-05-19
 
 - `fix(ci)`: revert sonar job to staging baseline for bisect [skip-adr]
