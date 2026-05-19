@@ -24,18 +24,18 @@ VALID_TYPES = {
 }
 
 _CC_RE = re.compile(
-    r"^(?P<type>[a-z]+)(?:\((?P<scope>[^)]+)\))?(?P<breaking>!)?\s*:\s*(?P<desc>.+)$"
+    r"^(?P<type>[a-z]{1,50})(?:\((?P<scope>[^)]{1,250})\))?(?P<breaking>!)? ?:[ \t]{0,3}(?P<desc>.{1,500})$"
 )
 _BUNDLED_RE = re.compile(
-    r"^(?:" + "|".join(VALID_TYPES) + r")(?:\([^)]+\))?!?\s*:",
+    r"^(?:" + "|".join(VALID_TYPES) + r")(?:\([^)]{1,250}\))?!? ?:",
     re.MULTILINE,
 )
 
 # Auto-generated merge/revert subjects that should not be validated
 _AUTO_MERGE_RE = re.compile(
     r"^Merge (?:[0-9a-f]{40} into [0-9a-f]{40}"
-    r"|branch '.+' into '.+'"
-    r"|pull request #\d+ from .+)",
+    r"|branch '[^']{1,250}' into '[^']{1,250}'"
+    r"|pull request #\d+ from [^\n]{1,250})",
     re.IGNORECASE,
 )
 
@@ -122,9 +122,9 @@ def run_gate(message: str) -> int:
 
     desc = m.group("desc")
     if re.search(
-        r"\band\b.{5,}\band\b|\b\w+ and \w+\b", desc, re.IGNORECASE
+        r"\band\b.{5,500}\band\b|\b\w{1,50} and \w{1,50}\b", desc, re.IGNORECASE
     ) and re.search(
-        r"\b(?:add|fix|update|remove|refactor|implement|migrate|replace|introduce)\b.{3,}\band\b",
+        r"\b(?:add|fix|update|remove|refactor|implement|migrate|replace|introduce)\b.{3,500}\band\b",
         desc,
         re.IGNORECASE,
     ):

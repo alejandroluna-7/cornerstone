@@ -25,7 +25,7 @@ from pathlib import Path
 # ---------------------------------------------------------------------------
 
 CONVENTIONAL_COMMIT_RE = re.compile(
-    r"^(?P<type>[a-z]+)(?:\((?P<scope>[^)]+)\))?(?P<breaking>!)?\s*:\s*(?P<description>.+)",
+    r"^(?P<type>[a-z]{1,50})(?:\((?P<scope>[^)]{1,250})\))?(?P<breaking>!)? ?:[ \t]{0,3}(?P<description>.{1,500})",
     re.IGNORECASE,
 )
 
