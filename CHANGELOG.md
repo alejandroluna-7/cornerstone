@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.55.9] — 2026-05-18
+
+- `fix(mermaid)`: replace backticks with quotes in authentication diagram [skip-adr]
+
 ## [0.55.8] — 2026-05-18
 
 - `fix(ci)`: use PATH-resolved cornerstone in Mermaid validation step (ADR-0095)
