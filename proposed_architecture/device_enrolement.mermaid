@@ -18,13 +18,15 @@ sequenceDiagram
     Auth->>CS: Retorna Perfil del Usuario
     CS->>CS: Asigna Roles (RBAC interno) y Genera API Key Scoped
 
-    alt Flujo Automático (Callback)
+    alt Flujo Automático (Callback) — preferido
         CS-->>CLI: Redirige a localhost con el API Key
-    else Flujo Manual
-        CS-->>U: Muestra API Key en pantalla
-        U->>CLI: Pega el API Key en la terminal
+    else Flujo Manual (--no-browser / terminal headless)
+        note over CLI, U: ⚠️  FM-13 mitigation — nunca se imprime el API Key sin protección
+        CLI->>U: Imprime advertencia de privacidad (amarillo)
+        CLI->>U: getpass() — solicita pegar el API Key (sin echo en terminal)
+        note over CLI: El API Key nunca aparece en el historial de la terminal
     end
 
     CLI->>CLI: Guarda API Key y URL en ~/.cornerstone/credentials
     CLI->>CLI: Aplica permisos restrictivos (chmod 600)
-    CLI-->>U: "Autenticación exitosa en cs.empresa.com"
+    CLI-->>U: "✓ Autenticación exitosa en cs.empresa.com"

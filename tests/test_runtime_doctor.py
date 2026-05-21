@@ -58,11 +58,11 @@ def test_doctor_prompts_for_api_key(mock_project):
         patch("cornerstone.runtime.doctor._check_rtk", return_value=True),
         patch("builtins.input", return_value="secret_key"),
     ):
-        # REQUIRED_ENV_KEYS includes SQUIT_API_KEY
+        # REQUIRED_ENV_KEYS includes AGENTIC_TELEMETRY_URL
         run_doctor(mock_project, fix=True)
 
         content = env_file.read_text(encoding="utf-8")
-        assert "SQUIT_API_KEY=secret_key" in content
+        assert "AGENTIC_TELEMETRY_URL=secret_key" in content
 
 
 def test_check_adoption_stage_warn_mode(tmp_path):

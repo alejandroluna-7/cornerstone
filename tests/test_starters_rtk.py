@@ -1,11 +1,11 @@
 """RTK wiring verification tests (ADR-0058 §5).
 
 Scope: structural wiring tests — verifies that:
-  - All 7 starters scaffold without error (base mode, enable_rtk=false default)
-  - When enable_rtk=true, the rtk block appears in .cornerstone for starters
-    that have post_gen hooks (api, base, cli, mcp, pipeline)
-  - The AGENTS.md RTK section renders when enable_rtk=true (starters with AGENTS.md)
-  - tools/rtk/filters/ scaffold exists in base when enable_rtk=true
+  - All 7 starters scaffold without error (default mode, enable_rtk=true by default)
+  - The rtk block appears in .cornerstone for starters with post_gen hooks by default
+  - The AGENTS.md RTK section renders by default (starters with AGENTS.md)
+  - tools/rtk/filters/ scaffold exists in base by default
+  - When enable_rtk=false is passed explicitly, all RTK artifacts are absent
 
 Token comparison note: these tests measure the presence and structure of RTK wiring,
 not actual LLM token counts. Real token measurement requires a live RTK binary
@@ -60,7 +60,7 @@ def _scaffold(starter: str, tmp_path: Path, extra_vars: dict | None = None) -> P
 
 @pytest.mark.parametrize("starter", ALL_STARTERS)
 def test_all_starters_scaffold_without_error(starter, tmp_path):
-    """All 7 starters must scaffold cleanly with default vars (enable_rtk=false)."""
+    """All 7 starters must scaffold cleanly with default vars (enable_rtk=true)."""
     if starter in KNOWN_BROKEN_SCAFFOLD:
         pytest.xfail(
             f"Starter '{starter}' has known pre-existing scaffold failure (Jinja2/CI YAML)"
@@ -80,18 +80,18 @@ def test_cornerstone_marker_exists_for_all_starters(starter, tmp_path):
 
 
 # ---------------------------------------------------------------------------
-# RTK block absent in base mode (enable_rtk=false)
+# RTK block absent when explicitly disabled (enable_rtk=false)
 # ---------------------------------------------------------------------------
 
 
 @pytest.mark.parametrize("starter", HOOK_STARTERS)
 def test_no_rtk_block_when_disabled(starter, tmp_path):
-    """Default scaffold must NOT include rtk block in .cornerstone."""
-    project_dir = _scaffold(starter, tmp_path)
+    """Explicit enable_rtk=false must NOT include rtk block in .cornerstone."""
+    project_dir = _scaffold(starter, tmp_path, extra_vars={"enable_rtk": "false"})
     marker = json.loads((project_dir / ".cornerstone").read_text())
     assert (
         "rtk" not in marker
-    ), f"rtk block unexpectedly present in {starter} .cornerstone with default vars"
+    ), f"rtk block unexpectedly present in {starter} .cornerstone with enable_rtk=false"
 
 
 # ---------------------------------------------------------------------------
@@ -139,10 +139,10 @@ def _find_agents_md(project_dir: Path) -> Path | None:
 
 @pytest.mark.parametrize("starter", ALL_STARTERS)
 def test_agents_md_rtk_section_absent_when_disabled(starter, tmp_path):
-    """Default mode: AGENTS.md must NOT contain the RTK section."""
+    """Explicit enable_rtk=false: AGENTS.md must NOT contain the RTK section."""
     if starter in KNOWN_BROKEN_SCAFFOLD:
         pytest.xfail(f"Starter '{starter}' has known pre-existing scaffold failure")
-    project_dir = _scaffold(starter, tmp_path)
+    project_dir = _scaffold(starter, tmp_path, extra_vars={"enable_rtk": "false"})
     agents_md = _find_agents_md(project_dir)
     if agents_md is None:
         pytest.skip(f"No AGENTS.md in {starter} starter")
@@ -176,8 +176,8 @@ def test_agents_md_rtk_section_present_when_enabled(starter, tmp_path):
 
 
 def test_base_starter_rtk_filters_absent_when_disabled(tmp_path):
-    """Default mode: tools/rtk/ must NOT exist in base starter."""
-    project_dir = _scaffold("base", tmp_path)
+    """Explicit enable_rtk=false: tools/rtk/ must NOT exist in base starter."""
+    project_dir = _scaffold("base", tmp_path, extra_vars={"enable_rtk": "false"})
     rtk_dir = project_dir / "tools" / "rtk"
     assert not rtk_dir.exists(), "tools/rtk/ should not exist when enable_rtk=false"
 
@@ -198,21 +198,23 @@ def test_base_starter_rtk_filters_present_when_enabled(tmp_path):
 
 
 def test_rtk_block_is_the_only_marker_diff_for_base(tmp_path):
-    """enable_rtk=true adds exactly 'rtk' key to .cornerstone — no other keys change."""
-    base_dir = tmp_path / "base"
-    updated_dir = tmp_path / "updated"
-    base_dir.mkdir()
-    updated_dir.mkdir()
+    """enable_rtk=false removes exactly 'rtk' key from .cornerstone — no other keys change."""
+    disabled_dir = tmp_path / "disabled"
+    enabled_dir = tmp_path / "enabled"
+    disabled_dir.mkdir()
+    enabled_dir.mkdir()
 
-    base_project = _scaffold("base", base_dir)
-    updated_project = _scaffold("base", updated_dir, extra_vars={"enable_rtk": "true"})
+    disabled_project = _scaffold(
+        "base", disabled_dir, extra_vars={"enable_rtk": "false"}
+    )
+    enabled_project = _scaffold("base", enabled_dir)  # default is now true
 
-    base_marker = json.loads((base_project / ".cornerstone").read_text())
-    updated_marker = json.loads((updated_project / ".cornerstone").read_text())
+    disabled_marker = json.loads((disabled_project / ".cornerstone").read_text())
+    enabled_marker = json.loads((enabled_project / ".cornerstone").read_text())
 
-    added_keys = set(updated_marker) - set(base_marker)
+    added_keys = set(enabled_marker) - set(disabled_marker)
     assert added_keys == {
         "rtk"
-    }, f"Expected only 'rtk' key added; got extra keys: {added_keys}"
-    removed_keys = set(base_marker) - set(updated_marker)
+    }, f"Expected only 'rtk' key added by default; got extra keys: {added_keys}"
+    removed_keys = set(disabled_marker) - set(enabled_marker)
     assert not removed_keys, f"Keys unexpectedly removed: {removed_keys}"

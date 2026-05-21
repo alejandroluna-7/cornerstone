@@ -7,6 +7,42 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.70.0] — 2026-05-21
+
+- `feat(starters)`: enable RTK by default in all 7 starters [skip-adr]
+
+## [0.69.1] — 2026-05-21
+
+- `fix(tests)`: update stale SQUIT_API_KEY assertion after REQUIRED_ENV_KEYS change
+
+## [0.69.0] — 2026-05-21
+
+- `feat(starters)`: decouple SQUIT from scaffolded templates [skip-adr]
+
+## [0.68.0] — 2026-05-21
+
+- `feat(doctor)`: add _check_provision_workflow + make SQUIT_API_KEY optional [skip-adr]
+
+## [0.67.2] — 2026-05-21
+
+- `fix(tests)`: restore _check_provision_workflow patch + fix stale env test [skip-adr]
+
+## [0.67.1] — 2026-05-21
+
+- `fix(quality)`: remove WIP test artifacts and add missing squit_api_key to starters [skip-adr]
+
+## [0.67.0] — 2026-05-21
+
+- `feat(security)`: secure cornerstone login command — FM-13 mitigation (#346)
+
+## [0.66.3] — 2026-05-21
+
+- `fix(quality)`: T5 FM-series — SPECIATE cap, TLS doctor check, circuit breaker threshold
+
+## [0.66.2] — 2026-05-21
+
+- `fix(starters)`: fix sonarqube condition in agents + pipeline starters
+
 ## [0.66.1] — 2026-05-21
 
 - `fix(quality)`: close T3 quick wins — S7632 NOSONAR syntax + pre-commit auto-install (closes #382, #383, #343)

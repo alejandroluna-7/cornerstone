@@ -68,9 +68,6 @@ in `tests/features/` are the source of truth — do not modify them without tech
 {% if cookiecutter.graph_service_url %}
 - **graph-service MCP**: `{{cookiecutter.graph_service_url}}` — query dependency graphs
 {% endif %}
-{% if cookiecutter.squit_api_key %}
-- **SQUIT MCP**: API key configured — semantic search over legacy SQL objects
-{% endif %}
 - **ADR gate timeout**: 60s (configurable in `.claude/settings.json`)
 
 ## Toolkit & Governance

@@ -9,7 +9,7 @@
     "kedro-docs": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "mcp-remote", "https://kedro-docs-mcp.deacero.us/mcp",
+      "args": ["-y", "mcp-remote", "https://<KEDRO_DOCS_MCP_URL>/mcp",
                "--header", "X-API-Key: ${KEDRO_DOCS_API_KEY}"],
       "description": "Kedro documentation MCP — concepts, patterns, API reference"
     }

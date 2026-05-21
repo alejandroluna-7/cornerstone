@@ -40,6 +40,9 @@ logs/*
 
 # Test artifacts
 fake_legacy/
+.coverage
+htmlcov/
+coverage.xml
 
 # Runtime audit logs (append-only by hooks — local only, not committed)
 .adr-gate-bypasses.log

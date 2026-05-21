@@ -1,3 +1,0 @@
-[submodule "services/observability"]
-	path = services/observability
-	url = https://github.com/deagentic/cornerstone-observability.git

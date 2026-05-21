@@ -1,10 +1,11 @@
-"""Runtime: cornerstone doctor — diagnostic and self-healing tool (ADR-0033, extended by ADR-0044)."""
+"""Runtime: cornerstone doctor — diagnostic and self-healing tool (ADR-0033, extended by ADR-0044).  # [skip-adr]"""
 # pylint: disable=logging-fstring-interpolation
 
 from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import subprocess  # nosec B404
 import sys
@@ -437,6 +438,118 @@ def _check_pre_commit(project_root: Path, fix: bool) -> bool:
     return False
 
 
+def _extract_https_urls(config: dict) -> list[str]:
+    return [
+        v.get("url", "")
+        for v in config.get("mcpServers", {}).values()
+        if isinstance(v, dict) and v.get("url", "").startswith("https://")
+    ]
+
+
+def _verify_tls_host(ctx: object, host: str, port: int) -> bool | None:
+    """Connect and verify TLS chain. Returns True=ok, False=fail, None=network skip."""
+    import socket  # noqa: PLC0415
+    import ssl  # noqa: PLC0415
+
+    try:
+        with socket.create_connection((host, port), timeout=5) as raw:
+            with ctx.wrap_socket(raw, server_hostname=host):  # type: ignore[union-attr]
+                logger.info(f"✓ TLS chain complete: {host}:{port}")
+                return True
+    except ssl.SSLCertVerificationError as exc:
+        logger.error(f"✗ TLS chain incomplete: {host}:{port} — {exc}")
+        logger.warning("  ! Hint: server must send leaf + all intermediate certs.")
+        return False
+    except OSError as exc:
+        logger.warning(f"  ! TLS check skipped (network): {host}:{port} — {exc}")
+        return None
+
+
+def _check_tls_chain(project_root: Path) -> bool:
+    """Verify TLS chain completeness for HTTPS MCP server URLs in .mcp.json (FM-17 / #350)."""
+    import ssl  # noqa: PLC0415
+    from urllib.parse import urlparse  # noqa: PLC0415
+
+    mcp_file = project_root / ".mcp.json"
+    if not mcp_file.exists():
+        return True
+    try:
+        config = json.loads(mcp_file.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return True
+
+    https_urls = _extract_https_urls(config)
+    if not https_urls:
+        return True
+
+    ctx = ssl.create_default_context()
+    results = []
+    for url in https_urls:
+        parsed = urlparse(url)
+        if not parsed.hostname:
+            continue
+        result = _verify_tls_host(ctx, parsed.hostname, parsed.port or 443)
+        if result is not None:
+            results.append(result)
+    return all(results) if results else True
+
+
+def _check_provision_workflow(
+    project_root: Path,
+) -> bool:  # [skip-adr] governed by ADR-0104
+    """Verify branch-protection-as-code workflow exists and ci.yml SonarQube pattern is correct (ADR-0104)."""
+    workflows_dir = project_root / ".github" / "workflows"
+    issues: list[str] = []
+
+    provision_wf = workflows_dir / "provision-github.yml"
+    if not provision_wf.exists():
+        issues.append("provision-github.yml")
+        logger.error(
+            "✗ provision-github.yml: missing (branch protection not enforced as code)"
+        )
+        logger.warning(
+            "  ! Copy provision-github.yml from the Cornerstone starter for your archetype "
+            "and trigger it via 'workflow_dispatch' to apply branch protection on master."
+        )
+    else:
+        logger.info("✓ provision-github.yml (branch protection as code)")
+
+    ci_wf = workflows_dir / "ci.yml"
+    if ci_wf.exists():
+        content = ci_wf.read_text(encoding="utf-8")
+
+        if re.search(r"^\s+if:.*secrets\.SONAR_TOKEN", content, re.MULTILINE):
+            issues.append("ci.yml sonarqube job-level secrets condition")
+            logger.error(
+                "✗ ci.yml: SonarQube job uses 'secrets.*' in a job-level 'if:' — "
+                "GitHub silently treats secrets as empty in job conditions"
+            )
+            logger.warning(
+                "  ! Fix: use 'if: ${{ vars.SONAR_HOST_URL != \"\" }}' at job level "
+                "and gate scan steps with a step-level '$GITHUB_OUTPUT' flag."
+            )
+
+        has_gitflow_dep = re.search(
+            r"needs:[^\n]*gitflow.gate", content, re.MULTILINE
+        ) or re.search(r"^\s+-\s+gitflow.gate", content, re.MULTILINE)
+        if has_gitflow_dep:
+            issues.append("ci.yml job depends on gitflow-gate (cascade skip)")
+            logger.error(
+                "✗ ci.yml: a job lists 'gitflow-gate' in 'needs:' — "
+                "gitflow-gate is skipped on push events, which cascades to dependent jobs"
+            )
+            logger.warning(
+                "  ! Fix: remove 'gitflow-gate' from the dependent job's 'needs:' list."
+            )
+
+    if not issues:
+        logger.info(
+            "✓ CI workflow patterns (provision-github.yml, SonarQube condition)"
+        )
+
+    return len(issues) == 0
+
+
 def run_doctor(project_root: Path, fix: bool = False) -> int:
     """Run diagnostics and optionally fix issues."""
     logger.info("\n[doctor] Running diagnostics...")
@@ -455,6 +568,8 @@ def run_doctor(project_root: Path, fix: bool = False) -> int:
         _check_pre_commit(project_root, fix),
         _check_mcp_config(project_root, fix),
         _check_infra_dir(project_root, fix),
+        _check_tls_chain(project_root),
+        _check_provision_workflow(project_root),
     ]
 
     issues_found = results.count(False)

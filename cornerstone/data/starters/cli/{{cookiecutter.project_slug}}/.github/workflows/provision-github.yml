@@ -1,0 +1,55 @@
+name: Provision GitHub Settings
+
+on:
+  workflow_dispatch:
+
+permissions:
+  administration: write
+  contents: write
+
+jobs:
+  provision:
+    name: Provision Branch Protection
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create staging branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git ls-remote --heads origin staging | grep -q staging; then
+            echo "staging branch already exists — skipping"
+          else
+            git checkout -b staging
+            git push origin staging
+            echo "staging branch created"
+          fi
+
+      - name: Set branch protection on master
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api "repos/${{ github.repository }}/branches/master/protection" \
+            --method PUT \
+            --input - <<'EOF'
+          {
+            "required_status_checks": {
+              "strict": true,
+              "contexts": [
+                "Gitflow Gate",
+                "Semver Gate",
+                "Commit Gate",
+                "BDD Gate — src changes require feature files",
+                "test"
+              ]
+            },
+            "enforce_admins": true,
+            "required_pull_request_reviews": {
+              "required_approving_review_count": 0,
+              "dismiss_stale_reviews": true
+            },
+            "restrictions": null
+          }
+          EOF
+          echo "Branch protection applied to master"

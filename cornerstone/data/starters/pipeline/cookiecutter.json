@@ -1,19 +1,19 @@
 {
-  "project_name": "My Pipeline",
-  "project_slug": "{{ cookiecutter.project_name.lower().replace(' ', '-').replace('_', '-') }}",
-  "package_name": "{{ cookiecutter.project_slug.replace('-', '_') }}",
-  "github_username": "deagentic",
-  "description": "A Kedro data pipeline with MCP exposure",
-  "author": "Your Organization",
-  "python_version": "3.11",
-  "adr_path": "docs/adr",
-  "kedro_version": "0.19",
-  "bigquery_project": "",
-  "graph_service_url": "",
-  "squit_api_key": "",
-  "agentic_telemetry_url": "",
-  "enable_rtk": false,
-  "_copy_without_render": [
-    ".github/workflows/ci.yml"
-  ]
+    "project_name": "My Pipeline",
+    "project_slug": "{{ cookiecutter.project_name.lower().replace(' ', '-').replace('_', '-') }}",
+    "package_name": "{{ cookiecutter.project_slug.replace('-', '_') }}",
+    "github_username": "deagentic",
+    "description": "A Kedro data pipeline with MCP exposure",
+    "author": "Your Organization",
+    "python_version": "3.11",
+    "adr_path": "docs/adr",
+    "kedro_version": "0.19",
+    "bigquery_project": "",
+    "graph_service_url": "",
+    "agentic_telemetry_url": "",
+    "enable_rtk": true,
+    "_copy_without_render": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/provision-github.yml"
+    ]
 }

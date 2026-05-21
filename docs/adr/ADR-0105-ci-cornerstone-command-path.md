@@ -1,4 +1,4 @@
-# ADR-0095: Use PATH-resolved `cornerstone` in CI Workflow Steps
+# ADR-0105: Use PATH-resolved `cornerstone` in CI Workflow Steps
 
 **Status:** accepted
 **Deciders:** Juan Jose Alban Ortiz, Claude Sonnet 4.6

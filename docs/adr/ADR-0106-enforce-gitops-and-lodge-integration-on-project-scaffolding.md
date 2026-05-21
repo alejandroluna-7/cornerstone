@@ -1,4 +1,4 @@
-# ADR-0102: Enforce GitOps and LODGE integration on project scaffolding
+# ADR-0106: Enforce GitOps and LODGE integration on project scaffolding
 
 **Status:** Accepted
 **Deciders:**

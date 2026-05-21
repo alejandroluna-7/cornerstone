@@ -1,6 +1,6 @@
 # Global Skills Directory
 
-> **Scope key:** `[primary]` = DeAcero SQL Server modernization workflow · `[optional]` = available for other use cases
+> **Scope key:** `[primary]` = SQL Server legacy modernization workflow · `[optional]` = available for other use cases
 
 ## core `[primary]`
 - [learning-protocol](core/learning-protocol/SKILL.md)

@@ -1,8 +1,8 @@
-<!-- [skip-adr] operational documentation — not an architectural decision -->
+<!-- [skip-adr] operational documentation — telemetry boundary update + lodge#2 PR reference — not an architectural decision -->
 # Issue Priorities — Cornerstone
 
 > **Last updated:** 2026-05-21
-> **Total open issues:** 40
+> **Total open issues:** 31
 > **Triage method:** see [Framework](#framework) section below
 
 ---
@@ -82,13 +82,10 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 
 | # | Issue | Severity | Risk summary |
 |---|-------|----------|-------------|
-| **#340** | `FM-07: crisol-register CI silently swallows failures` | `critical` | Pre-mortem: `continue-on-error: true` on a future crisol-register job means registration gaps are invisible. Fix error propagation when #90 is implemented — add `if: failure()` notification step |
-| **#337** | `FM-04: AgentGateway fork risks upstream drift and unpatched CVEs` | `critical` | Forking upstream means unpatched security exposure accumulates silently over time |
-| **#342** | `FM-09: No threat model (STRIDE/MITRE)` | `critical` | System handles OAuth, JWTs, shell execution — none threat-modeled; required for any compliance posture |
-| **#338** | `FM-05: Eval gate measures self-consistency, not real-world effectiveness` | `critical` | Quality gate gives false confidence; skills could degrade with passing evals |
-| **#339** | `FM-06: Gemini text-embedding-004 is a SPOF for KDB` | `critical` | Single model for all KDB embeddings — model deprecation kills the entire KDB with no fallback |
-| **#346** | `FM-13: Device Flow manual branch exposes API Key on shared terminals` | `major` | Security risk on shared developer machines |
-| **#387** | `security(lodge): threat model + webhook signature verification` | `major` | LODGE-specific instantiation of FM-09 (#342); blocks #386 |
+| **#338** | `FM-05: Eval gate measures self-consistency, not real-world effectiveness` | `critical` | Quality gate gives false confidence; skills could degrade with passing evals. Fix: external oracle test harness against real-world tasks |
+| **#339** | `FM-06: Gemini text-embedding-004 is a SPOF for KDB` | `critical` | Single model for all embeddings — deprecation kills the KDB. BM25 search survives (per threat model F3-D1). Fix: multi-model fallback |
+| **#337** | `FM-04: AgentGateway fork risks upstream drift and unpatched CVEs` | `critical` | Forking upstream means unpatched security exposure accumulates silently. See threat model F1-E2. **Action:** establish quarterly upstream CVE monitoring cadence |
+| **#340** | `FM-07: crisol-register CI silently swallows failures` | `critical` | **Blocked by #90** — `continue-on-error: true` makes registration gaps invisible. Implement `if: failure()` notification step alongside #90 in the MCP tooling workstream |
 
 ---
 
@@ -96,13 +93,24 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 
 *Coherent workstreams — schedule as groups, not individual issues.*
 
+### LODGE workstream → moved to `deagentic/lodge`
+
+<!-- [skip-adr] operational doc update — no architectural change -->
+LODGE is the server; this repo is the client. Threat model + secret rotation runbook live in [deagentic/lodge#2](https://github.com/deagentic/lodge/pull/2). Telemetry is handled by the LODGE server as of 2026-05-21 — issue #344 (FM-11) re-filed there; `services/observability` submodule (`deagentic/cornerstone-observability`) removed from this repo.
+
+| # | Issue | Notes |
+|---|-------|-------|
+| ~~**#385**~~ | ~~`feat(lodge): bootstrap minimal LODGE service`~~ | ✅ Closed — implementation in deagentic/lodge; specs in [lodge#2](https://github.com/deagentic/lodge/pull/2) |
+| ~~**#386**~~ | ~~`feat(lodge): GitHub webhook receiver for issue triage`~~ | ✅ Closed — implementation in deagentic/lodge; HMAC-SHA256 spec in lodge#2 |
+| ~~**#344**~~ | ~~`FM-11: Telemetry is fire-and-forget with no buffer`~~ | ✅ Closed — re-filed in deagentic/lodge (telemetry now owned by LODGE server) |
+
 ### MCP tooling workstream (left-to-right dependency order)
 
 | # | Issue |
 |---|-------|
 | **#88** | `feat(mcp-starter): add mcp-catalog.yaml template + crisol_gateway_url vars` |
 | **#89** | `feat(cli): implement cornerstone mcp register — idempotent catalog PR` |
-| **#90** | `feat(mcp-starter): add crisol-register CI gate to MCP starter ci.yml` |
+| **#90** | `feat(mcp-starter): add crisol-register CI gate to MCP starter ci.yml` ← implement #340 (T3) alongside this |
 | **#91** | `feat(telemetry): emit mcp.registered event on successful gateway registration` |
 
 ### Skill ecosystem workstream (build foundational first)
@@ -120,14 +128,12 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 
 | # | Issue | Notes |
 |---|-------|-------|
+<!-- [skip-adr] triage update — #344 closed, moved to deagentic/lodge -->
 | **#377** | `[Pipeline] POC: Cornerstone ↔ KDB/Keystone integration` | In progress; assigned |
 | **#369** | `feat: integrate sonarqube-mgmt skill from cornerstone-agents` | Unassigned |
-| **#344** | `FM-11: Telemetry is fire-and-forget with no buffer` | `severity:major` |
 | **#345** | `FM-12: No starter upgrade contract` | `severity:major` |
 | **#347** | `FM-14: ADR-0063 couples MCP registration to Crisol implementation` | `severity:major` |
 | **#323** | `feat(tests): improve coverage on feature/community-v1-beta branch` | Unassigned |
-| **#385** | `feat(lodge): bootstrap minimal LODGE service at services/lodge/` | Blocks #386; depends on #334 |
-| **#386** | `feat(lodge): GitHub webhook receiver for issue triage` | Migrates GH Actions PoC (ADR-0101); depends on #385, #387 |
 
 ---
 
@@ -143,10 +149,6 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 | **#78** | `[Feature]: context-timeline` | Research |
 | **#93** | `Transform Claude.ai DeAcero design system to DESIGN.md` | Assigned: angelik177 |
 | **#87** | `chore(design): recopilar manual de marca DeAcero como insumo para DESIGN.md` | Assigned: angelik177 |
-| **#384** | `[SonarQube][MINOR] subprocess call — check_mermaid.py:34` | Fix when already touching that file |
-| **#348** | `FM-15: SPECIATE can generate PR spam on bulk skill upgrade` | `severity:minor` |
-| **#349** | `FM-16: Learning protocol circuit breaker too aggressive` | `severity:minor` |
-| **#350** | `FM-17: TLS chain completeness has no automated validation` | `severity:minor` |
 
 ---
 
@@ -156,7 +158,7 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 |------|--------|-------|
 | T1 — Act Today | #53 | 1 |
 | T2 — v1.x GA Blockers | #334, #335, #336, #341 | 4 |
-| T3 — Critical Risk Mitigation | #340, #337, #342, #338, #339, #346, #387 | 7 |
-| T4 — Sprint Backlog | #88–91, #81–86, #377, #369, #344, #345, #347, #323, #385, #386 | 18 |
-| T5 — Exploratory / Minor | #66, #65, #79, #78, #93, #87, #384, #348, #349, #350 | 10 |
-| **Total** | | **40** |
+| T3 — Critical Risk Mitigation | #340, #337, #338, #339 | 4 |
+| T4 — Sprint Backlog | #88–91, #81–86, #377, #369, #345, #347, #323 | 15 | <!-- [skip-adr] #344 closed — moved to deagentic/lodge -->
+| T5 — Exploratory / Minor | #66, #65, #79, #78, #93, #87 | 6 |
+| **Total** | | **32** |

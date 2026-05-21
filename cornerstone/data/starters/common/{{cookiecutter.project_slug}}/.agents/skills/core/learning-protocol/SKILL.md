@@ -28,7 +28,7 @@ This ensures that the cognitive baseline expands over time to deliver higher-qua
 
 ### 0. Circuit Breaker Protocol (Preventing Infinite Loops)
 Agents communicating with each other (e.g., Tool Writer negotiating with the Architect) can get stuck in endless bureaucratic loops.
-**RULE:** If a negotiation, design review, or tool-creation process requires more than 3 iterations between agents without producing a final accepted artifact, you MUST HALT the automated loop. Use the `ask_user` tool or simply pause and explicitly ask the human user for a tie-breaker decision. Never loop indefinitely.
+**RULE:** If a negotiation, design review, or tool-creation process requires more than 5 iterations between agents without producing a final accepted artifact, you MUST HALT the automated loop. Use the `ask_user` tool or simply pause and explicitly ask the human user for a tie-breaker decision. Never loop indefinitely.
 
 ### 0.5 Look Before You Create (Deduplication & Merging)
 Before initiating the creation of any new sub-agent or tool:

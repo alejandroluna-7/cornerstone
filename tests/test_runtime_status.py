@@ -54,7 +54,7 @@ def test_check_env_passes_when_env_missing(tmp_path):
 
 
 def test_check_env_fails_when_key_absent(tmp_path):
-    (tmp_path / ".env").write_text("AGENTIC_TELEMETRY_URL=http://example.com\n")
+    (tmp_path / ".env").write_text("SOME_OTHER_VAR=value\n")
     assert _check_env(str(tmp_path)) is False
 
 
