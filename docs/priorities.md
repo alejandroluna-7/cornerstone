@@ -1,4 +1,4 @@
-<!-- [skip-adr] operational documentation — not an architectural decision -->
+<!-- [skip-adr] operational documentation — telemetry boundary update + lodge#2 PR reference — not an architectural decision -->
 # Issue Priorities — Cornerstone
 
 > **Last updated:** 2026-05-21
@@ -95,12 +95,15 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 
 ### LODGE workstream → moved to `deagentic/lodge`
 
-LODGE is the server; this repo is the client. Issues #385 and #386 track server-side implementation in `deagentic/lodge`. Threat model + secret rotation runbook being imported there ([deagentic/lodge#1](https://github.com/deagentic/lodge/issues/1)).
+<!-- [skip-adr] operational doc update — no architectural change -->
+LODGE is the server; this repo is the client. Issues #385 and #386 track server-side implementation in `deagentic/lodge`. Threat model + secret rotation runbook imported via [deagentic/lodge#2](https://github.com/deagentic/lodge/pull/2).
+
+**Telemetry:** as of 2026-05-21, telemetry is handled by the LODGE server. Issue #344 (FM-11: fire-and-forget buffer) should be re-filed in `deagentic/lodge`. The `services/observability` submodule (`deagentic/cornerstone-observability`) is a candidate for removal from this repo once lodge's telemetry receiver is confirmed live.
 
 | # | Issue | Notes |
 |---|-------|-------|
-| ~~**#385**~~ | ~~`feat(lodge): bootstrap minimal LODGE service`~~ | ✅ Closed — implementation in deagentic/lodge; specs imported via [lodge#1](https://github.com/deagentic/lodge/issues/1) |
-| ~~**#386**~~ | ~~`feat(lodge): GitHub webhook receiver for issue triage`~~ | ✅ Closed — implementation in deagentic/lodge; HMAC-SHA256 spec in lodge#1 |
+| ~~**#385**~~ | ~~`feat(lodge): bootstrap minimal LODGE service`~~ | ✅ Closed — implementation in deagentic/lodge; specs imported via [lodge#2](https://github.com/deagentic/lodge/pull/2) |
+| ~~**#386**~~ | ~~`feat(lodge): GitHub webhook receiver for issue triage`~~ | ✅ Closed — implementation in deagentic/lodge; HMAC-SHA256 spec in lodge#2 |
 
 ### MCP tooling workstream (left-to-right dependency order)
 
