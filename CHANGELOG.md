@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.66.2] — 2026-05-21
+
+- `fix(starters)`: fix sonarqube condition in agents + pipeline starters
+
 ## [0.66.1] — 2026-05-21
 
 - `fix(quality)`: close T3 quick wins — S7632 NOSONAR syntax + pre-commit auto-install (closes #382, #383, #343)
