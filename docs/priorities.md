@@ -96,14 +96,13 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 ### LODGE workstream → moved to `deagentic/lodge`
 
 <!-- [skip-adr] operational doc update — no architectural change -->
-LODGE is the server; this repo is the client. Issues #385 and #386 track server-side implementation in `deagentic/lodge`. Threat model + secret rotation runbook imported via [deagentic/lodge#2](https://github.com/deagentic/lodge/pull/2).
-
-**Telemetry:** as of 2026-05-21, telemetry is handled by the LODGE server. Issue #344 (FM-11: fire-and-forget buffer) should be re-filed in `deagentic/lodge`. The `services/observability` submodule (`deagentic/cornerstone-observability`) is a candidate for removal from this repo once lodge's telemetry receiver is confirmed live.
+LODGE is the server; this repo is the client. Threat model + secret rotation runbook live in [deagentic/lodge#2](https://github.com/deagentic/lodge/pull/2). Telemetry is handled by the LODGE server as of 2026-05-21 — issue #344 (FM-11) re-filed there; `services/observability` submodule (`deagentic/cornerstone-observability`) removed from this repo.
 
 | # | Issue | Notes |
 |---|-------|-------|
-| ~~**#385**~~ | ~~`feat(lodge): bootstrap minimal LODGE service`~~ | ✅ Closed — implementation in deagentic/lodge; specs imported via [lodge#2](https://github.com/deagentic/lodge/pull/2) |
+| ~~**#385**~~ | ~~`feat(lodge): bootstrap minimal LODGE service`~~ | ✅ Closed — implementation in deagentic/lodge; specs in [lodge#2](https://github.com/deagentic/lodge/pull/2) |
 | ~~**#386**~~ | ~~`feat(lodge): GitHub webhook receiver for issue triage`~~ | ✅ Closed — implementation in deagentic/lodge; HMAC-SHA256 spec in lodge#2 |
+| ~~**#344**~~ | ~~`FM-11: Telemetry is fire-and-forget with no buffer`~~ | ✅ Closed — re-filed in deagentic/lodge (telemetry now owned by LODGE server) |
 
 ### MCP tooling workstream (left-to-right dependency order)
 
@@ -129,9 +128,9 @@ LODGE is the server; this repo is the client. Issues #385 and #386 track server-
 
 | # | Issue | Notes |
 |---|-------|-------|
+<!-- [skip-adr] triage update — #344 closed, moved to deagentic/lodge -->
 | **#377** | `[Pipeline] POC: Cornerstone ↔ KDB/Keystone integration` | In progress; assigned |
 | **#369** | `feat: integrate sonarqube-mgmt skill from cornerstone-agents` | Unassigned |
-| **#344** | `FM-11: Telemetry is fire-and-forget with no buffer` | `severity:major` |
 | **#345** | `FM-12: No starter upgrade contract` | `severity:major` |
 | **#347** | `FM-14: ADR-0063 couples MCP registration to Crisol implementation` | `severity:major` |
 | **#323** | `feat(tests): improve coverage on feature/community-v1-beta branch` | Unassigned |
@@ -160,6 +159,6 @@ LODGE is the server; this repo is the client. Issues #385 and #386 track server-
 | T1 — Act Today | #53 | 1 |
 | T2 — v1.x GA Blockers | #334, #335, #336, #341 | 4 |
 | T3 — Critical Risk Mitigation | #340, #337, #338, #339 | 4 |
-| T4 — Sprint Backlog | #88–91, #81–86, #377, #369, #344, #345, #347, #323 | 16 |
+| T4 — Sprint Backlog | #88–91, #81–86, #377, #369, #345, #347, #323 | 15 | <!-- [skip-adr] #344 closed — moved to deagentic/lodge -->
 | T5 — Exploratory / Minor | #66, #65, #79, #78, #93, #87 | 6 |
-| **Total** | | **33** |
+| **Total** | | **32** |
