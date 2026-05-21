@@ -1,6 +1,6 @@
 ---
 name: characterization-tester
-description: Use when you need to verify BDD feature files against a live legacy system — SQL Server stored procedures, .NET/VB.NET assemblies, or Java/Kotlin JARs. Invoke whenever you see .feature files marked '# status: hypothesis' by the bdd-writer or software-archeologist, need to build a regression suite from legacy code (SQL, C#, VB.NET, Java), want to lock in current behavior before porting or refactoring, or need to surface undocumented behavior and silent bugs. Supports three adapters: SQL Server (via SQUIT MCP), .NET/VB.NET (via xUnit), and JVM/Java/Kotlin (via JUnit 5). Part of the pipeline: software-archeologist → bdd-writer → characterization-tester → cornerstone-builder.
+description: Use when you need to verify BDD feature files against a live legacy system — SQL Server stored procedures, .NET/VB.NET assemblies, or Java/Kotlin JARs. Invoke whenever you see .feature files marked '# status: hypothesis' by the bdd-writer or software-archeologist, need to build a regression suite from legacy code (SQL, C#, VB.NET, Java), want to lock in current behavior before porting or refactoring, or need to surface undocumented behavior and silent bugs. Supports three adapters: SQL Server (via SQL execution MCP), .NET/VB.NET (via xUnit), and JVM/Java/Kotlin (via JUnit 5). Part of the pipeline: software-archeologist → bdd-writer → characterization-tester → cornerstone-builder.
 version: "2.0.0"
 ---
 # Characterization Tester — Tier 3 Cross-cutting
@@ -28,7 +28,7 @@ You consume hypothesis feature files. You produce verified evidence — or docum
 - `graph.json` or graph-service MCP — for side-effect detection (WRITES edges)
 - Decompiled source in `output/decompiled/` — for method signature and type inference
 - Original binary artifacts (`.dll`, `.exe`, `.jar`) — test harness runs against these, not the decompiled source
-- SQUIT MCP (`mcp__squit__execute_query`) — for SQL live execution (if available)
+- SQL execution MCP (if configured for this project) — for SQL live execution
 
 ---
 
@@ -154,9 +154,9 @@ SP → WRITES → pedido_lineas    # safe — internal data, reversible
 
 ### Phase 3 — Execute
 
-If `mcp__squit__execute_query` is available: execute each script, capture the full result set, store as `<scenario_slug>_output.json`.
+If a SQL execution MCP is available: execute each script, capture the full result set, store as `<scenario_slug>_output.json`.
 
-If SQUIT is unavailable: generate scripts, mark `# status: pending_execution`, output summary with instructions.
+If no SQL MCP is available: generate scripts, mark `# status: pending_execution`, output summary with instructions.
 
 ---
 

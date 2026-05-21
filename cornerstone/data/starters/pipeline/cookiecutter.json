@@ -10,7 +10,6 @@
     "kedro_version": "0.19",
     "bigquery_project": "",
     "graph_service_url": "",
-    "squit_api_key": "",
     "agentic_telemetry_url": "",
     "enable_rtk": false,
     "_copy_without_render": [

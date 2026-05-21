@@ -8,7 +8,6 @@
     "python_version": "3.11",
     "library_path": "library",
     "adr_path": "docs/adr",
-    "squit_api_key": "",
     "agentic_telemetry_url": "",
     "enable_otel": false,
     "adr_gate_timeout": 60,

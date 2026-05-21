@@ -671,52 +671,6 @@ python tools/software/discovery/query_trace.py \
 
 ---
 
-### `squit_client`
-
-```yaml
-path:         tools/software/discovery/squit_client.py
-domain:       software/discovery
-status:       stable
-output:       json-stdout
-dependencies: [requests]
-invoked_by:   [software-archeologist, squit skill]
-```
-
-**How to Use**
-
-```bash
-# Requires SQUIT_API_KEY in .env or environment
-export SQUIT_API_KEY="your-key-here"
-
-python tools/software/discovery/squit_client.py \
-    --query "WPC calculation stored procedures" \
-    --limit 10
-```
-
-**When to Use**
-
-- When semantic search over legacy SQL objects is needed.
-- Preferred over filesystem search when the exact procedure name is unknown but the business domain is known.
-- Consult `.agents/skills/squit.md` for the full SQUIT workflow.
-
-**Constraints**
-
-- Requires `SQUIT_API_KEY` environment variable. If missing, the call fails with an HTTP error — check `.env` and `.env.example`.
-- Requires network access to `squit-mcp.example.com`. Not usable in air-gapped environments.
-- `requests` package must be installed (`pip install requests`).
-
-**Example**
-
-```bash
-python tools/software/discovery/squit_client.py \
-    --query "batch processing inventory reconciliation" \
-    --domains "supply_chain" \
-    --types "StoredProcedure" \
-    --limit 5
-```
-
----
-
 ### `cluster_deps`
 
 ```yaml

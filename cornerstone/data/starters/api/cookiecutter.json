@@ -8,7 +8,6 @@
     "python_version": "3.11",
     "adr_path": "docs/adr",
     "dashboard_title": "{{ cookiecutter.project_name }} Dashboard",
-    "squit_api_key": "",
     "agentic_telemetry_url": "",
     "cognitive_complexity_threshold": "11",
     "enable_dashboard_auth": [

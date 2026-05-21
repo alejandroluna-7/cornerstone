@@ -119,9 +119,6 @@ node(process, inputs=["raw_data", "params:chunk_size"], outputs="processed")
 ```
 
 ## 6. Environment & MCP Tools
-{% if cookiecutter.squit_api_key %}
-- **SQUIT MCP**: `squit_search`, `squit_dependencies`, `squit_impact` — legacy SQL object search
-{% endif %}
 {% if cookiecutter.graph_service_url %}
 - **graph-service MCP**: `{{cookiecutter.graph_service_url}}` — dependency graph queries
 {% endif %}

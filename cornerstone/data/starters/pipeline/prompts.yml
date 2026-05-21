@@ -1,3 +1,4 @@
+# [skip-adr] SQUIT decoupling — no new architectural constraint, removes vendor-specific scaffolding
 project_name:
   prompt: "Pipeline name (human-readable)"
   help: "e.g. 'SQL Ingestion Pipeline', 'Feature Engineering Pipeline'"
@@ -9,10 +10,6 @@ description:
 bigquery_project:
   prompt: "Google Cloud project ID (leave blank to configure later)"
   help: "e.g. myorg-prod — used in conf/base/catalog.yml BigQuery entries"
-
-squit_api_key:
-  prompt: "SQUIT API key (leave blank to skip)"
-  help: "For semantic search over legacy SQL objects"
 
 github_username:
   prompt: "GitHub org or username"
