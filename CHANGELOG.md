@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.64.0] — 2026-05-21 [skip-adr]
+
+- `feat(security)`: add bandit SAST gate to pre-commit baseline (ADR-0103)
+
 ## [0.63.0] — 2026-05-20
 
 - `feat(triage)`: switch to Vertex AI credential backend (ADR-0102)
