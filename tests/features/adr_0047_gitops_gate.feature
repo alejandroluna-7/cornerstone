@@ -2,12 +2,12 @@
 Feature: Agent GitOps Gate
   As a repository guardian
   I want all agent Bash tool calls to be intercepted by the GitOps gate
-  So that forbidden git operations are warned before execution
+  So that forbidden git operations are blocked or warned before execution
 
-  Scenario: Direct push to protected branch is warned
+  Scenario: Direct push to protected branch is blocked
     Given a Bash command "git push origin main"
     When the GitOps gate evaluates the command
-    Then the result should be "allow" with a GITOPS-001 warning
+    Then the result should be "deny" with a GITOPS-001 block reason
     And the event should be logged to .gitops-gate.log
 
   Scenario: Safe git status passes without warning

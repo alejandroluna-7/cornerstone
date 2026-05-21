@@ -133,6 +133,8 @@ jobs:
           lint-imports
 
       - name: Run tests with coverage
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: pytest tests/ -v --tb=short --cov=cornerstone --cov-report=xml
 
       - name: Build docs (Strict Mode)

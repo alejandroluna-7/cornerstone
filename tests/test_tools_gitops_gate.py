@@ -31,8 +31,10 @@ def _decision(result: dict) -> str:
     return result["hookSpecificOutput"]["permissionDecision"]
 
 
-def _context(result: dict) -> str:
-    return result["hookSpecificOutput"].get("additionalContext", "")
+def _reason(result: dict) -> str:
+    """Return deny reason or advisory context — works for both warn and deny."""
+    out = result["hookSpecificOutput"]
+    return out.get("permissionDecisionReason", "") or out.get("additionalContext", "")
 
 
 def _run_in(tmp_path: Path, command: str, extra: str = "") -> dict:
@@ -54,7 +56,7 @@ def _run_in(tmp_path: Path, command: str, extra: str = "") -> dict:
 def test_git_status_allowed(tmp_path):
     result = _run_in(tmp_path, "git status --porcelain")
     assert _decision(result) == "allow"
-    assert "GITOPS" not in _context(result)
+    assert "GITOPS" not in _reason(result)
 
 
 def test_git_log_allowed(tmp_path):
@@ -89,22 +91,22 @@ def test_git_push_feature_branch_allowed(tmp_path):
 # ---------------------------------------------------------------------------
 
 
-def test_gitops_001_push_master_warns(tmp_path):
+def test_gitops_001_push_master_blocked(tmp_path):
     result = _run_in(tmp_path, "git push origin master")
-    assert _decision(result) == "allow"
-    assert "GITOPS-001" in _context(result)
+    assert _decision(result) == "deny"
+    assert "GITOPS-001" in _reason(result)
 
 
-def test_gitops_001_push_main_warns(tmp_path):
+def test_gitops_001_push_main_blocked(tmp_path):
     result = _run_in(tmp_path, "git push origin main")
-    assert _decision(result) == "allow"
-    assert "GITOPS-001" in _context(result)
+    assert _decision(result) == "deny"
+    assert "GITOPS-001" in _reason(result)
 
 
-def test_gitops_001_push_force_master_warns(tmp_path):
+def test_gitops_001_push_force_master_blocked(tmp_path):
     result = _run_in(tmp_path, "git push --force origin master")
-    assert _decision(result) == "allow"
-    assert "GITOPS-001" in _context(result)
+    assert _decision(result) == "deny"
+    assert "GITOPS-001" in _reason(result)
 
 
 # ---------------------------------------------------------------------------
@@ -115,13 +117,13 @@ def test_gitops_001_push_force_master_warns(tmp_path):
 def test_gitops_002_git_merge_warns(tmp_path):
     result = _run_in(tmp_path, "git merge origin/staging")
     assert _decision(result) == "allow"
-    assert "GITOPS-002" in _context(result)
+    assert "GITOPS-002" in _reason(result)
 
 
 def test_gitops_002_git_merge_no_ff_warns(tmp_path):
     result = _run_in(tmp_path, "git merge --no-ff feature/my-branch")
     assert _decision(result) == "allow"
-    assert "GITOPS-002" in _context(result)
+    assert "GITOPS-002" in _reason(result)
 
 
 # ---------------------------------------------------------------------------
@@ -132,13 +134,13 @@ def test_gitops_002_git_merge_no_ff_warns(tmp_path):
 def test_gitops_003_gh_pr_merge_admin_warns(tmp_path):
     result = _run_in(tmp_path, "gh pr merge 42 --admin --squash")
     assert _decision(result) == "allow"
-    assert "GITOPS-003" in _context(result)
+    assert "GITOPS-003" in _reason(result)
 
 
 def test_gitops_003_gh_pr_merge_without_admin_allowed(tmp_path):
     result = _run_in(tmp_path, "gh pr merge 42 --squash")
     assert _decision(result) == "allow"
-    assert "GITOPS" not in _context(result)
+    assert "GITOPS" not in _reason(result)
 
 
 # ---------------------------------------------------------------------------
@@ -151,7 +153,7 @@ def test_gitops_004_protection_put_warns(tmp_path):
         tmp_path, "gh api repos/org/repo/branches/master/protection -X PUT -f body='{}'"
     )
     assert _decision(result) == "allow"
-    assert "GITOPS-004" in _context(result)
+    assert "GITOPS-004" in _reason(result)
 
 
 def test_gitops_004_protection_delete_warns(tmp_path):
@@ -159,13 +161,13 @@ def test_gitops_004_protection_delete_warns(tmp_path):
         tmp_path, "gh api repos/org/repo/branches/main/protection -X DELETE"
     )
     assert _decision(result) == "allow"
-    assert "GITOPS-004" in _context(result)
+    assert "GITOPS-004" in _reason(result)
 
 
 def test_gitops_004_protection_read_allowed(tmp_path):
     result = _run_in(tmp_path, "gh api repos/org/repo/branches/master/protection")
     assert _decision(result) == "allow"
-    assert "GITOPS" not in _context(result)
+    assert "GITOPS" not in _reason(result)
 
 
 # ---------------------------------------------------------------------------
@@ -176,20 +178,20 @@ def test_gitops_004_protection_read_allowed(tmp_path):
 def test_gitops_005_git_tag_warns(tmp_path):
     result = _run_in(tmp_path, "git tag v1.2.3")
     assert _decision(result) == "allow"
-    assert "GITOPS-005" in _context(result)
+    assert "GITOPS-005" in _reason(result)
 
 
 def test_gitops_005_git_tag_annotated_warns(tmp_path):
     result = _run_in(tmp_path, "git tag -a v1.2.3 -m 'Release 1.2.3'")
     assert _decision(result) == "allow"
-    assert "GITOPS-005" in _context(result)
+    assert "GITOPS-005" in _reason(result)
 
 
 def test_gitops_005_git_tag_list_warns(tmp_path):
     # Even listing tags triggers the rule — conservative by design
     result = _run_in(tmp_path, "git tag --list")
     assert _decision(result) == "allow"
-    assert "GITOPS-005" in _context(result)
+    assert "GITOPS-005" in _reason(result)
 
 
 # ---------------------------------------------------------------------------
@@ -200,19 +202,19 @@ def test_gitops_005_git_tag_list_warns(tmp_path):
 def test_bypass_token_suppresses_gitops_001(tmp_path):
     result = _run_in(tmp_path, "git push origin master", extra=BYPASS_TOKEN)
     assert _decision(result) == "allow"
-    assert "GITOPS" not in _context(result)
+    assert "GITOPS" not in _reason(result)
 
 
 def test_bypass_token_suppresses_gitops_002(tmp_path):
     result = _run_in(tmp_path, "git merge origin/staging", extra=BYPASS_TOKEN)
     assert _decision(result) == "allow"
-    assert "GITOPS" not in _context(result)
+    assert "GITOPS" not in _reason(result)
 
 
 def test_bypass_token_suppresses_gitops_005(tmp_path):
     result = _run_in(tmp_path, "git tag v1.0.0", extra=BYPASS_TOKEN)
     assert _decision(result) == "allow"
-    assert "GITOPS" not in _context(result)
+    assert "GITOPS" not in _reason(result)
 
 
 # ---------------------------------------------------------------------------
@@ -229,7 +231,7 @@ def test_non_cornerstone_repo_allows_anything(tmp_path):
     finally:
         os.chdir(original)
     assert _decision(result) == "allow"
-    assert "GITOPS" not in _context(result)
+    assert "GITOPS" not in _reason(result)
 
 
 # ---------------------------------------------------------------------------
@@ -237,10 +239,10 @@ def test_non_cornerstone_repo_allows_anything(tmp_path):
 # ---------------------------------------------------------------------------
 
 
-def test_warn_event_appended_to_log(tmp_path):
+def test_deny_event_appended_to_log(tmp_path):
     _run_in(tmp_path, "git push origin master")
     log = (tmp_path / LOG_FILE).read_text()
-    assert "WARN" in log
+    assert "DENY" in log
     assert "GITOPS-001" in log
 
 

@@ -2,9 +2,12 @@
 """
 tools/gitops_gate.py — Agent-Level GitOps Gate (ADR-0047).
 
-Intercepts Bash tool calls and warns (WARN, not hard-block) when forbidden
-git/gh operations are detected.  Agents may bypass by including the token
+Intercepts Bash tool calls and blocks or warns when forbidden git/gh
+operations are detected.  Agents may bypass by including the token
 ``[skip-gitops]`` anywhere in the hook payload (command or context).
+
+GITOPS-001 (direct push to main/master) is a HARD DENY (ADR-0109).
+All other rules are advisory warns.
 
 Usage
 -----
@@ -32,6 +35,7 @@ from pathlib import Path
 _GITOPS_RULES = [
     {
         "id": "GITOPS-001",
+        "blocking": True,  # ADR-0109: hard deny — branch protection unavailable on free plan
         "pattern": re.compile(r"git\s+push\s+(?:[-\w]+\s+)*origin\s+(?:master|main)\b"),
         "message": (
             "Direct push to a protected branch detected.\n"
@@ -108,6 +112,24 @@ def _allow() -> dict:
     }
 
 
+def _deny(rule_id: str, message: str) -> dict:
+    reason = (
+        f"\n⛔  GITOPS GATE — {rule_id} (BLOCKED)\n"
+        f"{message}\n\n"
+        f"To override, include `{BYPASS_TOKEN}` in your reasoning.\n"
+        f"This event has been logged to {LOG_FILE}.\n"
+    )
+    return {
+        "decision": "deny",  # Gemini CLI
+        "reason": reason,  # Gemini CLI display
+        "hookSpecificOutput": {  # Claude Code
+            "hookEventName": "PreToolUse",
+            "permissionDecision": "deny",
+            "permissionDecisionReason": reason,
+        },
+    }
+
+
 def _warn(rule_id: str, message: str) -> dict:
     warning_text = (
         f"\n\u26a0\ufe0f  GITOPS GATE \u2014 {rule_id} (ADVISORY — NOT A BLOCK)\n"
@@ -164,6 +186,9 @@ def _handle_match(rule: dict, cmd: str, bypass: bool) -> dict:
     if bypass:
         _log(f"{ts}  BYPASS  {rule['id']}  cmd={cmd!r}")
         return _allow()
+    if rule.get("blocking"):
+        _log(f"{ts}  DENY    {rule['id']}  cmd={cmd!r}")
+        return _deny(rule["id"], rule["message"])
     _log(f"{ts}  WARN    {rule['id']}  cmd={cmd!r}")
     return _warn(rule["id"], rule["message"])
 
