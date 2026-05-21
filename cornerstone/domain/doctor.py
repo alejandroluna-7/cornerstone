@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import subprocess  # nosec B404
 import sys
@@ -493,6 +494,62 @@ def _check_tls_chain(project_root: Path) -> bool:
     return all(results) if results else True
 
 
+def _check_provision_workflow(
+    project_root: Path,
+) -> bool:  # [skip-adr] governed by ADR-0104
+    """Verify branch-protection-as-code workflow exists and ci.yml SonarQube pattern is correct (ADR-0104)."""
+    workflows_dir = project_root / ".github" / "workflows"
+    issues: list[str] = []
+
+    provision_wf = workflows_dir / "provision-github.yml"
+    if not provision_wf.exists():
+        issues.append("provision-github.yml")
+        logger.error(
+            "✗ provision-github.yml: missing (branch protection not enforced as code)"
+        )
+        logger.warning(
+            "  ! Copy provision-github.yml from the Cornerstone starter for your archetype "
+            "and trigger it via 'workflow_dispatch' to apply branch protection on master."
+        )
+    else:
+        logger.info("✓ provision-github.yml (branch protection as code)")
+
+    ci_wf = workflows_dir / "ci.yml"
+    if ci_wf.exists():
+        content = ci_wf.read_text(encoding="utf-8")
+
+        if re.search(r"^\s+if:.*secrets\.SONAR_TOKEN", content, re.MULTILINE):
+            issues.append("ci.yml sonarqube job-level secrets condition")
+            logger.error(
+                "✗ ci.yml: SonarQube job uses 'secrets.*' in a job-level 'if:' — "
+                "GitHub silently treats secrets as empty in job conditions"
+            )
+            logger.warning(
+                "  ! Fix: use 'if: ${{ vars.SONAR_HOST_URL != \"\" }}' at job level "
+                "and gate scan steps with a step-level '$GITHUB_OUTPUT' flag."
+            )
+
+        has_gitflow_dep = re.search(
+            r"needs:[^\n]*gitflow.gate", content, re.MULTILINE
+        ) or re.search(r"^\s+-\s+gitflow.gate", content, re.MULTILINE)
+        if has_gitflow_dep:
+            issues.append("ci.yml job depends on gitflow-gate (cascade skip)")
+            logger.error(
+                "✗ ci.yml: a job lists 'gitflow-gate' in 'needs:' — "
+                "gitflow-gate is skipped on push events, which cascades to dependent jobs"
+            )
+            logger.warning(
+                "  ! Fix: remove 'gitflow-gate' from the dependent job's 'needs:' list."
+            )
+
+    if not issues:
+        logger.info(
+            "✓ CI workflow patterns (provision-github.yml, SonarQube condition)"
+        )
+
+    return len(issues) == 0
+
+
 def run_doctor(project_root: Path, fix: bool = False) -> int:
     """Run diagnostics and optionally fix issues."""
     logger.info("\n[doctor] Running diagnostics...")
@@ -512,6 +569,7 @@ def run_doctor(project_root: Path, fix: bool = False) -> int:
         _check_mcp_config(project_root, fix),
         _check_infra_dir(project_root, fix),
         _check_tls_chain(project_root),
+        _check_provision_workflow(project_root),
     ]
 
     issues_found = results.count(False)
