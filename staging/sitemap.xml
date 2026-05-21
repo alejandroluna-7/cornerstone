@@ -425,6 +425,14 @@
          <lastmod>2026-05-21</lastmod>
     </url>
     <url>
+         <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0099-remove-md-exemption-from-adr-mandate/</loc>
+         <lastmod>2026-05-21</lastmod>
+    </url>
+    <url>
+         <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0100-integrate-sonar-scanner-in-pre-commit/</loc>
+         <lastmod>2026-05-21</lastmod>
+    </url>
+    <url>
          <loc>https://cornerstone.kronosb.com/staging/archeology/</loc>
          <lastmod>2026-05-21</lastmod>
     </url>
