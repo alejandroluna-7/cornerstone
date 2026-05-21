@@ -118,7 +118,7 @@ jobs:
           python-version: "{{ cookiecutter.python_version }}"
 
       - name: Install dependencies
-        run: pip install pytest pytest-cov ruff bandit
+        run: pip install pytest pytest-bdd pytest-cov ruff bandit
 
       - name: Lint
         run: ruff check tools/ tests/

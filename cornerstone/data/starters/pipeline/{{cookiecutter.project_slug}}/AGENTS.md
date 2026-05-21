@@ -46,7 +46,7 @@ cornerstone --mode runtime sync
 | `tests/` | `.agents/skills/software/quality/tdd-developer/SKILL.md` |
 | `docs/` | `.agents/skills/software/quality/` technical-writer |
 | Starting a new pipeline | `.agents/skills/software/quality/tech-lead/SKILL.md` |
-| Writing BDD scenarios | `.agents/skills/software/quality/bdd-writer/SKILL.md` |
+| Writing BDD scenarios | `.agents/skills/software/quality/bdd-writer-greenfield/SKILL.md` |
 | Writing node tests | `.agents/skills/software/quality/tdd-developer/SKILL.md` |
 | Reviewing code | `.agents/skills/software/quality/code-reviewer/SKILL.md` |
 | Pre-merge validation | `.agents/skills/software/quality/qa-validator/SKILL.md` |
@@ -58,7 +58,7 @@ cornerstone --mode runtime sync
 ```
 Story
  ├── 1. tech-lead      → define ACs: "given catalog inputs X, pipeline produces Y"
- ├── 2. bdd-writer     → Gherkin scenario BEFORE any code (tests/features/)
+ ├── 2. bdd-writer-greenfield → Gherkin scenario BEFORE any code (tests/features/)
  ├── 3. tdd-developer  → write failing pytest (RED) using MemoryDataset
  ├── 4. tdd-developer  → implement pure node until green (GREEN + REFACTOR)
  ├── 5. code-reviewer  → verify node purity, no I/O, catalog entries correct

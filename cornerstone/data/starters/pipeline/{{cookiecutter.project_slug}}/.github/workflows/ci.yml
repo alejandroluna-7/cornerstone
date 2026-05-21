@@ -55,7 +55,7 @@ jobs:
         run: pytest tests/integration/ -v -m integration
 
       - name: BDD scenarios
-        run: pytest tests/step_defs/ -v
+        run: pytest tests/features/ tests/step_defs/ -v --tb=short
 
       - name: Full suite with 100% coverage
         run: |

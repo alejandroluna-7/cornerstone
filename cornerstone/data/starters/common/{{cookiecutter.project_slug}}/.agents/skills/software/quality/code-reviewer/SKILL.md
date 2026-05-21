@@ -50,6 +50,29 @@ If it is not trivial, flag it as CRITICAL regardless of the bypass tag.
 
 ---
 
+### Step 0.5 — BDD coverage check (MANDATORY for any `src/` change)
+
+For every source file added or modified under `src/` (or equivalent library path):
+
+1. Check whether a `.feature` file in `tests/features/` covers the changed behavior
+2. Run: `pytest --collect-only tests/features/ -q` — confirm at least one scenario is collected
+3. If new public behavior is introduced (new function, new endpoint, new domain concept)
+   AND no feature file covers it: **flag as CRITICAL**
+
+```
+| # | Category    | Severity | Location        | Finding                              | Recommendation                                      |
+| 1 | BDD-MISSING | CRITICAL | src/<module>.py | New behavior with no BDD scenario    | Write tests/features/<domain>.feature via bdd-writer-greenfield before merging |
+```
+
+**This is a blocker.** A PR that adds new observable behavior without a BDD scenario must not be merged.
+The CI `bdd-gate` job enforces this automatically, but the reviewer is a second line of defence.
+
+**Bypass exception:** If the commit message or diff contains `[skip-bdd]`, note it in the review
+summary. Verify the change is non-behavioral (refactor, rename, docs). If it introduces new
+observable behavior, flag as CRITICAL regardless of the bypass tag.
+
+---
+
 ### Step 1 — Understand the intent
 
 Before finding faults, understand what the code is supposed to do:
