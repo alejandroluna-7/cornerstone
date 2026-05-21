@@ -445,6 +445,14 @@
          <lastmod>2026-05-21</lastmod>
     </url>
     <url>
+         <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0102-vertex-ai-backend-for-issue-triage/</loc>
+         <lastmod>2026-05-21</lastmod>
+    </url>
+    <url>
+         <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0103-bandit-sast-precommit-baseline/</loc>
+         <lastmod>2026-05-21</lastmod>
+    </url>
+    <url>
          <loc>https://cornerstone.kronosb.com/staging/archeology/</loc>
          <lastmod>2026-05-21</lastmod>
     </url>
