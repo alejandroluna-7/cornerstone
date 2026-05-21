@@ -1,8 +1,8 @@
 <!-- [skip-adr] operational documentation — not an architectural decision -->
 # Issue Priorities — Cornerstone
 
-> **Last updated:** 2026-05-20
-> **Total open issues:** 49
+> **Last updated:** 2026-05-21
+> **Total open issues:** 40
 > **Triage method:** see [Framework](#framework) section below
 
 ---
@@ -50,26 +50,13 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 ### #53 — `security: plaintext API token committed in .mcp.json`
 
 - **Labels:** `security`
-- **Status:** Code fixed in commit `63421ad`, but the Hostinger token remains in git history.
+- **Status:** Code fixed in commit `63421ad` (`.mcp.json` now uses `${HOSTINGER_API_TOKEN}`), but the Hostinger token remains in git history.
 - **Why T1:** Every collaborator with `git clone` access can retrieve live infrastructure credentials (DNS, VPS, billing).
 - **Required actions:**
   1. Confirm token has been rotated at Hostinger dashboard → API Tokens
   2. Scrub history with `git filter-repo --path .mcp.json --invert-paths` (or BFG)
   3. Force-push all branches after scrub (coordinate with all collaborators)
   4. Close issue
-
-### #340 — `[pre-mortem FM-07] crisol-register CI silently swallows failures`
-
-- **Labels:** `bug`, `severity:critical`, `pre-mortem`
-- **Status:** Live bug — CI job reports success even when MCP registration fails.
-- **Why T1:** Every MCP CI run since this was introduced has reported a false success. The governance claim "every MCP is registered" cannot be trusted.
-- **Required actions:** Fix error propagation in the `crisol-register` CI job so failures exit non-zero.
-
-### #98 — `ADR gate CI references non-existent tools/check_adr_gate.py`
-
-- **Labels:** `bug`, `urgent`
-- **Status:** Likely already resolved — `cornerstone adr-gate` CLI now exists and passes `--help`. Verify `services/graph-service/.github/workflows/ci.yml` is calling the CLI (not the script), then close.
-- **Why T1:** If still broken, the ADR-First mandate is unenforced in that service — every "ADR-First" claim in AGENTS.md is theater for that CI path.
 
 ---
 
@@ -83,19 +70,9 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 | # | Issue | Why it blocks GA |
 |---|-------|-----------------|
 | **#334** | `[pre-mortem FM-01] CornerStone Server has no deployment artifact` | L0 onboarding is unexecutable without a deployable artifact |
-| **#335** | `[pre-mortem FM-02] Crisol RBAC fine-grained control unimplemented` | Ships a broken security promise — claims per-workspace isolation that doesn't exist |
+| **#335** | `[pre-mortem FM-02] Crisol RBAC fine-grained control unimplemented` | Ships a broken security promise — claims per-workspace isolation that doesn't exist; lives in `crisol-gateway` repo |
 | **#336** | `[pre-mortem FM-03] Knowledge Bridge has no write serialization` | Concurrent agents corrupt the KDB; rare now, catastrophic as adoption grows |
 | **#341** | `[pre-mortem FM-08] v1.x declared closed with load-bearing items open` | Meta-tracking issue — close after all v1.x items below are resolved |
-
-### v1.x milestone cluster
-
-| # | Issue | Note |
-|---|-------|------|
-| **#332** | `[v1.x] Sanitize Starters and Docs of Internal Branding` | Starters cannot ship with DeAcero-specific content in a multi-org framework |
-| **#333** | `[v1.x] Modernize Build System: Migrate to Hatchling` | Required for v1.x build system standard |
-| **#330** | `[v1.x] Set Gemini-2.0-Flash as Default Provider` | Current default is incorrect for v1.x |
-| **#331** | `[v1.x] Generalize Branding: Rename 'deacero-design' to 'brand-design'` | Required for public v1.x generalization |
-| **#100** | `chore: sanitize repo for public release` | Blocks any public sharing or partner demos |
 
 ---
 
@@ -105,14 +82,12 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 
 | # | Issue | Severity | Risk summary |
 |---|-------|----------|-------------|
+| **#340** | `FM-07: crisol-register CI silently swallows failures` | `critical` | Pre-mortem: `continue-on-error: true` on a future crisol-register job means registration gaps are invisible. Fix error propagation when #90 is implemented — add `if: failure()` notification step |
 | **#337** | `FM-04: AgentGateway fork risks upstream drift and unpatched CVEs` | `critical` | Forking upstream means unpatched security exposure accumulates silently over time |
 | **#342** | `FM-09: No threat model (STRIDE/MITRE)` | `critical` | System handles OAuth, JWTs, shell execution — none threat-modeled; required for any compliance posture |
 | **#338** | `FM-05: Eval gate measures self-consistency, not real-world effectiveness` | `critical` | Quality gate gives false confidence; skills could degrade with passing evals |
 | **#339** | `FM-06: Gemini text-embedding-004 is a SPOF for KDB` | `critical` | Single model for all KDB embeddings — model deprecation kills the entire KDB with no fallback |
 | **#346** | `FM-13: Device Flow manual branch exposes API Key on shared terminals` | `major` | Security risk on shared developer machines |
-| **#343** | `FM-10: pre-commit gates require manual install — local quality gates are opt-in` | `major` | Local quality gates only run for devs who remember `pre-commit install` |
-| **#383** | `[SonarQube][MAJOR] suppression comment syntax — check_mermaid.py:11` | `major` | Quick fix; batch with #382 |
-| **#382** | `[SonarQube][MAJOR] suppression comment syntax — check_mermaid.py:34` | `major` | Quick fix; batch with #383 |
 | **#387** | `security(lodge): threat model + webhook signature verification` | `major` | LODGE-specific instantiation of FM-09 (#342); blocks #386 |
 
 ---
@@ -179,9 +154,9 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 
 | Tier | Issues | Count |
 |------|--------|-------|
-| T1 — Act Today | #53, #340, #98 | 3 |
-| T2 — v1.x GA Blockers | #334, #335, #336, #341, #332, #333, #330, #331, #100 | 9 |
-| T3 — Critical Risk Mitigation | #337, #342, #338, #339, #346, #343, #383, #382, #387 | 9 |
+| T1 — Act Today | #53 | 1 |
+| T2 — v1.x GA Blockers | #334, #335, #336, #341 | 4 |
+| T3 — Critical Risk Mitigation | #340, #337, #342, #338, #339, #346, #387 | 7 |
 | T4 — Sprint Backlog | #88–91, #81–86, #377, #369, #344, #345, #347, #323, #385, #386 | 18 |
 | T5 — Exploratory / Minor | #66, #65, #79, #78, #93, #87, #384, #348, #349, #350 | 10 |
-| **Total** | | **49** |
+| **Total** | | **40** |

@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.66.1] — 2026-05-21
+
+- `fix(quality)`: close T3 quick wins — S7632 NOSONAR syntax + pre-commit auto-install (closes #382, #383, #343)
+
 ## [0.66.0] — 2026-05-21
 
 - `feat(quality)`: merge ADR-0095 BDD pipeline enforcement into staging
