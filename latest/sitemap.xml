@@ -37,6 +37,10 @@
          <lastmod>2026-05-21</lastmod>
     </url>
     <url>
+         <loc>https://cornerstone.kronosb.com/latest/priorities/</loc>
+         <lastmod>2026-05-21</lastmod>
+    </url>
+    <url>
          <loc>https://cornerstone.kronosb.com/latest/rtk/</loc>
          <lastmod>2026-05-21</lastmod>
     </url>
@@ -422,6 +426,30 @@
     </url>
     <url>
          <loc>https://cornerstone.kronosb.com/latest/adr/ADR-0098-ci-adr-autosync-to-adrs-branch/</loc>
+         <lastmod>2026-05-21</lastmod>
+    </url>
+    <url>
+         <loc>https://cornerstone.kronosb.com/latest/adr/ADR-0099-remove-md-exemption-from-adr-mandate/</loc>
+         <lastmod>2026-05-21</lastmod>
+    </url>
+    <url>
+         <loc>https://cornerstone.kronosb.com/latest/adr/ADR-0100-integrate-sonar-scanner-in-pre-commit/</loc>
+         <lastmod>2026-05-21</lastmod>
+    </url>
+    <url>
+         <loc>https://cornerstone.kronosb.com/latest/adr/ADR-0101-issue-triage-heartbeat-gh-actions/</loc>
+         <lastmod>2026-05-21</lastmod>
+    </url>
+    <url>
+         <loc>https://cornerstone.kronosb.com/latest/adr/ADR-0102-enforce-gitops-and-lodge-integration-on-project-scaffolding/</loc>
+         <lastmod>2026-05-21</lastmod>
+    </url>
+    <url>
+         <loc>https://cornerstone.kronosb.com/latest/adr/ADR-0102-vertex-ai-backend-for-issue-triage/</loc>
+         <lastmod>2026-05-21</lastmod>
+    </url>
+    <url>
+         <loc>https://cornerstone.kronosb.com/latest/adr/ADR-0103-bandit-sast-precommit-baseline/</loc>
          <lastmod>2026-05-21</lastmod>
     </url>
     <url>
