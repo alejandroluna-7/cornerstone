@@ -2,7 +2,7 @@
 # Issue Priorities — Cornerstone
 
 > **Last updated:** 2026-05-21
-> **Total open issues:** 30 <!-- [skip-adr] updated -->
+> **Total open issues:** 29 <!-- [skip-adr] updated -->
 > **Triage method:** see [Framework](#framework) section below
 
 ---
@@ -43,20 +43,13 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 
 ---
 
-## Tier 1 — Act Today
+## Tier 1 — Act Today <!-- [skip-adr] #53 closed -->
 
-*Live risk. Nothing else ships until T1 is clear.*
+*T1 is clear — no live risks.* <!-- [skip-adr] -->
 
-### #53 — `security: plaintext API token committed in .mcp.json`
+### ~~#53~~ — ~~`security: plaintext API token committed in .mcp.json`~~
 
-- **Labels:** `security`
-- **Status:** Code fixed in commit `63421ad` (`.mcp.json` now uses `${HOSTINGER_API_TOKEN}`), but the Hostinger token remains in git history.
-- **Why T1:** Every collaborator with `git clone` access can retrieve live infrastructure credentials (DNS, VPS, billing).
-- **Required actions:**
-  1. Confirm token has been rotated at Hostinger dashboard → API Tokens
-  2. Scrub history with `git filter-repo --path .mcp.json --invert-paths` (or BFG)
-  3. Force-push all branches after scrub (coordinate with all collaborators)
-  4. Close issue
+✅ **Closed 2026-05-21** — Token rotated at Hostinger. History scrubbed with `git filter-repo --replace-text` across 608 commits; all 26+ branches force-pushed.
 
 ---
 
@@ -156,9 +149,9 @@ LODGE is the server; this repo is the client. Threat model + secret rotation run
 
 | Tier | Issues | Count |
 |------|--------|-------|
-| T1 — Act Today | #53 | 1 |
+| T1 — Act Today | ~~#53~~ | 0 | <!-- [skip-adr] closed -->
 | T2 — v1.x GA Blockers | #334, #335, #336, #341 | 4 |
 | T3 — Critical Risk Mitigation | #337, #345, #338, #339, #340 | 5 | <!-- [skip-adr] #345 promoted from T4 -->
 | T4 — Sprint Backlog | #89–91, #81–86, #377, #347, #323 | 12 |
 | T5 — Exploratory / Minor | #66, #65, #79, #78, #93, #87 | 6 |
-| **Total** | | **30** | <!-- [skip-adr] count after #88, #369 closed -->
+| **Total** | | **29** | <!-- [skip-adr] #53 closed -->
