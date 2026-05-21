@@ -82,10 +82,11 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 
 | # | Issue | Severity | Risk summary |
 |---|-------|----------|-------------|
-| **#338** | `FM-05: Eval gate measures self-consistency, not real-world effectiveness` | `critical` | Quality gate gives false confidence; skills could degrade with passing evals. Fix: external oracle test harness against real-world tasks |
-| **#339** | `FM-06: Gemini text-embedding-004 is a SPOF for KDB` | `critical` | Single model for all embeddings — deprecation kills the KDB. BM25 search survives (per threat model F3-D1). Fix: multi-model fallback |
-| **#337** | `FM-04: AgentGateway fork risks upstream drift and unpatched CVEs` | `critical` | Forking upstream means unpatched security exposure accumulates silently. See threat model F1-E2. **Action:** establish quarterly upstream CVE monitoring cadence |
-| **#340** | `FM-07: crisol-register CI silently swallows failures` | `critical` | **Blocked by #90** — `continue-on-error: true` makes registration gaps invisible. Implement `if: failure()` notification step alongside #90 in the MCP tooling workstream |
+| **#337** | `FM-04: AgentGateway fork risks upstream drift and unpatched CVEs` | `critical` | **No-code fix** — scheduled GH Action diffs upstream AgentGateway weekly; opens issue on drift. Do this standalone. <!-- [skip-adr] triage re-prioritization 2026-05-21 --> |
+| **#345** | `FM-12: No starter upgrade contract` | `major` | **Promoted from T4** — starters changed 3× in 2 weeks. Generated projects diverging now. Fix: `cornerstone upgrade` diff+patch protocol. |
+| **#338** | `FM-05: Eval gate measures self-consistency, not real-world effectiveness` | `critical` | Quality gate gives false confidence; skills could degrade with passing evals. Fix: external oracle test harness against real-world tasks. |
+| **#339** | `FM-06: Gemini text-embedding-004 is a SPOF for KDB` | `critical` | Single model for all embeddings — deprecation kills the KDB. BM25 search survives (per threat model F3-D1). Fix: multi-model fallback. |
+| **#340** | `FM-07: crisol-register CI silently swallows failures` | `critical` | **Unblocked once #90 merges** — `continue-on-error: true` makes registration gaps invisible. Implement `if: failure()` notification step alongside #90. |
 
 ---
 
@@ -104,13 +105,13 @@ LODGE is the server; this repo is the client. Threat model + secret rotation run
 | ~~**#386**~~ | ~~`feat(lodge): GitHub webhook receiver for issue triage`~~ | ✅ Closed — implementation in deagentic/lodge; HMAC-SHA256 spec in lodge#2 |
 | ~~**#344**~~ | ~~`FM-11: Telemetry is fire-and-forget with no buffer`~~ | ✅ Closed — re-filed in deagentic/lodge (telemetry now owned by LODGE server) |
 
-### MCP tooling workstream (left-to-right dependency order)
+### MCP tooling workstream ⬅ do first — #90 unblocks T3 #340
 
 | # | Issue |
 |---|-------|
-| ~~**#88**~~ | ~~`feat(mcp-starter): add mcp-catalog.yaml template + crisol_gateway_url vars`~~ | <!-- [skip-adr] triage update — #88 closed in PR #422 --> ✅ Closed — merged PR #422 (v0.71.0) |
-| **#89** | `feat(cli): implement cornerstone mcp register — idempotent catalog PR` |
-| **#90** | `feat(mcp-starter): add crisol-register CI gate to MCP starter ci.yml` ← implement #340 (T3) alongside this |
+| ~~**#88**~~ | ~~`feat(mcp-starter): add mcp-catalog.yaml template + crisol_gateway_url vars`~~ | ✅ Closed — merged PR #422 (v0.71.0) <!-- [skip-adr] --> |
+| **#89** | `feat(cli): implement cornerstone mcp register — idempotent catalog PR` ← **start here** |
+| **#90** | `feat(mcp-starter): add crisol-register CI gate to MCP starter ci.yml` ← merging this closes T3 #340 |
 | **#91** | `feat(telemetry): emit mcp.registered event on successful gateway registration` |
 
 ### Skill ecosystem workstream (build foundational first)
@@ -129,11 +130,10 @@ LODGE is the server; this repo is the client. Threat model + secret rotation run
 | # | Issue | Notes |
 |---|-------|-------|
 <!-- [skip-adr] triage update — #344 closed, moved to deagentic/lodge -->
-| **#377** | `[Pipeline] POC: Cornerstone ↔ KDB/Keystone integration` | In progress; assigned |
-| ~~**#369**~~ | ~~`feat: integrate sonarqube-mgmt skill from cornerstone-agents`~~ | <!-- [skip-adr] triage update --> ✅ Closed — skill, AGENTS.md row, and ADR-0097 all already in place |
-| **#345** | `FM-12: No starter upgrade contract` | `severity:major` |
-| **#347** | `FM-14: ADR-0063 couples MCP registration to Crisol implementation` | `severity:major` |
-| **#323** | `feat(tests): improve coverage on feature/community-v1-beta branch` | Unassigned |
+| **#377** | `[Pipeline] POC: Cornerstone ↔ KDB/Keystone integration` | In progress; assigned <!-- [skip-adr] --> |
+| ~~**#369**~~ | ~~`feat: integrate sonarqube-mgmt skill from cornerstone-agents`~~ | ✅ Closed — ADR-0097, skill, and AGENTS.md row all in place |
+| **#347** | `FM-14: ADR-0063 couples MCP registration to Crisol implementation` | `severity:major` — review scope after #89 lands; may narrow or close |
+| **#323** | `feat(tests): improve coverage on feature/community-v1-beta branch` | Unassigned; low urgency |
 
 ---
 
@@ -158,7 +158,7 @@ LODGE is the server; this repo is the client. Threat model + secret rotation run
 |------|--------|-------|
 | T1 — Act Today | #53 | 1 |
 | T2 — v1.x GA Blockers | #334, #335, #336, #341 | 4 |
-| T3 — Critical Risk Mitigation | #340, #337, #338, #339 | 4 |
-| T4 — Sprint Backlog | #89–91, #81–86, #377, #345, #347, #323 | 13 | <!-- [skip-adr] #88 and #369 closed -->
+| T3 — Critical Risk Mitigation | #337, #345, #338, #339, #340 | 5 | <!-- [skip-adr] #345 promoted from T4 -->
+| T4 — Sprint Backlog | #89–91, #81–86, #377, #347, #323 | 12 |
 | T5 — Exploratory / Minor | #66, #65, #79, #78, #93, #87 | 6 |
 | **Total** | | **30** | <!-- [skip-adr] count after #88, #369 closed -->
