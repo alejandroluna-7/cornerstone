@@ -2,7 +2,7 @@
 # Issue Priorities — Cornerstone
 
 > **Last updated:** 2026-05-21
-> **Total open issues:** 40
+> **Total open issues:** 38
 > **Triage method:** see [Framework](#framework) section below
 
 ---
@@ -84,11 +84,11 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 |---|-------|----------|-------------|
 | **#340** | `FM-07: crisol-register CI silently swallows failures` | `critical` | Pre-mortem: `continue-on-error: true` on a future crisol-register job means registration gaps are invisible. Fix error propagation when #90 is implemented — add `if: failure()` notification step |
 | **#337** | `FM-04: AgentGateway fork risks upstream drift and unpatched CVEs` | `critical` | Forking upstream means unpatched security exposure accumulates silently over time |
-| **#342** | `FM-09: No threat model (STRIDE/MITRE)` | `critical` | System handles OAuth, JWTs, shell execution — none threat-modeled; required for any compliance posture |
 | **#338** | `FM-05: Eval gate measures self-consistency, not real-world effectiveness` | `critical` | Quality gate gives false confidence; skills could degrade with passing evals |
 | **#339** | `FM-06: Gemini text-embedding-004 is a SPOF for KDB` | `critical` | Single model for all KDB embeddings — model deprecation kills the entire KDB with no fallback |
 | **#346** | `FM-13: Device Flow manual branch exposes API Key on shared terminals` | `major` | Security risk on shared developer machines |
-| **#387** | `security(lodge): threat model + webhook signature verification` | `major` | LODGE-specific instantiation of FM-09 (#342); blocks #386 |
+| ~~**#342**~~ | ~~`FM-09: No threat model (STRIDE/MITRE)`~~ | ~~`critical`~~ | ✅ **Done** — ADR-0104 + `docs/architecture/threat_model.md` (25 STRIDE threats, 4 flows, ATT&CK IDs). Commit `92b3e2f`. |
+| ~~**#387**~~ | ~~`security(lodge): threat model + webhook signature verification`~~ | ~~`major`~~ | ✅ **Done** — `services/lodge/THREATS.md` (12 threats, HMAC-SHA256 spec, acceptance criteria) + `services/lodge/docs/secret-rotation.md`. Commit `92b3e2f`. Implementation in #385/#386. |
 
 ---
 
@@ -156,7 +156,7 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 |------|--------|-------|
 | T1 — Act Today | #53 | 1 |
 | T2 — v1.x GA Blockers | #334, #335, #336, #341 | 4 |
-| T3 — Critical Risk Mitigation | #340, #337, #342, #338, #339, #346, #387 | 7 |
+| T3 — Critical Risk Mitigation | #340, #337, #338, #339, #346 ~~(#342, #387 done)~~ | 5 |
 | T4 — Sprint Backlog | #88–91, #81–86, #377, #369, #344, #345, #347, #323, #385, #386 | 18 |
 | T5 — Exploratory / Minor | #66, #65, #79, #78, #93, #87, #384, #348, #349, #350 | 10 |
-| **Total** | | **40** |
+| **Total** | | **38** |
