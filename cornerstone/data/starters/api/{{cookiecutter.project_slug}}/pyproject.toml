@@ -63,6 +63,8 @@ forbidden_modules = [
     "{{ cookiecutter.package_name }}.server",
 ]
 
+[tool.bandit]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 

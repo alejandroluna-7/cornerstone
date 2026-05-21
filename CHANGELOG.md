@@ -7,9 +7,34 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.64.0] — 2026-05-21 [skip-adr]
+
+- `feat(security)`: add bandit SAST gate to pre-commit baseline (ADR-0103)
+
+## [0.63.0] — 2026-05-20
+
+- `feat(triage)`: switch to Vertex AI credential backend (ADR-0102)
+
+## [0.62.0] — 2026-05-20
+
+- `feat(scaffold)`: enforce gitops and lodge integration on project creation
+
+## [0.61.0] — 2026-05-20
+
+- `feat(lodge)`: add GitHub Actions issue triage heartbeat (ADR-0101)
+
+## [0.60.1] — 2026-05-20
+
+- `test(governance)`: add starter configuration parity gate tests [skip-adr]
+
+## [0.60.0] — 2026-05-20
+
+- `feat(governance)`: enforce ADR gate on .md files and add sonar pre-commit hook (ADR-0099, ADR-0100)
+
 ## [0.59.6] — 2026-05-20
 
 - `fix(quality)`: resolve SonarQube issues #359–367 and fix ADR gate ref (#98)
+- `refactor(starters)`: align template hooks and configs with Gemini CLI best practices [skip-adr]
 
 ## [0.59.5] — 2026-05-19
 

@@ -31,6 +31,13 @@ repos:
           args: ["--max-cognitive-complexity={{cookiecutter.cognitive_complexity_threshold}}", "--select=CCR001"]
           exclude: "^(.venv|venv|__pycache__|dist|build)/"
 
+    - repo: https://github.com/PyCQA/bandit
+      rev: 1.9.4
+      hooks:
+        - id: bandit
+          name: "bandit (SAST)"
+          exclude: "^tests/"
+
     - repo: local
       hooks:
           - id: imports
@@ -53,3 +60,11 @@ repos:
             entry: cornerstone check-mermaid
             files: \.mermaid$
             pass_filenames: true
+
+          - id: sonar-scanner
+            name: "SonarQube Scanner (Manual Local Analysis)"
+            language: system
+            entry: sonar-scanner
+            pass_filenames: false
+            always_run: true
+            stages: [manual]

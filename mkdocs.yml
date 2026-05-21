@@ -113,6 +113,8 @@ nav:
     - "ADR-0071: RTK & Archaeology Caching": adr/ADR-0071-integrate-rtk-and-archaeology-caching-for-token-optimization.md
     - "ADR-0072: Architectural Inconsistencies": adr/ADR-0072-fix-architectural-inconsistencies.md
     - "ADR-0073: v1.x Architecture Promotion": adr/ADR-0073-cornerstone-v1-architecture-promotion.md
+    - "ADR-0101: Issue Triage Heartbeat": adr/ADR-0101-issue-triage-heartbeat-gh-actions.md
+    - "ADR-0102: Vertex AI Triage Backend": adr/ADR-0102-vertex-ai-backend-for-issue-triage.md
   - Knowledge Base:
     - Index: knowledge/index.md
     - Agentic Skill Evolution: knowledge/agentic-skill-evolution.md

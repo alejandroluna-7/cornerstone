@@ -27,6 +27,13 @@ repos:
           - id: debug-statements
             exclude: "^{{cookiecutter.project_slug}}/|^builder/{{cookiecutter.project_slug}}/|^(starters|cornerstone/data/starters)/"
 
+    - repo: https://github.com/PyCQA/bandit
+      rev: 1.9.4
+      hooks:
+        - id: bandit
+          name: "bandit (SAST)"
+          exclude: "^(cornerstone/data/starters/|keystone/|tests/)"
+
     - repo: https://github.com/PyCQA/flake8
       rev: 7.1.0
       hooks:
