@@ -168,21 +168,59 @@ a `cornerstone mcp register` request before relying on those tools in production
 
 ---
 
-## Open Questions
+## Resolved Architecture Decisions
 
-**Q1 — Policy propagation mechanism.**
-When a platform admin approves a registration in Lodge UI, how does Lodge internally
-propagate the routing configuration and RBAC policy? Does Lodge update a local policy
-store, push to a sidecar, or recompute policy at call time from the database? The
-propagation latency and consistency model are not specified in this ADR. This must be
-resolved before the Lodge MCP domain is implemented.
+The following questions were open at the time this ADR was drafted. They are now closed.
 
-**Q2 — Lodge high-availability architecture.**
-Lodge is now on the hot path for all MCP traffic. What is the HA topology? Active-active,
-active-passive, or single-instance with a circuit-breaker at the agent layer? What is
-the SLA target and the blast radius of a Lodge outage? These requirements must be defined
-in a follow-up ADR or as part of the Lodge internal architecture document (`deagentic/lodge`
-ADR series).
+---
+
+### Policy Propagation (was OQ-1)
+
+Lodge evaluates RBAC directly from its policy store on every call. There is no separate
+policy cache and no sidecar propagation step.
+
+- **Approval propagation is eventual.** Once a platform admin approves a registration via
+  Lodge UI, the catalog entry transitions to ACTIVE and all subsequent calls enforce it
+  immediately. The human approval workflow itself may take minutes to hours to complete;
+  that latency is acceptable and by design. There is no technical propagation delay once
+  the admin acts.
+
+- **Revocation propagation is instant.** Revoking a registration removes or disables the
+  catalog entry in the policy store. Lodge reads the policy store on the next incoming call;
+  no cache invalidation step is required. A revocation applied at time T is enforced on the
+  first call received at time T+ε.
+
+- **`cornerstone sync` role is metadata-only.** The sync command pulls catalog metadata
+  (MCP server names, tool signatures, descriptions) to support IDE autocomplete. It does
+  not affect routing or RBAC enforcement. Routing and enforcement are handled exclusively
+  by Lodge at call time. Developers who have not run `cornerstone sync` recently are
+  unaffected in terms of access control; they may only lack local IDE hints.
+
+---
+
+### Lodge High-Availability Topology (was OQ-2)
+
+**Fail-open.** If Lodge is unreachable, MCP tool calls pass through on the last valid
+scoped API tokens held by the agent. Agents continue operating during a Lodge outage.
+
+Trade-off accepted: revocations applied during a Lodge outage window do not take effect
+until Lodge recovers and resumes RBAC evaluation. This was a deliberate choice — agent
+continuity during infrastructure incidents takes priority over revocation latency guarantees,
+given that revocation events are rare and the agent population is small.
+
+**Scale target.** The v1.0 deployment must handle approximately 50 concurrent agents
+(local developer machines plus CI runners combined). This is medium load. A single
+well-provisioned instance is sufficient for v1.0.
+
+**Deployment topology.**
+- Development and staging: Docker Compose (single Lodge container co-located with the
+  agent runtime)
+- Production: Cloud Run (managed, single-region, auto-scaled within one instance class)
+- Lodge does not require a dedicated operations team to maintain at this scale
+
+**Horizontal scaling** is deferred to post-v1.0. When the concurrent agent count grows
+beyond what a single Cloud Run instance can serve with acceptable p99 latency, a
+horizontal scaling ADR will be opened at that time.
 
 ---
 
