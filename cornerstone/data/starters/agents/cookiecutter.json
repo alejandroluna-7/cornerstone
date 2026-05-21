@@ -6,6 +6,7 @@
     "author": "Your Organization",
     "python_version": "3.11",
     "adr_path": "docs/adr",
+    "squit_api_key": "",
     "agentic_telemetry_url": "",
     "enable_rtk": false,
     "_copy_without_render": [
