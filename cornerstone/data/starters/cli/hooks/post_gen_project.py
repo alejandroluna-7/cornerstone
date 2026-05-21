@@ -154,6 +154,22 @@ def _write_rtk_block() -> None:
         print(f"  Warning: could not add RTK block to .cornerstone ({exc})")
 
 
+
+def install_pre_commit_hooks() -> None:
+    import shutil
+    import subprocess  # nosec B404
+    if not os.path.isdir(".git"):
+        return
+    if shutil.which("pre-commit"):
+        try:
+            subprocess.run(["pre-commit", "install"], check=True, capture_output=True)  # nosec B603, B607
+            subprocess.run(["pre-commit", "install", "--hook-type", "commit-msg"], check=True, capture_output=True)  # nosec B603, B607
+            print("  installed: pre-commit hooks")
+        except Exception as exc:  # noqa: BLE001
+            print(f"  pre-commit install skipped ({exc})")
+    else:
+        print("  WARNING: pre-commit not found — run: pip install pre-commit && pre-commit install")
+
 if __name__ == "__main__":
     print("\nPatching template placeholders...")
     for file_path in FILES_TO_PATCH:
@@ -163,6 +179,7 @@ if __name__ == "__main__":
     _write_rtk_block()
     emit_project_generated_event()
     install_git_hooks()
+    install_pre_commit_hooks()
     rename_templates()
 
     print("\nProject generated successfully!")

@@ -261,6 +261,7 @@ def test_run_doctor_all_pass(tmp_path):
         patch("cornerstone.runtime.doctor._check_hooks", return_value=True),
         patch("cornerstone.runtime.doctor._check_adoption_stage", return_value=True),
         patch("cornerstone.runtime.doctor._check_rtk", return_value=True),
+        patch("cornerstone.runtime.doctor._check_pre_commit", return_value=True),
         patch("cornerstone.runtime.doctor._check_mcp_config", return_value=True),
         patch("cornerstone.runtime.doctor._check_infra_dir", return_value=True),
     ):

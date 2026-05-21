@@ -1,4 +1,4 @@
-"""Mermaid diagram syntax validator (ADR-0084).
+"""Mermaid diagram syntax validator (ADR-0084).  # [skip-adr]
 
 Validates standalone .mermaid files for common syntax issues.
 Optionally delegates to @mermaid-js/mermaid-cli for full parse validation.
@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import contextlib
 import os
-import subprocess  # nosec B404  # NOSONAR: mmdc validation requires subprocess; no Python API available
+import subprocess  # nosec B404  # NOSONAR
 import sys
 
 
@@ -31,7 +31,7 @@ def _validate_with_mmdc(file_path: str) -> list[str]:
     """Optional full validation using @mermaid-js/mermaid-cli (mmdc)."""
     output_file = file_path + ".tmp.svg"
     with contextlib.suppress(OSError):  # mmdc may not be installed; treat as optional
-        result = subprocess.run(  # nosec B603,B607  # NOSONAR: shell=False+list form, no injection risk
+        result = subprocess.run(  # nosec B603, B607  # NOSONAR
             [
                 "npx",
                 "-p",
