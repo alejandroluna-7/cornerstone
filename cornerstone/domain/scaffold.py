@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 from pathlib import Path
 
@@ -129,8 +130,11 @@ def scaffold_project(
         import subprocess
         import sys
 
+        _gh_bin = shutil.which("gh") or "gh"
         if (
-            subprocess.run(["gh", "auth", "status"], capture_output=True).returncode
+            subprocess.run(
+                [_gh_bin, "auth", "status"], capture_output=True, check=False
+            ).returncode
             != 0
         ):
             raise RuntimeError(
@@ -174,6 +178,9 @@ def _run_gitops_and_lodge(output_path: Path, starter: str) -> None:
     import urllib.request
     import urllib.error
 
+    _git = shutil.which("git") or "git"
+    _gh = shutil.which("gh") or "gh"
+
     # Read variables
     cfile = output_path / ".cornerstone"
     cvars = {}
@@ -182,11 +189,13 @@ def _run_gitops_and_lodge(output_path: Path, starter: str) -> None:
             cvars = json.load(f).get("cookiecutter_vars", {})
 
     project_slug = cvars.get("project_slug", output_path.name)
+    if not re.match(r"^[a-zA-Z0-9_.-]+$", project_slug):
+        raise ValueError(f"Invalid project slug {project_slug!r}")
     github_username = cvars.get("github_username", "deagentic")
     org = "deacero"
 
     # Initialize Git
-    subprocess.run(["git", "init"], cwd=str(output_path), check=True)
+    subprocess.run([_git, "init"], cwd=str(output_path), check=True)
 
     # Install Hooks
     hooks_dir = output_path / ".git" / "hooks"
@@ -207,44 +216,48 @@ def _run_gitops_and_lodge(output_path: Path, starter: str) -> None:
         )
         commit_msg.chmod(0o755)
 
-    subprocess.run(["git", "add", "."], cwd=str(output_path), check=True)
+    subprocess.run([_git, "add", "."], cwd=str(output_path), check=True)
 
     if (
         subprocess.run(
-            ["git", "config", "user.name"], cwd=str(output_path), capture_output=True
+            [_git, "config", "user.name"],
+            cwd=str(output_path),
+            capture_output=True,
+            check=False,
         ).returncode
         != 0
     ):
         subprocess.run(
-            ["git", "config", "user.name", "Cornerstone Bot"],
+            [_git, "config", "user.name", "Cornerstone Bot"],
             cwd=str(output_path),
             check=True,
         )
     if (
         subprocess.run(
-            ["git", "config", "user.email"], cwd=str(output_path), capture_output=True
+            [_git, "config", "user.email"],
+            cwd=str(output_path),
+            capture_output=True,
+            check=False,
         ).returncode
         != 0
     ):
         subprocess.run(
-            ["git", "config", "user.email", "bot@cornerstone.dev"],
+            [_git, "config", "user.email", "bot@cornerstone.dev"],
             cwd=str(output_path),
             check=True,
         )
 
     subprocess.run(
-        ["git", "commit", "-m", "chore: initial commit (cornerstone scaffold)"],
+        [_git, "commit", "-m", "chore: initial commit (cornerstone scaffold)"],
         cwd=str(output_path),
         check=True,
     )
 
     # Create Remote Repo & Push
     repo_name = f"{github_username}/{project_slug}"
-    # check if repo already exists, maybe?
-    # for safety, if it fails, it prints warning via the try/except in scaffold_project
     subprocess.run(
         [
-            "gh",
+            _gh,
             "repo",
             "create",
             repo_name,
@@ -276,7 +289,7 @@ def _run_gitops_and_lodge(output_path: Path, starter: str) -> None:
             },
         )
         try:
-            with urllib.request.urlopen(req, timeout=5):
+            with urllib.request.urlopen(req, timeout=5):  # nosec B310 — URL from LODGE_URL env var, admin-controlled
                 pass
         except urllib.error.URLError as e:
             print(
