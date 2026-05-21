@@ -8,13 +8,13 @@
       
       
       
-        <link rel="canonical" href="https://cornerstone.kronosb.com/latest/adr/ADR-0102-enforce-gitops-and-lodge-integration-on-project-scaffolding/">
+        <link rel="canonical" href="https://cornerstone.kronosb.com/latest/adr/ADR-0107-branch-protection-as-code/">
       
       
-        <link rel="prev" href="../ADR-0101-issue-triage-heartbeat-gh-actions/">
+        <link rel="prev" href="../ADR-0106-enforce-gitops-and-lodge-integration-on-project-scaffolding/">
       
       
-        <link rel="next" href="../ADR-0102-vertex-ai-backend-for-issue-triage/">
+        <link rel="next" href="../../knowledge/">
       
       
         
@@ -25,7 +25,7 @@
     
     
       
-        <title>ADR-0102: Enforce gitops and lodge integration on project scaffolding - Cornerstone Agentic CI</title>
+        <title>ADR-0107: Branch protection as code - Cornerstone Agentic CI</title>
       
     
     
@@ -66,7 +66,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#adr-0102-enforce-gitops-and-lodge-integration-on-project-scaffolding" class="md-skip">
+        <a href="#adr-0107-branch-protection-as-code-via-provision-githubyml" class="md-skip">
           Skip to content
         </a>
       
@@ -104,7 +104,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              ADR-0102: Enforce gitops and lodge integration on project scaffolding
+              ADR-0107: Branch protection as code
             
           </span>
         </div>
@@ -1204,6 +1204,20 @@
       
         
           
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
         
       
         
@@ -4152,34 +4166,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0095-ci-cornerstone-command-path/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ADR-0095: Ci cornerstone command path
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../ADR-0097-sonarqube-mgmt-skill-integration/" class="md-nav__link">
         
   
@@ -4317,214 +4303,6 @@
                 
   
   
-    
-  
-  
-  
-    <li class="md-nav__item md-nav__item--active">
-      
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-      
-      
-        
-      
-      
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ADR-0102: Enforce gitops and lodge integration on project scaffolding
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <a href="./" class="md-nav__link md-nav__link--active">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ADR-0102: Enforce gitops and lodge integration on project scaffolding
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#context" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Context
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#decision" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Decision
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#decision-drivers" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Decision Drivers
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#considered-options" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Considered Options
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#decision-outcome" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Decision Outcome
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Decision Outcome">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#positive-consequences" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Positive Consequences
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#negative-consequences" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Negative Consequences
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#pros-and-cons-of-the-options" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Pros and Cons of the Options
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Pros and Cons of the Options">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#option-1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        [option 1]
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#option-2" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        [option 2]
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#links" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Links
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
   
   
     <li class="md-nav__item">
@@ -4572,6 +4350,276 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0104-stride-threat-modeling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0104: Stride threat modeling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0105-ci-cornerstone-command-path/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0105: Ci cornerstone command path
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0106-enforce-gitops-and-lodge-integration-on-project-scaffolding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0106: Enforce gitops and lodge integration on project scaffolding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0107: Branch protection as code
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0107: Branch protection as code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#context-and-problem-statement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context and Problem Statement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Decision">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-add-provision-githubyml-to-every-starter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Add provision-github.yml to every starter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-fix-sonarqube-job-condition-in-all-starters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Fix sonarqube job condition in all starters
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#consequences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consequences
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Consequences">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#positive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Positive
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#negative" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Negative
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#neutral" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Neutral
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alternatives-considered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alternatives Considered
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
     </li>
   
 
@@ -6432,6 +6480,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../ADR-0095-bdd-pipeline-enforcement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0095: Bdd pipeline enforcement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../ADR-0101-issue-triage-heartbeat-gh-actions/" class="md-nav__link">
         
   
@@ -6476,6 +6552,276 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0104-stride-threat-modeling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0104: Stride threat modeling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0105-ci-cornerstone-command-path/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0105: Ci cornerstone command path
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0106-enforce-gitops-and-lodge-integration-on-project-scaffolding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0106: Enforce gitops and lodge integration on project scaffolding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0107: Branch protection as code
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0107: Branch protection as code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#context-and-problem-statement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context and Problem Statement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Decision">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-add-provision-githubyml-to-every-starter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Add provision-github.yml to every starter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-fix-sonarqube-job-condition-in-all-starters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Fix sonarqube job condition in all starters
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#consequences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consequences
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Consequences">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#positive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Positive
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#negative" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Negative
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#neutral" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Neutral
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alternatives-considered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alternatives Considered
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
     </li>
   
 
@@ -6954,10 +7300,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#context" class="md-nav__link">
+  <a href="#context-and-problem-statement" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Context
+        Context and Problem Statement
       
     </span>
   </a>
@@ -6973,47 +7319,14 @@
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#decision-drivers" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Decision Drivers
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#considered-options" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Considered Options
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#decision-outcome" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Decision Outcome
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Decision Outcome">
+    <nav class="md-nav" aria-label="Decision">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#positive-consequences" class="md-nav__link">
+  <a href="#1-add-provision-githubyml-to-every-starter" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Positive Consequences
+        1. Add provision-github.yml to every starter
       
     </span>
   </a>
@@ -7021,10 +7334,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#negative-consequences" class="md-nav__link">
+  <a href="#2-fix-sonarqube-job-condition-in-all-starters" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Negative Consequences
+        2. Fix sonarqube job condition in all starters
       
     </span>
   </a>
@@ -7037,22 +7350,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#pros-and-cons-of-the-options" class="md-nav__link">
+  <a href="#consequences" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Pros and Cons of the Options
+        Consequences
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Pros and Cons of the Options">
+    <nav class="md-nav" aria-label="Consequences">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#option-1" class="md-nav__link">
+  <a href="#positive" class="md-nav__link">
     <span class="md-ellipsis">
       
-        [option 1]
+        Positive
       
     </span>
   </a>
@@ -7060,10 +7373,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#option-2" class="md-nav__link">
+  <a href="#negative" class="md-nav__link">
     <span class="md-ellipsis">
       
-        [option 2]
+        Negative
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#neutral" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Neutral
       
     </span>
   </a>
@@ -7076,10 +7400,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#links" class="md-nav__link">
+  <a href="#alternatives-considered" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Links
+        Alternatives Considered
       
     </span>
   </a>
@@ -7103,69 +7427,114 @@
 
 
 
-<h1 id="adr-0102-enforce-gitops-and-lodge-integration-on-project-scaffolding">ADR-0102: Enforce GitOps and LODGE integration on project scaffolding</h1>
+<h1 id="adr-0107-branch-protection-as-code-via-provision-githubyml">ADR-0107 — Branch Protection as Code via <code>provision-github.yml</code></h1>
 <p><strong>Status:</strong> Accepted
-<strong>Deciders:</strong>
-<strong>Date:</strong> 2026-05-20
-<strong>Technical Story:</strong></p>
+<strong>Date:</strong> 2026-05-21
+<strong>Deciders:</strong> jalban-ext@deacero.com</p>
 <hr />
-<h2 id="context">Context</h2>
-<p>Cornerstone projects scaffolded via <code>cornerstone new</code> historically relied on the developer to manually invoke <code>bash tools/install_hooks.sh</code> to initialize Git and install the mandatory GitOps pre-commit hooks (including the ADR gate). This manual step was frequently skipped or forgotten (e.g., in LODGE), leaving new repositories unversioned and un-gated from second zero. Furthermore, there was no automated lifecycle step linking the newly created project to the LODGE central registry or to GitHub.</p>
+<h2 id="context-and-problem-statement">Context and Problem Statement</h2>
+<p>Cornerstone starters enforce Gitflow discipline at the <strong>CI job level</strong> (the <code>gitflow-gate</code> job validates
+branch names on every PR). However, nothing prevents a developer from pushing directly to <code>master</code> —
+the gate only fires on <code>pull_request</code> events, so a direct push bypasses it entirely.</p>
+<p>Observed failure mode: during the lodge integration session, all hotfixes were pushed directly to
+<code>master</code>, skipping the Gitflow Gate entirely. The gate was present but unenforced because no branch
+protection rule required a PR.</p>
+<p>A secondary bug was also identified: all starters that include the SonarQube job used
+<code>if: ${{ secrets.SONAR_TOKEN != '' }}</code> at <strong>job level</strong>. GitHub Actions does not expose <code>secrets.*</code>
+in job-level <code>if</code> conditions (only in step <code>env:</code> blocks). This caused the sonarqube job to fail
+immediately after first scaffolding.</p>
 <hr />
 <h2 id="decision">Decision</h2>
-<p>We have updated the <code>cornerstone.domain.scaffold.scaffold_project</code> execution path to strictly automate the entire project initialization lifecycle:
-1. <strong>Pre-flight Checks</strong>: Verify <code>gh auth status</code> before scaffolding to ensure remote repository creation won't fail.
-2. <strong>GitOps Enforced</strong>: Automatically run <code>git init</code>, natively inject the <code>commit-msg</code> ADR gate hook (bypassing bash OS constraints), and execute the initial commit.
-3. <strong>GitHub Push</strong>: Utilize the GitHub CLI (<code>gh repo create --push</code>) to seamlessly generate the remote repository.
-4. <strong>LODGE Registration</strong>: Transmit the new project's metadata to the LODGE <code>/api/v1/projects</code> registry using standard environment variables (<code>LODGE_URL</code>, <code>LODGE_API_KEY</code>).</p>
+<h3 id="1-add-provision-githubyml-to-every-starter">1. Add <code>provision-github.yml</code> to every starter</h3>
+<p>Each starter gets a <code>.github/workflows/provision-github.yml</code> workflow with:</p>
+<ul>
+<li><strong>Trigger:</strong> <code>workflow_dispatch</code> (manually invoked by the project owner after initial repo creation)</li>
+<li><strong>Permissions:</strong> <code>administration: write</code> + <code>contents: write</code></li>
+<li><strong>Steps:</strong></li>
+<li>Create the <code>staging</code> branch from <code>master</code> if it does not already exist</li>
+<li>Apply branch protection to <code>master</code> via <code>gh api</code> requiring:<ul>
+<li>PRs before merging (no direct pushes)</li>
+<li>All relevant CI status checks must pass</li>
+<li>Enforce for admins (<code>enforce_admins: true</code>)</li>
+</ul>
+</li>
+</ul>
+<p>Required checks per starter:</p>
+<table>
+<thead>
+<tr>
+<th>Starter</th>
+<th>Required check names</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>base</code></td>
+<td><code>Gitflow Gate</code>, <code>Semver Gate</code>, <code>Commit Gate</code>, <code>BDD Gate — src changes require feature files</code>, <code>Test &amp; Lint</code></td>
+</tr>
+<tr>
+<td><code>api</code></td>
+<td><code>Gitflow Gate</code>, <code>Semver Gate</code>, <code>Commit Gate</code>, <code>BDD Gate — src changes require feature files</code>, <code>test</code></td>
+</tr>
+<tr>
+<td><code>cli</code></td>
+<td><code>Gitflow Gate</code>, <code>Semver Gate</code>, <code>Commit Gate</code>, <code>BDD Gate — src changes require feature files</code>, <code>test</code></td>
+</tr>
+<tr>
+<td><code>mcp</code></td>
+<td><code>Gitflow Gate</code>, <code>Semver Gate</code>, <code>Commit Gate</code>, <code>BDD Gate — src changes require feature files</code>, <code>test</code></td>
+</tr>
+<tr>
+<td><code>rtk</code></td>
+<td><code>Gitflow Gate</code>, <code>Semver Gate</code>, <code>Commit Gate</code>, <code>Test &amp; Lint</code></td>
+</tr>
+<tr>
+<td><code>agents</code></td>
+<td><code>Policy Gates — ADR, Gitflow, Atomic Commits</code></td>
+</tr>
+<tr>
+<td><code>pipeline</code></td>
+<td><code>Quality gates</code></td>
+</tr>
+<tr>
+<td><code>archaeology</code></td>
+<td><code>Gitflow Gate</code>, <code>Semver Gate</code>, <code>Commit Gate</code>, <code>Test &amp; Lint</code></td>
+</tr>
+</tbody>
+</table>
+<p>SonarQube is intentionally <strong>not</strong> a required check — it is optional infrastructure.</p>
+<h3 id="2-fix-sonarqube-job-condition-in-all-starters">2. Fix sonarqube job condition in all starters</h3>
+<p>Replace <code>if: ${{ secrets.SONAR_TOKEN != '' }}</code> (job level — invalid) with
+<code>if: ${{ vars.SONAR_HOST_URL != '' }}</code> (vars are accessible at job level), and move the
+token presence check inside the first step using <code>$GITHUB_OUTPUT</code> to gate the remaining steps.</p>
 <hr />
-<h2 id="decision-drivers">Decision Drivers</h2>
+<h2 id="consequences">Consequences</h2>
+<h3 id="positive">Positive</h3>
 <ul>
-<li>[driver 1, e.g., a force, facing concern, constraint]</li>
-<li>[driver 2]</li>
-<li>...</li>
+<li>Direct pushes to <code>master</code> are blocked by GitHub branch protection — the Gitflow Gate is now enforceable</li>
+<li>SonarQube job no longer crashes on newly scaffolded repos without a token configured</li>
+<li>Branch protection is provisioned as code, version-controlled in the repo itself</li>
+</ul>
+<h3 id="negative">Negative</h3>
+<ul>
+<li>First-time setup requires running the <code>provision-github.yml</code> workflow manually (or equivalent <code>gh api</code> calls)</li>
+<li>Requires <code>administration: write</code> permission on the repo's Actions token; organizations with strict
+  permission policies may need to grant this explicitly</li>
+</ul>
+<h3 id="neutral">Neutral</h3>
+<ul>
+<li><code>required_approving_review_count: 0</code> by default; teams that want peer review must change this in their settings</li>
 </ul>
 <hr />
-<h2 id="considered-options">Considered Options</h2>
-<ul>
-<li>[option 1]</li>
-<li>[option 2]</li>
-<li>[option 3]</li>
-<li>...</li>
-</ul>
-<hr />
-<h2 id="decision-outcome">Decision Outcome</h2>
-<p><strong>Chosen option:</strong> "[option N]", because [justification — which driver it satisfies, why alternatives were rejected].</p>
-<h3 id="positive-consequences">Positive Consequences</h3>
-<ul>
-<li>[improvement, follow-up decision enabled, risk removed, ...]</li>
-<li>...</li>
-</ul>
-<h3 id="negative-consequences">Negative Consequences</h3>
-<ul>
-<li>[trade-off accepted, follow-up required, risk introduced, ...]</li>
-<li>...</li>
-</ul>
-<hr />
-<h2 id="pros-and-cons-of-the-options">Pros and Cons of the Options</h2>
-<h3 id="option-1">[option 1]</h3>
-<p>[example | description | pointer to more information]</p>
-<ul>
-<li>Good, because [argument a]</li>
-<li>Good, because [argument b]</li>
-<li>Bad, because [argument c]</li>
-</ul>
-<h3 id="option-2">[option 2]</h3>
-<p>[example | description | pointer to more information]</p>
-<ul>
-<li>Good, because [argument a]</li>
-<li>Bad, because [argument b]</li>
-</ul>
-<hr />
-<h2 id="links">Links</h2>
-<ul>
-<li>[Link type] [Link to ADR or external reference]</li>
-</ul>
+<h2 id="alternatives-considered">Alternatives Considered</h2>
+<ol>
+<li><strong>Provision via <code>post_gen_project.py</code> hook</strong> — Rejected. The hook runs locally before the GitHub
+   repo exists; <code>gh api</code> calls for branch protection would fail.</li>
+<li><strong>Require a PAT secret</strong> — Rejected for the default case. <code>GITHUB_TOKEN</code> with
+   <code>administration: write</code> is sufficient and avoids secret management overhead.</li>
+<li><strong>Centralized provisioning via cornerstone CLI</strong> — Deferred. A future <code>cornerstone provision</code> command
+   could drive this programmatically, but a self-contained workflow is simpler and more portable.</li>
+</ol>
 
 
 

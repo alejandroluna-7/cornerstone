@@ -421,10 +421,6 @@
          <lastmod>2026-05-21</lastmod>
     </url>
     <url>
-         <loc>https://cornerstone.kronosb.com/latest/adr/ADR-0095-ci-cornerstone-command-path/</loc>
-         <lastmod>2026-05-21</lastmod>
-    </url>
-    <url>
          <loc>https://cornerstone.kronosb.com/latest/adr/ADR-0097-sonarqube-mgmt-skill-integration/</loc>
          <lastmod>2026-05-21</lastmod>
     </url>
@@ -445,10 +441,6 @@
          <lastmod>2026-05-21</lastmod>
     </url>
     <url>
-         <loc>https://cornerstone.kronosb.com/latest/adr/ADR-0102-enforce-gitops-and-lodge-integration-on-project-scaffolding/</loc>
-         <lastmod>2026-05-21</lastmod>
-    </url>
-    <url>
          <loc>https://cornerstone.kronosb.com/latest/adr/ADR-0102-vertex-ai-backend-for-issue-triage/</loc>
          <lastmod>2026-05-21</lastmod>
     </url>
@@ -457,7 +449,27 @@
          <lastmod>2026-05-21</lastmod>
     </url>
     <url>
+         <loc>https://cornerstone.kronosb.com/latest/adr/ADR-0104-stride-threat-modeling/</loc>
+         <lastmod>2026-05-21</lastmod>
+    </url>
+    <url>
+         <loc>https://cornerstone.kronosb.com/latest/adr/ADR-0105-ci-cornerstone-command-path/</loc>
+         <lastmod>2026-05-21</lastmod>
+    </url>
+    <url>
+         <loc>https://cornerstone.kronosb.com/latest/adr/ADR-0106-enforce-gitops-and-lodge-integration-on-project-scaffolding/</loc>
+         <lastmod>2026-05-21</lastmod>
+    </url>
+    <url>
+         <loc>https://cornerstone.kronosb.com/latest/adr/ADR-0107-branch-protection-as-code/</loc>
+         <lastmod>2026-05-21</lastmod>
+    </url>
+    <url>
          <loc>https://cornerstone.kronosb.com/latest/archeology/</loc>
+         <lastmod>2026-05-21</lastmod>
+    </url>
+    <url>
+         <loc>https://cornerstone.kronosb.com/latest/architecture/threat_model/</loc>
          <lastmod>2026-05-21</lastmod>
     </url>
     <url>

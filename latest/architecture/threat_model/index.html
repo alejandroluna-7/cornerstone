@@ -8,13 +8,9 @@
       
       
       
-        <link rel="canonical" href="https://cornerstone.kronosb.com/latest/adr/ADR-0095-ci-cornerstone-command-path/">
+        <link rel="canonical" href="https://cornerstone.kronosb.com/latest/architecture/threat_model/">
       
       
-        <link rel="prev" href="../ADR-0095-bdd-pipeline-enforcement/">
-      
-      
-        <link rel="next" href="../ADR-0097-sonarqube-mgmt-skill-integration/">
       
       
         
@@ -25,7 +21,7 @@
     
     
       
-        <title>ADR-0095: Ci cornerstone command path - Cornerstone Agentic CI</title>
+        <title>Threat model - Cornerstone Agentic CI</title>
       
     
     
@@ -66,7 +62,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#adr-0095-use-path-resolved-cornerstone-in-ci-workflow-steps" class="md-skip">
+        <a href="#cornerstone-threat-model-stride-analysis" class="md-skip">
           Skip to content
         </a>
       
@@ -104,7 +100,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              ADR-0095: Ci cornerstone command path
+              Threat model
             
           </span>
         </div>
@@ -408,13 +404,11 @@
   
   
   
-    
-  
   
     
     
-      <li class="md-tabs__item md-tabs__item--active">
-        <a href="../" class="md-tabs__link">
+      <li class="md-tabs__item">
+        <a href="../../adr/" class="md-tabs__link">
           
   
   
@@ -776,7 +770,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../architecture/cli_dual_mode.mermaid" class="md-nav__link">
+      <a href="../cli_dual_mode.mermaid" class="md-nav__link">
         
   
   
@@ -804,7 +798,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../architecture/governance_gates.mermaid" class="md-nav__link">
+      <a href="../governance_gates.mermaid" class="md-nav__link">
         
   
   
@@ -832,7 +826,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../architecture/gitops_deployment.mermaid" class="md-nav__link">
+      <a href="../gitops_deployment.mermaid" class="md-nav__link">
         
   
   
@@ -860,7 +854,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../architecture/telemetry_pipeline.mermaid" class="md-nav__link">
+      <a href="../telemetry_pipeline.mermaid" class="md-nav__link">
         
   
   
@@ -888,7 +882,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../architecture/archaeology_pipeline.mermaid" class="md-nav__link">
+      <a href="../archaeology_pipeline.mermaid" class="md-nav__link">
         
   
   
@@ -916,7 +910,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../architecture/tdd_bdd_forward.mermaid" class="md-nav__link">
+      <a href="../tdd_bdd_forward.mermaid" class="md-nav__link">
         
   
   
@@ -944,7 +938,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../architecture/starter_inheritance.mermaid" class="md-nav__link">
+      <a href="../starter_inheritance.mermaid" class="md-nav__link">
         
   
   
@@ -972,7 +966,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../architecture/skills_sync_eval_gate.mermaid" class="md-nav__link">
+      <a href="../skills_sync_eval_gate.mermaid" class="md-nav__link">
         
   
   
@@ -1000,7 +994,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../architecture/learning_protocol_kdb.mermaid" class="md-nav__link">
+      <a href="../learning_protocol_kdb.mermaid" class="md-nav__link">
         
   
   
@@ -1028,7 +1022,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../architecture/crisol_gateway.mermaid" class="md-nav__link">
+      <a href="../crisol_gateway.mermaid" class="md-nav__link">
         
   
   
@@ -1195,8 +1189,6 @@
       
   
   
-    
-  
   
   
     
@@ -1542,25 +1534,36 @@
       
         
       
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
       
-        
-        
-      
       
     
     
-    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../" class="md-nav__link ">
+            <a href="../../adr/" class="md-nav__link ">
               
   
   
@@ -1578,13 +1581,13 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_13" id="__nav_13_label" tabindex="">
+              <label class="md-nav__link " for="__nav_13" id="__nav_13_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="true">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_13">
             <span class="md-nav__icon md-icon"></span>
             
@@ -1604,7 +1607,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0001-observability-system/" class="md-nav__link">
+      <a href="../../adr/ADR-0001-observability-system/" class="md-nav__link">
         
   
   
@@ -1632,7 +1635,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0002-postgresql-jsonb-event-schema/" class="md-nav__link">
+      <a href="../../adr/ADR-0002-postgresql-jsonb-event-schema/" class="md-nav__link">
         
   
   
@@ -1660,7 +1663,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0003-opt-in-telemetry-via-env-var/" class="md-nav__link">
+      <a href="../../adr/ADR-0003-opt-in-telemetry-via-env-var/" class="md-nav__link">
         
   
   
@@ -1688,7 +1691,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0004-project-level-claude-settings/" class="md-nav__link">
+      <a href="../../adr/ADR-0004-project-level-claude-settings/" class="md-nav__link">
         
   
   
@@ -1716,7 +1719,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0005-session-start-skill-sync/" class="md-nav__link">
+      <a href="../../adr/ADR-0005-session-start-skill-sync/" class="md-nav__link">
         
   
   
@@ -1744,7 +1747,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0006-env-scaffold-and-secrets-at-generation-time/" class="md-nav__link">
+      <a href="../../adr/ADR-0006-env-scaffold-and-secrets-at-generation-time/" class="md-nav__link">
         
   
   
@@ -1772,7 +1775,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0007-owasp-cicd-security-posture/" class="md-nav__link">
+      <a href="../../adr/ADR-0007-owasp-cicd-security-posture/" class="md-nav__link">
         
   
   
@@ -1800,7 +1803,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0008-stitch-skills-replace-ux-expert/" class="md-nav__link">
+      <a href="../../adr/ADR-0008-stitch-skills-replace-ux-expert/" class="md-nav__link">
         
   
   
@@ -1828,7 +1831,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0009-problem-intake-skill/" class="md-nav__link">
+      <a href="../../adr/ADR-0009-problem-intake-skill/" class="md-nav__link">
         
   
   
@@ -1856,7 +1859,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0010-graph-service-centralized-mcp/" class="md-nav__link">
+      <a href="../../adr/ADR-0010-graph-service-centralized-mcp/" class="md-nav__link">
         
   
   
@@ -1884,7 +1887,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0011-cornerstone-builder-spec-driven-pipeline/" class="md-nav__link">
+      <a href="../../adr/ADR-0011-cornerstone-builder-spec-driven-pipeline/" class="md-nav__link">
         
   
   
@@ -1912,7 +1915,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0012-characterization-tester-skill/" class="md-nav__link">
+      <a href="../../adr/ADR-0012-characterization-tester-skill/" class="md-nav__link">
         
   
   
@@ -1940,7 +1943,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0013-hexagonal-architecture-standard/" class="md-nav__link">
+      <a href="../../adr/ADR-0013-hexagonal-architecture-standard/" class="md-nav__link">
         
   
   
@@ -1968,7 +1971,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0014-atomic-commit-policy/" class="md-nav__link">
+      <a href="../../adr/ADR-0014-atomic-commit-policy/" class="md-nav__link">
         
   
   
@@ -1996,7 +1999,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0015-kubernetes-ecosystem-environments/" class="md-nav__link">
+      <a href="../../adr/ADR-0015-kubernetes-ecosystem-environments/" class="md-nav__link">
         
   
   
@@ -2024,7 +2027,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0016-cornerstone-status-command/" class="md-nav__link">
+      <a href="../../adr/ADR-0016-cornerstone-status-command/" class="md-nav__link">
         
   
   
@@ -2052,7 +2055,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0017-root-pyproject-toml-dependency-management/" class="md-nav__link">
+      <a href="../../adr/ADR-0017-root-pyproject-toml-dependency-management/" class="md-nav__link">
         
   
   
@@ -2080,7 +2083,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0018-mkdocs-and-technical-writer/" class="md-nav__link">
+      <a href="../../adr/ADR-0018-mkdocs-and-technical-writer/" class="md-nav__link">
         
   
   
@@ -2108,7 +2111,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0019-swarm-e2e-evaluations/" class="md-nav__link">
+      <a href="../../adr/ADR-0019-swarm-e2e-evaluations/" class="md-nav__link">
         
   
   
@@ -2136,7 +2139,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0020-agentic-semantic-versioning/" class="md-nav__link">
+      <a href="../../adr/ADR-0020-agentic-semantic-versioning/" class="md-nav__link">
         
   
   
@@ -2164,7 +2167,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0021-skill-files-as-executable-prompt-logic/" class="md-nav__link">
+      <a href="../../adr/ADR-0021-skill-files-as-executable-prompt-logic/" class="md-nav__link">
         
   
   
@@ -2192,7 +2195,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0022-cognitive-complexity-gate/" class="md-nav__link">
+      <a href="../../adr/ADR-0022-cognitive-complexity-gate/" class="md-nav__link">
         
   
   
@@ -2220,7 +2223,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0023-services-as-reference-implementations/" class="md-nav__link">
+      <a href="../../adr/ADR-0023-services-as-reference-implementations/" class="md-nav__link">
         
   
   
@@ -2248,7 +2251,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0024-cornerstone-starters-system/" class="md-nav__link">
+      <a href="../../adr/ADR-0024-cornerstone-starters-system/" class="md-nav__link">
         
   
   
@@ -2276,7 +2279,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0025-cornerstone-pip-first-dual-mode-cli/" class="md-nav__link">
+      <a href="../../adr/ADR-0025-cornerstone-pip-first-dual-mode-cli/" class="md-nav__link">
         
   
   
@@ -2304,7 +2307,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0026-cornerstone-cli-implementation-plan/" class="md-nav__link">
+      <a href="../../adr/ADR-0026-cornerstone-cli-implementation-plan/" class="md-nav__link">
         
   
   
@@ -2332,7 +2335,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0027-sonarqube-self-hosted-quality-gate/" class="md-nav__link">
+      <a href="../../adr/ADR-0027-sonarqube-self-hosted-quality-gate/" class="md-nav__link">
         
   
   
@@ -2360,7 +2363,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0028-cornerstone-eval-command/" class="md-nav__link">
+      <a href="../../adr/ADR-0028-cornerstone-eval-command/" class="md-nav__link">
         
   
   
@@ -2388,7 +2391,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0029-composable-capability-agents-repo/" class="md-nav__link">
+      <a href="../../adr/ADR-0029-composable-capability-agents-repo/" class="md-nav__link">
         
   
   
@@ -2416,7 +2419,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0030-agentic-skill-evolution/" class="md-nav__link">
+      <a href="../../adr/ADR-0030-agentic-skill-evolution/" class="md-nav__link">
         
   
   
@@ -2444,7 +2447,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0031-composable-capabilities-cli-migration/" class="md-nav__link">
+      <a href="../../adr/ADR-0031-composable-capabilities-cli-migration/" class="md-nav__link">
         
   
   
@@ -2472,7 +2475,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0032-adr-management-workflow-tool/" class="md-nav__link">
+      <a href="../../adr/ADR-0032-adr-management-workflow-tool/" class="md-nav__link">
         
   
   
@@ -2500,7 +2503,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0033-cornerstone-doctor-and-update/" class="md-nav__link">
+      <a href="../../adr/ADR-0033-cornerstone-doctor-and-update/" class="md-nav__link">
         
   
   
@@ -2528,7 +2531,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0035-common-template-inheritance/" class="md-nav__link">
+      <a href="../../adr/ADR-0035-common-template-inheritance/" class="md-nav__link">
         
   
   
@@ -2556,7 +2559,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0036-github-branch-strategy/" class="md-nav__link">
+      <a href="../../adr/ADR-0036-github-branch-strategy/" class="md-nav__link">
         
   
   
@@ -2584,7 +2587,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0038-ruflo-integration/" class="md-nav__link">
+      <a href="../../adr/ADR-0038-ruflo-integration/" class="md-nav__link">
         
   
   
@@ -2612,7 +2615,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0039-tdd-bdd-dream-team-and-archaeology-starter/" class="md-nav__link">
+      <a href="../../adr/ADR-0039-tdd-bdd-dream-team-and-archaeology-starter/" class="md-nav__link">
         
   
   
@@ -2640,7 +2643,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0040-pipeline-starter/" class="md-nav__link">
+      <a href="../../adr/ADR-0040-pipeline-starter/" class="md-nav__link">
         
   
   
@@ -2668,7 +2671,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0041-cookiecutter-creator-skill/" class="md-nav__link">
+      <a href="../../adr/ADR-0041-cookiecutter-creator-skill/" class="md-nav__link">
         
   
   
@@ -2696,7 +2699,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0042-mcp-server-security-standards/" class="md-nav__link">
+      <a href="../../adr/ADR-0042-mcp-server-security-standards/" class="md-nav__link">
         
   
   
@@ -2724,7 +2727,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0043-removal-of-deprecated-artifacts/" class="md-nav__link">
+      <a href="../../adr/ADR-0043-removal-of-deprecated-artifacts/" class="md-nav__link">
         
   
   
@@ -2752,7 +2755,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0044-doctor-hooks-check/" class="md-nav__link">
+      <a href="../../adr/ADR-0044-doctor-hooks-check/" class="md-nav__link">
         
   
   
@@ -2780,7 +2783,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0045-externalize-reference-implementations/" class="md-nav__link">
+      <a href="../../adr/ADR-0045-externalize-reference-implementations/" class="md-nav__link">
         
   
   
@@ -2808,7 +2811,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0046-status-doctor-alignment/" class="md-nav__link">
+      <a href="../../adr/ADR-0046-status-doctor-alignment/" class="md-nav__link">
         
   
   
@@ -2836,7 +2839,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0047-agent-gitops-gate/" class="md-nav__link">
+      <a href="../../adr/ADR-0047-agent-gitops-gate/" class="md-nav__link">
         
   
   
@@ -2864,7 +2867,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0048-gemini-hook-storm/" class="md-nav__link">
+      <a href="../../adr/ADR-0048-gemini-hook-storm/" class="md-nav__link">
         
   
   
@@ -2892,7 +2895,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0049-templates-as-governance-delivery-vehicle/" class="md-nav__link">
+      <a href="../../adr/ADR-0049-templates-as-governance-delivery-vehicle/" class="md-nav__link">
         
   
   
@@ -2920,7 +2923,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0050-policy-gate-parity-across-starters/" class="md-nav__link">
+      <a href="../../adr/ADR-0050-policy-gate-parity-across-starters/" class="md-nav__link">
         
   
   
@@ -2948,7 +2951,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0051-sonarqube-multi-tool-standard-for-starters/" class="md-nav__link">
+      <a href="../../adr/ADR-0051-sonarqube-multi-tool-standard-for-starters/" class="md-nav__link">
         
   
   
@@ -2976,7 +2979,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0052-agentic-toolkit-parity-across-starters/" class="md-nav__link">
+      <a href="../../adr/ADR-0052-agentic-toolkit-parity-across-starters/" class="md-nav__link">
         
   
   
@@ -3004,7 +3007,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0053-configurable-agent-provider/" class="md-nav__link">
+      <a href="../../adr/ADR-0053-configurable-agent-provider/" class="md-nav__link">
         
   
   
@@ -3032,7 +3035,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0054-agents-starter-for-skill-repositories/" class="md-nav__link">
+      <a href="../../adr/ADR-0054-agents-starter-for-skill-repositories/" class="md-nav__link">
         
   
   
@@ -3060,7 +3063,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0055-cornerstone-adopt-brownfield-migration/" class="md-nav__link">
+      <a href="../../adr/ADR-0055-cornerstone-adopt-brownfield-migration/" class="md-nav__link">
         
   
   
@@ -3088,7 +3091,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0056-upgrade-non-interactive-flag/" class="md-nav__link">
+      <a href="../../adr/ADR-0056-upgrade-non-interactive-flag/" class="md-nav__link">
         
   
   
@@ -3116,7 +3119,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0057-dynamic-version-from-pyproject/" class="md-nav__link">
+      <a href="../../adr/ADR-0057-dynamic-version-from-pyproject/" class="md-nav__link">
         
   
   
@@ -3144,7 +3147,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0058-rtk-integration/" class="md-nav__link">
+      <a href="../../adr/ADR-0058-rtk-integration/" class="md-nav__link">
         
   
   
@@ -3172,7 +3175,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0059-gemini-cli-full-hooks-compat/" class="md-nav__link">
+      <a href="../../adr/ADR-0059-gemini-cli-full-hooks-compat/" class="md-nav__link">
         
   
   
@@ -3200,7 +3203,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0060-hook-output-caller-detection/" class="md-nav__link">
+      <a href="../../adr/ADR-0060-hook-output-caller-detection/" class="md-nav__link">
         
   
   
@@ -3228,7 +3231,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0061-submodule-branch-sync-protocol/" class="md-nav__link">
+      <a href="../../adr/ADR-0061-submodule-branch-sync-protocol/" class="md-nav__link">
         
   
   
@@ -3256,7 +3259,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0062-designmd-as-agentic-ui-contract/" class="md-nav__link">
+      <a href="../../adr/ADR-0062-designmd-as-agentic-ui-contract/" class="md-nav__link">
         
   
   
@@ -3284,7 +3287,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0063-mcp-crisol-gateway-registration/" class="md-nav__link">
+      <a href="../../adr/ADR-0063-mcp-crisol-gateway-registration/" class="md-nav__link">
         
   
   
@@ -3312,7 +3315,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0066-community-edition-public-safety/" class="md-nav__link">
+      <a href="../../adr/ADR-0066-community-edition-public-safety/" class="md-nav__link">
         
   
   
@@ -3340,7 +3343,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0067-sonarqube-github-issues-sync/" class="md-nav__link">
+      <a href="../../adr/ADR-0067-sonarqube-github-issues-sync/" class="md-nav__link">
         
   
   
@@ -3368,7 +3371,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0068-adr-gate-hotfix-exemption-and-precommit-enforcement/" class="md-nav__link">
+      <a href="../../adr/ADR-0068-adr-gate-hotfix-exemption-and-precommit-enforcement/" class="md-nav__link">
         
   
   
@@ -3396,7 +3399,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0069-pytest-pre-push-gate/" class="md-nav__link">
+      <a href="../../adr/ADR-0069-pytest-pre-push-gate/" class="md-nav__link">
         
   
   
@@ -3424,7 +3427,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0070-bandit-security-suppression-policy/" class="md-nav__link">
+      <a href="../../adr/ADR-0070-bandit-security-suppression-policy/" class="md-nav__link">
         
   
   
@@ -3452,7 +3455,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0071-integrate-rtk-and-archaeology-caching-for-token-optimization/" class="md-nav__link">
+      <a href="../../adr/ADR-0071-integrate-rtk-and-archaeology-caching-for-token-optimization/" class="md-nav__link">
         
   
   
@@ -3480,7 +3483,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0072-fix-architectural-inconsistencies/" class="md-nav__link">
+      <a href="../../adr/ADR-0072-fix-architectural-inconsistencies/" class="md-nav__link">
         
   
   
@@ -3508,7 +3511,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0073-cornerstone-v1-architecture-promotion/" class="md-nav__link">
+      <a href="../../adr/ADR-0073-cornerstone-v1-architecture-promotion/" class="md-nav__link">
         
   
   
@@ -3536,7 +3539,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0074-master-as-alias-of-main-in-branch-policy/" class="md-nav__link">
+      <a href="../../adr/ADR-0074-master-as-alias-of-main-in-branch-policy/" class="md-nav__link">
         
   
   
@@ -3564,7 +3567,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0075-sonarqube-s1172-unused-parameter-removal/" class="md-nav__link">
+      <a href="../../adr/ADR-0075-sonarqube-s1172-unused-parameter-removal/" class="md-nav__link">
         
   
   
@@ -3592,7 +3595,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0076-precommit-empty-file-check/" class="md-nav__link">
+      <a href="../../adr/ADR-0076-precommit-empty-file-check/" class="md-nav__link">
         
   
   
@@ -3620,7 +3623,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0077-flow-publish-finish-current-branch-default/" class="md-nav__link">
+      <a href="../../adr/ADR-0077-flow-publish-finish-current-branch-default/" class="md-nav__link">
         
   
   
@@ -3648,7 +3651,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0078-sonarqube-quality-gate-enforcement/" class="md-nav__link">
+      <a href="../../adr/ADR-0078-sonarqube-quality-gate-enforcement/" class="md-nav__link">
         
   
   
@@ -3676,7 +3679,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0079-crisol-gateway-vps-staging-deploy/" class="md-nav__link">
+      <a href="../../adr/ADR-0079-crisol-gateway-vps-staging-deploy/" class="md-nav__link">
         
   
   
@@ -3704,7 +3707,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0080-community-v1-beta-merges/" class="md-nav__link">
+      <a href="../../adr/ADR-0080-community-v1-beta-merges/" class="md-nav__link">
         
   
   
@@ -3732,7 +3735,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0081-sonarqube-quality-remediation/" class="md-nav__link">
+      <a href="../../adr/ADR-0081-sonarqube-quality-remediation/" class="md-nav__link">
         
   
   
@@ -3760,7 +3763,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0082-quality-excellence/" class="md-nav__link">
+      <a href="../../adr/ADR-0082-quality-excellence/" class="md-nav__link">
         
   
   
@@ -3788,7 +3791,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0083-mandatory-rtk/" class="md-nav__link">
+      <a href="../../adr/ADR-0083-mandatory-rtk/" class="md-nav__link">
         
   
   
@@ -3816,7 +3819,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0084-mermaid-check-standard/" class="md-nav__link">
+      <a href="../../adr/ADR-0084-mermaid-check-standard/" class="md-nav__link">
         
   
   
@@ -3844,7 +3847,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0085-cornerstone-v1-architecture/" class="md-nav__link">
+      <a href="../../adr/ADR-0085-cornerstone-v1-architecture/" class="md-nav__link">
         
   
   
@@ -3872,7 +3875,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0086-precommit-auto-install/" class="md-nav__link">
+      <a href="../../adr/ADR-0086-precommit-auto-install/" class="md-nav__link">
         
   
   
@@ -3900,7 +3903,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0087-mcp-registration-protocol-community/" class="md-nav__link">
+      <a href="../../adr/ADR-0087-mcp-registration-protocol-community/" class="md-nav__link">
         
   
   
@@ -3928,7 +3931,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0088-sonarqube-project-inscription/" class="md-nav__link">
+      <a href="../../adr/ADR-0088-sonarqube-project-inscription/" class="md-nav__link">
         
   
   
@@ -3956,7 +3959,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0089-lodge-platform-server/" class="md-nav__link">
+      <a href="../../adr/ADR-0089-lodge-platform-server/" class="md-nav__link">
         
   
   
@@ -3984,7 +3987,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0090-adr-gate-repo-boundary/" class="md-nav__link">
+      <a href="../../adr/ADR-0090-adr-gate-repo-boundary/" class="md-nav__link">
         
   
   
@@ -4012,7 +4015,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0091-hexagonal-architecture-for-cornerstone-cli/" class="md-nav__link">
+      <a href="../../adr/ADR-0091-hexagonal-architecture-for-cornerstone-cli/" class="md-nav__link">
         
   
   
@@ -4040,7 +4043,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0092-adrs-branch-bootstrap-in-cornerstone-init/" class="md-nav__link">
+      <a href="../../adr/ADR-0092-adrs-branch-bootstrap-in-cornerstone-init/" class="md-nav__link">
         
   
   
@@ -4068,7 +4071,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0093-importlib-metadata-as-primary-version-source/" class="md-nav__link">
+      <a href="../../adr/ADR-0093-importlib-metadata-as-primary-version-source/" class="md-nav__link">
         
   
   
@@ -4096,7 +4099,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0094-adr-reserve-first-and-precommit-bypass-parity/" class="md-nav__link">
+      <a href="../../adr/ADR-0094-adr-reserve-first-and-precommit-bypass-parity/" class="md-nav__link">
         
   
   
@@ -4124,7 +4127,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0095-bdd-pipeline-enforcement/" class="md-nav__link">
+      <a href="../../adr/ADR-0095-bdd-pipeline-enforcement/" class="md-nav__link">
         
   
   
@@ -4149,168 +4152,10 @@
                 
   
   
-    
-  
-  
-  
-    <li class="md-nav__item md-nav__item--active">
-      
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-      
-      
-        
-      
-      
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ADR-0095: Ci cornerstone command path
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <a href="./" class="md-nav__link md-nav__link--active">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ADR-0095: Ci cornerstone command path
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#context-and-problem-statement" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Context and Problem Statement
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#decision-drivers" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Decision Drivers
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#considered-options" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Considered Options
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#decision-outcome" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Decision Outcome
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Decision Outcome">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#positive-consequences" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Positive Consequences
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#negative-consequences" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Negative Consequences
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#links" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Links
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0097-sonarqube-mgmt-skill-integration/" class="md-nav__link">
+      <a href="../../adr/ADR-0097-sonarqube-mgmt-skill-integration/" class="md-nav__link">
         
   
   
@@ -4338,7 +4183,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0098-ci-adr-autosync-to-adrs-branch/" class="md-nav__link">
+      <a href="../../adr/ADR-0098-ci-adr-autosync-to-adrs-branch/" class="md-nav__link">
         
   
   
@@ -4366,7 +4211,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0099-remove-md-exemption-from-adr-mandate/" class="md-nav__link">
+      <a href="../../adr/ADR-0099-remove-md-exemption-from-adr-mandate/" class="md-nav__link">
         
   
   
@@ -4394,7 +4239,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0100-integrate-sonar-scanner-in-pre-commit/" class="md-nav__link">
+      <a href="../../adr/ADR-0100-integrate-sonar-scanner-in-pre-commit/" class="md-nav__link">
         
   
   
@@ -4422,7 +4267,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0101-issue-triage-heartbeat-gh-actions/" class="md-nav__link">
+      <a href="../../adr/ADR-0101-issue-triage-heartbeat-gh-actions/" class="md-nav__link">
         
   
   
@@ -4450,35 +4295,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0102-enforce-gitops-and-lodge-integration-on-project-scaffolding/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ADR-0102: Enforce gitops and lodge integration on project scaffolding
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../ADR-0102-vertex-ai-backend-for-issue-triage/" class="md-nav__link">
+      <a href="../../adr/ADR-0102-vertex-ai-backend-for-issue-triage/" class="md-nav__link">
         
   
   
@@ -4506,7 +4323,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0103-bandit-sast-precommit-baseline/" class="md-nav__link">
+      <a href="../../adr/ADR-0103-bandit-sast-precommit-baseline/" class="md-nav__link">
         
   
   
@@ -4534,7 +4351,119 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0001-observability-system/" class="md-nav__link">
+      <a href="../../adr/ADR-0104-stride-threat-modeling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0104: Stride threat modeling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/ADR-0105-ci-cornerstone-command-path/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0105: Ci cornerstone command path
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/ADR-0106-enforce-gitops-and-lodge-integration-on-project-scaffolding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0106: Enforce gitops and lodge integration on project scaffolding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/ADR-0107-branch-protection-as-code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0107: Branch protection as code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/ADR-0001-observability-system/" class="md-nav__link">
         
   
   
@@ -4562,7 +4491,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0002-postgresql-jsonb-event-schema/" class="md-nav__link">
+      <a href="../../adr/ADR-0002-postgresql-jsonb-event-schema/" class="md-nav__link">
         
   
   
@@ -4590,7 +4519,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0003-opt-in-telemetry-via-env-var/" class="md-nav__link">
+      <a href="../../adr/ADR-0003-opt-in-telemetry-via-env-var/" class="md-nav__link">
         
   
   
@@ -4618,7 +4547,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0004-project-level-claude-settings/" class="md-nav__link">
+      <a href="../../adr/ADR-0004-project-level-claude-settings/" class="md-nav__link">
         
   
   
@@ -4646,7 +4575,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0005-session-start-skill-sync/" class="md-nav__link">
+      <a href="../../adr/ADR-0005-session-start-skill-sync/" class="md-nav__link">
         
   
   
@@ -4674,7 +4603,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0006-env-scaffold-and-secrets-at-generation-time/" class="md-nav__link">
+      <a href="../../adr/ADR-0006-env-scaffold-and-secrets-at-generation-time/" class="md-nav__link">
         
   
   
@@ -4702,7 +4631,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0007-owasp-cicd-security-posture/" class="md-nav__link">
+      <a href="../../adr/ADR-0007-owasp-cicd-security-posture/" class="md-nav__link">
         
   
   
@@ -4730,7 +4659,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0008-stitch-skills-replace-ux-expert/" class="md-nav__link">
+      <a href="../../adr/ADR-0008-stitch-skills-replace-ux-expert/" class="md-nav__link">
         
   
   
@@ -4758,7 +4687,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0009-problem-intake-skill/" class="md-nav__link">
+      <a href="../../adr/ADR-0009-problem-intake-skill/" class="md-nav__link">
         
   
   
@@ -4786,7 +4715,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0010-graph-service-centralized-mcp/" class="md-nav__link">
+      <a href="../../adr/ADR-0010-graph-service-centralized-mcp/" class="md-nav__link">
         
   
   
@@ -4814,7 +4743,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0011-cornerstone-builder-spec-driven-pipeline/" class="md-nav__link">
+      <a href="../../adr/ADR-0011-cornerstone-builder-spec-driven-pipeline/" class="md-nav__link">
         
   
   
@@ -4842,7 +4771,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0012-characterization-tester-skill/" class="md-nav__link">
+      <a href="../../adr/ADR-0012-characterization-tester-skill/" class="md-nav__link">
         
   
   
@@ -4870,7 +4799,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0013-hexagonal-architecture-standard/" class="md-nav__link">
+      <a href="../../adr/ADR-0013-hexagonal-architecture-standard/" class="md-nav__link">
         
   
   
@@ -4898,7 +4827,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0014-atomic-commit-policy/" class="md-nav__link">
+      <a href="../../adr/ADR-0014-atomic-commit-policy/" class="md-nav__link">
         
   
   
@@ -4926,7 +4855,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0015-kubernetes-ecosystem-environments/" class="md-nav__link">
+      <a href="../../adr/ADR-0015-kubernetes-ecosystem-environments/" class="md-nav__link">
         
   
   
@@ -4954,7 +4883,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0016-cornerstone-status-command/" class="md-nav__link">
+      <a href="../../adr/ADR-0016-cornerstone-status-command/" class="md-nav__link">
         
   
   
@@ -4982,7 +4911,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0017-root-pyproject-toml-dependency-management/" class="md-nav__link">
+      <a href="../../adr/ADR-0017-root-pyproject-toml-dependency-management/" class="md-nav__link">
         
   
   
@@ -5010,7 +4939,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0018-mkdocs-and-technical-writer/" class="md-nav__link">
+      <a href="../../adr/ADR-0018-mkdocs-and-technical-writer/" class="md-nav__link">
         
   
   
@@ -5038,7 +4967,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0019-swarm-e2e-evaluations/" class="md-nav__link">
+      <a href="../../adr/ADR-0019-swarm-e2e-evaluations/" class="md-nav__link">
         
   
   
@@ -5066,7 +4995,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0020-agentic-semantic-versioning/" class="md-nav__link">
+      <a href="../../adr/ADR-0020-agentic-semantic-versioning/" class="md-nav__link">
         
   
   
@@ -5094,7 +5023,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0021-skill-files-as-executable-prompt-logic/" class="md-nav__link">
+      <a href="../../adr/ADR-0021-skill-files-as-executable-prompt-logic/" class="md-nav__link">
         
   
   
@@ -5122,7 +5051,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0022-cognitive-complexity-gate/" class="md-nav__link">
+      <a href="../../adr/ADR-0022-cognitive-complexity-gate/" class="md-nav__link">
         
   
   
@@ -5150,7 +5079,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0023-services-as-reference-implementations/" class="md-nav__link">
+      <a href="../../adr/ADR-0023-services-as-reference-implementations/" class="md-nav__link">
         
   
   
@@ -5178,7 +5107,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0024-cornerstone-starters-system/" class="md-nav__link">
+      <a href="../../adr/ADR-0024-cornerstone-starters-system/" class="md-nav__link">
         
   
   
@@ -5206,7 +5135,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0025-cornerstone-pip-first-dual-mode-cli/" class="md-nav__link">
+      <a href="../../adr/ADR-0025-cornerstone-pip-first-dual-mode-cli/" class="md-nav__link">
         
   
   
@@ -5234,7 +5163,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0026-cornerstone-cli-implementation-plan/" class="md-nav__link">
+      <a href="../../adr/ADR-0026-cornerstone-cli-implementation-plan/" class="md-nav__link">
         
   
   
@@ -5262,7 +5191,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0027-sonarqube-self-hosted-quality-gate/" class="md-nav__link">
+      <a href="../../adr/ADR-0027-sonarqube-self-hosted-quality-gate/" class="md-nav__link">
         
   
   
@@ -5290,7 +5219,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0028-cornerstone-eval-command/" class="md-nav__link">
+      <a href="../../adr/ADR-0028-cornerstone-eval-command/" class="md-nav__link">
         
   
   
@@ -5318,7 +5247,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0029-composable-capability-agents-repo/" class="md-nav__link">
+      <a href="../../adr/ADR-0029-composable-capability-agents-repo/" class="md-nav__link">
         
   
   
@@ -5346,7 +5275,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0030-agentic-skill-evolution/" class="md-nav__link">
+      <a href="../../adr/ADR-0030-agentic-skill-evolution/" class="md-nav__link">
         
   
   
@@ -5374,7 +5303,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0031-composable-capabilities-cli-migration/" class="md-nav__link">
+      <a href="../../adr/ADR-0031-composable-capabilities-cli-migration/" class="md-nav__link">
         
   
   
@@ -5402,7 +5331,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0032-adr-management-workflow-tool/" class="md-nav__link">
+      <a href="../../adr/ADR-0032-adr-management-workflow-tool/" class="md-nav__link">
         
   
   
@@ -5430,7 +5359,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0033-cornerstone-doctor-and-update/" class="md-nav__link">
+      <a href="../../adr/ADR-0033-cornerstone-doctor-and-update/" class="md-nav__link">
         
   
   
@@ -5458,7 +5387,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0035-common-template-inheritance/" class="md-nav__link">
+      <a href="../../adr/ADR-0035-common-template-inheritance/" class="md-nav__link">
         
   
   
@@ -5486,7 +5415,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0036-github-branch-strategy/" class="md-nav__link">
+      <a href="../../adr/ADR-0036-github-branch-strategy/" class="md-nav__link">
         
   
   
@@ -5514,7 +5443,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0038-ruflo-integration/" class="md-nav__link">
+      <a href="../../adr/ADR-0038-ruflo-integration/" class="md-nav__link">
         
   
   
@@ -5542,7 +5471,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0039-tdd-bdd-dream-team-and-archaeology-starter/" class="md-nav__link">
+      <a href="../../adr/ADR-0039-tdd-bdd-dream-team-and-archaeology-starter/" class="md-nav__link">
         
   
   
@@ -5570,7 +5499,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0040-pipeline-starter/" class="md-nav__link">
+      <a href="../../adr/ADR-0040-pipeline-starter/" class="md-nav__link">
         
   
   
@@ -5598,7 +5527,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0041-cookiecutter-creator-skill/" class="md-nav__link">
+      <a href="../../adr/ADR-0041-cookiecutter-creator-skill/" class="md-nav__link">
         
   
   
@@ -5626,7 +5555,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0042-mcp-server-security-standards/" class="md-nav__link">
+      <a href="../../adr/ADR-0042-mcp-server-security-standards/" class="md-nav__link">
         
   
   
@@ -5654,7 +5583,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0043-removal-of-deprecated-artifacts/" class="md-nav__link">
+      <a href="../../adr/ADR-0043-removal-of-deprecated-artifacts/" class="md-nav__link">
         
   
   
@@ -5682,7 +5611,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0044-doctor-hooks-check/" class="md-nav__link">
+      <a href="../../adr/ADR-0044-doctor-hooks-check/" class="md-nav__link">
         
   
   
@@ -5710,7 +5639,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0045-externalize-reference-implementations/" class="md-nav__link">
+      <a href="../../adr/ADR-0045-externalize-reference-implementations/" class="md-nav__link">
         
   
   
@@ -5738,7 +5667,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0046-status-doctor-alignment/" class="md-nav__link">
+      <a href="../../adr/ADR-0046-status-doctor-alignment/" class="md-nav__link">
         
   
   
@@ -5766,7 +5695,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0047-agent-gitops-gate/" class="md-nav__link">
+      <a href="../../adr/ADR-0047-agent-gitops-gate/" class="md-nav__link">
         
   
   
@@ -5794,7 +5723,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0048-gemini-hook-storm/" class="md-nav__link">
+      <a href="../../adr/ADR-0048-gemini-hook-storm/" class="md-nav__link">
         
   
   
@@ -5822,7 +5751,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0049-templates-as-governance-delivery-vehicle/" class="md-nav__link">
+      <a href="../../adr/ADR-0049-templates-as-governance-delivery-vehicle/" class="md-nav__link">
         
   
   
@@ -5850,7 +5779,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0050-policy-gate-parity-across-starters/" class="md-nav__link">
+      <a href="../../adr/ADR-0050-policy-gate-parity-across-starters/" class="md-nav__link">
         
   
   
@@ -5878,7 +5807,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0051-sonarqube-multi-tool-standard-for-starters/" class="md-nav__link">
+      <a href="../../adr/ADR-0051-sonarqube-multi-tool-standard-for-starters/" class="md-nav__link">
         
   
   
@@ -5906,7 +5835,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0052-agentic-toolkit-parity-across-starters/" class="md-nav__link">
+      <a href="../../adr/ADR-0052-agentic-toolkit-parity-across-starters/" class="md-nav__link">
         
   
   
@@ -5934,7 +5863,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0053-configurable-agent-provider/" class="md-nav__link">
+      <a href="../../adr/ADR-0053-configurable-agent-provider/" class="md-nav__link">
         
   
   
@@ -5962,7 +5891,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0054-agents-starter-for-skill-repositories/" class="md-nav__link">
+      <a href="../../adr/ADR-0054-agents-starter-for-skill-repositories/" class="md-nav__link">
         
   
   
@@ -5990,7 +5919,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0058-rtk-integration/" class="md-nav__link">
+      <a href="../../adr/ADR-0058-rtk-integration/" class="md-nav__link">
         
   
   
@@ -6018,7 +5947,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0059-gemini-cli-full-hooks-compat/" class="md-nav__link">
+      <a href="../../adr/ADR-0059-gemini-cli-full-hooks-compat/" class="md-nav__link">
         
   
   
@@ -6046,7 +5975,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0060-hook-output-caller-detection/" class="md-nav__link">
+      <a href="../../adr/ADR-0060-hook-output-caller-detection/" class="md-nav__link">
         
   
   
@@ -6074,7 +6003,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0061-submodule-branch-sync-protocol/" class="md-nav__link">
+      <a href="../../adr/ADR-0061-submodule-branch-sync-protocol/" class="md-nav__link">
         
   
   
@@ -6102,7 +6031,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0062-designmd-as-agentic-ui-contract/" class="md-nav__link">
+      <a href="../../adr/ADR-0062-designmd-as-agentic-ui-contract/" class="md-nav__link">
         
   
   
@@ -6130,7 +6059,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0063-mcp-crisol-gateway-registration/" class="md-nav__link">
+      <a href="../../adr/ADR-0063-mcp-crisol-gateway-registration/" class="md-nav__link">
         
   
   
@@ -6158,7 +6087,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0066-community-edition-public-safety/" class="md-nav__link">
+      <a href="../../adr/ADR-0066-community-edition-public-safety/" class="md-nav__link">
         
   
   
@@ -6186,7 +6115,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0067-sonarqube-github-issues-sync/" class="md-nav__link">
+      <a href="../../adr/ADR-0067-sonarqube-github-issues-sync/" class="md-nav__link">
         
   
   
@@ -6214,7 +6143,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0068-adr-gate-hotfix-exemption-and-precommit-enforcement/" class="md-nav__link">
+      <a href="../../adr/ADR-0068-adr-gate-hotfix-exemption-and-precommit-enforcement/" class="md-nav__link">
         
   
   
@@ -6242,7 +6171,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0069-pytest-pre-push-gate/" class="md-nav__link">
+      <a href="../../adr/ADR-0069-pytest-pre-push-gate/" class="md-nav__link">
         
   
   
@@ -6270,7 +6199,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0070-bandit-security-suppression-policy/" class="md-nav__link">
+      <a href="../../adr/ADR-0070-bandit-security-suppression-policy/" class="md-nav__link">
         
   
   
@@ -6298,7 +6227,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0071-integrate-rtk-and-archaeology-caching-for-token-optimization/" class="md-nav__link">
+      <a href="../../adr/ADR-0071-integrate-rtk-and-archaeology-caching-for-token-optimization/" class="md-nav__link">
         
   
   
@@ -6326,7 +6255,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0072-fix-architectural-inconsistencies/" class="md-nav__link">
+      <a href="../../adr/ADR-0072-fix-architectural-inconsistencies/" class="md-nav__link">
         
   
   
@@ -6354,7 +6283,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0073-cornerstone-v1-architecture-promotion/" class="md-nav__link">
+      <a href="../../adr/ADR-0073-cornerstone-v1-architecture-promotion/" class="md-nav__link">
         
   
   
@@ -6382,7 +6311,35 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0101-issue-triage-heartbeat-gh-actions/" class="md-nav__link">
+      <a href="../../adr/ADR-0095-bdd-pipeline-enforcement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0095: Bdd pipeline enforcement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/ADR-0101-issue-triage-heartbeat-gh-actions/" class="md-nav__link">
         
   
   
@@ -6410,7 +6367,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0102-vertex-ai-backend-for-issue-triage/" class="md-nav__link">
+      <a href="../../adr/ADR-0102-vertex-ai-backend-for-issue-triage/" class="md-nav__link">
         
   
   
@@ -6418,6 +6375,118 @@
     
   
     ADR-0102: Vertex ai backend for issue triage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/ADR-0104-stride-threat-modeling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0104: Stride threat modeling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/ADR-0105-ci-cornerstone-command-path/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0105: Ci cornerstone command path
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/ADR-0106-enforce-gitops-and-lodge-integration-on-project-scaffolding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0106: Enforce gitops and lodge integration on project scaffolding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/ADR-0107-branch-protection-as-code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0107: Branch protection as code
   
 
     
@@ -6904,10 +6973,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#context-and-problem-statement" class="md-nav__link">
+  <a href="#flow-1-crisol-gateway-auth" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Context and Problem Statement
+        Flow 1 — Crisol Gateway Auth
       
     </span>
   </a>
@@ -6915,10 +6984,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#decision-drivers" class="md-nav__link">
+  <a href="#flow-2-cs-server-bootstrap" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Decision Drivers
+        Flow 2 — CS Server Bootstrap
       
     </span>
   </a>
@@ -6926,10 +6995,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#considered-options" class="md-nav__link">
+  <a href="#flow-3-learning-protocol-kdb-ingestion" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Considered Options
+        Flow 3 — Learning Protocol / KDB Ingestion
       
     </span>
   </a>
@@ -6937,49 +7006,32 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#decision-outcome" class="md-nav__link">
+  <a href="#flow-4-skills-sync-eval-gate" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Decision Outcome
+        Flow 4 — Skills Sync Eval Gate
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Decision Outcome">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#positive-consequences" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Positive Consequences
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#negative-consequences" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Negative Consequences
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#links" class="md-nav__link">
+  <a href="#accepted-risk-register" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Links
+        Accepted Risk Register
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#out-of-scope-v1x" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Out of Scope (v1.x)
       
     </span>
   </a>
@@ -7003,42 +7055,433 @@
 
 
 
-<h1 id="adr-0095-use-path-resolved-cornerstone-in-ci-workflow-steps">ADR-0095: Use PATH-resolved <code>cornerstone</code> in CI Workflow Steps</h1>
-<p><strong>Status:</strong> accepted
-<strong>Deciders:</strong> Juan Jose Alban Ortiz, Claude Sonnet 4.6
-<strong>Date:</strong> 2026-05-18
-<strong>Technical Story:</strong> Pre-existing CI failure — Mermaid validation step used <code>.venv/bin/cornerstone</code> which does not exist in the GitHub Actions runner (pip installs to system Python, not a venv).</p>
+<!-- [skip-adr] threat model document — architectural decision in ADR-0104 -->
+<h1 id="cornerstone-threat-model-stride-analysis">Cornerstone Threat Model — STRIDE Analysis</h1>
+<blockquote>
+<p><strong>Methodology:</strong> STRIDE (ADR-0104)
+<strong>Last updated:</strong> 2026-05-21
+<strong>Status:</strong> Living document — re-run STRIDE on any new cross-boundary flow.</p>
+</blockquote>
+<p>Each threat entry follows the format:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ID</strong></td>
+<td>Unique identifier <code>Fx-Sy/Tx/Rx/Ix/Dx/Ex-N</code></td>
+</tr>
+<tr>
+<td><strong>STRIDE</strong></td>
+<td>Category</td>
+</tr>
+<tr>
+<td><strong>Flow</strong></td>
+<td>Source diagram</td>
+</tr>
+<tr>
+<td><strong>Threat</strong></td>
+<td>What an adversary can do</td>
+</tr>
+<tr>
+<td><strong>ATT&amp;CK</strong></td>
+<td>MITRE technique(s) if applicable</td>
+</tr>
+<tr>
+<td><strong>Disposition</strong></td>
+<td>Mitigated / Accepted / Transferred</td>
+</tr>
+<tr>
+<td><strong>Control / Note</strong></td>
+<td>What reduces or bounds the risk</td>
+</tr>
+</tbody>
+</table>
 <hr />
-<h2 id="context-and-problem-statement">Context and Problem Statement</h2>
-<p>The CI <code>Test &amp; Lint</code> workflow used <code>.venv/bin/cornerstone check-mermaid</code> to validate Mermaid diagrams. GitHub Actions runners install <code>cornerstone</code> with <code>pip install -e ".[dev]"</code> into the system Python PATH, not into a local <code>.venv</code> directory. The hard-coded path caused exit 127 (command not found) on every CI run.</p>
+<h2 id="flow-1-crisol-gateway-auth">Flow 1 — Crisol Gateway Auth</h2>
+<p><strong>Diagram:</strong> <a href="../crisol_gateway.mermaid"><code>docs/architecture/crisol_gateway.mermaid</code></a>
+<strong>Trust boundaries:</strong> Public internet → Pomerium (OAuth) → AgentGateway (CEL RBAC) → MCP backends</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>STRIDE</th>
+<th>Threat</th>
+<th>ATT&amp;CK</th>
+<th>Disposition</th>
+<th>Control / Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1-S1</td>
+<td>Spoofing</td>
+<td>JWT replay — attacker captures a valid JWT and replays before expiry (5–15 min window)</td>
+<td>T1539</td>
+<td>Mitigated</td>
+<td>Short JWT TTL (5–15 min); ES256 signature bound to issuer; <code>aud</code> claim validates intended recipient. Session theft during the TTL window remains an accepted residual.</td>
+</tr>
+<tr>
+<td>F1-S2</td>
+<td>Spoofing</td>
+<td>Dynamic Client Registration (DCR) abuse — adversary registers an MCP client from an unauthorized domain</td>
+<td>T1078</td>
+<td>Mitigated</td>
+<td><code>mcp_allowed_client_id_domains</code> allowlist enforced at Pomerium before OAuth flow begins.</td>
+</tr>
+<tr>
+<td>F1-T1</td>
+<td>Tampering</td>
+<td>JWT payload forgery — attacker modifies <code>groups</code> or <code>email</code> claim after issuance</td>
+<td>T1600</td>
+<td>Mitigated</td>
+<td>ES256 asymmetric signature; AgentGateway validates against JWKS endpoint (<code>/.well-known/pomerium/jwks.json</code>). Forged payload fails HMAC verification.</td>
+</tr>
+<tr>
+<td>F1-T2</td>
+<td>Tampering</td>
+<td>Directory API group staleness — stale 10-min cache allows a revoked user to continue using tools</td>
+<td>—</td>
+<td>Accepted</td>
+<td><code>workspace_groups.rs</code> cache TTL is a design tradeoff (latency vs. freshness). Max exposure: 10 min after group removal. Tracked as FM-02 (#335).</td>
+</tr>
+<tr>
+<td>F1-R1</td>
+<td>Repudiation</td>
+<td>No per-tool-call audit log — attacker or insider calls MCP tools without leaving a traceable record</td>
+<td>T1562.008</td>
+<td>Accepted</td>
+<td>AgentGateway does not currently emit per-call audit events. Accepted until observability (Tier 4 #344) is implemented.</td>
+</tr>
+<tr>
+<td>F1-I1</td>
+<td>Info Disclosure</td>
+<td><code>Authorization: Bearer</code> token leak to backend — raw token forwarded from Pomerium to AgentGateway</td>
+<td>—</td>
+<td>Mitigated</td>
+<td>Pomerium strips the <code>Authorization</code> header by design; JWT is re-injected as <code>X-Pomerium-Jwt-Assertion</code>. Documented in ADR crisol-018.</td>
+</tr>
+<tr>
+<td>F1-I2</td>
+<td>Info Disclosure</td>
+<td>JWT claims in <code>X-Pomerium-Jwt-Assertion</code> readable by any backend — includes email and group membership</td>
+<td>—</td>
+<td>Accepted</td>
+<td>Header is transmitted on private internal network only. Backends are trusted to handle claim data appropriately.</td>
+</tr>
+<tr>
+<td>F1-D1</td>
+<td>Denial of Service</td>
+<td>JWKS endpoint unavailability — if <code>auth.&lt;org-domain&gt;/.well-known/pomerium/jwks.json</code> is unreachable, AgentGateway cannot validate any JWT</td>
+<td>T1498</td>
+<td>Accepted</td>
+<td>AgentGateway has no key-caching fallback (by design — stale keys are a security risk). JWKS availability is transferred to the IdP SLA.</td>
+</tr>
+<tr>
+<td>F1-E1</td>
+<td>Elevation of Privilege</td>
+<td>CEL policy bypass via workspace group manipulation — attacker modifies IdP group membership to gain access to restricted tools</td>
+<td>T1484</td>
+<td>Accepted</td>
+<td>IT/IAM controls group membership. CEL evaluates <code>workspace.groups</code> at request time (with 10-min cache lag). Fine-grained RBAC (FM-02 / #335) is a GA blocker.</td>
+</tr>
+<tr>
+<td>F1-E2</td>
+<td>Elevation of Privilege</td>
+<td>Forked AgentGateway unpatched CVE — crisol-gateway forks AgentGateway; upstream security patches may not be applied</td>
+<td>T1190</td>
+<td>Accepted</td>
+<td>Tracked as FM-04 (#337). Engineering Platform must monitor upstream releases. Accepted until a dependency management process is established.</td>
+</tr>
+</tbody>
+</table>
 <hr />
-<h2 id="decision-drivers">Decision Drivers</h2>
-<ul>
-<li>CI must work on GitHub-hosted runners where no <code>.venv</code> directory exists.</li>
-<li>The <code>cornerstone</code> binary must always be addressable via PATH.</li>
-</ul>
+<h2 id="flow-2-cs-server-bootstrap">Flow 2 — CS Server Bootstrap</h2>
+<p><strong>Diagram:</strong> <a href="../bootstrap.mermaid"><code>docs/architecture/bootstrap.mermaid</code></a>
+<strong>Trust boundaries:</strong> Local CLI → CS Server (authenticated) → GitHub Org API → local filesystem</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>STRIDE</th>
+<th>Threat</th>
+<th>ATT&amp;CK</th>
+<th>Disposition</th>
+<th>Control / Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F2-S1</td>
+<td>Spoofing</td>
+<td>CS Server impersonation — rogue server at the same URL intercepts <code>cornerstone new</code> requests</td>
+<td>T1557</td>
+<td>Accepted</td>
+<td>No client-side certificate pinning specified. Trust is derived from HTTPS cert validity. Acceptable for internal deployment; would require pinning for high-assurance environments.</td>
+</tr>
+<tr>
+<td>F2-T1</td>
+<td>Tampering</td>
+<td>Org template poisoning — attacker with GitHub write access to <code>template-*</code> repos injects malicious code before <code>cornerstone new</code> clones the repo</td>
+<td>T1195.001</td>
+<td>Mitigated</td>
+<td>PR gate + human review on template repos. Governance: merge = publish. Revert = depublish.</td>
+</tr>
+<tr>
+<td>F2-T2</td>
+<td>Tampering</td>
+<td>Community starter supply chain — the public <code>deagentic/cornerstone-agents</code> repo is compromised, injecting malicious SKILL.md or hooks</td>
+<td>T1195.002</td>
+<td>Accepted</td>
+<td>Tracked as FM-04 (#337). No signature verification on community content. Eval gate (Flow 4) provides some behavioral guardrails but does not verify provenance.</td>
+</tr>
+<tr>
+<td>F2-R1</td>
+<td>Repudiation</td>
+<td>No bootstrap audit log — CS Server does not record which user triggered <code>POST /api/v1/projects/init</code></td>
+<td>T1562</td>
+<td>Accepted</td>
+<td>GitHub API calls appear in the org audit log (GitHub Enterprise). CLI-level audit is out of scope for v1.x.</td>
+</tr>
+<tr>
+<td>F2-I1</td>
+<td>Info Disclosure</td>
+<td>GitHub PAT exposure — PAT is held in process environment during bootstrap; visible in <code>/proc/&lt;pid&gt;/environ</code> to local root</td>
+<td>T1552.001</td>
+<td>Accepted</td>
+<td>PAT scoped to minimum permissions. Rotation runbook required. <code>NEVER in repo</code> policy enforced by bandit B105 + pre-commit.</td>
+</tr>
+<tr>
+<td>F2-D1</td>
+<td>Denial of Service</td>
+<td>CS Server unavailability — L0 onboarding is blocked when CS Server is down</td>
+<td>T1498</td>
+<td>Accepted</td>
+<td>Tracked as FM-01 (#334). No deployable artifact for CS Server yet. GA blocker.</td>
+</tr>
+<tr>
+<td>F2-E1</td>
+<td>Elevation of Privilege</td>
+<td>Cookiecutter post-gen hook execution — <code>post_gen_project.py</code> runs as the invoking user with no sandbox; a compromised template can execute arbitrary code</td>
+<td>T1204.002</td>
+<td>Accepted</td>
+<td>Hooks run in user context (not elevated). Template changes require PR review. Accepted as an inherent property of the cookiecutter model.</td>
+</tr>
+</tbody>
+</table>
 <hr />
-<h2 id="considered-options">Considered Options</h2>
-<ul>
-<li>Use <code>.venv/bin/cornerstone</code> (hard-coded path — current broken state)</li>
-<li>Use <code>cornerstone</code> (PATH-resolved — works on both local venv and CI)</li>
-<li>Add a venv creation step before the Mermaid step</li>
-</ul>
+<h2 id="flow-3-learning-protocol-kdb-ingestion">Flow 3 — Learning Protocol / KDB Ingestion</h2>
+<p><strong>Diagram:</strong> <a href="../learning_protocol_kdb.mermaid"><code>docs/architecture/learning_protocol_kdb.mermaid</code></a>
+<strong>Trust boundaries:</strong> Any agent → Learning Protocol → KDB (Keystone) → RBAC-gated query surface</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>STRIDE</th>
+<th>Threat</th>
+<th>ATT&amp;CK</th>
+<th>Disposition</th>
+<th>Control / Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F3-S1</td>
+<td>Spoofing</td>
+<td>Agent identity forgery — any process can call the Learning Protocol without authenticating as a specific agent</td>
+<td>T1078</td>
+<td>Accepted</td>
+<td>No agent identity attestation exists in v1.x. All agents are trusted equally within the same session. Scope: internal tooling only.</td>
+</tr>
+<tr>
+<td>F3-T1</td>
+<td>Tampering</td>
+<td>Adversarial content injection via legacy codebase — a legacy codebase analyzed by <code>software-archeologist</code> may contain prompt injection payloads that alter the ingested WikiPage</td>
+<td>T1565.001</td>
+<td>Accepted</td>
+<td>Pydantic <code>extra=forbid</code> on WikiPage schema validates structure but not semantic content. Circuit breaker (&gt;3 agent iterations → HALT) limits blast radius. Tracked as open risk.</td>
+</tr>
+<tr>
+<td>F3-T2</td>
+<td>Tampering</td>
+<td>WikiPage schema bypass — attacker with direct filesystem access overwrites <code>wiki/kb-XXXX.md</code> bypassing Pydantic validation</td>
+<td>T1565.001</td>
+<td>Accepted</td>
+<td>Filesystem access requires repository write access. Protected by standard git branch policies.</td>
+</tr>
+<tr>
+<td>F3-R1</td>
+<td>Repudiation</td>
+<td>No KDB write audit trail — KDB ingestion does not record which agent wrote which WikiPage, when, or from which session</td>
+<td>T1562</td>
+<td>Accepted</td>
+<td><code>git log</code> provides file-level history for disk-backed WikiPages. In-memory state has no audit trail.</td>
+</tr>
+<tr>
+<td>F3-I1</td>
+<td>Info Disclosure</td>
+<td>Org-scoped knowledge cross-project exposure — RBAC scope-check may be misconfigured, exposing org-level pages to project-scoped queries</td>
+<td>T1530</td>
+<td>Mitigated</td>
+<td>RBAC <code>scope</code> field on WikiPage checked before returning query results. Validation: <code>scope ∈ {org, project, team}</code> enforced at schema level.</td>
+</tr>
+<tr>
+<td>F3-D1</td>
+<td>Denial of Service</td>
+<td>Gemini text-embedding-004 SPOF — all KDB embeddings use a single model; API deprecation or outage makes the entire KDB unsearchable via semantic queries</td>
+<td>T1499</td>
+<td>Accepted</td>
+<td>Tracked as FM-06 (#339). BM25 keyword search remains functional during embedding outage. Semantic search path is unavailable. Accepted until multi-model fallback is implemented.</td>
+</tr>
+<tr>
+<td>F3-E1</td>
+<td>Elevation of Privilege</td>
+<td>RBAC scope-check bypass — bug in <code>domain/search.py</code> scope filter leaks restricted pages</td>
+<td>T1212</td>
+<td>Accepted</td>
+<td>No formal security review of search.py scope filter logic. Accepted pending code review (tracked under #342 follow-on work).</td>
+</tr>
+</tbody>
+</table>
 <hr />
-<h2 id="decision-outcome">Decision Outcome</h2>
-<p><strong>Chosen option:</strong> <code>cornerstone</code> (PATH-resolved), because GitHub Actions runners install packages into the system Python, not a local <code>.venv</code>. Using the bare command works on both CI (system install) and local runs (venv activated). Adding a redundant venv step would slow CI and is unnecessary.</p>
-<h3 id="positive-consequences">Positive Consequences</h3>
-<ul>
-<li>Mermaid validation step no longer fails with exit 127 in CI.</li>
-</ul>
-<h3 id="negative-consequences">Negative Consequences</h3>
-<ul>
-<li>None; local runs with an activated venv still resolve <code>cornerstone</code> correctly.</li>
-</ul>
+<h2 id="flow-4-skills-sync-eval-gate">Flow 4 — Skills Sync Eval Gate</h2>
+<p><strong>Diagram:</strong> <a href="../skills_sync_eval_gate.mermaid"><code>docs/architecture/skills_sync_eval_gate.mermaid</code></a>
+<strong>Trust boundaries:</strong> <code>.cornerstone</code> config → <code>agents_repo</code> (GitHub) → local <code>.agents/skills/</code> → LLM eval provider</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>STRIDE</th>
+<th>Threat</th>
+<th>ATT&amp;CK</th>
+<th>Disposition</th>
+<th>Control / Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F4-S1</td>
+<td>Spoofing</td>
+<td>Compromised agents_repo — attacker with write access to <code>deagentic/cornerstone-agents</code> publishes a malicious SKILL.md</td>
+<td>T1195.002</td>
+<td>Accepted</td>
+<td>No signature verification on skills. Eval gate checks behavioral consistency (soul.md invariants) but cannot detect a consistently malicious skill. Tracked as FM-04 (#337) supply chain risk.</td>
+</tr>
+<tr>
+<td>F4-T1</td>
+<td>Tampering</td>
+<td>soul.md tampering — local <code>soul.md</code> is modified to remove invariants, allowing a degraded or malicious skill to pass the soul check</td>
+<td>T1565.001</td>
+<td>Accepted</td>
+<td><code>soul.md</code> is a local file writable by any committer. Protect via branch policies (require PR review on <code>.agents/</code> path).</td>
+</tr>
+<tr>
+<td>F4-T2</td>
+<td>Tampering</td>
+<td>evals.json manipulation — test cases weakened or removed so a degraded skill scores above <code>min_pass_rate</code></td>
+<td>T1565.001</td>
+<td>Accepted</td>
+<td>Tracked as FM-05 (#338). Eval gate measures self-consistency against its own test cases, not real-world effectiveness. Acknowledged design limitation.</td>
+</tr>
+<tr>
+<td>F4-R1</td>
+<td>Repudiation</td>
+<td>SPECIATE PRs not attributed to user — the PR opened against <code>agents_repo</code> is authored by the CI service account, not the triggering user</td>
+<td>T1562</td>
+<td>Accepted</td>
+<td>PR description should include session context. No automated mechanism to attribute to human user in v1.x.</td>
+</tr>
+<tr>
+<td>F4-I1</td>
+<td>Info Disclosure</td>
+<td>Org-specific prompts in skills pushed to public agents_repo — SPECIATE opens a PR to the public community repo; the speciated skill may contain org-specific context</td>
+<td>T1213</td>
+<td>Accepted</td>
+<td>Engineering Platform must review SPECIATE PRs before merge. The PR gate (human review) is the control.</td>
+</tr>
+<tr>
+<td>F4-D1</td>
+<td>Denial of Service</td>
+<td>LLM provider failure blocks sync — if both primary and fallback providers fail, <code>cornerstone sync</code> cannot complete the eval gate</td>
+<td>T1499</td>
+<td>Mitigated</td>
+<td><code>fallback_enabled = true</code> in PROVIDER subgraph; system tries alternate provider on error. If both fail, sync exits with error and retains existing local skills (no regression).</td>
+</tr>
+<tr>
+<td>F4-E1</td>
+<td>Elevation of Privilege</td>
+<td>SPECIATE opens arbitrary PR to agents_repo — a crafted SKILL.md update could trigger SPECIATE to open a PR with adversarial content on the shared community repo</td>
+<td>T1204</td>
+<td>Accepted</td>
+<td>PR gate requires human review by Engineering Platform before merge into <code>deagentic/cornerstone-agents</code>. The PR itself is not auto-merged.</td>
+</tr>
+</tbody>
+</table>
 <hr />
-<h2 id="links">Links</h2>
+<h2 id="accepted-risk-register">Accepted Risk Register</h2>
+<p>The following accepted risks have not yet been assigned tracking issues. They must be filed before the next quarterly review.</p>
+<table>
+<thead>
+<tr>
+<th>Threat ID</th>
+<th>Summary</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1-R1</td>
+<td>No per-tool-call audit log</td>
+<td>T4</td>
+</tr>
+<tr>
+<td>F3-S1</td>
+<td>No agent identity attestation</td>
+<td>T5</td>
+</tr>
+<tr>
+<td>F3-T1</td>
+<td>Adversarial content via legacy analysis</td>
+<td>T3</td>
+</tr>
+<tr>
+<td>F3-R1</td>
+<td>No KDB write audit trail</td>
+<td>T4</td>
+</tr>
+<tr>
+<td>F3-E1</td>
+<td>RBAC scope filter not formally reviewed</td>
+<td>T3</td>
+</tr>
+<tr>
+<td>F4-T1</td>
+<td>soul.md writable without review</td>
+<td>T4</td>
+</tr>
+<tr>
+<td>F4-R1</td>
+<td>SPECIATE PR not attributed to user</td>
+<td>T5</td>
+</tr>
+<tr>
+<td>F4-I1</td>
+<td>Org prompts may leak via SPECIATE PR</td>
+<td>T3</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="out-of-scope-v1x">Out of Scope (v1.x)</h2>
 <ul>
-<li><a href="../ADR-0084-mermaid-check-standard/">ADR-0084</a> — Mermaid Syntax Check as Cornerstone Standard Gate</li>
+<li>LODGE webhook receiver — see <code>services/lodge/THREATS.md</code> (issue #387)</li>
+<li>Telemetry pipeline (<code>services/observability/</code>) — no sensitive data in telemetry events; low priority</li>
+<li>SonarQube integration — no credentials in analysis path; threats are in secret management at VPS level</li>
+<li>Client-side (Claude Desktop, VSCode MCP) — external components; trust boundary is the public HTTPS endpoint</li>
 </ul>
 
 
