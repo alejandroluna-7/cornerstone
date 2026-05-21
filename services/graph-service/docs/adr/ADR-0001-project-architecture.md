@@ -36,6 +36,6 @@ Use the `mcp-only` archetype. Stack:
 
 ## Consequences
 
-- All source changes in `src/` require a new ADR — enforced by CI via `tools/check_adr_gate.py`
+- All source changes in `src/` require a new ADR — enforced by CI via `cornerstone adr-gate`
 - BDD feature files in `tests/features/` are the contract; implement stubs until tests pass
 - The first sprint goal is: `pytest tests/ -v` goes from red to green

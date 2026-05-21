@@ -17,6 +17,7 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ## [0.59.6] — 2026-05-20
 
+- `fix(quality)`: resolve SonarQube issues #359–367 and fix ADR gate ref (#98)
 - `refactor(starters)`: align template hooks and configs with Gemini CLI best practices [skip-adr]
 
 ## [0.59.5] — 2026-05-19

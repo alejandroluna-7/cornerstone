@@ -49,7 +49,7 @@ def test_print_changelog_parse_exception(capsys):
         patch("subprocess.run") as mock_run,
         patch(
             "cornerstone.runtime.self_update._parse_version",
-            side_effect=Exception("parse error"),
+            side_effect=ValueError("parse error"),
         ),
     ):
         mock_run.return_value = MagicMock(returncode=0, stdout=mock_stdout)

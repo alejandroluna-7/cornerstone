@@ -42,7 +42,7 @@ graph-service/
 **HARD STOP. No exceptions.**
 > Write an ADR before changing any file in `src/graph_service/`.
 
-CI enforces this via `tools/check_adr_gate.py`. Bypass only for trivial fixes with `[skip-adr]`.
+CI enforces this via `cornerstone adr-gate`. Bypass only for trivial fixes with `[skip-adr]`.
 
 ## 5. Implementation Protocol
 
