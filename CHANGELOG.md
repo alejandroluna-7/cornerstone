@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.73.1] — 2026-05-21 [skip-adr]
+
+- `fix(sonarqube)`: harden scaffold.py subprocess calls (ADR-0110)
+
 ## [0.73.0] — 2026-05-21
 
 - `feat(gitops)`: harden GITOPS-001 to hard deny + fix CI gh auth (ADR-0109)
