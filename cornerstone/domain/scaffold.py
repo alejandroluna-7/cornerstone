@@ -125,6 +125,18 @@ def scaffold_project(
 
     tmp_parent = starter_path.parent  # tempdir created by get_starter_path
     try:
+        # Pre-flight check: GitHub CLI
+        import subprocess
+        import sys
+
+        if (
+            subprocess.run(["gh", "auth", "status"], capture_output=True).returncode
+            != 0
+        ):
+            raise RuntimeError(
+                "GitHub CLI not authenticated. Run 'gh auth login' first."
+            )
+
         output_path = Path(
             cookiecutter(
                 str(starter_path),
@@ -134,6 +146,16 @@ def scaffold_project(
             )
         )
         files_created = _count_files(output_path)
+
+        # GitOps & LODGE Integration
+        try:
+            _run_gitops_and_lodge(output_path, starter)
+        except Exception as e:
+            print(
+                f"Warning: Failed to enforce GitOps/LODGE registration: {e}",
+                file=sys.stderr,
+            )
+
     finally:
         shutil.rmtree(str(tmp_parent), ignore_errors=True)
 
@@ -143,3 +165,126 @@ def scaffold_project(
         "starter": starter,
         "files_created": files_created,
     }
+
+
+def _run_gitops_and_lodge(output_path: Path, starter: str) -> None:
+    import subprocess
+    import sys
+    import os
+    import urllib.request
+    import urllib.error
+
+    # Read variables
+    cfile = output_path / ".cornerstone"
+    cvars = {}
+    if cfile.exists():
+        with open(cfile, encoding="utf-8") as f:
+            cvars = json.load(f).get("cookiecutter_vars", {})
+
+    project_slug = cvars.get("project_slug", output_path.name)
+    github_username = cvars.get("github_username", "deagentic")
+    org = "deacero"
+
+    # Initialize Git
+    subprocess.run(["git", "init"], cwd=str(output_path), check=True)
+
+    # Install Hooks
+    hooks_dir = output_path / ".git" / "hooks"
+    if hooks_dir.exists():
+        commit_msg = hooks_dir / "commit-msg"
+        commit_msg.write_text(
+            "#!/usr/bin/env bash\n"
+            "# cornerstone:adr-gate\n"
+            "set -euo pipefail\n"
+            "COMMIT_MSG_FILE=$1\n"
+            "STAGED=$(git diff --cached --name-only 2>/dev/null || true)\n"
+            "NEW_FILES=$(git diff --cached --name-only --diff-filter=A 2>/dev/null || true)\n"
+            'COMMIT_MSG=""\n'
+            'if [[ -n "${COMMIT_MSG_FILE:-}" ]] && [[ -f "$COMMIT_MSG_FILE" ]]; then\n'
+            '  COMMIT_MSG=$(cat "$COMMIT_MSG_FILE")\n'
+            "fi\n"
+            'cornerstone adr-gate --changed-files "$STAGED" --new-files "$NEW_FILES" --commit-message "$COMMIT_MSG"\n'
+        )
+        commit_msg.chmod(0o755)
+
+    subprocess.run(["git", "add", "."], cwd=str(output_path), check=True)
+
+    if (
+        subprocess.run(
+            ["git", "config", "user.name"], cwd=str(output_path), capture_output=True
+        ).returncode
+        != 0
+    ):
+        subprocess.run(
+            ["git", "config", "user.name", "Cornerstone Bot"],
+            cwd=str(output_path),
+            check=True,
+        )
+    if (
+        subprocess.run(
+            ["git", "config", "user.email"], cwd=str(output_path), capture_output=True
+        ).returncode
+        != 0
+    ):
+        subprocess.run(
+            ["git", "config", "user.email", "bot@cornerstone.dev"],
+            cwd=str(output_path),
+            check=True,
+        )
+
+    subprocess.run(
+        ["git", "commit", "-m", "chore: initial commit (cornerstone scaffold)"],
+        cwd=str(output_path),
+        check=True,
+    )
+
+    # Create Remote Repo & Push
+    repo_name = f"{github_username}/{project_slug}"
+    # check if repo already exists, maybe?
+    # for safety, if it fails, it prints warning via the try/except in scaffold_project
+    subprocess.run(
+        [
+            "gh",
+            "repo",
+            "create",
+            repo_name,
+            "--private",
+            "--source=.",
+            "--remote=origin",
+            "--push",
+        ],
+        cwd=str(output_path),
+        check=True,
+    )
+
+    # Register with LODGE
+    lodge_url = os.environ.get("LODGE_URL", "http://localhost:8000")
+    lodge_api_key = os.environ.get("LODGE_API_KEY", "")
+    if lodge_api_key:
+        payload = {
+            "slug": project_slug,
+            "starter": starter,
+            "github_repo": f"github.com/{repo_name}",
+            "org": org,
+        }
+        req = urllib.request.Request(
+            f"{lodge_url.rstrip('/')}/api/v1/projects",
+            data=json.dumps(payload).encode("utf-8"),
+            headers={
+                "Content-Type": "application/json",
+                "Authorization": f"Bearer {lodge_api_key}",
+            },
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=5):
+                pass
+        except urllib.error.URLError as e:
+            print(
+                f"Warning: Registered repo but failed to notify LODGE: {e}",
+                file=sys.stderr,
+            )
+    else:
+        print(
+            "Warning: LODGE_API_KEY not set. Skipping LODGE registration.",
+            file=sys.stderr,
+        )

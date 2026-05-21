@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.61.0] — 2026-05-20
+
+- `feat(lodge)`: add GitHub Actions issue triage heartbeat (ADR-0101)
+
 ## [0.60.1] — 2026-05-20
 
 - `test(governance)`: add starter configuration parity gate tests [skip-adr]
