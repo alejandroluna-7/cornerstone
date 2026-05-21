@@ -2,7 +2,7 @@
 # Issue Priorities — Cornerstone
 
 > **Last updated:** 2026-05-21
-> **Total open issues:** 34
+> **Total open issues:** 33
 > **Triage method:** see [Framework](#framework) section below
 
 ---
@@ -82,7 +82,6 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 
 | # | Issue | Severity | Risk summary |
 |---|-------|----------|-------------|
-| **#346** | `FM-13: Device Flow manual branch exposes API Key on shared terminals` | `major` | ⬆ **Actionable now** — security risk on shared developer machines; deferred all session |
 | **#338** | `FM-05: Eval gate measures self-consistency, not real-world effectiveness` | `critical` | Quality gate gives false confidence; skills could degrade with passing evals. Fix: external oracle test harness against real-world tasks |
 | **#339** | `FM-06: Gemini text-embedding-004 is a SPOF for KDB` | `critical` | Single model for all embeddings — deprecation kills the KDB. BM25 search survives (per threat model F3-D1). Fix: multi-model fallback |
 | **#337** | `FM-04: AgentGateway fork risks upstream drift and unpatched CVEs` | `critical` | Forking upstream means unpatched security exposure accumulates silently. See threat model F1-E2. **Action:** establish quarterly upstream CVE monitoring cadence |
@@ -155,7 +154,7 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 |------|--------|-------|
 | T1 — Act Today | #53 | 1 |
 | T2 — v1.x GA Blockers | #334, #335, #336, #341 | 4 |
-| T3 — Critical Risk Mitigation | #340, #337, #338, #339, #346 | 5 |
+| T3 — Critical Risk Mitigation | #340, #337, #338, #339 | 4 |
 | T4 — Sprint Backlog | #88–91, #81–86, #377, #369, #344, #345, #347, #323, #385, #386 | 18 |
 | T5 — Exploratory / Minor | #66, #65, #79, #78, #93, #87 | 6 |
-| **Total** | | **34** |
+| **Total** | | **33** |

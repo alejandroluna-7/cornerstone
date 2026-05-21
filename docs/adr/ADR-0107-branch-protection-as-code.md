@@ -1,4 +1,4 @@
-# ADR-0104 — Branch Protection as Code via `provision-github.yml`
+# ADR-0107 — Branch Protection as Code via `provision-github.yml`
 
 **Status:** Accepted
 **Date:** 2026-05-21
