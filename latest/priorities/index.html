@@ -7049,7 +7049,7 @@
   <a href="#53-security-plaintext-api-token-committed-in-mcpjson" class="md-nav__link">
     <span class="md-ellipsis">
       
-        #53 — security: plaintext API token committed in .mcp.json
+        ~~#53~~ — ~~security: plaintext API token committed in .mcp.json~~
       
     </span>
   </a>
@@ -7204,7 +7204,7 @@
 <h1 id="issue-priorities-cornerstone">Issue Priorities — Cornerstone</h1>
 <blockquote>
 <p><strong>Last updated:</strong> 2026-05-21
-<strong>Total open issues:</strong> 30 <!-- [skip-adr] updated -->
+<strong>Total open issues:</strong> 29 <!-- [skip-adr] updated -->
 <strong>Triage method:</strong> see <a href="#framework">Framework</a> section below</p>
 </blockquote>
 <hr />
@@ -7275,19 +7275,10 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 </tbody>
 </table>
 <hr />
-<h2 id="tier-1-act-today">Tier 1 — Act Today</h2>
-<p><em>Live risk. Nothing else ships until T1 is clear.</em></p>
-<h3 id="53-security-plaintext-api-token-committed-in-mcpjson">#53 — <code>security: plaintext API token committed in .mcp.json</code></h3>
-<ul>
-<li><strong>Labels:</strong> <code>security</code></li>
-<li><strong>Status:</strong> Code fixed in commit <code>63421ad</code> (<code>.mcp.json</code> now uses <code>${HOSTINGER_API_TOKEN}</code>), but the Hostinger token remains in git history.</li>
-<li><strong>Why T1:</strong> Every collaborator with <code>git clone</code> access can retrieve live infrastructure credentials (DNS, VPS, billing).</li>
-<li><strong>Required actions:</strong></li>
-<li>Confirm token has been rotated at Hostinger dashboard → API Tokens</li>
-<li>Scrub history with <code>git filter-repo --path .mcp.json --invert-paths</code> (or BFG)</li>
-<li>Force-push all branches after scrub (coordinate with all collaborators)</li>
-<li>Close issue</li>
-</ul>
+<h2 id="tier-1-act-today">Tier 1 — Act Today <!-- [skip-adr] #53 closed --></h2>
+<p><em>T1 is clear — no live risks.</em> <!-- [skip-adr] --></p>
+<h3 id="53-security-plaintext-api-token-committed-in-mcpjson">~~#53~~ — ~~<code>security: plaintext API token committed in .mcp.json</code>~~</h3>
+<p>✅ <strong>Closed 2026-05-21</strong> — Token rotated at Hostinger. History scrubbed with <code>git filter-repo --replace-text</code> across 608 commits; all 26+ branches force-pushed.</p>
 <hr />
 <h2 id="tier-2-v1x-ga-blockers">Tier 2 — v1.x GA Blockers</h2>
 <p><em>Source: FM-08 (#341) analysis of <code>proposed_architecture/README.md §7</code>.</em>
@@ -7542,8 +7533,8 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 <tbody>
 <tr>
 <td>T1 — Act Today</td>
-<td>#53</td>
-<td>1</td>
+<td>~~#53~~</td>
+<td>0</td>
 </tr>
 <tr>
 <td>T2 — v1.x GA Blockers</td>
@@ -7568,7 +7559,7 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 <tr>
 <td><strong>Total</strong></td>
 <td></td>
-<td><strong>30</strong></td>
+<td><strong>29</strong></td>
 </tr>
 </tbody>
 </table>
