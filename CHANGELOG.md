@@ -7,6 +7,14 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.67.1] — 2026-05-21
+
+- `fix(quality)`: remove WIP test artifacts and add missing squit_api_key to starters [skip-adr]
+
+## [0.67.0] — 2026-05-21
+
+- `feat(security)`: secure cornerstone login command — FM-13 mitigation (#346)
+
 ## [0.66.3] — 2026-05-21
 
 - `fix(quality)`: T5 FM-series — SPECIATE cap, TLS doctor check, circuit breaker threshold
