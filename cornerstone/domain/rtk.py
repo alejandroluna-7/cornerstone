@@ -180,9 +180,10 @@ def _install_via_binary(
 
     resolved_version = version
     if version == "latest":
-        resolved_version = _fetch_latest_version()
-        if not resolved_version:
+        latest = _fetch_latest_version()
+        if not latest:
             return 1
+        resolved_version = latest
 
     url = _BINARY_DOWNLOAD_URL.format(version=resolved_version, platform=plat)
     logger.info("[rtk] Downloading %s", url)
