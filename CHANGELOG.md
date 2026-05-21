@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.59.6] — 2026-05-20
+
+- `refactor(starters)`: align template hooks and configs with Gemini CLI best practices [skip-adr]
+
 ## [0.59.5] — 2026-05-19
 
 - `fix(ci)`: bisect step 2 — add only Tailscale connect step [skip-adr]
