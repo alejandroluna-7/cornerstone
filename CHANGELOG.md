@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.73.0] — 2026-05-21
+
+- `feat(gitops)`: harden GITOPS-001 to hard deny + fix CI gh auth (ADR-0109)
+
 ## [0.72.0] — 2026-05-21 [skip-adr]
 
 - `feat(rtk)`: implement --method binary download (ADR-0108)
