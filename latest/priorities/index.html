@@ -1532,6 +1532,8 @@
       
         
       
+        
+      
     
     
     
@@ -4091,6 +4093,34 @@
     
   
     ADR-0094: Adr reserve first and precommit bypass parity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/ADR-0095-bdd-pipeline-enforcement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0095: Bdd pipeline enforcement
   
 
     
@@ -6816,28 +6846,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#340-pre-mortem-fm-07-crisol-register-ci-silently-swallows-failures" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        #340 — [pre-mortem FM-07] crisol-register CI silently swallows failures
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#98-adr-gate-ci-references-non-existent-toolscheck_adr_gatepy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        #98 — ADR gate CI references non-existent tools/check_adr_gate.py
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -6860,17 +6868,6 @@
     <span class="md-ellipsis">
       
         Architectural blockers
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#v1x-milestone-cluster" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        v1.x milestone cluster
       
     </span>
   </a>
@@ -6985,8 +6982,8 @@
 <!-- [skip-adr] operational documentation — not an architectural decision -->
 <h1 id="issue-priorities-cornerstone">Issue Priorities — Cornerstone</h1>
 <blockquote>
-<p><strong>Last updated:</strong> 2026-05-20
-<strong>Total open issues:</strong> 49
+<p><strong>Last updated:</strong> 2026-05-21
+<strong>Total open issues:</strong> 40
 <strong>Triage method:</strong> see <a href="#framework">Framework</a> section below</p>
 </blockquote>
 <hr />
@@ -7062,26 +7059,13 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 <h3 id="53-security-plaintext-api-token-committed-in-mcpjson">#53 — <code>security: plaintext API token committed in .mcp.json</code></h3>
 <ul>
 <li><strong>Labels:</strong> <code>security</code></li>
-<li><strong>Status:</strong> Code fixed in commit <code>63421ad</code>, but the Hostinger token remains in git history.</li>
+<li><strong>Status:</strong> Code fixed in commit <code>63421ad</code> (<code>.mcp.json</code> now uses <code>${HOSTINGER_API_TOKEN}</code>), but the Hostinger token remains in git history.</li>
 <li><strong>Why T1:</strong> Every collaborator with <code>git clone</code> access can retrieve live infrastructure credentials (DNS, VPS, billing).</li>
 <li><strong>Required actions:</strong></li>
 <li>Confirm token has been rotated at Hostinger dashboard → API Tokens</li>
 <li>Scrub history with <code>git filter-repo --path .mcp.json --invert-paths</code> (or BFG)</li>
 <li>Force-push all branches after scrub (coordinate with all collaborators)</li>
 <li>Close issue</li>
-</ul>
-<h3 id="340-pre-mortem-fm-07-crisol-register-ci-silently-swallows-failures">#340 — <code>[pre-mortem FM-07] crisol-register CI silently swallows failures</code></h3>
-<ul>
-<li><strong>Labels:</strong> <code>bug</code>, <code>severity:critical</code>, <code>pre-mortem</code></li>
-<li><strong>Status:</strong> Live bug — CI job reports success even when MCP registration fails.</li>
-<li><strong>Why T1:</strong> Every MCP CI run since this was introduced has reported a false success. The governance claim "every MCP is registered" cannot be trusted.</li>
-<li><strong>Required actions:</strong> Fix error propagation in the <code>crisol-register</code> CI job so failures exit non-zero.</li>
-</ul>
-<h3 id="98-adr-gate-ci-references-non-existent-toolscheck_adr_gatepy">#98 — <code>ADR gate CI references non-existent tools/check_adr_gate.py</code></h3>
-<ul>
-<li><strong>Labels:</strong> <code>bug</code>, <code>urgent</code></li>
-<li><strong>Status:</strong> Likely already resolved — <code>cornerstone adr-gate</code> CLI now exists and passes <code>--help</code>. Verify <code>services/graph-service/.github/workflows/ci.yml</code> is calling the CLI (not the script), then close.</li>
-<li><strong>Why T1:</strong> If still broken, the ADR-First mandate is unenforced in that service — every "ADR-First" claim in AGENTS.md is theater for that CI path.</li>
 </ul>
 <hr />
 <h2 id="tier-2-v1x-ga-blockers">Tier 2 — v1.x GA Blockers</h2>
@@ -7105,7 +7089,7 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 <tr>
 <td><strong>#335</strong></td>
 <td><code>[pre-mortem FM-02] Crisol RBAC fine-grained control unimplemented</code></td>
-<td>Ships a broken security promise — claims per-workspace isolation that doesn't exist</td>
+<td>Ships a broken security promise — claims per-workspace isolation that doesn't exist; lives in <code>crisol-gateway</code> repo</td>
 </tr>
 <tr>
 <td><strong>#336</strong></td>
@@ -7116,43 +7100,6 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 <td><strong>#341</strong></td>
 <td><code>[pre-mortem FM-08] v1.x declared closed with load-bearing items open</code></td>
 <td>Meta-tracking issue — close after all v1.x items below are resolved</td>
-</tr>
-</tbody>
-</table>
-<h3 id="v1x-milestone-cluster">v1.x milestone cluster</h3>
-<table>
-<thead>
-<tr>
-<th>#</th>
-<th>Issue</th>
-<th>Note</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>#332</strong></td>
-<td><code>[v1.x] Sanitize Starters and Docs of Internal Branding</code></td>
-<td>Starters cannot ship with DeAcero-specific content in a multi-org framework</td>
-</tr>
-<tr>
-<td><strong>#333</strong></td>
-<td><code>[v1.x] Modernize Build System: Migrate to Hatchling</code></td>
-<td>Required for v1.x build system standard</td>
-</tr>
-<tr>
-<td><strong>#330</strong></td>
-<td><code>[v1.x] Set Gemini-2.0-Flash as Default Provider</code></td>
-<td>Current default is incorrect for v1.x</td>
-</tr>
-<tr>
-<td><strong>#331</strong></td>
-<td><code>[v1.x] Generalize Branding: Rename 'deacero-design' to 'brand-design'</code></td>
-<td>Required for public v1.x generalization</td>
-</tr>
-<tr>
-<td><strong>#100</strong></td>
-<td><code>chore: sanitize repo for public release</code></td>
-<td>Blocks any public sharing or partner demos</td>
 </tr>
 </tbody>
 </table>
@@ -7169,6 +7116,12 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><strong>#340</strong></td>
+<td><code>FM-07: crisol-register CI silently swallows failures</code></td>
+<td><code>critical</code></td>
+<td>Pre-mortem: <code>continue-on-error: true</code> on a future crisol-register job means registration gaps are invisible. Fix error propagation when #90 is implemented — add <code>if: failure()</code> notification step</td>
+</tr>
 <tr>
 <td><strong>#337</strong></td>
 <td><code>FM-04: AgentGateway fork risks upstream drift and unpatched CVEs</code></td>
@@ -7198,24 +7151,6 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 <td><code>FM-13: Device Flow manual branch exposes API Key on shared terminals</code></td>
 <td><code>major</code></td>
 <td>Security risk on shared developer machines</td>
-</tr>
-<tr>
-<td><strong>#343</strong></td>
-<td><code>FM-10: pre-commit gates require manual install — local quality gates are opt-in</code></td>
-<td><code>major</code></td>
-<td>Local quality gates only run for devs who remember <code>pre-commit install</code></td>
-</tr>
-<tr>
-<td><strong>#383</strong></td>
-<td><code>[SonarQube][MAJOR] suppression comment syntax — check_mermaid.py:11</code></td>
-<td><code>major</code></td>
-<td>Quick fix; batch with #382</td>
-</tr>
-<tr>
-<td><strong>#382</strong></td>
-<td><code>[SonarQube][MAJOR] suppression comment syntax — check_mermaid.py:34</code></td>
-<td><code>major</code></td>
-<td>Quick fix; batch with #383</td>
 </tr>
 <tr>
 <td><strong>#387</strong></td>
@@ -7419,18 +7354,18 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 <tbody>
 <tr>
 <td>T1 — Act Today</td>
-<td>#53, #340, #98</td>
-<td>3</td>
+<td>#53</td>
+<td>1</td>
 </tr>
 <tr>
 <td>T2 — v1.x GA Blockers</td>
-<td>#334, #335, #336, #341, #332, #333, #330, #331, #100</td>
-<td>9</td>
+<td>#334, #335, #336, #341</td>
+<td>4</td>
 </tr>
 <tr>
 <td>T3 — Critical Risk Mitigation</td>
-<td>#337, #342, #338, #339, #346, #343, #383, #382, #387</td>
-<td>9</td>
+<td>#340, #337, #342, #338, #339, #346, #387</td>
+<td>7</td>
 </tr>
 <tr>
 <td>T4 — Sprint Backlog</td>
@@ -7445,7 +7380,7 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 <tr>
 <td><strong>Total</strong></td>
 <td></td>
-<td><strong>49</strong></td>
+<td><strong>40</strong></td>
 </tr>
 </tbody>
 </table>
