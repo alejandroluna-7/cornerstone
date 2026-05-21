@@ -21,7 +21,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "__PYTHON_VERSION__"
+          python-version: "{{ cookiecutter.python_version }}"
 
       - name: Install cornerstone
         run: pip install git+https://github.com/deagentic/cornerstone.git
@@ -62,7 +62,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "__PYTHON_VERSION__"
+          python-version: "{{ cookiecutter.python_version }}"
 
       - name: Validate SKILL.md schema
         run: |
@@ -82,7 +82,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "__PYTHON_VERSION__"
+          python-version: "{{ cookiecutter.python_version }}"
 
       - name: Validate eval coverage
         run: python tools/validate_evals.py
@@ -96,7 +96,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "__PYTHON_VERSION__"
+          python-version: "{{ cookiecutter.python_version }}"
 
       - name: Validate path structure
         run: python tools/validate_paths.py
@@ -115,7 +115,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "__PYTHON_VERSION__"
+          python-version: "{{ cookiecutter.python_version }}"
 
       - name: Install dependencies
         run: pip install pytest pytest-cov ruff bandit
