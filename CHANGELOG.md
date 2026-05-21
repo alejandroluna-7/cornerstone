@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.69.0] — 2026-05-21
+
+- `feat(starters)`: decouple SQUIT from scaffolded templates [skip-adr]
+
 ## [0.68.0] — 2026-05-21
 
 - `feat(doctor)`: add _check_provision_workflow + make SQUIT_API_KEY optional [skip-adr]
