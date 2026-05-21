@@ -87,8 +87,6 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 | **#338** | `FM-05: Eval gate measures self-consistency, not real-world effectiveness` | `critical` | Quality gate gives false confidence; skills could degrade with passing evals |
 | **#339** | `FM-06: Gemini text-embedding-004 is a SPOF for KDB` | `critical` | Single model for all KDB embeddings — model deprecation kills the entire KDB with no fallback |
 | **#346** | `FM-13: Device Flow manual branch exposes API Key on shared terminals` | `major` | Security risk on shared developer machines |
-| ~~**#342**~~ | ~~`FM-09: No threat model (STRIDE/MITRE)`~~ | ~~`critical`~~ | ✅ **Done** — ADR-0104 + `docs/architecture/threat_model.md` (25 STRIDE threats, 4 flows, ATT&CK IDs). Commit `92b3e2f`. |
-| ~~**#387**~~ | ~~`security(lodge): threat model + webhook signature verification`~~ | ~~`major`~~ | ✅ **Done** — `services/lodge/THREATS.md` (12 threats, HMAC-SHA256 spec, acceptance criteria) + `services/lodge/docs/secret-rotation.md`. Commit `92b3e2f`. Implementation in #385/#386. |
 
 ---
 
