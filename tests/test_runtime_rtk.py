@@ -1,21 +1,256 @@
-"""Tests for cornerstone.runtime.rtk (ADR-0058)."""
+"""Tests for cornerstone.runtime.rtk (ADR-0058, ADR-0108)."""
 
 import json
 import platform
 import subprocess
+import tarfile
+from pathlib import Path
 from unittest.mock import MagicMock, patch
+
+
+def _make_rtk_tarball(tmp_path: Path) -> Path:
+    binary = tmp_path / "rtk"
+    binary.write_bytes(b"#!/bin/sh\necho rtk 0.4.2")
+    archive = tmp_path / "rtk.tar.gz"
+    with tarfile.open(archive, "w:gz") as tf:
+        tf.add(binary, arcname="rtk")
+    return archive
+
+
+# ---------------------------------------------------------------------------
+# _detect_platform (ADR-0108)
+# ---------------------------------------------------------------------------
+
+
+def test_detect_platform_linux_x64():
+    from cornerstone.runtime.rtk import _detect_platform
+
+    with (
+        patch("platform.system", return_value="Linux"),
+        patch("platform.machine", return_value="x86_64"),
+    ):
+        assert _detect_platform() == "linux-x64"
+
+
+def test_detect_platform_macos_arm64():
+    from cornerstone.runtime.rtk import _detect_platform
+
+    with (
+        patch("platform.system", return_value="Darwin"),
+        patch("platform.machine", return_value="arm64"),
+    ):
+        assert _detect_platform() == "macos-arm64"
+
+
+def test_detect_platform_unsupported_returns_none():
+    from cornerstone.runtime.rtk import _detect_platform
+
+    with (
+        patch("platform.system", return_value="FreeBSD"),
+        patch("platform.machine", return_value="x86_64"),
+    ):
+        assert _detect_platform() is None
+
+
+# ---------------------------------------------------------------------------
+# _fetch_latest_version (ADR-0108)
+# ---------------------------------------------------------------------------
+
+
+def test_fetch_latest_version_success():
+    from cornerstone.runtime.rtk import _fetch_latest_version
+
+    fake_response = MagicMock()
+    fake_response.read.return_value = b'{"tag_name": "v0.4.2"}'
+    fake_response.__enter__ = lambda s: s
+    fake_response.__exit__ = MagicMock(return_value=False)
+
+    with patch("urllib.request.urlopen", return_value=fake_response):
+        assert _fetch_latest_version() == "0.4.2"
+
+
+def test_fetch_latest_version_network_error():
+    import urllib.error
+
+    from cornerstone.runtime.rtk import _fetch_latest_version
+
+    with patch("urllib.request.urlopen", side_effect=urllib.error.URLError("timeout")):
+        assert _fetch_latest_version() is None
+
+
+def test_fetch_latest_version_bad_json():
+    from cornerstone.runtime.rtk import _fetch_latest_version
+
+    fake_response = MagicMock()
+    fake_response.read.return_value = b"not-json"
+    fake_response.__enter__ = lambda s: s
+    fake_response.__exit__ = MagicMock(return_value=False)
+
+    with patch("urllib.request.urlopen", return_value=fake_response):
+        assert _fetch_latest_version() is None
+
+
+# ---------------------------------------------------------------------------
+# _install_via_binary (ADR-0108)
+# ---------------------------------------------------------------------------
+
+
+def test_install_via_binary_success(tmp_path):
+    import shutil as _shutil
+
+    from cornerstone.runtime.rtk import _install_via_binary
+
+    archive = _make_rtk_tarball(tmp_path)
+    dest = tmp_path / "bin" / "rtk"
+    dest.parent.mkdir()
+
+    def fake_urlretrieve(url, dest_path):
+        _shutil.copy2(str(archive), dest_path)
+
+    with (
+        patch("platform.system", return_value="Linux"),
+        patch("platform.machine", return_value="x86_64"),
+        patch("cornerstone.runtime.rtk._fetch_latest_version", return_value="0.4.2"),
+        patch("urllib.request.urlretrieve", side_effect=fake_urlretrieve),
+        patch(
+            "cornerstone.runtime.rtk._probe_installed_version", return_value="rtk 0.4.2"
+        ),
+        patch("cornerstone.runtime.rtk.Path.cwd", return_value=tmp_path),
+    ):
+        rc = _install_via_binary("latest", dest)
+
+    assert rc == 0
+    assert dest.exists()
+
+
+def test_install_via_binary_unsupported_platform(tmp_path):
+    from cornerstone.runtime.rtk import _install_via_binary
+
+    dest = tmp_path / "rtk"
+    with (
+        patch("platform.system", return_value="FreeBSD"),
+        patch("platform.machine", return_value="x86_64"),
+    ):
+        assert _install_via_binary("latest", dest) == 1
+
+
+def test_install_via_binary_version_fetch_fails(tmp_path):
+    from cornerstone.runtime.rtk import _install_via_binary
+
+    dest = tmp_path / "rtk"
+    with (
+        patch("platform.system", return_value="Linux"),
+        patch("platform.machine", return_value="x86_64"),
+        patch("cornerstone.runtime.rtk._fetch_latest_version", return_value=None),
+    ):
+        assert _install_via_binary("latest", dest) == 1
+
+
+def test_install_via_binary_download_fails(tmp_path):
+    import urllib.error
+
+    from cornerstone.runtime.rtk import _install_via_binary
+
+    dest = tmp_path / "rtk"
+    with (
+        patch("platform.system", return_value="Linux"),
+        patch("platform.machine", return_value="x86_64"),
+        patch("cornerstone.runtime.rtk._fetch_latest_version", return_value="0.4.2"),
+        patch(
+            "urllib.request.urlretrieve",
+            side_effect=urllib.error.URLError("connection refused"),
+        ),
+    ):
+        assert _install_via_binary("latest", dest) == 1
+
+
+def test_install_via_binary_sha256_mismatch(tmp_path):
+    import shutil as _shutil
+
+    from cornerstone.runtime.rtk import _install_via_binary
+
+    archive = _make_rtk_tarball(tmp_path)
+    dest = tmp_path / "bin" / "rtk"
+    dest.parent.mkdir()
+
+    def fake_urlretrieve(url, dest_path):
+        _shutil.copy2(str(archive), dest_path)
+
+    with (
+        patch("platform.system", return_value="Linux"),
+        patch("platform.machine", return_value="x86_64"),
+        patch("cornerstone.runtime.rtk._fetch_latest_version", return_value="0.4.2"),
+        patch("urllib.request.urlretrieve", side_effect=fake_urlretrieve),
+    ):
+        rc = _install_via_binary("latest", dest, verify_sha256="deadbeef" * 8)
+
+    assert rc == 1
+
+
+def test_install_via_binary_sha256_match(tmp_path):
+    import hashlib
+    import shutil as _shutil
+
+    from cornerstone.runtime.rtk import _install_via_binary
+
+    archive = _make_rtk_tarball(tmp_path)
+    correct_hash = hashlib.sha256(archive.read_bytes()).hexdigest()
+    dest = tmp_path / "bin" / "rtk"
+    dest.parent.mkdir()
+
+    def fake_urlretrieve(url, dest_path):
+        _shutil.copy2(str(archive), dest_path)
+
+    with (
+        patch("platform.system", return_value="Linux"),
+        patch("platform.machine", return_value="x86_64"),
+        patch("cornerstone.runtime.rtk._fetch_latest_version", return_value="0.4.2"),
+        patch("urllib.request.urlretrieve", side_effect=fake_urlretrieve),
+        patch(
+            "cornerstone.runtime.rtk._probe_installed_version", return_value="rtk 0.4.2"
+        ),
+        patch("cornerstone.runtime.rtk.Path.cwd", return_value=tmp_path),
+    ):
+        rc = _install_via_binary("latest", dest, verify_sha256=correct_hash)
+
+    assert rc == 0
+
+
+# ---------------------------------------------------------------------------
+# install_rtk — binary method now succeeds (default, ADR-0108)
+# ---------------------------------------------------------------------------
+
+
+def test_install_rtk_binary_method_succeeds(tmp_path):
+    import shutil as _shutil
+
+    from cornerstone.runtime.rtk import install_rtk
+
+    archive = _make_rtk_tarball(tmp_path)
+    dest = tmp_path / "bin" / "rtk"
+    dest.parent.mkdir()
+
+    def fake_urlretrieve(url, dest_path):
+        _shutil.copy2(str(archive), dest_path)
+
+    with (
+        patch("platform.system", return_value="Linux"),
+        patch("platform.machine", return_value="x86_64"),
+        patch("cornerstone.runtime.rtk._fetch_latest_version", return_value="0.4.2"),
+        patch("urllib.request.urlretrieve", side_effect=fake_urlretrieve),
+        patch(
+            "cornerstone.runtime.rtk._probe_installed_version", return_value="rtk 0.4.2"
+        ),
+        patch("cornerstone.runtime.rtk.Path.cwd", return_value=tmp_path),
+    ):
+        rc = install_rtk(method="binary", dest=dest)
+
+    assert rc == 0
 
 
 # ---------------------------------------------------------------------------
 # install_rtk
 # ---------------------------------------------------------------------------
-
-
-def test_install_rtk_binary_method_returns_1():
-    from cornerstone.runtime.rtk import install_rtk
-
-    rc = install_rtk(method="binary")
-    assert rc == 1
 
 
 def test_install_rtk_unknown_method_returns_1():

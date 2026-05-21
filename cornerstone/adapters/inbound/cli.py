@@ -166,12 +166,18 @@ def _add_governance_commands(subparsers: argparse._SubParsersAction) -> None:
 
     rtk_install_p = rtk_sub.add_parser("install", help="Install RTK binary")
     rtk_install_p.add_argument(
-        "--method", choices=["binary", "cargo", "local"], default="cargo"
+        "--method", choices=["binary", "cargo", "local"], default="binary"
     )
     rtk_install_p.add_argument("--version", default="latest")
     rtk_install_p.add_argument("--dest", default="")
     rtk_install_p.add_argument(
         "--source", default="", help="Local binary path (--method local)"
+    )
+    rtk_install_p.add_argument(
+        "--verify-sha256",
+        default="",
+        dest="verify_sha256",
+        help="Expected SHA-256 hex digest of the downloaded archive (--method binary)",
     )
 
     rtk_init_p = rtk_sub.add_parser("init", help="Activate RTK for the current session")
@@ -529,6 +535,7 @@ def _runtime_rtk(args: argparse.Namespace) -> int:
             version=getattr(args, "version", "latest"),
             dest=Path(args.dest) if getattr(args, "dest", "") else None,
             source=getattr(args, "source", ""),
+            verify_sha256=getattr(args, "verify_sha256", ""),
         )
     if cmd == "init":
         return init_rtk(
