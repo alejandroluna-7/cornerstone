@@ -102,5 +102,9 @@
 | [ADR-0100](ADR-0100-integrate-sonar-scanner-in-pre-commit.md) | Integrate SonarQube Scanner in pre-commit | Accepted | 2026-05-21 |
 | [ADR-0101](ADR-0101-issue-triage-heartbeat-gh-actions.md) | GitHub Actions Issue Triage Heartbeat | Accepted | 2026-05-20 |
 | [ADR-0102](ADR-0102-vertex-ai-backend-for-issue-triage.md) | Vertex AI as Credential Backend for Issue Triage | Accepted | 2026-05-20 |
-| [ADR-0102](ADR-0102-enforce-gitops-and-lodge-integration-on-project-scaffolding.md) | Enforce GitOps and LODGE integration on project scaffolding | proposed | 2026-05-20 |
 | [ADR-0103](ADR-0103-bandit-sast-precommit-baseline.md) | Add Bandit SAST Gate to Pre-commit Baseline | Accepted | 2026-05-21 |
+| [ADR-0104](ADR-0104-stride-threat-modeling.md) | STRIDE Threat Modeling Standard | Accepted | 2026-05-21 |
+| [ADR-0105](ADR-0105-ci-cornerstone-command-path.md) | Use PATH-resolved `cornerstone` in CI Workflow Steps | Accepted | 2026-05-18 |
+| [ADR-0106](ADR-0106-enforce-gitops-and-lodge-integration-on-project-scaffolding.md) | Enforce GitOps and LODGE Integration on Project Scaffolding | Accepted | 2026-05-20 |
+| [ADR-0107](ADR-0107-branch-protection-as-code.md) | Branch Protection as Code via `provision-github.yml` | Accepted | 2026-05-21 |
+| [ADR-0110](ADR-0110-lodge-mcp-governance-authority.md) | Lodge as MCP Registration and Governance Authority | Proposed | 2026-05-21 |
