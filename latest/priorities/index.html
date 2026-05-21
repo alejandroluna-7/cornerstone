@@ -7124,10 +7124,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#mcp-tooling-workstream-left-to-right-dependency-order" class="md-nav__link">
+  <a href="#mcp-tooling-workstream-do-first-90-unblocks-t3-340" class="md-nav__link">
     <span class="md-ellipsis">
       
-        MCP tooling workstream (left-to-right dependency order)
+        MCP tooling workstream ⬅ do first — #90 unblocks T3 #340
       
     </span>
   </a>
@@ -7338,28 +7338,34 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 </thead>
 <tbody>
 <tr>
+<td><strong>#337</strong></td>
+<td><code>FM-04: AgentGateway fork risks upstream drift and unpatched CVEs</code></td>
+<td><code>critical</code></td>
+<td><strong>No-code fix</strong> — scheduled GH Action diffs upstream AgentGateway weekly; opens issue on drift. Do this standalone. <!-- [skip-adr] triage re-prioritization 2026-05-21 --></td>
+</tr>
+<tr>
+<td><strong>#345</strong></td>
+<td><code>FM-12: No starter upgrade contract</code></td>
+<td><code>major</code></td>
+<td><strong>Promoted from T4</strong> — starters changed 3× in 2 weeks. Generated projects diverging now. Fix: <code>cornerstone upgrade</code> diff+patch protocol.</td>
+</tr>
+<tr>
 <td><strong>#338</strong></td>
 <td><code>FM-05: Eval gate measures self-consistency, not real-world effectiveness</code></td>
 <td><code>critical</code></td>
-<td>Quality gate gives false confidence; skills could degrade with passing evals. Fix: external oracle test harness against real-world tasks</td>
+<td>Quality gate gives false confidence; skills could degrade with passing evals. Fix: external oracle test harness against real-world tasks.</td>
 </tr>
 <tr>
 <td><strong>#339</strong></td>
 <td><code>FM-06: Gemini text-embedding-004 is a SPOF for KDB</code></td>
 <td><code>critical</code></td>
-<td>Single model for all embeddings — deprecation kills the KDB. BM25 search survives (per threat model F3-D1). Fix: multi-model fallback</td>
-</tr>
-<tr>
-<td><strong>#337</strong></td>
-<td><code>FM-04: AgentGateway fork risks upstream drift and unpatched CVEs</code></td>
-<td><code>critical</code></td>
-<td>Forking upstream means unpatched security exposure accumulates silently. See threat model F1-E2. <strong>Action:</strong> establish quarterly upstream CVE monitoring cadence</td>
+<td>Single model for all embeddings — deprecation kills the KDB. BM25 search survives (per threat model F3-D1). Fix: multi-model fallback.</td>
 </tr>
 <tr>
 <td><strong>#340</strong></td>
 <td><code>FM-07: crisol-register CI silently swallows failures</code></td>
 <td><code>critical</code></td>
-<td><strong>Blocked by #90</strong> — <code>continue-on-error: true</code> makes registration gaps invisible. Implement <code>if: failure()</code> notification step alongside #90 in the MCP tooling workstream</td>
+<td><strong>Unblocked once #90 merges</strong> — <code>continue-on-error: true</code> makes registration gaps invisible. Implement <code>if: failure()</code> notification step alongside #90.</td>
 </tr>
 </tbody>
 </table>
@@ -7395,7 +7401,7 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 </tr>
 </tbody>
 </table>
-<h3 id="mcp-tooling-workstream-left-to-right-dependency-order">MCP tooling workstream (left-to-right dependency order)</h3>
+<h3 id="mcp-tooling-workstream-do-first-90-unblocks-t3-340">MCP tooling workstream ⬅ do first — #90 unblocks T3 #340</h3>
 <table>
 <thead>
 <tr>
@@ -7410,11 +7416,11 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 </tr>
 <tr>
 <td><strong>#89</strong></td>
-<td><code>feat(cli): implement cornerstone mcp register — idempotent catalog PR</code></td>
+<td><code>feat(cli): implement cornerstone mcp register — idempotent catalog PR</code> ← <strong>start here</strong></td>
 </tr>
 <tr>
 <td><strong>#90</strong></td>
-<td><code>feat(mcp-starter): add crisol-register CI gate to MCP starter ci.yml</code> ← implement #340 (T3) alongside this</td>
+<td><code>feat(mcp-starter): add crisol-register CI gate to MCP starter ci.yml</code> ← merging this closes T3 #340</td>
 </tr>
 <tr>
 <td><strong>#91</strong></td>
@@ -7475,11 +7481,10 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 </tbody>
 </table>
 <!-- [skip-adr] triage update — #344 closed, moved to deagentic/lodge -->
-<p>| <strong>#377</strong> | <code>[Pipeline] POC: Cornerstone ↔ KDB/Keystone integration</code> | In progress; assigned |
-| ~~<strong>#369</strong>~~ | ~~<code>feat: integrate sonarqube-mgmt skill from cornerstone-agents</code>~~ | <!-- [skip-adr] triage update --> ✅ Closed — skill, AGENTS.md row, and ADR-0097 all already in place |
-| <strong>#345</strong> | <code>FM-12: No starter upgrade contract</code> | <code>severity:major</code> |
-| <strong>#347</strong> | <code>FM-14: ADR-0063 couples MCP registration to Crisol implementation</code> | <code>severity:major</code> |
-| <strong>#323</strong> | <code>feat(tests): improve coverage on feature/community-v1-beta branch</code> | Unassigned |</p>
+<p>| <strong>#377</strong> | <code>[Pipeline] POC: Cornerstone ↔ KDB/Keystone integration</code> | In progress; assigned <!-- [skip-adr] --> |
+| ~~<strong>#369</strong>~~ | ~~<code>feat: integrate sonarqube-mgmt skill from cornerstone-agents</code>~~ | ✅ Closed — ADR-0097, skill, and AGENTS.md row all in place |
+| <strong>#347</strong> | <code>FM-14: ADR-0063 couples MCP registration to Crisol implementation</code> | <code>severity:major</code> — review scope after #89 lands; may narrow or close |
+| <strong>#323</strong> | <code>feat(tests): improve coverage on feature/community-v1-beta branch</code> | Unassigned; low urgency |</p>
 <hr />
 <h2 id="tier-5-exploratory-minor">Tier 5 — Exploratory / Minor</h2>
 <p><em>Revisit quarterly or when a relevant workstream opens.</em></p>
@@ -7547,13 +7552,13 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 </tr>
 <tr>
 <td>T3 — Critical Risk Mitigation</td>
-<td>#340, #337, #338, #339</td>
-<td>4</td>
+<td>#337, #345, #338, #339, #340</td>
+<td>5</td>
 </tr>
 <tr>
 <td>T4 — Sprint Backlog</td>
-<td>#89–91, #81–86, #377, #345, #347, #323</td>
-<td>13</td>
+<td>#89–91, #81–86, #377, #347, #323</td>
+<td>12</td>
 </tr>
 <tr>
 <td>T5 — Exploratory / Minor</td>
