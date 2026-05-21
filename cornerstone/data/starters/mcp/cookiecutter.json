@@ -4,7 +4,7 @@
   "package_name": "{{ cookiecutter.project_name.lower().replace(' ', '_').replace('-', '_') }}",
   "github_username": "myuser",
   "description": "An MCP server scaffolded by Cornerstone",
-  "author": "DeAcero",
+  "author": "Your Organization",
   "python_version": "3.11",
   "adr_path": "docs/adr",
   "features_path": "input/features",

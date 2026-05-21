@@ -4,13 +4,16 @@
   "package_name": "{{ cookiecutter.project_name.lower().replace(' ', '_').replace('-', '_') }}",
   "github_username": "myuser",
   "description": "A FastAPI + PostgreSQL service scaffolded by Cornerstone",
-  "author": "DeAcero",
+  "author": "Your Organization",
   "python_version": "3.11",
   "adr_path": "docs/adr",
   "dashboard_title": "{{ cookiecutter.project_name }} Dashboard",
   "agentic_telemetry_url": "",
   "cognitive_complexity_threshold": "11",
-  "enable_dashboard_auth": ["no", "yes"],
+  "enable_dashboard_auth": [
+    "no",
+    "yes"
+  ],
   "enable_rtk": false,
   "_copy_without_render": [
     ".github/workflows/ci.yml"

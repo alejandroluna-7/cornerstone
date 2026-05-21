@@ -4,7 +4,7 @@
   "package_name": "{{ cookiecutter.project_slug.replace('-', '_') }}",
   "github_username": "deagentic",
   "description": "A Kedro data pipeline with MCP exposure",
-  "author": "DeAcero Data Team",
+  "author": "Your Organization",
   "python_version": "3.11",
   "adr_path": "docs/adr",
   "kedro_version": "0.19",
@@ -13,5 +13,7 @@
   "squit_api_key": "",
   "agentic_telemetry_url": "",
   "enable_rtk": false,
-  "_copy_without_render": [".github/workflows/ci.yml"]
+  "_copy_without_render": [
+    ".github/workflows/ci.yml"
+  ]
 }
