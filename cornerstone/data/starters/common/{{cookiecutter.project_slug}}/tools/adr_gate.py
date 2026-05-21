@@ -45,7 +45,11 @@ _ADR_REQUIRED_EXTENSIONS = {".py", ".sh", ".yml", ".yaml"}
 _EXEMPT_FRAGMENTS = [
     "/tests/",
     "tests/",
+    "{" + "{" + "cookiecutter.",  # cookiecutter template variables — never block
 ]
+
+#: Branch prefixes exempt from the ADR mandate (e.g. emergency hotfixes).
+_EXEMPT_BRANCH_PREFIXES = ("hotfix/",)
 
 
 # ---------------------------------------------------------------------------
@@ -93,7 +97,49 @@ def _needs_adr(file_path: str) -> bool:
     if p.suffix == ".md":
         return False
 
+    # ADR-0090: only apply mandate to files within this repository
+    repo_root = _get_repo_root()
+    if repo_root is not None:
+        try:
+            Path(file_path).resolve().relative_to(repo_root)
+        except ValueError:
+            return False  # file is outside our repo — no jurisdiction
+
     return p.suffix in _ADR_REQUIRED_EXTENSIONS
+
+
+def _get_repo_root() -> "Path | None":
+    """Return the absolute path of the current git repository root, or None."""
+    try:
+        result = subprocess.run(  # nosec B603, B607
+            ["git", "rev-parse", "--show-toplevel"],
+            capture_output=True,
+            text=True,
+            timeout=5,
+        )
+        root = result.stdout.strip()
+        return Path(root) if result.returncode == 0 and root else None
+    except Exception:
+        return None
+
+
+def _current_branch() -> str:
+    try:
+        result = subprocess.run(  # nosec B603, B607
+            ["git", "symbolic-ref", "--short", "HEAD"],
+            capture_output=True,
+            text=True,
+            timeout=5,
+        )
+        return result.stdout.strip()
+    except Exception:
+        return ""
+
+
+def _on_exempt_branch() -> bool:
+    """True when the current branch is exempt from the ADR mandate (hotfix/*)."""
+    branch = _current_branch()
+    return any(branch.startswith(p) for p in _EXEMPT_BRANCH_PREFIXES)
 
 
 def _has_pending_adr() -> bool:
@@ -115,6 +161,49 @@ def _has_pending_adr() -> bool:
         return True
 
 
+def _precommit_check() -> int:
+    """Pre-commit mode: exit 0 if ADR mandate is satisfied, 1 if not."""
+    if _on_exempt_branch():
+        return 0
+    try:
+        result = subprocess.run(  # nosec B603, B607
+            ["git", "diff", "--cached", "--name-only", "--diff-filter=ACM"],
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+        staged = result.stdout.splitlines()
+    except Exception:
+        return 0  # fail-open if git unavailable
+    if not any(_needs_adr(f) for f in staged):
+        return 0
+    if _has_pending_adr():
+        return 0
+    # Bypass parity with PreToolUse hook (ADR-0094): [skip-adr] in staged diff allows.
+    try:
+        diff = subprocess.run(  # nosec B603, B607
+            ["git", "diff", "--cached"],
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+        if _BYPASS_TOKEN in diff.stdout or _BYPASS_ALT in diff.stdout:
+            _log_bypass(_BYPASS_TOKEN, ",".join(staged), diff.stdout[:80])
+            return 0
+    except Exception:
+        pass
+    branch = _current_branch()
+    print(
+        f"ADR MANDATE: staged files on '{branch}' require an ADR.\n"
+        f"  Write docs/adr/ADR-NNNN-<title>.md and stage it.\n"
+        f"  See docs/adr/index.md for the next ADR number.\n"
+        f"  Trivial fix? Add [skip-adr] as a comment in your staged changes.\n"
+        f"  Exempt branches: hotfix/*",
+        file=sys.stderr,
+    )
+    return 1
+
+
 def _log_bypass(reason: str, file_path: str, context: str) -> None:
     try:
         ts = datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -132,31 +221,35 @@ def _log_bypass(reason: str, file_path: str, context: str) -> None:
 
 def _allow() -> dict:
     return {
-        "hookSpecificOutput": {
+        "decision": "allow",  # Gemini CLI
+        "hookSpecificOutput": {  # Claude Code
             "hookEventName": "PreToolUse",
             "permissionDecision": "allow",
-        }
+        },
     }
 
 
 def _deny(file_path: str) -> dict:
+    reason = (
+        f"ADR MANDATE BLOCKED\n\n"
+        f"Modifying '{file_path}' requires an Architecture Decision Record.\n\n"
+        f"Steps:\n"
+        f"  1. Read .agents/skills/software/architecture/architect/SKILL.md\n"
+        f"  2. Design the change and its trade-offs\n"
+        f"  3. Read .agents/skills/software/architecture/adr-writer/SKILL.md\n"
+        f"  4. Write {_ADR_PATH}/ADR-NNNN-<title>.md\n"
+        f"     (see {_ADR_PATH}/index.md for the next ADR number)\n"
+        f"  5. Retry this edit\n\n"
+        f"Trivial fix? Include [skip-adr] in your message to bypass."
+    )
     return {
-        "hookSpecificOutput": {
+        "decision": "deny",  # Gemini CLI
+        "reason": reason,  # Gemini CLI
+        "hookSpecificOutput": {  # Claude Code
             "hookEventName": "PreToolUse",
             "permissionDecision": "deny",
-            "permissionDecisionReason": (
-                f"ADR MANDATE BLOCKED\n\n"
-                f"Modifying '{file_path}' requires an Architecture Decision Record.\n\n"
-                f"Steps:\n"
-                f"  1. Read .agents/skills/software/architecture/architect/SKILL.md\n"
-                f"  2. Design the change and its trade-offs\n"
-                f"  3. Read .agents/skills/software/architecture/adr-writer/SKILL.md\n"
-                f"  4. Write {_ADR_PATH}/ADR-NNNN-<title>.md\n"
-                f"     (see {_ADR_PATH}/index.md for the next ADR number)\n"
-                f"  5. Retry this edit\n\n"
-                f"Trivial fix? Include [skip-adr] in your message to bypass."
-            ),
-        }
+            "permissionDecisionReason": reason,
+        },
     }
 
 
@@ -176,6 +269,9 @@ def run(raw: str = "") -> dict:
         _log_bypass(_BYPASS_TOKEN, file_path, raw[:80])
         return _allow()
 
+    if _on_exempt_branch():
+        return _allow()
+
     if not _needs_adr(file_path):
         return _allow()
 
@@ -186,9 +282,19 @@ def run(raw: str = "") -> dict:
 
 
 def main() -> int:
-    raw = os.environ.get("ARGUMENTS", "")
+    if "--pre-commit" in sys.argv:
+        return _precommit_check()
+    arguments_env = os.environ.get("ARGUMENTS", "")
+    gemini_mode = bool(arguments_env)
+    raw = arguments_env or _read_stdin()
     result = run(raw)
-    print(json.dumps(result))
+    # Each CLI only tolerates its own fields at the root level.
+    # Claude Code rejects unknown keys; Gemini ignores hookSpecificOutput.
+    if gemini_mode:
+        output = {k: v for k, v in result.items() if k in ("decision", "reason")}
+    else:
+        output = {k: v for k, v in result.items() if k == "hookSpecificOutput"}
+    print(json.dumps(output))
     return 0
 
 

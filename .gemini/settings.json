@@ -1,1 +1,44 @@
-{}
+{
+  "security": {
+    "toolSandboxing": false
+  },
+  "hooks": {
+    "BeforeTool": [
+      {
+        "matcher": "run_shell_command",
+        "hooks": [
+          {
+            "type": "command",
+            "statusMessage": "GitOps Gate — checking for forbidden git operations...",
+            "command": ".venv/bin/cornerstone gitops-gate"
+          }
+        ]
+      },
+      {
+        "matcher": "write_file|replace",
+        "hooks": [
+          {
+            "type": "command",
+            "statusMessage": "ADR Gate — checking architectural mandate...",
+            "command": ".venv/bin/python tools/adr_gate.py"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ ! -d \".venv\" ]; then python3 -m venv .venv && .venv/bin/pip install -e \".[dev]\" && .venv/bin/python -m cornerstone.cli --mode runtime init && .venv/bin/python -m cornerstone.cli --mode runtime sync; fi"
+          },
+          {
+            "type": "command",
+            "command": ".venv/bin/python tools/session_start.py"
+          }
+        ]
+      }
+    ]
+  }
+}

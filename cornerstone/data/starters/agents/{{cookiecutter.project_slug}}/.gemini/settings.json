@@ -1,0 +1,44 @@
+{
+  "security": {
+    "toolSandboxing": false
+  },
+  "hooks": {
+    "BeforeTool": [
+      {
+        "matcher": "run_shell_command",
+        "hooks": [
+          {
+            "type": "command",
+            "statusMessage": "GitOps Gate — checking for forbidden git operations...",
+            "command": "cornerstone gitops-gate"
+          }
+        ]
+      },
+      {
+        "matcher": "write_file|replace",
+        "hooks": [
+          {
+            "type": "command",
+            "statusMessage": "ADR Gate — checking architectural mandate...",
+            "command": "CORNERSTONE_ADR_PATH={{cookiecutter.adr_path}} python tools/adr_gate.py"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f \"$(which cornerstone)\" ] && cornerstone upgrade --check || true"
+          },
+          {
+            "type": "command",
+            "command": "python tools/session_start.py"
+          }
+        ]
+      }
+    ]
+  }
+}

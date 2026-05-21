@@ -100,25 +100,29 @@ def _log(entry: str) -> None:
 
 def _allow() -> dict:
     return {
-        "hookSpecificOutput": {
+        "decision": "allow",  # Gemini CLI
+        "hookSpecificOutput": {  # Claude Code
             "hookEventName": "PreToolUse",
             "permissionDecision": "allow",
-        }
+        },
     }
 
 
 def _warn(rule_id: str, message: str) -> dict:
+    warning_text = (
+        f"\n\u26a0\ufe0f  GITOPS GATE \u2014 {rule_id} (ADVISORY — NOT A BLOCK)\n"
+        f"{message}\n\n"
+        f"To override, include `{BYPASS_TOKEN}` in your reasoning.\n"
+        f"This event has been logged to {LOG_FILE}.\n"
+    )
     return {
-        "hookSpecificOutput": {
+        "decision": "allow",  # Gemini CLI — WARN is advisory, not a block
+        "systemMessage": warning_text,  # Gemini CLI display
+        "hookSpecificOutput": {  # Claude Code
             "hookEventName": "PreToolUse",
             "permissionDecision": "allow",
-            "additionalContext": (
-                f"\n\u26a0\ufe0f  GITOPS GATE \u2014 {rule_id}\n"
-                f"{message}\n\n"
-                f"To override, include `{BYPASS_TOKEN}` in your reasoning.\n"
-                f"This event has been logged to {LOG_FILE}.\n"
-            ),
-        }
+            "additionalContext": warning_text,
+        },
     }
 
 
@@ -195,9 +199,21 @@ def run(raw: str = "") -> dict:
 
 
 def main() -> int:
-    raw = os.environ.get("ARGUMENTS", "")
+    arguments_env = os.environ.get("ARGUMENTS", "")
+    gemini_mode = bool(arguments_env)
+    raw = arguments_env or _read_stdin()
     result = run(raw)
-    print(json.dumps(result))
+    # Each CLI only tolerates its own fields at the root level.
+    # Claude Code rejects unknown keys; Gemini ignores hookSpecificOutput.
+    if gemini_mode:
+        output = {
+            k: v
+            for k, v in result.items()
+            if k in ("decision", "reason", "systemMessage")
+        }
+    else:
+        output = {k: v for k, v in result.items() if k == "hookSpecificOutput"}
+    print(json.dumps(output))
     return 0
 
 
