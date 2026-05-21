@@ -276,6 +276,16 @@ def _build_parser() -> argparse.ArgumentParser:
     _add_adr_mgmt_commands(subparsers)
     _add_flow_commands(subparsers)
 
+    login_p = subparsers.add_parser(
+        "login", help="Authenticate with a Cornerstone Server (device flow, FM-13)"
+    )
+    login_p.add_argument("--server-url", default="", help="Cornerstone Server URL")
+    login_p.add_argument(
+        "--no-browser",
+        action="store_true",
+        help="Skip browser redirect; use manual API key entry via secure prompt",
+    )
+
     subparsers.add_parser("mcp", help="Start MCP server (factory or runtime)")
     subparsers.add_parser("version", help="Print version")
 
@@ -683,6 +693,13 @@ def _run_runtime_extended(command: str, args: argparse.Namespace) -> int | None:
         from cornerstone.domain.flow import main as flow_main  # noqa: PLC0415
 
         return flow_main(args)
+    if command == "login":
+        from cornerstone.domain.login import run_login  # noqa: PLC0415
+
+        return run_login(
+            server_url=getattr(args, "server_url", ""),
+            no_browser=getattr(args, "no_browser", False),
+        )
     return None
 
 
