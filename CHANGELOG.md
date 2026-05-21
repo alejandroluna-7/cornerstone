@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.71.0] — 2026-05-21
+
+- `feat(starters)`: add mcp-catalog.yaml + crisol vars to MCP starter (closes #88)
+
 ## [0.70.0] — 2026-05-21
 
 - `feat(starters)`: enable RTK by default in all 7 starters [skip-adr]
