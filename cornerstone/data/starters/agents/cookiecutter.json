@@ -7,7 +7,7 @@
     "python_version": "3.11",
     "adr_path": "docs/adr",
     "agentic_telemetry_url": "",
-    "enable_rtk": false,
+    "enable_rtk": true,
     "_copy_without_render": [
         ".github/workflows/ci.yml",
         ".github/workflows/provision-github.yml"

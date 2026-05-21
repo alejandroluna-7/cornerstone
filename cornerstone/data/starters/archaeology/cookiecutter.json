@@ -11,7 +11,7 @@
     "forward_team_repo": "",
     "graph_service_url": "",
     "agentic_telemetry_url": "",
-    "enable_rtk": false,
+    "enable_rtk": true,
     "_copy_without_render": [
         ".agents/skills/*",
         ".github/workflows/*"
