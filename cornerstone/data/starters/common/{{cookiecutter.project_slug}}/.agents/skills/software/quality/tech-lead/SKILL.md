@@ -41,7 +41,7 @@ Once the story passes the gate, decompose into this execution graph:
 
 ```
 Story
- ├── 1. bdd-writer      → writes Gherkin scenarios (BEFORE any code)
+ ├── 1. bdd-writer-greenfield → writes Gherkin scenarios (BEFORE any code)
  ├── 2. tdd-developer   → writes failing unit tests (BEFORE implementation)
  ├── 3. architect       → designs the component (if new module or boundary change)
  │    └── adr-writer    → documents the decision (mandatory if arch changes)
@@ -71,8 +71,9 @@ A PR that contains implementation without prior failing test evidence is rejecte
 - [ ] AC-4 (edge): Given [concurrent/race condition], when [action], then [consistent state]
 
 ### Definition of Done
-- [ ] All ACs have a corresponding BDD scenario
-- [ ] All BDD scenarios have passing step definitions
+- [ ] All ACs have a corresponding BDD scenario in `tests/features/`
+- [ ] All BDD scenarios have step definitions in `tests/features/steps/`
+- [ ] `pytest --collect-only tests/features/ -q` collects all expected scenarios (no stubs raise `NotImplementedError`)
 - [ ] Unit test coverage ≥ 100% on new code
 - [ ] code-reviewer approved
 - [ ] qa-validator signed off
@@ -84,7 +85,8 @@ A PR that contains implementation without prior failing test evidence is rejecte
 ## Merge Gate Review
 
 Before approving merge, verify:
-1. Every AC has a BDD scenario — if not, reject
+1. Every AC has a BDD scenario in `tests/features/` — if not, reject
+1.5. `pytest --collect-only tests/features/ -q` collects all scenarios — if not, reject
 2. Coverage did not drop — if it did, reject
 3. No new linting errors — if there are, reject
 4. code-reviewer approved — if not, reject
