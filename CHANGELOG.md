@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.70.0] — 2026-05-21
+
+- `feat(starters)`: enable RTK by default in all 7 starters [skip-adr]
+
 ## [0.69.1] — 2026-05-21
 
 - `fix(tests)`: update stale SQUIT_API_KEY assertion after REQUIRED_ENV_KEYS change
