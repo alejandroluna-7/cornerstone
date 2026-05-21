@@ -95,6 +95,15 @@
 | [ADR-0092](ADR-0092-adrs-branch-bootstrap-in-cornerstone-init.md) | Bootstrap `adrs` Orphan Branch During `cornerstone init` | Accepted | 2026-05-18 |
 | [ADR-0093](ADR-0093-importlib-metadata-as-primary-version-source.md) | `importlib.metadata` as Primary Version Source | Accepted | 2026-05-18 |
 | [ADR-0094](ADR-0094-adr-reserve-first-and-precommit-bypass-parity.md) | ADR Reserve-First Protocol and Pre-commit Bypass Parity | Accepted | 2026-05-18 |
-| [ADR-0095](ADR-0095-ci-cornerstone-command-path.md) | Use PATH-resolved `cornerstone` in CI Workflow Steps | accepted | 2026-05-18 |
+| [ADR-0095](ADR-0095-bdd-pipeline-enforcement.md) | Enforce BDD-First Pipeline via CI Gate | Accepted | 2026-05-21 |
 | [ADR-0097](ADR-0097-sonarqube-mgmt-skill-integration.md) | sonarqube-mgmt Skill Integration into cornerstone-agents | Accepted | 2026-05-19 |
 | [ADR-0098](ADR-0098-ci-adr-autosync-to-adrs-branch.md) | CI Auto-Sync of ADRs to the `adrs` Branch | Accepted | 2026-05-19 |
+| [ADR-0099](ADR-0099-remove-md-exemption-from-adr-mandate.md) | Remove Markdown (.md) Exemption from ADR Mandate | Accepted | 2026-05-21 |
+| [ADR-0100](ADR-0100-integrate-sonar-scanner-in-pre-commit.md) | Integrate SonarQube Scanner in pre-commit | Accepted | 2026-05-21 |
+| [ADR-0101](ADR-0101-issue-triage-heartbeat-gh-actions.md) | GitHub Actions Issue Triage Heartbeat | Accepted | 2026-05-20 |
+| [ADR-0102](ADR-0102-vertex-ai-backend-for-issue-triage.md) | Vertex AI as Credential Backend for Issue Triage | Accepted | 2026-05-20 |
+| [ADR-0103](ADR-0103-bandit-sast-precommit-baseline.md) | Add Bandit SAST Gate to Pre-commit Baseline | Accepted | 2026-05-21 |
+| [ADR-0104](ADR-0104-stride-threat-modeling.md) | STRIDE Threat Modeling Standard | Accepted | 2026-05-21 |
+| [ADR-0105](ADR-0105-ci-cornerstone-command-path.md) | Use PATH-resolved `cornerstone` in CI Workflow Steps | Accepted | 2026-05-18 |
+| [ADR-0106](ADR-0106-enforce-gitops-and-lodge-integration-on-project-scaffolding.md) | Enforce GitOps and LODGE Integration on Project Scaffolding | Accepted | 2026-05-20 |
+| [ADR-0107](ADR-0107-branch-protection-as-code.md) | Branch Protection as Code via `provision-github.yml` | Accepted | 2026-05-21 |
