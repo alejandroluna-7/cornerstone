@@ -83,7 +83,7 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 | # | Issue | Why it blocks GA |
 |---|-------|-----------------|
 | **#334** | `[pre-mortem FM-01] CornerStone Server has no deployment artifact` | L0 onboarding is unexecutable without a deployable artifact |
-| **#335** | `[pre-mortem FM-02] Crisol RBAC fine-grained control unimplemented` | Ships a broken security promise — claims per-workspace isolation that doesn't exist |
+| **#335** | `[pre-mortem FM-02] Crisol RBAC fine-grained control unimplemented` | Ships a broken security promise — **re-scoped by ADR-0110:** RBAC is now Lodge's mandate; this issue tracks Lodge's per-workspace isolation implementation <!-- [skip-adr] scope update --> |
 | **#336** | `[pre-mortem FM-03] Knowledge Bridge has no write serialization` | Concurrent agents corrupt the KDB; rare now, catastrophic as adoption grows |
 | **#341** | `[pre-mortem FM-08] v1.x declared closed with load-bearing items open` | Meta-tracking issue — close after all v1.x items below are resolved |
 
@@ -105,7 +105,7 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 
 | # | Issue | Severity | Risk summary |
 |---|-------|----------|-------------|
-| **#337** | `FM-04: AgentGateway fork risks upstream drift and unpatched CVEs` | `critical` | Forking upstream means unpatched security exposure accumulates silently over time |
+| **#337** | `FM-04: AgentGateway fork risks upstream drift and unpatched CVEs` | `critical` | **Re-scoped by ADR-0110:** crisol-gateway deprecated; Lodge absorbs MCP routing. If Lodge wraps AgentGateway, drift monitor goes in `deagentic/lodge`. If Lodge implements routing natively, #337 closes. Resolve during Lodge MCP domain implementation. <!-- [skip-adr] triage update --> |
 | **#342** | `FM-09: No threat model (STRIDE/MITRE)` | `critical` | System handles OAuth, JWTs, shell execution — none threat-modeled; required for any compliance posture |
 | **#338** | `FM-05: Eval gate measures self-consistency, not real-world effectiveness` | `critical` | Quality gate gives false confidence; skills could degrade with passing evals |
 | **#339** | `FM-06: Gemini text-embedding-004 is a SPOF for KDB` | `critical` | Single model for all KDB embeddings — model deprecation kills the entire KDB with no fallback |
@@ -123,12 +123,15 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 
 ### MCP tooling workstream (left-to-right dependency order)
 
+<!-- [skip-adr] triage update — ADR-0110 closes #347, reframes #89/#90 target -->
+> **Architecture change (ADR-0110, PR #454):** `cornerstone mcp register` now targets Lodge (`POST /api/v1/mcp/register`), not crisol-gateway. #89 and #90 must be re-spec'd against Lodge's API. #90 (crisol-register CI gate) is renamed — it should register with Lodge, not crisol-gateway. T3 #340 unblock condition unchanged.
+
 | # | Issue |
 |---|-------|
-| **#88** | `feat(mcp-starter): add mcp-catalog.yaml template + crisol_gateway_url vars` |
-| **#89** | `feat(cli): implement cornerstone mcp register — idempotent catalog PR` |
-| **#90** | `feat(mcp-starter): add crisol-register CI gate to MCP starter ci.yml` |
-| **#91** | `feat(telemetry): emit mcp.registered event on successful gateway registration` |
+| ~~**#88**~~ | ~~`feat(mcp-starter): add mcp-catalog.yaml template + crisol_gateway_url vars`~~ | ✅ Closed — PR #422 (v0.71.0) |
+| **#89** | `feat(cli): implement cornerstone mcp register — POST to Lodge /api/v1/mcp/register` ← **re-spec'd by ADR-0110** |
+| **#90** | `feat(mcp-starter): add lodge-register CI gate to MCP starter ci.yml` ← **re-spec'd; unblocks T3 #340** |
+| **#91** | `feat(telemetry): emit mcp.registered event on successful Lodge registration` |
 
 ### Skill ecosystem workstream (build foundational first)
 
@@ -145,12 +148,13 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 
 | # | Issue | Notes |
 |---|-------|-------|
+<!-- [skip-adr] operational doc update — closing stale entries, linking ADR-0110 -->
 | **#377** | `[Pipeline] POC: Cornerstone ↔ KDB/Keystone integration` | In progress; assigned |
-| **#369** | `feat: integrate sonarqube-mgmt skill from cornerstone-agents` | Unassigned |
-| **#344** | `FM-11: Telemetry is fire-and-forget with no buffer` | `severity:major` |
-| **#345** | `FM-12: No starter upgrade contract` | `severity:major` |
-| **#347** | `FM-14: ADR-0063 couples MCP registration to Crisol implementation` | `severity:major` |
-| **#323** | `feat(tests): improve coverage on feature/community-v1-beta branch` | Unassigned |
+| ~~**#369**~~ | ~~`feat: integrate sonarqube-mgmt skill from cornerstone-agents`~~ | ✅ Closed — ADR-0097, skill, and AGENTS.md row all in place |
+| ~~**#344**~~ | ~~`FM-11: Telemetry is fire-and-forget with no buffer`~~ | ✅ Closed — re-filed in deagentic/lodge |
+| **#345** | `FM-12: No starter upgrade contract` | `severity:major` — promote to T3 after MCP workstream |
+| ~~**#347**~~ | ~~`FM-14: ADR-0063 couples MCP registration to Crisol implementation`~~ | ✅ Closed — resolved by ADR-0110 (PR #454) |
+| **#323** | `feat(tests): improve coverage on feature/community-v1-beta branch` | Unassigned; low urgency |
 | **#385** | `feat(lodge): bootstrap minimal LODGE service at services/lodge/` | Blocks #386; depends on #334 |
 | **#386** | `feat(lodge): GitHub webhook receiver for issue triage` | Migrates GH Actions PoC (ADR-0101); depends on #385, #387 |
 
@@ -177,11 +181,12 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 
 ## Issue count by tier
 
+<!-- [skip-adr] count update — #347 closed by ADR-0110; #369/#344 stale cleanup -->
 | Tier | Issues | Count |
 |------|--------|-------|
-| T1 — Act Today | #53, #340, #98 | 3 |
-| T2 — v1.x GA Blockers | #334, #335, #336, #341, #332, #333, #330, #331, #100 | 9 |
-| T3 — Critical Risk Mitigation | #337, #342, #338, #339, #346, #343, #383, #382, #387 | 9 |
-| T4 — Sprint Backlog | #88–91, #81–86, #377, #369, #344, #345, #347, #323, #385, #386 | 18 |
+| T1 — Act Today | *(clear)* | 0 |
+| T2 — v1.x GA Blockers | #334, #335 (re-scoped→Lodge), #336, #341, #332, #333, #330, #331, #100 | 9 |
+| T3 — Critical Risk Mitigation | #337 (re-scoped→Lodge), #342, #338, #339, #346, #343, #383, #382, #387 | 9 |
+| T4 — Sprint Backlog | #89–91, #81–86, #377, #345, #323, #385, #386 | 15 |
 | T5 — Exploratory / Minor | #66, #65, #79, #78, #93, #87, #384, #348, #349, #350 | 10 |
-| **Total** | | **49** |
+| **Total** | | **43** |
