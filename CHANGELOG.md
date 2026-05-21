@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.60.0] — 2026-05-20
+
+- `feat(governance)`: enforce ADR gate on .md files and add sonar pre-commit hook (ADR-0099, ADR-0100)
+
 ## [0.59.6] — 2026-05-20
 
 - `refactor(starters)`: align template hooks and configs with Gemini CLI best practices [skip-adr]
