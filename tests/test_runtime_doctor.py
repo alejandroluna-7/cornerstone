@@ -89,13 +89,14 @@ def test_check_adoption_stage_not_adopted(tmp_path):
     assert result is True
 
 
-def test_check_rtk_fails_when_not_configured(tmp_path):
+def test_check_rtk_warns_when_not_configured(tmp_path):
     from cornerstone.runtime.doctor import _check_rtk
 
-    assert _check_rtk(tmp_path, fix=False) is False
+    # RTK absence is advisory — never blocks (Rust may not be installed)
+    assert _check_rtk(tmp_path, fix=False) is True
 
 
-def test_check_rtk_fails_when_enabled_but_missing(tmp_path):
+def test_check_rtk_warns_when_enabled_but_missing(tmp_path):
     import json
     from cornerstone.runtime.doctor import _check_rtk
 
@@ -103,4 +104,5 @@ def test_check_rtk_fails_when_enabled_but_missing(tmp_path):
         json.dumps({"rtk": {"enabled": True, "install_dest": str(tmp_path / "rtk")}})
     )
     with patch("shutil.which", return_value=None):
-        assert _check_rtk(tmp_path, fix=False) is False
+        # Binary missing after explicit enable is also advisory
+        assert _check_rtk(tmp_path, fix=False) is True

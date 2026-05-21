@@ -10,6 +10,12 @@
     "features_path": "input/features",
     "graph_service_url": "",
     "agentic_telemetry_url": "",
+    "crisol_gateway_url": "",
+    "crisol_gateway_repo": "deagentic/crisol-gateway",
+    "cloud_run_project": "",
+    "cloud_run_region": "us-central1",
+    "cloud_run_service_name": "",
+    "gateway_route": "",
     "enable_rtk": true,
     "_copy_without_render": [
         ".github/workflows/ci.yml",

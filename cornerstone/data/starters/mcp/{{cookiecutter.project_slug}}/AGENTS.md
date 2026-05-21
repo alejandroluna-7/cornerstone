@@ -58,7 +58,8 @@ Story
  ├── 5. tdd-developer        → implement until green (GREEN + REFACTOR)
  ├── 6. code-reviewer        → review diff + TDD discipline check
  ├── 7. mcp-security-auditor → post-implementation audit (BLOCK on HIGH+)
- └── 8. qa-validator         → scenario coverage audit + exploratory testing
+ ├── 8. qa-validator         → scenario coverage audit + exploratory testing
+ └── 9. crisol-register      → post-merge to main — `cornerstone mcp register` opens PR to deagentic/crisol-gateway/catalog/ (ADR-0063)
 ```
 
 **Invariant:** No implementation without prior failing tests. The `.feature` files

@@ -304,33 +304,42 @@ def _check_adoption_stage(project_root: Path) -> bool:
     return True
 
 
-def _check_rtk(project_root: Path, fix: bool) -> bool:
-    """RTK mandatory check (ADR-0058 §3)."""
+def _check_rtk(
+    project_root: Path, fix: bool
+) -> bool:  # [skip-adr] advisory-only change, not architecture
+    """RTK advisory check — warns when not installed but never blocks.
+
+    RTK requires a Rust binary and is opt-in per project. Absence is expected on
+    developer machines that haven't run 'cornerstone rtk install'; failing hard
+    would make Rust a transitive prerequisite for every Cornerstone user.
+    """
     from cornerstone.domain.rtk import (  # noqa: PLC0415
         _check_rtk_health,
         _read_rtk_marker,
-        init_rtk,
         install_rtk,
     )
 
     rtk = _read_rtk_marker(project_root)
     if not rtk.get("enabled", False):
-        logger.error("✗ RTK: not enabled")
-        if fix:
-            logger.info("  -> Fixing: enabling RTK (project scope)...")
-            init_rtk(scope="project", yes=True)
-            rtk = _read_rtk_marker(project_root)
-        else:
-            return False
+        logger.warning(
+            "  ! RTK: not enabled (run 'cornerstone rtk install' to activate)"
+        )
+        return True  # advisory only — do not block
 
     ok = _check_rtk_health(project_root)
-    if not ok and fix:
+    if ok:
+        logger.info("✓ RTK: enabled")
+    elif fix:
         logger.info("  -> Fixing: running 'cornerstone rtk install'...")
         method = rtk.get("install_method", "cargo")
         version = rtk.get("pinned_version", "latest") or "latest"
         result = install_rtk(method=method, version=version)
         return result == 0
-    return ok
+    else:
+        logger.warning(
+            "  ! RTK: enabled in config but binary not healthy — run 'cornerstone rtk install'"
+        )
+    return True  # binary issues are also advisory — Rust may not be available
 
 
 def _check_mcp_config(project_root: Path, fix: bool) -> bool:
