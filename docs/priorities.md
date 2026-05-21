@@ -2,7 +2,7 @@
 # Issue Priorities — Cornerstone
 
 > **Last updated:** 2026-05-21
-> **Total open issues:** 31
+> **Total open issues:** 30 <!-- [skip-adr] updated -->
 > **Triage method:** see [Framework](#framework) section below
 
 ---
@@ -108,7 +108,7 @@ LODGE is the server; this repo is the client. Threat model + secret rotation run
 
 | # | Issue |
 |---|-------|
-| **#88** | `feat(mcp-starter): add mcp-catalog.yaml template + crisol_gateway_url vars` |
+| ~~**#88**~~ | ~~`feat(mcp-starter): add mcp-catalog.yaml template + crisol_gateway_url vars`~~ | <!-- [skip-adr] triage update — #88 closed in PR #422 --> ✅ Closed — merged PR #422 (v0.71.0) |
 | **#89** | `feat(cli): implement cornerstone mcp register — idempotent catalog PR` |
 | **#90** | `feat(mcp-starter): add crisol-register CI gate to MCP starter ci.yml` ← implement #340 (T3) alongside this |
 | **#91** | `feat(telemetry): emit mcp.registered event on successful gateway registration` |
@@ -130,7 +130,7 @@ LODGE is the server; this repo is the client. Threat model + secret rotation run
 |---|-------|-------|
 <!-- [skip-adr] triage update — #344 closed, moved to deagentic/lodge -->
 | **#377** | `[Pipeline] POC: Cornerstone ↔ KDB/Keystone integration` | In progress; assigned |
-| **#369** | `feat: integrate sonarqube-mgmt skill from cornerstone-agents` | Unassigned |
+| ~~**#369**~~ | ~~`feat: integrate sonarqube-mgmt skill from cornerstone-agents`~~ | <!-- [skip-adr] triage update --> ✅ Closed — skill, AGENTS.md row, and ADR-0097 all already in place |
 | **#345** | `FM-12: No starter upgrade contract` | `severity:major` |
 | **#347** | `FM-14: ADR-0063 couples MCP registration to Crisol implementation` | `severity:major` |
 | **#323** | `feat(tests): improve coverage on feature/community-v1-beta branch` | Unassigned |
@@ -159,6 +159,6 @@ LODGE is the server; this repo is the client. Threat model + secret rotation run
 | T1 — Act Today | #53 | 1 |
 | T2 — v1.x GA Blockers | #334, #335, #336, #341 | 4 |
 | T3 — Critical Risk Mitigation | #340, #337, #338, #339 | 4 |
-| T4 — Sprint Backlog | #88–91, #81–86, #377, #369, #345, #347, #323 | 15 | <!-- [skip-adr] #344 closed — moved to deagentic/lodge -->
+| T4 — Sprint Backlog | #89–91, #81–86, #377, #345, #347, #323 | 13 | <!-- [skip-adr] #88 and #369 closed -->
 | T5 — Exploratory / Minor | #66, #65, #79, #78, #93, #87 | 6 |
-| **Total** | | **32** |
+| **Total** | | **30** | <!-- [skip-adr] count after #88, #369 closed -->
