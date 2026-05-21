@@ -2,7 +2,7 @@
 # Issue Priorities — Cornerstone
 
 > **Last updated:** 2026-05-21
-> **Total open issues:** 38
+> **Total open issues:** 34
 > **Triage method:** see [Framework](#framework) section below
 
 ---
@@ -141,10 +141,6 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 | **#78** | `[Feature]: context-timeline` | Research |
 | **#93** | `Transform Claude.ai DeAcero design system to DESIGN.md` | Assigned: angelik177 |
 | **#87** | `chore(design): recopilar manual de marca DeAcero como insumo para DESIGN.md` | Assigned: angelik177 |
-| **#384** | `[SonarQube][MINOR] subprocess call — check_mermaid.py:34` | Fix when already touching that file |
-| **#348** | `FM-15: SPECIATE can generate PR spam on bulk skill upgrade` | `severity:minor` |
-| **#349** | `FM-16: Learning protocol circuit breaker too aggressive` | `severity:minor` |
-| **#350** | `FM-17: TLS chain completeness has no automated validation` | `severity:minor` |
 
 ---
 
@@ -154,7 +150,7 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 |------|--------|-------|
 | T1 — Act Today | #53 | 1 |
 | T2 — v1.x GA Blockers | #334, #335, #336, #341 | 4 |
-| T3 — Critical Risk Mitigation | #340, #337, #338, #339, #346 ~~(#342, #387 done)~~ | 5 |
+| T3 — Critical Risk Mitigation | #340, #337, #338, #339, #346 | 5 |
 | T4 — Sprint Backlog | #88–91, #81–86, #377, #369, #344, #345, #347, #323, #385, #386 | 18 |
-| T5 — Exploratory / Minor | #66, #65, #79, #78, #93, #87, #384, #348, #349, #350 | 10 |
-| **Total** | | **38** |
+| T5 — Exploratory / Minor | #66, #65, #79, #78, #93, #87 | 6 |
+| **Total** | | **34** |

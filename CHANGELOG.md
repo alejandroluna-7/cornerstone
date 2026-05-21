@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.66.3] — 2026-05-21
+
+- `fix(quality)`: T5 FM-series — SPECIATE cap, TLS doctor check, circuit breaker threshold
+
 ## [0.66.2] — 2026-05-21
 
 - `fix(starters)`: fix sonarqube condition in agents + pipeline starters
