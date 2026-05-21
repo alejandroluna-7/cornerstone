@@ -1,0 +1,52 @@
+default_stages: [pre-commit, manual]
+
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.4.0
+    hooks:
+      - id: ruff
+        name: "ruff"
+        args: ["--fix", "--exit-non-zero-on-fix"]
+      - id: ruff-format
+        name: "ruff format"
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-json
+      - id: check-added-large-files
+      - id: check-case-conflict
+      - id: check-merge-conflict
+      - id: debug-statements
+
+  - repo: https://github.com/PyCQA/bandit
+    rev: 1.9.4
+    hooks:
+      - id: bandit
+        name: "bandit (SAST)"
+        args: ["-r", "tools/"]
+        exclude: "^tests/"
+
+  - repo: local
+    hooks:
+      - id: validate-skill
+        name: "Validate SKILL.md schema"
+        language: system
+        entry: python tools/validate_skill.py
+        files: 'SKILL\.md$'
+        pass_filenames: true
+
+      - id: validate-evals
+        name: "Eval coverage"
+        language: system
+        entry: python tools/validate_evals.py
+        pass_filenames: false
+
+      - id: validate-paths
+        name: "Path structure (ADR-0052)"
+        language: system
+        entry: python tools/validate_paths.py
+        pass_filenames: false

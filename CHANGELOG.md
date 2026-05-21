@@ -7,6 +7,14 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.66.0] — 2026-05-21
+
+- `feat(quality)`: merge ADR-0095 BDD pipeline enforcement into staging
+
+## [0.65.0] — 2026-05-21
+
+- `feat(quality)`: enforce BDD-first pipeline via CI gate + skill fixes (ADR-0095)
+
 ## [0.64.1] — 2026-05-21
 
 - `fix(starters)`: resolve __PYTHON_VERSION__ substitution gap in api and agents starters [skip-adr]

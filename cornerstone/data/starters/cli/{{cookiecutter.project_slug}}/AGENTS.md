@@ -30,7 +30,7 @@
 | `tests/` or `docs/`        | Use standard `common/` skills              |
 | Starting a new feature     | `.agents/skills/software/quality/tech-lead/SKILL.md` |
 | Writing tests              | `.agents/skills/software/quality/tdd-developer/SKILL.md` |
-| Writing BDD scenarios      | `.agents/skills/software/quality/bdd-writer/SKILL.md` |
+| Writing BDD scenarios      | `.agents/skills/software/quality/bdd-writer-greenfield/SKILL.md` |
 | Reviewing code             | `.agents/skills/software/quality/code-reviewer/SKILL.md` |
 | Validating before merge    | `.agents/skills/software/quality/qa-validator/SKILL.md` |
 
@@ -49,7 +49,7 @@
 ```
 Story
  ├── 1. tech-lead      → define ACs and DoD (BLOCK if ACs are vague)
- ├── 2. bdd-writer     → write Gherkin scenarios (BEFORE any code)
+ ├── 2. bdd-writer-greenfield → write Gherkin scenarios (BEFORE any code)
  ├── 3. tdd-developer  → write failing unit tests (RED phase)
  ├── 4. tdd-developer  → implement until green (GREEN + REFACTOR)
  ├── 5. code-reviewer  → review diff + TDD discipline check
