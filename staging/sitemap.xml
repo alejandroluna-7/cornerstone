@@ -417,6 +417,10 @@
          <lastmod>2026-05-21</lastmod>
     </url>
     <url>
+         <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0095-bdd-pipeline-enforcement/</loc>
+         <lastmod>2026-05-21</lastmod>
+    </url>
+    <url>
          <loc>https://cornerstone.kronosb.com/staging/adr/ADR-0095-ci-cornerstone-command-path/</loc>
          <lastmod>2026-05-21</lastmod>
     </url>
