@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.63.0] — 2026-05-20
+
+- `feat(triage)`: switch to Vertex AI credential backend (ADR-0102)
+
 ## [0.62.0] — 2026-05-20
 
 - `feat(scaffold)`: enforce gitops and lodge integration on project creation

@@ -103,3 +103,4 @@
 | [ADR-0101](ADR-0101-issue-triage-heartbeat-gh-actions.md) | GitHub Actions Issue Triage Heartbeat | Accepted | 2026-05-20 |
 | [ADR-0102](ADR-0102-vertex-ai-backend-for-issue-triage.md) | Vertex AI as Credential Backend for Issue Triage | Accepted | 2026-05-20 |
 | [ADR-0102](ADR-0102-enforce-gitops-and-lodge-integration-on-project-scaffolding.md) | Enforce GitOps and LODGE integration on project scaffolding | proposed | 2026-05-20 |
+| [ADR-0103](ADR-0103-bandit-sast-precommit-baseline.md) | Add Bandit SAST Gate to Pre-commit Baseline | Accepted | 2026-05-21 |
