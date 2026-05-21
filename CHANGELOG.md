@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.67.2] — 2026-05-21
+
+- `fix(tests)`: restore _check_provision_workflow patch + fix stale env test [skip-adr]
+
 ## [0.67.1] — 2026-05-21
 
 - `fix(quality)`: remove WIP test artifacts and add missing squit_api_key to starters [skip-adr]
