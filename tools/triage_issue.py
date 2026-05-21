@@ -3,7 +3,8 @@
 
 Reads ISSUE_NUMBER, ISSUE_TITLE, ISSUE_BODY from environment.
 Applies a priority:tN label and posts a rationale comment via gh CLI.
-Requires: ANTHROPIC_API_KEY, GH_TOKEN (or gh auth).
+Requires: VERTEX_PROJECT_ID, VERTEX_REGION (default us-east5),
+          GOOGLE_APPLICATION_CREDENTIALS (set by GH Actions GCP auth step).
 """
 
 import json
@@ -12,10 +13,10 @@ import subprocess  # nosec B404
 import sys
 from pathlib import Path
 
-import anthropic
+from anthropic import AnthropicVertex
 
 _PRIORITIES_PATH = Path(__file__).parent.parent / "docs" / "priorities.md"
-_MODEL = "claude-haiku-4-5-20251001"
+_MODEL = "claude-haiku@20241022"  # Vertex AI model ID format
 _LABEL_MAP = {
     1: "priority:t1",
     2: "priority:t2",
@@ -52,7 +53,9 @@ def main() -> int:
 
     priorities = _PRIORITIES_PATH.read_text(encoding="utf-8")
 
-    client = anthropic.Anthropic()
+    project_id = os.environ["VERTEX_PROJECT_ID"]
+    region = os.environ.get("VERTEX_REGION", "us-east5")
+    client = AnthropicVertex(project_id=project_id, region=region)
     message = client.messages.create(
         model=_MODEL,
         max_tokens=256,

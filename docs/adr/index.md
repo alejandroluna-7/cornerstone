@@ -101,4 +101,5 @@
 | [ADR-0099](ADR-0099-remove-md-exemption-from-adr-mandate.md) | Remove Markdown (.md) Exemption from ADR Mandate | Accepted | 2026-05-21 |
 | [ADR-0100](ADR-0100-integrate-sonar-scanner-in-pre-commit.md) | Integrate SonarQube Scanner in pre-commit | Accepted | 2026-05-21 |
 | [ADR-0101](ADR-0101-issue-triage-heartbeat-gh-actions.md) | GitHub Actions Issue Triage Heartbeat | Accepted | 2026-05-20 |
+| [ADR-0102](ADR-0102-vertex-ai-backend-for-issue-triage.md) | Vertex AI as Credential Backend for Issue Triage | Accepted | 2026-05-20 |
 | [ADR-0102](ADR-0102-enforce-gitops-and-lodge-integration-on-project-scaffolding.md) | Enforce GitOps and LODGE integration on project scaffolding | proposed | 2026-05-20 |

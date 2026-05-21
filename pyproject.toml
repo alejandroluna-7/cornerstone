@@ -18,7 +18,8 @@ dev = [
     "mkdocs>=1.5",
     "mkdocs-material>=9.0",
     "ruff>=0.4.0",
-    "import-linter>=2.0"
+    "import-linter>=2.0",
+    "anthropic[vertex]>=0.40.0",
 ]
 lint = [
     "pylint",
