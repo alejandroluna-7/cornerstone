@@ -7,7 +7,7 @@
 * **Core Objective:** Implement the stubs in `src/` until all BDD tests pass. Every behavior must trace to a `.feature` file or an ADR.
 
 ## 2. Universal Rules
-- **ADR-First:** Write an ADR before changing any file in `src/{{cookiecutter.package_name}}/`. CI enforces this via `tools/check_adr_gate.py`.
+- **ADR-First:** Write an ADR before changing any file in `src/{{cookiecutter.package_name}}/`. CI enforces this via `cornerstone adr-gate`.
 - **ADR Reserve-First Protocol:** Before writing an ADR, reserve its number on the `adrs` ledger branch first:
   ```bash
   git worktree add /tmp/adrs-ledger adrs

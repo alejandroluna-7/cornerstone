@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import re
 from pathlib import Path
 from typing import Any
@@ -392,12 +393,12 @@ def _sync_on_startup() -> None:
     agents_ref defaults to 'main' so teams always get the latest skills
     without any manual intervention.
     """
-    try:
+    with contextlib.suppress(
+        OSError, RuntimeError, ImportError
+    ):  # never block MCP startup
         from cornerstone.domain.sync import sync_agents  # noqa: PLC0415
 
         sync_agents(verbose=False)
-    except Exception:  # pylint: disable=broad-exception-caught  # noqa: BLE001
-        pass  # never block MCP startup due to sync failure
 
 
 def serve_mcp() -> None:

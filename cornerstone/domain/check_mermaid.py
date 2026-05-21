@@ -6,8 +6,9 @@ Optionally delegates to @mermaid-js/mermaid-cli for full parse validation.
 
 from __future__ import annotations
 
+import contextlib
 import os
-import subprocess
+import subprocess  # nosec B404  # NOSONAR: mmdc validation requires subprocess; no Python API available
 import sys
 
 
@@ -28,9 +29,9 @@ def _check_file(file_path: str) -> list[str]:
 
 def _validate_with_mmdc(file_path: str) -> list[str]:
     """Optional full validation using @mermaid-js/mermaid-cli (mmdc)."""
-    try:
-        output_file = file_path + ".tmp.svg"
-        result = subprocess.run(  # nosec B603,B607
+    output_file = file_path + ".tmp.svg"
+    with contextlib.suppress(OSError):  # mmdc may not be installed; treat as optional
+        result = subprocess.run(  # nosec B603,B607  # NOSONAR: shell=False+list form, no injection risk
             [
                 "npx",
                 "-p",
@@ -49,8 +50,6 @@ def _validate_with_mmdc(file_path: str) -> list[str]:
             os.remove(output_file)
         if result.returncode != 0:
             return [f"Mermaid CLI validation failed:\n{result.stderr}"]
-    except Exception:  # noqa: BLE001
-        pass
     return []
 
 

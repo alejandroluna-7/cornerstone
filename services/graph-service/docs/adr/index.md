@@ -6,4 +6,4 @@
 | [ADR-0002](ADR-0002-hexagonal-refactor-and-population-tools.md) | Hexagonal refactor + build_graph / rebuild_graph / get_build_status tools | accepted |
 
 > Write an ADR before changing any source code in `src/`.
-> CI enforces this via `tools/check_adr_gate.py`.
+> CI enforces this via `cornerstone adr-gate`.

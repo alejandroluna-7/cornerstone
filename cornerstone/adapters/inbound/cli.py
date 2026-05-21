@@ -712,7 +712,11 @@ def _run_runtime(command: str | None, args: argparse.Namespace) -> int:
         _print_version()
         return 0
 
-    assert command is not None
+    if command is None:
+        print(
+            "No command specified. Use 'cornerstone --help' for usage.", file=sys.stderr
+        )
+        return 1
 
     res = _run_runtime_core(command, args)
     if res is not None:

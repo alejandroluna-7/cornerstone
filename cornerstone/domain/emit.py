@@ -6,6 +6,7 @@ No project imports — stdlib only so this works before pip install.
 
 from __future__ import annotations
 
+import contextlib
 import datetime
 import json
 import os
@@ -66,7 +67,9 @@ def emit_ci_event(
     sent = threading.Event()
 
     def _fire() -> None:
-        try:
+        with contextlib.suppress(
+            OSError
+        ):  # fire-and-forget: network errors are expected
             data = json.dumps(event).encode("utf-8")
             req = urllib.request.Request(
                 endpoint,
@@ -75,10 +78,7 @@ def emit_ci_event(
             )
             with urllib.request.urlopen(req, timeout=3):  # nosec B310
                 pass
-        except Exception:  # pylint: disable=broad-exception-caught
-            pass
-        finally:
-            sent.set()
+        sent.set()
 
     t = threading.Thread(target=_fire, daemon=False)
     t.start()
