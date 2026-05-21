@@ -2,7 +2,7 @@
 # Issue Priorities — Cornerstone
 
 > **Last updated:** 2026-05-21
-> **Total open issues:** 33
+> **Total open issues:** 31
 > **Triage method:** see [Framework](#framework) section below
 
 ---
@@ -93,12 +93,14 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 
 *Coherent workstreams — schedule as groups, not individual issues.*
 
-### LODGE workstream (specs done — implementation next)
+### LODGE workstream → moved to `deagentic/lodge`
+
+LODGE is the server; this repo is the client. Issues #385 and #386 track server-side implementation in `deagentic/lodge`. Threat model + secret rotation runbook being imported there ([deagentic/lodge#1](https://github.com/deagentic/lodge/issues/1)).
 
 | # | Issue | Notes |
 |---|-------|-------|
-| **#385** | `feat(lodge): bootstrap minimal LODGE service at services/lodge/` | Depends on #334 (CS Server); LODGE specs in `services/lodge/THREATS.md` + `docs/secret-rotation.md` done (#387 ✅) |
-| **#386** | `feat(lodge): GitHub webhook receiver for issue triage` | Depends on #385; HMAC-SHA256 spec + acceptance criteria ready in `services/lodge/THREATS.md` |
+| ~~**#385**~~ | ~~`feat(lodge): bootstrap minimal LODGE service`~~ | ✅ Closed — implementation in deagentic/lodge; specs imported via [lodge#1](https://github.com/deagentic/lodge/issues/1) |
+| ~~**#386**~~ | ~~`feat(lodge): GitHub webhook receiver for issue triage`~~ | ✅ Closed — implementation in deagentic/lodge; HMAC-SHA256 spec in lodge#1 |
 
 ### MCP tooling workstream (left-to-right dependency order)
 
@@ -155,6 +157,6 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 | T1 — Act Today | #53 | 1 |
 | T2 — v1.x GA Blockers | #334, #335, #336, #341 | 4 |
 | T3 — Critical Risk Mitigation | #340, #337, #338, #339 | 4 |
-| T4 — Sprint Backlog | #88–91, #81–86, #377, #369, #344, #345, #347, #323, #385, #386 | 18 |
+| T4 — Sprint Backlog | #88–91, #81–86, #377, #369, #344, #345, #347, #323 | 16 |
 | T5 — Exploratory / Minor | #66, #65, #79, #78, #93, #87 | 6 |
 | **Total** | | **33** |
