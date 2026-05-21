@@ -8,12 +8,12 @@ description:
 
 bigquery_project:
   prompt: "Google Cloud project ID (leave blank to configure later)"
-  help: "e.g. deacero-prod — used in conf/base/catalog.yml BigQuery entries"
+  help: "e.g. myorg-prod — used in conf/base/catalog.yml BigQuery entries"
 
 squit_api_key:
   prompt: "SQUIT API key (leave blank to skip)"
-  help: "For semantic search over DeAcero SQL legacy objects"
+  help: "For semantic search over legacy SQL objects"
 
 github_username:
   prompt: "GitHub org or username"
-  help: "e.g. grupodeacero"
+  help: "e.g. myorg"

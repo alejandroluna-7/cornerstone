@@ -82,11 +82,11 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 
 | # | Issue | Severity | Risk summary |
 |---|-------|----------|-------------|
-| **#340** | `FM-07: crisol-register CI silently swallows failures` | `critical` | Pre-mortem: `continue-on-error: true` on a future crisol-register job means registration gaps are invisible. Fix error propagation when #90 is implemented — add `if: failure()` notification step |
-| **#337** | `FM-04: AgentGateway fork risks upstream drift and unpatched CVEs` | `critical` | Forking upstream means unpatched security exposure accumulates silently over time |
-| **#338** | `FM-05: Eval gate measures self-consistency, not real-world effectiveness` | `critical` | Quality gate gives false confidence; skills could degrade with passing evals |
-| **#339** | `FM-06: Gemini text-embedding-004 is a SPOF for KDB` | `critical` | Single model for all KDB embeddings — model deprecation kills the entire KDB with no fallback |
-| **#346** | `FM-13: Device Flow manual branch exposes API Key on shared terminals` | `major` | Security risk on shared developer machines |
+| **#346** | `FM-13: Device Flow manual branch exposes API Key on shared terminals` | `major` | ⬆ **Actionable now** — security risk on shared developer machines; deferred all session |
+| **#338** | `FM-05: Eval gate measures self-consistency, not real-world effectiveness` | `critical` | Quality gate gives false confidence; skills could degrade with passing evals. Fix: external oracle test harness against real-world tasks |
+| **#339** | `FM-06: Gemini text-embedding-004 is a SPOF for KDB` | `critical` | Single model for all embeddings — deprecation kills the KDB. BM25 search survives (per threat model F3-D1). Fix: multi-model fallback |
+| **#337** | `FM-04: AgentGateway fork risks upstream drift and unpatched CVEs` | `critical` | Forking upstream means unpatched security exposure accumulates silently. See threat model F1-E2. **Action:** establish quarterly upstream CVE monitoring cadence |
+| **#340** | `FM-07: crisol-register CI silently swallows failures` | `critical` | **Blocked by #90** — `continue-on-error: true` makes registration gaps invisible. Implement `if: failure()` notification step alongside #90 in the MCP tooling workstream |
 
 ---
 
@@ -94,13 +94,20 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 
 *Coherent workstreams — schedule as groups, not individual issues.*
 
+### LODGE workstream (specs done — implementation next)
+
+| # | Issue | Notes |
+|---|-------|-------|
+| **#385** | `feat(lodge): bootstrap minimal LODGE service at services/lodge/` | Depends on #334 (CS Server); LODGE specs in `services/lodge/THREATS.md` + `docs/secret-rotation.md` done (#387 ✅) |
+| **#386** | `feat(lodge): GitHub webhook receiver for issue triage` | Depends on #385; HMAC-SHA256 spec + acceptance criteria ready in `services/lodge/THREATS.md` |
+
 ### MCP tooling workstream (left-to-right dependency order)
 
 | # | Issue |
 |---|-------|
 | **#88** | `feat(mcp-starter): add mcp-catalog.yaml template + crisol_gateway_url vars` |
 | **#89** | `feat(cli): implement cornerstone mcp register — idempotent catalog PR` |
-| **#90** | `feat(mcp-starter): add crisol-register CI gate to MCP starter ci.yml` |
+| **#90** | `feat(mcp-starter): add crisol-register CI gate to MCP starter ci.yml` ← implement #340 (T3) alongside this |
 | **#91** | `feat(telemetry): emit mcp.registered event on successful gateway registration` |
 
 ### Skill ecosystem workstream (build foundational first)
@@ -124,8 +131,6 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 | **#345** | `FM-12: No starter upgrade contract` | `severity:major` |
 | **#347** | `FM-14: ADR-0063 couples MCP registration to Crisol implementation` | `severity:major` |
 | **#323** | `feat(tests): improve coverage on feature/community-v1-beta branch` | Unassigned |
-| **#385** | `feat(lodge): bootstrap minimal LODGE service at services/lodge/` | Blocks #386; depends on #334 |
-| **#386** | `feat(lodge): GitHub webhook receiver for issue triage` | Migrates GH Actions PoC (ADR-0101); depends on #385, #387 |
 
 ---
 

@@ -695,7 +695,7 @@ python tools/software/discovery/squit_client.py \
 
 **When to Use**
 
-- When semantic search over DeAcero's 5.7 M legacy SQL objects is needed.
+- When semantic search over legacy SQL objects is needed.
 - Preferred over filesystem search when the exact procedure name is unknown but the business domain is known.
 - Consult `.agents/skills/squit.md` for the full SQUIT workflow.
 
@@ -955,7 +955,7 @@ builder.build(output_dir="output/kedro_pipelines")
 **When to Use**
 
 - After `sql_procedure_analyzer` has populated the DB — derives Kedro-compatible pipeline YAML and lineage documentation from the SQL dependency graph.
-- Use when the modernization target is a Kedro data pipeline (standard for DeAcero GCP migrations).
+- Use when the modernization target is a Kedro data pipeline (standard for GCP migrations).
 
 **Constraints**
 

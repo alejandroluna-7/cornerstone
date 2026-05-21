@@ -101,7 +101,7 @@ model:
   filepath: data/06_models/model.pkl
   versioned: true
 
-# BigQuery (production — DeAcero stack)
+# BigQuery (production stack)
 bigquery_table:
   type: kedro_datasets.pandas.GBQTableDataset
   dataset: "{{cookiecutter.bigquery_project}}.dataset.table"
