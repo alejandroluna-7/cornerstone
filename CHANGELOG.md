@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.72.0] — 2026-05-21 [skip-adr]
+
+- `feat(rtk)`: implement --method binary download (ADR-0108)
+
 ## [0.71.0] — 2026-05-21
 
 - `feat(starters)`: add mcp-catalog.yaml + crisol vars to MCP starter (closes #88)
