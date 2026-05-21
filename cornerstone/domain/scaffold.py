@@ -154,7 +154,7 @@ def scaffold_project(
         # GitOps & LODGE Integration
         try:
             _run_gitops_and_lodge(output_path, starter)
-        except Exception as e:
+        except Exception as e:  # pylint: disable=broad-exception-caught  # noqa: BLE001
             print(
                 f"Warning: Failed to enforce GitOps/LODGE registration: {e}",
                 file=sys.stderr,

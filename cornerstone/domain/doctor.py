@@ -7,6 +7,7 @@ import json
 import os
 import re
 import shutil
+import ssl
 import subprocess  # nosec B404
 import sys
 from pathlib import Path
@@ -455,14 +456,13 @@ def _extract_https_urls(config: dict) -> list[str]:
     ]
 
 
-def _verify_tls_host(ctx: object, host: str, port: int) -> bool | None:
+def _verify_tls_host(ctx: ssl.SSLContext, host: str, port: int) -> bool | None:
     """Connect and verify TLS chain. Returns True=ok, False=fail, None=network skip."""
     import socket  # noqa: PLC0415
-    import ssl  # noqa: PLC0415
 
     try:
         with socket.create_connection((host, port), timeout=5) as raw:
-            with ctx.wrap_socket(raw, server_hostname=host):  # type: ignore[union-attr]
+            with ctx.wrap_socket(raw, server_hostname=host):
                 logger.info(f"✓ TLS chain complete: {host}:{port}")
                 return True
     except ssl.SSLCertVerificationError as exc:
