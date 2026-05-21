@@ -53,3 +53,11 @@ repos:
             entry: cornerstone check-mermaid
             files: \.mermaid$
             pass_filenames: true
+
+          - id: sonar-scanner
+            name: "SonarQube Scanner (Manual Local Analysis)"
+            language: system
+            entry: sonar-scanner
+            pass_filenames: false
+            always_run: true
+            stages: [manual]

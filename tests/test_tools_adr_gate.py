@@ -57,8 +57,9 @@ class TestNeedsAdr:
     def test_yaml_alt_extension(self):
         assert _needs_adr("config/settings.yaml") is True
 
-    def test_md_exempt(self):
-        assert _needs_adr("README.md") is False
+    def test_md_needs_adr(self):
+        assert _needs_adr("README.md") is True
+        assert _needs_adr("AGENTS.md") is True
 
     def test_adr_file_itself_exempt(self, tmp_path, monkeypatch):
         monkeypatch.setenv("CORNERSTONE_ADR_PATH", "docs/adr")
@@ -175,8 +176,22 @@ class TestHasPendingAdr:
 class TestRun:
     # ── ALLOW cases ─────────────────────────────────────────────────────────
 
-    def test_allow_non_python_file(self):
-        result = run(_payload("README.md"))
+    def test_allow_non_required_file(self):
+        result = run(_payload("README.txt"))
+        assert _decision(result) == "allow"
+
+    def test_deny_md_file_no_adr(self):
+        mock_result = type("R", (), {"stdout": "", "returncode": 0})()
+        with patch("subprocess.run", return_value=mock_result):
+            result = run(_payload("AGENTS.md"))
+        assert _decision(result) == "deny"
+
+    def test_allow_adr_md_file_no_adr(self):
+        mock_result = type("R", (), {"stdout": "", "returncode": 0})()
+        with patch("subprocess.run", return_value=mock_result):
+            result = run(
+                _payload("docs/adr/ADR-0099-remove-md-exemption-from-adr-mandate.md")
+            )
         assert _decision(result) == "allow"
 
     def test_allow_test_file(self):
@@ -288,7 +303,7 @@ class TestPrecommitCheck:
     def test_allow_when_no_adr_required_files_staged(self):
         with patch(
             "tools.adr_gate.subprocess.run",
-            side_effect=self._mock_run(staged="README.md"),
+            side_effect=self._mock_run(staged="README.txt"),
         ):
             assert _precommit_check() == 0
 

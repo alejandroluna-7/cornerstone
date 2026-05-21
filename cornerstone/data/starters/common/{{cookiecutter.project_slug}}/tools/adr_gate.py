@@ -39,7 +39,7 @@ _BYPASS_ALT = "--skip-adr"
 _LOG_FILE = Path(".adr-gate-bypasses.log")
 
 #: File extensions that trigger the ADR mandate.
-_ADR_REQUIRED_EXTENSIONS = {".py", ".sh", ".yml", ".yaml"}
+_ADR_REQUIRED_EXTENSIONS = {".py", ".sh", ".yml", ".yaml", ".md"}
 
 #: Path fragments that are always exempt (no ADR needed).
 _EXEMPT_FRAGMENTS = [

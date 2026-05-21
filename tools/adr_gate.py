@@ -39,7 +39,7 @@ _BYPASS_ALT = "--skip-adr"
 _LOG_FILE = Path(".adr-gate-bypasses.log")
 
 #: File extensions that trigger the ADR mandate.
-_ADR_REQUIRED_EXTENSIONS = {".py", ".sh", ".yml", ".yaml"}
+_ADR_REQUIRED_EXTENSIONS = {".py", ".sh", ".yml", ".yaml", ".md"}
 
 #: Path fragments that are always exempt (no ADR needed).
 _EXEMPT_FRAGMENTS = [
@@ -92,10 +92,6 @@ def _needs_adr(file_path: str) -> bool:
             return False
 
     p = Path(file_path)
-
-    # .md files are always exempt (docs, README, AGENTS.md, etc.)
-    if p.suffix == ".md":
-        return False
 
     # ADR-0090: only apply mandate to files within this repository
     repo_root = _get_repo_root()

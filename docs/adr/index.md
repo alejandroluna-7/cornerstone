@@ -98,3 +98,5 @@
 | [ADR-0095](ADR-0095-ci-cornerstone-command-path.md) | Use PATH-resolved `cornerstone` in CI Workflow Steps | accepted | 2026-05-18 |
 | [ADR-0097](ADR-0097-sonarqube-mgmt-skill-integration.md) | sonarqube-mgmt Skill Integration into cornerstone-agents | Accepted | 2026-05-19 |
 | [ADR-0098](ADR-0098-ci-adr-autosync-to-adrs-branch.md) | CI Auto-Sync of ADRs to the `adrs` Branch | Accepted | 2026-05-19 |
+| [ADR-0099](ADR-0099-remove-md-exemption-from-adr-mandate.md) | Remove Markdown (.md) Exemption from ADR Mandate | Accepted | 2026-05-21 |
+| [ADR-0100](ADR-0100-integrate-sonar-scanner-in-pre-commit.md) | Integrate SonarQube Scanner in pre-commit | Accepted | 2026-05-21 |
