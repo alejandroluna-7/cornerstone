@@ -8,6 +8,17 @@
 
 ## 2. Universal Rules
 - **ADR-First:** Write an ADR before changing any library source code. CI enforces this via `tools/check_adr_gate.py`.
+- **ADR Reserve-First Protocol:** Before writing an ADR, reserve its number on the `adrs` ledger branch first:
+  ```bash
+  git worktree add /tmp/adrs-ledger adrs
+  echo "# ADR-NNNN — reserved" > /tmp/adrs-ledger/docs/adr/ADR-NNNN-<title>.md
+  git -C /tmp/adrs-ledger add docs/adr/ADR-NNNN-<title>.md
+  git -C /tmp/adrs-ledger commit --no-verify -m "chore: reserve ADR-NNNN — <title>"
+  git push origin adrs          # fast-forward rejection = number taken — bump and retry
+  git worktree remove /tmp/adrs-ledger
+  ```
+  Then write the full ADR on your feature branch using the reserved number.
+- **ADR Gate Bypass:** For trivial fixes (bug, typo, formatting), add `[skip-adr]` as a comment in your staged change to bypass the gate. Every bypass is logged to `.adr-gate-bypasses.log`.
 - **Traceability Mandate:** Every legacy function or transformation must be "Excavated" — its meaning must be documented.
 - **Bottom-Up Protocol:** Analysis MUST start from the "Leaf" procedures.
 

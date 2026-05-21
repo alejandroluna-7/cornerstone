@@ -9,8 +9,13 @@ def test_call_gemini_success():
     mock_genai.GenerativeModel.return_value = mock_model
     mock_model.generate_content.return_value.text = '{"score": 0.9}'
 
-    # We patch sys.modules to inject our mock
-    with patch.dict("sys.modules", {"google.generativeai": mock_genai}):
+    # Parent "google" mock's .generativeai attribute must point to the same object
+    # as sys.modules["google.generativeai"] — Python 3.14 resolves via attribute, not key.
+    mock_google = MagicMock()
+    mock_google.generativeai = mock_genai
+    with patch.dict(
+        "sys.modules", {"google": mock_google, "google.generativeai": mock_genai}
+    ):
         with patch.dict("os.environ", {"GOOGLE_API_KEY": "fake-key"}):
             res = _call_gemini("system", "prompt", "model")
             assert res == {"score": 0.9}
@@ -18,9 +23,13 @@ def test_call_gemini_success():
 
 
 def test_call_gemini_no_key():
-    with patch.dict("os.environ", {"GOOGLE_API_KEY": ""}):
-        with pytest.raises(RuntimeError, match="GOOGLE_API_KEY"):
-            _call_gemini("system", "prompt", "model")
+    mock_google = MagicMock()
+    with patch.dict(
+        "sys.modules", {"google": mock_google, "google.generativeai": mock_google}
+    ):
+        with patch.dict("os.environ", {"GOOGLE_API_KEY": ""}):
+            with pytest.raises(RuntimeError, match="GOOGLE_API_KEY"):
+                _call_gemini("system", "prompt", "model")
 
 
 @patch(

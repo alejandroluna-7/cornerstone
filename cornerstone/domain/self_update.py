@@ -1,5 +1,6 @@
 """Runtime: cornerstone upgrade — checks for new CLI versions and auto-updates."""
 
+import contextlib
 import re
 import subprocess  # nosec B404
 import sys
@@ -58,11 +59,9 @@ def _print_changelog(branch: str, local_tuple: tuple) -> None:
     for line in changelog_res.stdout.splitlines():
         if line.startswith("## ["):
             ver_str = line.split("[")[1].split("]")[0]
-            try:
+            with contextlib.suppress(ValueError, IndexError):
                 v_tuple = _parse_version(ver_str)
                 showing = v_tuple > local_tuple
-            except Exception:  # pylint: disable=broad-exception-caught
-                pass
         if showing:
             print(line)
 

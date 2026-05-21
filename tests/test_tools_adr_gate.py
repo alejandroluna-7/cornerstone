@@ -1,10 +1,16 @@
 """Tests for tools/adr_gate.py — deterministic ADR gate (context-window-safe)."""
 
 import json
-from unittest.mock import patch
+from unittest.mock import patch, MagicMock
 
 
-from tools.adr_gate import _needs_adr, _has_pending_adr, _parse_payload, run
+from tools.adr_gate import (
+    _needs_adr,
+    _has_pending_adr,
+    _parse_payload,
+    run,
+    _precommit_check,
+)
 
 
 # ---------------------------------------------------------------------------
@@ -247,3 +253,88 @@ class TestRun:
                 run(_payload("src/service.py", extra="[skip-adr]"))
         assert log_file.exists()
         assert "[skip-adr]" in log_file.read_text()
+
+
+# ---------------------------------------------------------------------------
+# _precommit_check (ADR-0094 — bypass parity with PreToolUse hook)
+# ---------------------------------------------------------------------------
+
+
+class TestPrecommitCheck:
+    def _mock_run(
+        self,
+        staged="src/service.py",
+        porcelain="M  src/service.py",
+        diff="",
+        adr_status="",
+    ):
+        def side_effect(cmd, **kwargs):
+            r = MagicMock()
+            r.returncode = 0
+            if "--name-only" in cmd:
+                r.stdout = staged
+            elif "--porcelain" in cmd and "docs/adr" in " ".join(cmd):
+                r.stdout = adr_status
+            elif cmd == ["git", "diff", "--cached"]:
+                r.stdout = diff
+            elif "symbolic-ref" in cmd:
+                r.stdout = "feature/test"
+            else:
+                r.stdout = ""
+            return r
+
+        return side_effect
+
+    def test_allow_when_no_adr_required_files_staged(self):
+        with patch(
+            "tools.adr_gate.subprocess.run",
+            side_effect=self._mock_run(staged="README.md"),
+        ):
+            assert _precommit_check() == 0
+
+    def test_allow_when_pending_adr_staged(self):
+        with patch(
+            "tools.adr_gate.subprocess.run",
+            side_effect=self._mock_run(adr_status="?? docs/adr/ADR-0099.md"),
+        ):
+            assert _precommit_check() == 0
+
+    def test_deny_when_py_staged_no_adr(self):
+        with patch("tools.adr_gate.subprocess.run", side_effect=self._mock_run()):
+            assert _precommit_check() == 1
+
+    def test_allow_bypass_token_in_staged_diff(self):
+        diff_with_token = "+# [skip-adr] trivial priority swap\ndef foo(): pass"
+        with patch(
+            "tools.adr_gate.subprocess.run",
+            side_effect=self._mock_run(diff=diff_with_token),
+        ):
+            assert _precommit_check() == 0
+
+    def test_allow_bypass_alt_token_in_staged_diff(self):
+        diff_with_alt = "+# --skip-adr formatting fix\ndef foo(): pass"
+        with patch(
+            "tools.adr_gate.subprocess.run",
+            side_effect=self._mock_run(diff=diff_with_alt),
+        ):
+            assert _precommit_check() == 0
+
+    def test_bypass_is_logged(self, tmp_path):
+        diff_with_token = "+# [skip-adr] fixes #355"
+        with patch(
+            "tools.adr_gate.subprocess.run",
+            side_effect=self._mock_run(diff=diff_with_token),
+        ):
+            with patch("tools.adr_gate._LOG_FILE", tmp_path / ".adr-gate-bypasses.log"):
+                _precommit_check()
+        assert (tmp_path / ".adr-gate-bypasses.log").exists()
+
+    def test_allow_on_hotfix_branch(self):
+        def side_effect(cmd, **kwargs):
+            r = MagicMock()
+            r.returncode = 0
+            r.stdout = "hotfix/fix-123" if "symbolic-ref" in cmd else "src/service.py"
+            return r
+
+        with patch("tools.adr_gate.subprocess.run", side_effect=side_effect):
+            assert _precommit_check() == 0

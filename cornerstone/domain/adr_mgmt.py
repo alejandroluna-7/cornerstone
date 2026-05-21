@@ -6,6 +6,7 @@ Implements ADR management workflow similar to standard ADR tools.
 
 from __future__ import annotations
 
+import contextlib
 import datetime
 import re
 import sys
@@ -125,7 +126,7 @@ def list_adrs(project_root: Path) -> list[dict[str, str]]:
         # Try to parse more info from file
         status = "unknown"
         date = "unknown"
-        try:
+        with contextlib.suppress(OSError):
             content = path.read_text(encoding="utf-8")
             status_match = re.search(r"\*\*Status:\*\*\s*(.+)", content)
             if status_match:
@@ -133,8 +134,6 @@ def list_adrs(project_root: Path) -> list[dict[str, str]]:
             date_match = re.search(r"\*\*Date:\*\*\s*(.+)", content)
             if date_match:
                 date = date_match.group(1).strip()
-        except Exception:  # pylint: disable=broad-exception-caught
-            pass
 
         entries.append(
             {
