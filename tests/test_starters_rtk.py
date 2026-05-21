@@ -33,14 +33,31 @@ KNOWN_BROKEN_SCAFFOLD = {"archaeology"}
 
 
 def _scaffold(starter: str, tmp_path: Path, extra_vars: dict | None = None) -> Path:
+    import shutil
+
+    starter_dir = STARTERS_ROOT / starter
+
+    if extra_vars and any(isinstance(v, bool) for v in extra_vars.values()):
+        # CLI string "false" is truthy in Jinja2 — patch a temp cookiecutter.json
+        # so boolean overrides are seen as actual Python False by the template.
+        temp_src = tmp_path / f"_src_{starter}"
+        shutil.copytree(starter_dir, temp_src)
+        cj = temp_src / "cookiecutter.json"
+        data = json.loads(cj.read_text())
+        for k, v in extra_vars.items():
+            if isinstance(v, bool):
+                data[k] = v
+        cj.write_text(json.dumps(data, indent=4))
+        starter_dir = temp_src
+        extra_vars = {k: v for k, v in extra_vars.items() if not isinstance(v, bool)}
+
     cmd = [
         "cookiecutter",
-        str(STARTERS_ROOT / starter),
+        str(starter_dir),
         "--no-input",
         "--output-dir",
         str(tmp_path),
     ]
-    # cookiecutter extra context is passed as positional KEY=VALUE args (not a flag)
     if extra_vars:
         for k, v in extra_vars.items():
             cmd.append(f"{k}={v}")
@@ -48,7 +65,9 @@ def _scaffold(starter: str, tmp_path: Path, extra_vars: dict | None = None) -> P
     assert (
         result.returncode == 0
     ), f"cookiecutter failed for '{starter}':\n{result.stderr}"
-    dirs = [d for d in tmp_path.iterdir() if d.is_dir()]
+    dirs = [
+        d for d in tmp_path.iterdir() if d.is_dir() and not d.name.startswith("_src_")
+    ]
     assert len(dirs) == 1, f"Expected 1 generated dir for {starter}, got: {dirs}"
     return dirs[0]
 
@@ -87,7 +106,7 @@ def test_cornerstone_marker_exists_for_all_starters(starter, tmp_path):
 @pytest.mark.parametrize("starter", HOOK_STARTERS)
 def test_no_rtk_block_when_disabled(starter, tmp_path):
     """Explicit enable_rtk=false must NOT include rtk block in .cornerstone."""
-    project_dir = _scaffold(starter, tmp_path, extra_vars={"enable_rtk": "false"})
+    project_dir = _scaffold(starter, tmp_path, extra_vars={"enable_rtk": False})
     marker = json.loads((project_dir / ".cornerstone").read_text())
     assert (
         "rtk" not in marker
@@ -142,7 +161,7 @@ def test_agents_md_rtk_section_absent_when_disabled(starter, tmp_path):
     """Explicit enable_rtk=false: AGENTS.md must NOT contain the RTK section."""
     if starter in KNOWN_BROKEN_SCAFFOLD:
         pytest.xfail(f"Starter '{starter}' has known pre-existing scaffold failure")
-    project_dir = _scaffold(starter, tmp_path, extra_vars={"enable_rtk": "false"})
+    project_dir = _scaffold(starter, tmp_path, extra_vars={"enable_rtk": False})
     agents_md = _find_agents_md(project_dir)
     if agents_md is None:
         pytest.skip(f"No AGENTS.md in {starter} starter")
@@ -177,7 +196,7 @@ def test_agents_md_rtk_section_present_when_enabled(starter, tmp_path):
 
 def test_base_starter_rtk_filters_absent_when_disabled(tmp_path):
     """Explicit enable_rtk=false: tools/rtk/ must NOT exist in base starter."""
-    project_dir = _scaffold("base", tmp_path, extra_vars={"enable_rtk": "false"})
+    project_dir = _scaffold("base", tmp_path, extra_vars={"enable_rtk": False})
     rtk_dir = project_dir / "tools" / "rtk"
     assert not rtk_dir.exists(), "tools/rtk/ should not exist when enable_rtk=false"
 
@@ -204,9 +223,7 @@ def test_rtk_block_is_the_only_marker_diff_for_base(tmp_path):
     disabled_dir.mkdir()
     enabled_dir.mkdir()
 
-    disabled_project = _scaffold(
-        "base", disabled_dir, extra_vars={"enable_rtk": "false"}
-    )
+    disabled_project = _scaffold("base", disabled_dir, extra_vars={"enable_rtk": False})
     enabled_project = _scaffold("base", enabled_dir)  # default is now true
 
     disabled_marker = json.loads((disabled_project / ".cornerstone").read_text())
