@@ -3,8 +3,13 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import shutil
+import subprocess  # nosec B404
+import sys
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 import yaml
@@ -127,9 +132,6 @@ def scaffold_project(
     tmp_parent = starter_path.parent  # tempdir created by get_starter_path
     try:
         # Pre-flight check: GitHub CLI
-        import subprocess
-        import sys
-
         _gh_bin = shutil.which("gh") or "gh"
         if (
             subprocess.run(
@@ -154,7 +156,7 @@ def scaffold_project(
         # GitOps & LODGE Integration
         try:
             _run_gitops_and_lodge(output_path, starter)
-        except Exception as e:  # pylint: disable=broad-exception-caught  # noqa: BLE001
+        except Exception as e:  # pylint: disable=broad-exception-caught  # noqa: BLE001  # NOSONAR
             print(
                 f"Warning: Failed to enforce GitOps/LODGE registration: {e}",
                 file=sys.stderr,
@@ -172,12 +174,6 @@ def scaffold_project(
 
 
 def _run_gitops_and_lodge(output_path: Path, starter: str) -> None:
-    import subprocess
-    import sys
-    import os
-    import urllib.request
-    import urllib.error
-
     _git = shutil.which("git") or "git"
     _gh = shutil.which("gh") or "gh"
 

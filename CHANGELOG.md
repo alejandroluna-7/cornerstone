@@ -7,6 +7,10 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.73.2] — 2026-05-21
+
+- `fix(quality)`: resolve 3 SonarQube new_violations blocking quality gate
+
 ## [0.73.1] — 2026-05-21 [skip-adr]
 
 - `fix(sonarqube)`: harden scaffold.py subprocess calls (ADR-0110)

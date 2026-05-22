@@ -11,6 +11,7 @@ import ssl
 import subprocess  # nosec B404
 import sys
 from pathlib import Path
+from urllib.parse import urlparse
 
 from cornerstone.logger import get_logger
 from cornerstone.domain.status import REQUIRED_ENV_KEYS
@@ -476,9 +477,6 @@ def _verify_tls_host(ctx: ssl.SSLContext, host: str, port: int) -> bool | None:
 
 def _check_tls_chain(project_root: Path) -> bool:
     """Verify TLS chain completeness for HTTPS MCP server URLs in .mcp.json (FM-17 / #350)."""
-    import ssl  # noqa: PLC0415
-    from urllib.parse import urlparse  # noqa: PLC0415
-
     mcp_file = project_root / ".mcp.json"
     if not mcp_file.exists():
         return True
