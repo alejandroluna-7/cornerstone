@@ -97,14 +97,14 @@ Antes de crear o modificar cualquier artefacto, verifica que estás en el reposi
 
 | Repositorio | Contenido canónico |
 |---|---|
-| `deagentic/cornerstone` ← **este repo** | CLI (factory + runtime), starters (`cornerstone/data/starters/`), quality gates (`tools/`), cliente telemetría (`.telemetry/`), receptor telemetría (`services/observability/`), CI/CD, ADRs |
+| `deagentic/cornerstone` ← **este repo** | CLI (factory + runtime), starters (`cornerstone/data/starters/`), quality gates (`tools/`), cliente telemetría (`.telemetry/`), CI/CD, ADRs |
 | `deagentic/cornerstone-agents` | Biblioteca de skills — `common/`, `capabilities/<cap>/`, `integrations/<a+b>/`. Solo aquí viven los skills que `cornerstone sync` distribuye |
-| `deagentic/crisol-gateway` | Gateway MCP OSS: Pomerium + AgentGateway + `catalog/<nombre>-mcp.yaml` |
-| `deagentic/crisol-mcp-github` | Backend MCP GitHub (`github-mcp-server` + `supergateway`) |
-| `deagentic/crisol-context-mcp` | Backend MCP de contexto corporativo |
-| `deagentic/crisol-bigquery-mcp` | Backend MCP BigQuery *(planned)* |
-| `keystone/` *(submodule)* | KDB centralizada: dominio `WikiPage`, search engine BM25+semántico, adaptadores, surface MCP |
+| `deagentic/lodge` | Platform server: registro de proyectos, RBAC, catálogo MCP, observabilidad (telemetría), webhooks, frontend `/ui` — FastAPI + PostgreSQL, GitHub OAuth Device Flow |
+| `deagentic/keystone` | Servidor MCP de conocimiento: búsqueda híbrida BM25+Gemini+RRF, grafo WikiLinks BFS, autorización por scope (`team`/`project`/`org`). 6 tools: `kdb_search`, `kdb_get_project_context`, `kdb_get_org_adr`, `kdb_list_patterns`, `kdb_get_related`, `kdb_ingest` |
+| `<org>/deacero-context` | Corpus de conocimiento: archivos `.md` Obsidian-compatible con frontmatter YAML, indexados por Keystone |
 | `<org>/<nombre>` *(repos generados)* | Proyectos creados con `cornerstone new` — **territorio del cliente, fuera de la jurisdicción de Cornerstone** |
+
+> **Repos legacy (no usar):** `crisol-gateway` → Lodge · `crisol-context-mcp` → Keystone · `cornerstone-observability` → Lodge · `knowledge-base` → Keystone + deacero-context · `Skills` → cornerstone-agents
 
 Diagramas Mermaid completos: `proposed_architecture/` (14 diagramas, L0–L4).
 

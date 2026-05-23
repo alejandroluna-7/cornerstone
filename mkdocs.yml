@@ -23,6 +23,7 @@ markdown_extensions:
 docs_dir: docs
 nav:
   - Home: index.md
+  - How it Works: how_it_works.md
   - Getting Started: getting_started.md
   - CLI Reference: cli_reference.md
   - Migration Plan: CORNERSTONE_CLI_MIGRATION_PLAN.md
@@ -42,6 +43,10 @@ nav:
       - Crisol Gateway: architecture/crisol_gateway.mermaid
   - Runtime Dependency Graph: runtime-dependency-graph.md
   - Brownfield Adoption: adopt.md
+  - Pre-Mortem (2026-05-23): pre_mortem_2026_05_23.md
+  - Infrastructure:
+      - GCP Deploy Design: infra/gcp_deploy_design.md
+      - GCP IAM Audit: infra/gcp_iam_audit.md
   - Roadmap: future.md
   - Software Archeology: archeology/index.md
   - Findings Ledger: findings/FINDINGS.md
@@ -120,6 +125,7 @@ nav:
     - "ADR-0105: CI Cornerstone Command Path": adr/ADR-0105-ci-cornerstone-command-path.md
     - "ADR-0106: GitOps + LODGE on Scaffolding": adr/ADR-0106-enforce-gitops-and-lodge-integration-on-project-scaffolding.md
     - "ADR-0107: Branch Protection as Code": adr/ADR-0107-branch-protection-as-code.md
+    - "ADR-0111: Terraform GCP Deploy Model": adr/ADR-0111-terraform-gcp-deploy-model.md
   - Knowledge Base:
     - Index: knowledge/index.md
     - Agentic Skill Evolution: knowledge/agentic-skill-evolution.md
@@ -131,6 +137,7 @@ nav:
     - Learning Log: knowledge/learning_log.md
     - SQL Stored Procedure Naming: knowledge/sql-stored-procedure-naming-convention.md
     - TDD+BDD Pipeline: knowledge/tdd-bdd-pipeline.md
+    - Terraform GCP Stoneworks: knowledge/terraform-gcp-stoneworks.md
     - Windows Developer Guide: knowledge/windows-developer-guide.md
   - Tools:
     - Index: tools/index.md
