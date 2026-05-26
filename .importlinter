@@ -7,8 +7,13 @@ name = Hexagonal Architecture Core
 type = layers
 layers =
     cornerstone.adapters
-    cornerstone.ports
     cornerstone.domain
+    cornerstone.ports
+# Phase 2 (port-isolation ADR) will eliminate these adapter defaults from domain;
+# until then they are documented exceptions per ADR-0091 §Phase 2.
+ignore_imports =
+    cornerstone.domain.scaffold -> cornerstone.adapters.outbound
+    cornerstone.domain.rtk -> cornerstone.adapters.outbound.adapters
 
 [importlinter:contract:adapter-isolation]
 name = Inbound and Outbound adapters must be independent
@@ -16,6 +21,10 @@ type = independence
 modules =
     cornerstone.adapters.inbound
     cornerstone.adapters.outbound
+# Transitive paths through domain adapter defaults; tracked in ADR-0091 §Phase 2.
+ignore_imports =
+    cornerstone.domain.scaffold -> cornerstone.adapters.outbound
+    cornerstone.domain.rtk -> cornerstone.adapters.outbound.adapters
 
 [importlinter:contract:legacy-isolation]
 name = Legacy code must not import from hexagonal core (to prevent circularity during migration)
