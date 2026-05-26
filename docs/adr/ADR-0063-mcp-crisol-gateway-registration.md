@@ -1,14 +1,17 @@
 # ADR-0063: MCP Registration Protocol (Community Edition)
 
+> ⚠️ **SUPERSEDIDO** — Este ADR describía el protocolo de registro de MCPs con `crisol-gateway` (Pomerium + AgentGateway). `crisol-gateway` fue reemplazado por **Lodge** (`deagentic/lodge`), que implementa el catálogo MCP en base de datos con registro vía API REST y GitHub OAuth Device Flow. Ver **[ADR-0089 — Lodge Platform Server](ADR-0089-lodge-platform-server.md)** para el modelo actual. Este documento se conserva como registro histórico del diseño anterior.
+
 | Field | Value |
 |---|---|
-| **Status** | In Discussion |
+| **Status** | ~~In Discussion~~ — **Supersedido por ADR-0089** |
 | **Date** | 2026-05-12 |
 | **Deciders** | Juan Jose Alban Ortiz, Architect |
 | **Related** | ADR-0042 (MCP security), ADR-0049 (governance via templates), ADR-0053 (configurable agent provider), ADR-0061 (submodule sync), ADR-0003 (opt-in telemetry) |
 | **Supersedes** | — |
+| **Superseded by** | [ADR-0089 — Lodge Platform Server](ADR-0089-lodge-platform-server.md) |
 | **RFC** | [cornerstone Discussion #95](https://github.com/deagentic/cornerstone/discussions/95) |
-| **Gateway-side** | [crisol-gateway #1](https://github.com/deagentic/crisol-gateway/issues/1) |
+| **Gateway-side** | [crisol-gateway #1](https://github.com/deagentic/crisol-gateway/issues/1) *(repo archivado)* |
 
 ---
 
