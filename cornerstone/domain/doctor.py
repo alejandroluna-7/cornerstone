@@ -491,6 +491,7 @@ def _check_tls_chain(project_root: Path) -> bool:
         return True
 
     ctx = ssl.create_default_context()
+    ctx.minimum_version = ssl.TLSVersion.TLSv1_2  # [skip-adr] explicit TLS floor; CWE-326 / CodeQL py/insecure-protocol
     results = []
     for url in https_urls:
         parsed = urlparse(url)
