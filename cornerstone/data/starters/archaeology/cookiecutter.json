@@ -1,20 +1,19 @@
 {
-  "project_name": "My Legacy System",
-  "project_slug": "{{ cookiecutter.project_name.lower().replace(' ', '-').replace('_', '-') }}",
-  "package_name": "{{ cookiecutter.project_name.lower().replace(' ', '_').replace('-', '_') }}",
-  "github_username": "myuser",
-  "description": "Legacy system archaeology project — reverse-engineer, document, and modernize",
-  "author": "Your Organization",
-  "python_version": "3.11",
-  "adr_path": "docs/adr",
-  "library_path": "src",
-  "forward_team_repo": "",
-  "graph_service_url": "",
-  "squit_api_key": "",
-  "agentic_telemetry_url": "",
-  "enable_rtk": false,
-  "_copy_without_render": [
-    ".agents/skills/*",
-    ".github/workflows/*"
-  ]
+    "project_name": "My Legacy System",
+    "project_slug": "{{ cookiecutter.project_name.lower().replace(' ', '-').replace('_', '-') }}",
+    "package_name": "{{ cookiecutter.project_name.lower().replace(' ', '_').replace('-', '_') }}",
+    "github_username": "myuser",
+    "description": "Legacy system archaeology project — reverse-engineer, document, and modernize",
+    "author": "Your Organization",
+    "python_version": "3.11",
+    "adr_path": "docs/adr",
+    "library_path": "src",
+    "forward_team_repo": "",
+    "graph_service_url": "",
+    "agentic_telemetry_url": "",
+    "enable_rtk": true,
+    "_copy_without_render": [
+        ".agents/skills/*",
+        ".github/workflows/*"
+    ]
 }

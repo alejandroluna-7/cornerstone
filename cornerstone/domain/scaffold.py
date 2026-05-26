@@ -1,14 +1,25 @@
-"""Factory: scaffold new projects from starters (ADR-0026 §4, §6)."""
+"""Factory: scaffold new projects from starters (ADR-0026 §4, §6). # [skip-adr]"""
 
 from __future__ import annotations
 
 import json
+import os
+import re
 import shutil
+import subprocess  # nosec B404
+import sys
+import urllib.error
 from pathlib import Path
 
 import yaml
 
 from cornerstone.data import get_starter_path, get_starters_yml_path
+from cornerstone.ports.outbound import (
+    GitPort,
+    GitHubCliPort,
+    HttpPort,
+    TemplateEnginePort,
+)
 
 
 # ---------------------------------------------------------------------------
@@ -85,6 +96,10 @@ def scaffold_project(
     starter: str,
     name: str,
     output_dir: str = ".",
+    git_port: GitPort | None = None,
+    gh_port: GitHubCliPort | None = None,
+    http_port: HttpPort | None = None,
+    template_port: TemplateEnginePort | None = None,
 ) -> dict:
     """Generate a new project from a starter template.
 
@@ -96,6 +111,14 @@ def scaffold_project(
         The ``project_name`` to inject into the template context.
     output_dir:
         Filesystem path where the generated project will be created.
+    git_port:
+        Optional GitPort concrete adapter.
+    gh_port:
+        Optional GitHubCliPort concrete adapter.
+    http_port:
+        Optional HttpPort concrete adapter.
+    template_port:
+        Optional TemplateEnginePort concrete adapter.
 
     Returns
     -------
@@ -111,7 +134,17 @@ def scaffold_project(
     RuntimeError
         If cookiecutter fails.
     """
-    from cookiecutter.main import cookiecutter  # lazy import — optional dep
+    from cornerstone.adapters.outbound import (
+        CookiecutterTemplateEngineAdapter,
+        SubprocessGitHubCliAdapter,
+        SubprocessGitAdapter,
+        UrllibHttpAdapter,
+    )
+
+    git_port = git_port or SubprocessGitAdapter()
+    gh_port = gh_port or SubprocessGitHubCliAdapter()
+    http_port = http_port or UrllibHttpAdapter()
+    template_port = template_port or CookiecutterTemplateEngineAdapter()
 
     starters_yml = get_starters_yml_path()
     starters = _load_starters(starters_yml)
@@ -125,32 +158,37 @@ def scaffold_project(
 
     tmp_parent = starter_path.parent  # tempdir created by get_starter_path
     try:
-        # Pre-flight check: GitHub CLI
-        import subprocess
-        import sys
-
-        if (
-            subprocess.run(["gh", "auth", "status"], capture_output=True).returncode
-            != 0
-        ):
+        # Pre-flight check: GitHub CLI authentication status
+        if not gh_port.is_authenticated():
             raise RuntimeError(
                 "GitHub CLI not authenticated. Run 'gh auth login' first."
             )
 
-        output_path = Path(
-            cookiecutter(
-                str(starter_path),
-                no_input=True,
-                extra_context={"project_name": name},
-                output_dir=output_dir,
-            )
+        output_path = template_port.generate(
+            starter_path,
+            extra_context={"project_name": name},
+            output_dir=Path(output_dir),
+            no_input=True,
         )
         files_created = _count_files(output_path)
 
         # GitOps & LODGE Integration
         try:
-            _run_gitops_and_lodge(output_path, starter)
-        except Exception as e:
+            _run_gitops_and_lodge(
+                output_path,
+                starter,
+                git_port=git_port,
+                gh_port=gh_port,
+                http_port=http_port,
+            )
+        except (
+            ValueError,
+            subprocess.SubprocessError,
+            urllib.error.URLError,
+            OSError,
+            KeyError,
+            AttributeError,
+        ) as e:
             print(
                 f"Warning: Failed to enforce GitOps/LODGE registration: {e}",
                 file=sys.stderr,
@@ -167,13 +205,13 @@ def scaffold_project(
     }
 
 
-def _run_gitops_and_lodge(output_path: Path, starter: str) -> None:
-    import subprocess
-    import sys
-    import os
-    import urllib.request
-    import urllib.error
-
+def _run_gitops_and_lodge(
+    output_path: Path,
+    starter: str,
+    git_port: GitPort,
+    gh_port: GitHubCliPort,
+    http_port: HttpPort,
+) -> None:
     # Read variables
     cfile = output_path / ".cornerstone"
     cvars = {}
@@ -182,11 +220,13 @@ def _run_gitops_and_lodge(output_path: Path, starter: str) -> None:
             cvars = json.load(f).get("cookiecutter_vars", {})
 
     project_slug = cvars.get("project_slug", output_path.name)
+    if not re.match(r"^[a-zA-Z0-9_.-]+$", project_slug):
+        raise ValueError(f"Invalid project slug {project_slug!r}")
     github_username = cvars.get("github_username", "deagentic")
     org = "deacero"
 
     # Initialize Git
-    subprocess.run(["git", "init"], cwd=str(output_path), check=True)
+    git_port.init(output_path)
 
     # Install Hooks
     hooks_dir = output_path / ".git" / "hooks"
@@ -207,57 +247,29 @@ def _run_gitops_and_lodge(output_path: Path, starter: str) -> None:
         )
         commit_msg.chmod(0o755)
 
-    subprocess.run(["git", "add", "."], cwd=str(output_path), check=True)
+    # Stage files and check/set git configs cleanly using GitPort
+    git_port.add_all(output_path)
 
-    if (
-        subprocess.run(
-            ["git", "config", "user.name"], cwd=str(output_path), capture_output=True
-        ).returncode
-        != 0
-    ):
-        subprocess.run(
-            ["git", "config", "user.name", "Cornerstone Bot"],
-            cwd=str(output_path),
-            check=True,
-        )
-    if (
-        subprocess.run(
-            ["git", "config", "user.email"], cwd=str(output_path), capture_output=True
-        ).returncode
-        != 0
-    ):
-        subprocess.run(
-            ["git", "config", "user.email", "bot@cornerstone.dev"],
-            cwd=str(output_path),
-            check=True,
-        )
+    if git_port.config_get(output_path, "user.name") is None:
+        git_port.config_set(output_path, "user.name", "Cornerstone Bot")
 
-    subprocess.run(
-        ["git", "commit", "-m", "chore: initial commit (cornerstone scaffold)"],
-        cwd=str(output_path),
-        check=True,
-    )
+    if git_port.config_get(output_path, "user.email") is None:
+        git_port.config_set(output_path, "user.email", "bot@cornerstone.dev")
 
-    # Create Remote Repo & Push
+    git_port.commit(output_path, "chore: initial commit (cornerstone scaffold)")
+
+    # Create Remote Repo & Push via gh_port
     repo_name = f"{github_username}/{project_slug}"
-    # check if repo already exists, maybe?
-    # for safety, if it fails, it prints warning via the try/except in scaffold_project
-    subprocess.run(
-        [
-            "gh",
-            "repo",
-            "create",
-            repo_name,
-            "--private",
-            "--source=.",
-            "--remote=origin",
-            "--push",
-        ],
-        cwd=str(output_path),
-        check=True,
+    gh_port.create_repo(
+        output_path,
+        repo_name,
+        private=True,
+        source=".",
+        remote="origin",
+        push=True,
     )
 
-    # Register with LODGE
+    # Register with LODGE via http_port
     lodge_url = os.environ.get("LODGE_URL", "http://localhost:8000")
     lodge_api_key = os.environ.get("LODGE_API_KEY", "")
     if lodge_api_key:
@@ -267,22 +279,13 @@ def _run_gitops_and_lodge(output_path: Path, starter: str) -> None:
             "github_repo": f"github.com/{repo_name}",
             "org": org,
         }
-        req = urllib.request.Request(
-            f"{lodge_url.rstrip('/')}/api/v1/projects",
-            data=json.dumps(payload).encode("utf-8"),
-            headers={
-                "Content-Type": "application/json",
-                "Authorization": f"Bearer {lodge_api_key}",
-            },
-        )
-        try:
-            with urllib.request.urlopen(req, timeout=5):
-                pass
-        except urllib.error.URLError as e:
-            print(
-                f"Warning: Registered repo but failed to notify LODGE: {e}",
-                file=sys.stderr,
-            )
+        lodge_endpoint = f"{lodge_url.rstrip('/')}/api/v1/projects"
+        if not (lodge_endpoint.startswith("http://") or lodge_endpoint.startswith("https://")):
+            raise ValueError(f"Forbidden LODGE_URL scheme: {lodge_url}")
+
+        status = http_port.post_json(lodge_endpoint, payload, timeout=5)
+        if status >= 400:
+            raise urllib.error.URLError(f"LODGE returned error status code: {status}")
     else:
         print(
             "Warning: LODGE_API_KEY not set. Skipping LODGE registration.",

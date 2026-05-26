@@ -1,18 +1,24 @@
 {
-  "project_name": "My MCP Service",
-  "project_slug": "{{ cookiecutter.project_name.lower().replace(' ', '-').replace('_', '-') }}",
-  "package_name": "{{ cookiecutter.project_name.lower().replace(' ', '_').replace('-', '_') }}",
-  "github_username": "myuser",
-  "description": "An MCP server scaffolded by Cornerstone",
-  "author": "Your Organization",
-  "python_version": "3.11",
-  "adr_path": "docs/adr",
-  "features_path": "input/features",
-  "graph_service_url": "",
-  "squit_api_key": "",
-  "agentic_telemetry_url": "",
-  "enable_rtk": false,
-  "_copy_without_render": [
-    ".github/workflows/ci.yml"
-  ]
+    "project_name": "My MCP Service",
+    "project_slug": "{{ cookiecutter.project_name.lower().replace(' ', '-').replace('_', '-') }}",
+    "package_name": "{{ cookiecutter.project_name.lower().replace(' ', '_').replace('-', '_') }}",
+    "github_username": "myuser",
+    "description": "An MCP server scaffolded by Cornerstone",
+    "author": "Your Organization",
+    "python_version": "3.11",
+    "adr_path": "docs/adr",
+    "features_path": "input/features",
+    "graph_service_url": "",
+    "agentic_telemetry_url": "",
+    "crisol_gateway_url": "",
+    "crisol_gateway_repo": "deagentic/crisol-gateway",
+    "cloud_run_project": "",
+    "cloud_run_region": "us-central1",
+    "cloud_run_service_name": "",
+    "gateway_route": "",
+    "enable_rtk": true,
+    "_copy_without_render": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/provision-github.yml"
+    ]
 }

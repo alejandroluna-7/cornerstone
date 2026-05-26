@@ -58,7 +58,8 @@ Story
  ├── 5. tdd-developer        → implement until green (GREEN + REFACTOR)
  ├── 6. code-reviewer        → review diff + TDD discipline check
  ├── 7. mcp-security-auditor → post-implementation audit (BLOCK on HIGH+)
- └── 8. qa-validator         → scenario coverage audit + exploratory testing
+ ├── 8. qa-validator         → scenario coverage audit + exploratory testing
+ └── 9. crisol-register      → post-merge to main — `cornerstone mcp register` opens PR to deagentic/crisol-gateway/catalog/ (ADR-0063)
 ```
 
 **Invariant:** No implementation without prior failing tests. The `.feature` files
@@ -67,9 +68,6 @@ in `tests/features/` are the source of truth — do not modify them without tech
 ## 4. Environment
 {% if cookiecutter.graph_service_url %}
 - **graph-service MCP**: `{{cookiecutter.graph_service_url}}` — query dependency graphs
-{% endif %}
-{% if cookiecutter.squit_api_key %}
-- **SQUIT MCP**: API key configured — semantic search over legacy SQL objects
 {% endif %}
 - **ADR gate timeout**: 60s (configurable in `.claude/settings.json`)
 

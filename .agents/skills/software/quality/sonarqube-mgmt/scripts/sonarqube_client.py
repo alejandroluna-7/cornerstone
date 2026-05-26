@@ -5,13 +5,12 @@ import argparse
 import requests
 
 DEFAULT_HOST = "https://snr.kronosb.com"
-DEFAULT_TOKEN = "sqa_420c860f4dba68ef0386a61c9f2844a1e1879f07"
 
 
 class SonarClient:
     def __init__(self, host=None, token=None):
         self.host = host or os.environ.get("SONAR_HOST", DEFAULT_HOST)
-        self.token = token or os.environ.get("SONAR_TOKEN", DEFAULT_TOKEN)
+        self.token = token or os.environ.get("SONAR_TOKEN", "")
         if not self.token:
             print("Error: SONAR_TOKEN not found.", file=sys.stderr)
             sys.exit(1)
@@ -20,7 +19,7 @@ class SonarClient:
     def _get(self, endpoint, params=None):
         url = f"{self.host.rstrip('/')}/api/{endpoint}"
         try:
-            response = requests.get(url, params=params, auth=self.auth)
+            response = requests.get(url, params=params, auth=self.auth, timeout=30)
             response.raise_for_status()
             return response.json()
         except requests.exceptions.RequestException as e:

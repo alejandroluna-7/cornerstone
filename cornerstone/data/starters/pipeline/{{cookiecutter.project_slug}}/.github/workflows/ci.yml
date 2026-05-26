@@ -129,17 +129,24 @@ jobs:
   sonar:
     name: "SonarQube quality gate"
     runs-on: ubuntu-latest
-    needs: [quality, gitflow-gate, semver-gate, commit-gate]
-    if: ${{ secrets.SONAR_TOKEN != '' }}
+    needs: [quality, semver-gate, commit-gate]
+    if: ${{ vars.SONAR_HOST_URL != '' }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
       - name: Provision SonarQube project
+        id: provision
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL }}
         run: |
+          if [ -z "${SONAR_TOKEN}" ]; then
+            echo "SONAR_TOKEN is not configured — skipping SonarQube analysis"
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "enabled=true" >> "$GITHUB_OUTPUT"
           PROJECT_KEY=$(grep "^sonar.projectKey=" sonar-project.properties | cut -d= -f2)
           PROJECT_NAME=$(grep "^sonar.projectName=" sonar-project.properties | cut -d= -f2)
           HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
@@ -154,11 +161,13 @@ jobs:
           fi
           echo "SonarQube project ready (HTTP $HTTP_STATUS)"
       - name: SonarQube scan
+        if: steps.provision.outputs.enabled == 'true'
         uses: SonarSource/sonarqube-scan-action@v6
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL }}
       - name: SonarQube Quality Gate
+        if: steps.provision.outputs.enabled == 'true'
         uses: SonarSource/sonarqube-quality-gate-action@v1
         timeout-minutes: 5
         env:

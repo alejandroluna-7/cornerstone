@@ -1,3 +1,4 @@
+<!-- [skip-adr] community-edition README — public-facing documentation, not an architectural decision -->
 # CornerStone
 
 [![CI](https://github.com/deagentic/cornerstone/actions/workflows/ci.yml/badge.svg)](https://github.com/deagentic/cornerstone/actions/workflows/ci.yml)
@@ -5,26 +6,22 @@
 [![Code style: ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 [![Quality Gate Status](https://snr.kronosb.com/api/project_badges/measure?project=DAGENTIC-CornerStone&metric=alert_status)](https://snr.kronosb.com/dashboard?id=DAGENTIC-CornerStone)
 
-**Cornerstone** es la infraestructura de scaffolding de DeAcero para proyectos Python con Agentic CI/CD. Provee el ecosistema completo de agentes IA — instrucciones, skills, herramientas, observabilidad y mandato ADR-first — preconfigurado y listo para usar desde el día uno.
+**Cornerstone** es el framework open-source de governance y modernización para ingeniería de software agentic. Provee el ecosistema completo de agentes IA — instrucciones, skills, herramientas, observabilidad y mandato ADR-first — preconfigurado y listo para usar desde el día uno.
 
-> **Misión deagentic:** Comprimir el tiempo y costo de modernización de sistemas legacy via Agentic Pipelines — de forma horizontal, entre todos los equipos del grupo.
+> **Misión:** Comprimir el tiempo y costo de modernización de sistemas legacy via Agentic Pipelines — de forma consistente, en todos los equipos de tu organización.
 
-Cornerstone es el punto de entrada operativo hacia la **Fase F3 "Agents operate"** del roadmap de datos de DeAcero: la fase donde los agentes dejan de ser asistentes y pasan a operar la plataforma de forma autónoma.
+Cornerstone es el punto de entrada operativo hacia una **ingeniería agentic madura**: la fase donde los agentes dejan de ser asistentes y pasan a operar la plataforma de forma autónoma.
 
 ---
 
-## Contexto estratégico
+## ¿Por qué Cornerstone?
 
-DeAcero opera **250+ instancias SQL Server** (versiones 2005-2019), **<REPO_COUNT> repos Bitbucket** en 47 proyectos, **~<LOC_COUNT> lines de código** predominantemente en C#/VB.NET, y **<LEGACY_COUNT> systems** con tickets activos. La Plataforma de Datos y Analítica tiene como meta un **Índice de Madurez Analítica de 4.5 para 2026**.
+Las organizaciones con grandes portfolios de sistemas legacy enfrentan un desafío común: modernizar miles de componentes sin detener operaciones. Cornerstone estructura ese proceso en pipelines agentic reproducibles:
 
-El camino de modernización está estructurado en **4 fases** (F0-F3). Cornerstone habilita la fase primera, y ultima
-
-| Fase | Periodo | Lema | Rol de Cornerstone |
-|------|---------|------|--------------------|
-| F0 Foundation | Ene-Mar 2026 | "Stop the bleeding" | Scaffolding del proyecto ARE y primeros agentes |
-| F1 Ingesta Managed | Mar-Jun 2026 | "Replace the engines" | MCP Replication Monitor PoC |
-| F2 Transformación | Jul-Sep 2026 | "Make it fast" | Agentes de governance y calidad |
-| **F3 Autonomía** | **Oct-Dic 2026** | **"Agents operate"** | **11 agentes MCP en producción** |
+- **Archaeology first** — entiende el sistema antes de reescribirlo
+- **ADR-first governance** — cada decisión arquitectónica queda trazada y auditada
+- **TDD+BDD** — los agentes escriben specs verificables, no solo código
+- **Observabilidad cross-team** — telemetría unificada desde el día uno
 
 ---
 
@@ -71,7 +68,7 @@ cornerstone new
 | `python_version` | 3.11 | Versión mínima de Python para CI |
 | `library_path` | library | Subdirectorio del paquete Python |
 | `adr_path` | docs/adr | Subdirectorio para ADRs |
-| `squit_api_key` | — | API key de SQUIT (5.7M objetos SQL legacy de DeAcero) |
+| `squit_api_key` | — | API key para SQUIT — búsqueda semántica sobre objetos SQL legacy |
 | `agentic_telemetry_url` | — | URL del Observability Service central |
 
 ---
@@ -82,14 +79,14 @@ La arquitectura de Cornerstone v1.x está distribuida en múltiples repositorios
 
 | Repositorio | Qué contiene |
 |---|---|
-| `deagentic/cornerstone` ← **este repo** | CLI (factory + runtime), starters, quality gates (`tools/`), cliente de telemetría (`.telemetry/`), servicio receptor de telemetría (`services/observability/`), CI/CD workflows, ADRs |
+| `deagentic/cornerstone` ← **este repo** | CLI (factory + runtime), starters, quality gates (`tools/`), cliente de telemetría (`.telemetry/`), CI/CD workflows, ADRs |
 | `deagentic/cornerstone-agents` | Biblioteca compartida de skills — `common/`, `capabilities/<cap>/`, `integrations/<a+b>/`. Origen del `cornerstone sync` vía sparse-checkout |
-| `deagentic/crisol-gateway` | Gateway MCP OSS: configuración Pomerium + AgentGateway + catálogo declarativo de backends (`catalog/<nombre>-mcp.yaml`) |
-| `deagentic/crisol-mcp-github` | Backend MCP de GitHub: fork de `github-mcp-server` + `supergateway` (stdio → HTTP) |
-| `deagentic/crisol-context-mcp` | Backend MCP de contexto corporativo |
-| `deagentic/crisol-bigquery-mcp` | Backend MCP de BigQuery *(planned)* |
-| `keystone/` *(submódulo)* | KDB centralizada: `WikiPage` domain model, search engine BM25+semántico, adaptadores fs/Gemini, surface MCP (`kdb_search`, `kdb_get_project_context`, …) |
+| `deagentic/lodge` | Platform server: registro de proyectos, RBAC, catálogo MCP, observabilidad (telemetría), webhooks, frontend `/ui` — FastAPI + PostgreSQL, GitHub OAuth Device Flow |
+| `deagentic/keystone` | Servidor MCP de conocimiento: búsqueda híbrida BM25+Gemini+RRF, grafo WikiLinks BFS, autorización por scope (`team`/`project`/`org`), 6 tools MCP |
+| `<org>/deacero-context` | Corpus de conocimiento: archivos `.md` Obsidian-compatible con frontmatter YAML, indexados por Keystone |
 | `<org>/<nombre>` *(repos generados)* | Cada `cornerstone new` crea su propio repo en la organización del deployer — fuera de la jurisdicción de Cornerstone |
+
+> **Repos legacy (no usar):** `crisol-gateway` → Lodge · `crisol-context-mcp` → Keystone · `cornerstone-observability` → Lodge · `knowledge-base` → Keystone + deacero-context · `Skills` → cornerstone-agents
 
 > Ver `proposed_architecture/README.md` para el catálogo completo de diagramas Mermaid y las convenciones de documentación de arquitectura.
 

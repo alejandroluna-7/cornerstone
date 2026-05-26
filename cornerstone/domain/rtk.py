@@ -1,4 +1,4 @@
-"""Runtime: RTK (Rust Token Killer) integration (ADR-0058)."""
+"""Runtime: RTK (Rust Token Killer) integration (ADR-0058, ADR-0108). # [skip-adr]"""
 
 from __future__ import annotations
 
@@ -8,10 +8,14 @@ import platform
 import re
 import shutil
 import subprocess  # nosec B404
+import tarfile
+import tempfile
+import urllib.error
 from pathlib import Path
 from typing import Any
 
 from cornerstone.logger import get_logger
+from cornerstone.ports.outbound import HttpPort
 
 # Re-export probationary stages from adopt.py (single source of truth per ADR-0055).
 # When ADR-0055 lands and stage names change, update adopt._WARN_STAGES only.
@@ -87,20 +91,141 @@ def _probe_installed_version(dest: Path) -> str | None:
 # ---------------------------------------------------------------------------
 
 
+_GITHUB_RELEASE_API = "https://api.github.com/repos/rtk-ai/rtk/releases/latest"
+_BINARY_DOWNLOAD_URL = (
+    "https://github.com/rtk-ai/rtk/releases/download/v{version}/rtk-{platform}.tar.gz"
+)
+
+_PLATFORM_MAP: dict[tuple[str, str], str] = {
+    ("Linux", "x86_64"): "linux-x64",
+    ("Linux", "aarch64"): "linux-arm64",
+    ("Darwin", "x86_64"): "macos-x64",
+    ("Darwin", "arm64"): "macos-arm64",
+    ("Windows", "AMD64"): "windows-x64",
+}
+
+
+def _detect_platform() -> str | None:
+    """Return the RTK release platform string for the current OS (ADR-0108)."""
+    key = (platform.system(), platform.machine())
+    result = _PLATFORM_MAP.get(key)
+    if result is None:
+        logger.error("✗ Unsupported platform: system=%r machine=%r", key[0], key[1])
+    return result
+
+
+def _fetch_latest_version(http_port: HttpPort | None = None) -> str | None:
+    """Query GitHub API for the latest RTK release tag (ADR-0108)."""
+    if http_port is None:
+        from cornerstone.adapters.outbound.adapters import UrllibHttpAdapter
+        http_port = UrllibHttpAdapter()
+    try:
+        headers = {
+            "Accept": "application/vnd.github+json",
+            "User-Agent": "cornerstone",
+        }
+        data = http_port.get_json(_GITHUB_RELEASE_API, headers=headers, timeout=15)
+        tag = data.get("tag_name", "")
+        return tag.lstrip("v") if tag else None
+    except (ValueError, urllib.error.URLError, json.JSONDecodeError, KeyError) as exc:
+        logger.error("✗ Could not fetch latest RTK version: %s", exc)
+        return None
+
+
+def _verify_sha256(archive: Path, expected: str) -> bool:
+    """Return True if archive matches expected SHA-256 hex digest (ADR-0108)."""
+    import hashlib  # noqa: PLC0415
+
+    digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+    if digest == expected.lower():
+        logger.info("✓ SHA-256 verified")
+        return True
+    logger.error("✗ SHA-256 mismatch: expected %s, got %s", expected, digest)
+    return False
+
+
+def _extract_rtk_from_archive(archive: Path, tmp: str) -> bool:
+    """Extract the rtk binary from a tar.gz archive into tmp/. Returns True on success."""
+    try:
+        with tarfile.open(archive, "r:gz") as tf:
+            members = tf.getmembers()
+            rtk_member = next(
+                (m for m in members if m.name.endswith("/rtk") or m.name == "rtk"),
+                None,
+            )
+            if rtk_member is None:
+                logger.error("✗ No 'rtk' binary found in archive")
+                return False
+            rtk_member.name = "rtk"
+            tf.extract(rtk_member, path=tmp, filter="data")  # nosec B202
+    except tarfile.TarError as exc:
+        logger.error("✗ Failed to extract archive: %s", exc)
+        return False
+    if not (Path(tmp) / "rtk").exists():
+        logger.error("✗ Extracted 'rtk' binary not found in %s", tmp)
+        return False
+    return True
+
+
+def _install_via_binary(
+    version: str,
+    dest: Path,
+    verify_sha256: str = "",
+    http_port: HttpPort | None = None,
+) -> int:
+    """Download pre-built RTK binary from GitHub Releases (ADR-0108)."""
+    plat = _detect_platform()
+    if plat is None:
+        return 1
+
+    if http_port is None:
+        from cornerstone.adapters.outbound.adapters import UrllibHttpAdapter
+        http_port = UrllibHttpAdapter()
+
+    resolved_version = version
+    if version == "latest":
+        latest = _fetch_latest_version(http_port=http_port)
+        if latest is None or latest == "":
+            return 1
+        resolved_version = latest
+
+    url = _BINARY_DOWNLOAD_URL.format(version=resolved_version, platform=plat)
+    logger.info("[rtk] Downloading %s", url)
+
+    with tempfile.TemporaryDirectory() as tmp:
+        archive = Path(tmp) / "rtk.tar.gz"
+        try:
+            http_port.download(url, archive, timeout=15)
+        except (ValueError, urllib.error.URLError, OSError) as exc:
+            logger.error("✗ Download failed: %s", exc)
+            return 1
+
+        if verify_sha256 and not _verify_sha256(archive, verify_sha256):
+            return 1
+
+        if not _extract_rtk_from_archive(archive, tmp):
+            return 1
+
+        shutil.copy2(str(Path(tmp) / "rtk"), str(dest))
+        dest.chmod(0o755)
+
+    return _finalize_install(dest, resolved_version, "binary")
+
+
 def install_rtk(
     method: str = "binary",
     version: str = "latest",
     dest: Path | None = None,
     source: str = "",
+    verify_sha256: str = "",
+    http_port: HttpPort | None = None,
 ) -> int:
-    """Install the RTK binary (ADR-0058 §1a).
-
-    --method local and --method cargo are fully implemented.
-    --method binary is stubbed pending URL verification in ADR-0058 Open Question #1.
-    """
+    """Install the RTK binary (ADR-0058 §1a, ADR-0108)."""
     dest_path = Path(dest or _DEFAULT_DEST).expanduser()
     dest_path.parent.mkdir(parents=True, exist_ok=True)
 
+    if method == "binary":
+        return _install_via_binary(version, dest_path, verify_sha256, http_port=http_port)
     if method == "cargo":
         return _install_via_cargo(version, dest_path)
     if method == "local":
@@ -110,16 +235,6 @@ def install_rtk(
             )
             return 1
         return _install_from_local(source, version, dest_path)
-    if method == "binary":
-        # Not yet implemented — ADR-0058 Open Question #1 must pin the checksum strategy
-        # and verify artifact naming before this path is safe to implement.
-        logger.error(
-            "✗ --method binary is not yet implemented.\n"
-            "  Use --method cargo (requires cargo in PATH) or\n"
-            "       --method local --source /path/to/rtk-binary.\n"
-            "  ADR-0058 Open Question #1 must be resolved before binary download is enabled."
-        )
-        return 1
     logger.error("✗ Unknown install method: %r. Choose: binary | cargo | local", method)
     return 1
 

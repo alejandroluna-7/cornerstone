@@ -13,7 +13,7 @@ processed_data:
   save_args:
     compression: snappy
 
-# ── BigQuery datasets (DeAcero stack — uncomment and configure) ───────────────
+# ── BigQuery datasets (uncomment and configure) ───────────────
 
 # bigquery_source:
 #   type: kedro_datasets.pandas.GBQTableDataset

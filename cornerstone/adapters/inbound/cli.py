@@ -166,12 +166,18 @@ def _add_governance_commands(subparsers: argparse._SubParsersAction) -> None:
 
     rtk_install_p = rtk_sub.add_parser("install", help="Install RTK binary")
     rtk_install_p.add_argument(
-        "--method", choices=["binary", "cargo", "local"], default="cargo"
+        "--method", choices=["binary", "cargo", "local"], default="binary"
     )
     rtk_install_p.add_argument("--version", default="latest")
     rtk_install_p.add_argument("--dest", default="")
     rtk_install_p.add_argument(
         "--source", default="", help="Local binary path (--method local)"
+    )
+    rtk_install_p.add_argument(
+        "--verify-sha256",
+        default="",
+        dest="verify_sha256",
+        help="Expected SHA-256 hex digest of the downloaded archive (--method binary)",
     )
 
     rtk_init_p = rtk_sub.add_parser("init", help="Activate RTK for the current session")
@@ -275,6 +281,16 @@ def _build_parser() -> argparse.ArgumentParser:
     _add_governance_commands(subparsers)
     _add_adr_mgmt_commands(subparsers)
     _add_flow_commands(subparsers)
+
+    login_p = subparsers.add_parser(
+        "login", help="Authenticate with a Cornerstone Server (device flow, FM-13)"
+    )
+    login_p.add_argument("--server-url", default="", help="Cornerstone Server URL")
+    login_p.add_argument(
+        "--no-browser",
+        action="store_true",
+        help="Skip browser redirect; use manual API key entry via secure prompt",
+    )
 
     subparsers.add_parser("mcp", help="Start MCP server (factory or runtime)")
     subparsers.add_parser("version", help="Print version")
@@ -519,6 +535,7 @@ def _runtime_rtk(args: argparse.Namespace) -> int:
             version=getattr(args, "version", "latest"),
             dest=Path(args.dest) if getattr(args, "dest", "") else None,
             source=getattr(args, "source", ""),
+            verify_sha256=getattr(args, "verify_sha256", ""),
         )
     if cmd == "init":
         return init_rtk(
@@ -683,6 +700,13 @@ def _run_runtime_extended(command: str, args: argparse.Namespace) -> int | None:
         from cornerstone.domain.flow import main as flow_main  # noqa: PLC0415
 
         return flow_main(args)
+    if command == "login":
+        from cornerstone.domain.login import run_login  # noqa: PLC0415
+
+        return run_login(
+            server_url=getattr(args, "server_url", ""),
+            no_browser=getattr(args, "no_browser", False),
+        )
     return None
 
 

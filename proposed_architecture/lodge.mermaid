@@ -1,0 +1,131 @@
+flowchart TD
+
+    %% =========================================================================
+    %% Cornerstone v1.x — Lodge Platform Server (ADR-0089)
+    %% Named OSS implementation of the L0 CornerStone Server.
+    %% Deployer-specific identifiers appear as <placeholders>.
+    %% Source: https://github.com/deagentic/lodge
+    %% =========================================================================
+
+    classDef agent    fill:#0d3b6e,stroke:#4a90d9,color:#fff
+    classDef artifact fill:#0a3d2b,stroke:#4db884,color:#fff
+    classDef external fill:#0a4d20,stroke:#4db884,color:#fff
+    classDef decision fill:#4a2a00,stroke:#d4a017,color:#fff
+    classDef conflict fill:#5c1500,stroke:#e55934,color:#fff
+    classDef neutral  fill:#2a2a3a,stroke:#8888aa,color:#fff
+    classDef noop     fill:#2a2a3a,stroke:#8888aa,color:#eee,stroke-dasharray:4 4
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph CLIENTS["CLIENTS — Entry Points"]
+        direction LR
+        CLI["🖥️ Cornerstone CLI<br/>(login · new · doctor · mcp register)"]
+        AGENTS["🤖 AI Agents<br/>(MCP clients via Lodge MCP server)"]
+        BROWSER["🌐 Browser<br/>(Lodge dashboard · /ui · admin-only)"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph LODGE["Lodge — ghcr.io/deagentic/lodge:<tag> · port 8000 · ADR-0089"]
+        direction TB
+
+        subgraph AUTH["① Auth & Identity — /api/v1/auth"]
+            direction LR
+            DEV_REQ["POST /device/request<br/>Returns user_code + verification_uri<br/>(cornerstone login Device Flow)"]
+            DEV_EXC["POST /device/exchange<br/>Poll → scoped API key"]
+            AUTH_ME["GET /me · DELETE /token"]
+        end
+
+        IDP_GW{"Delegate to IdP<br/>(github · google · azure · keycloak)<br/><idp-domain>"}
+
+        subgraph PROJECTS["② Project Registry — /api/v1/projects"]
+            direction LR
+            PROJ_INIT["POST /init<br/>Register: slug, starter, github_repo, team<br/>(cornerstone new · ADR-0089)"]
+            PROJ_CRUD["GET / · GET /{slug}<br/>PATCH /{slug}"]
+        end
+
+        subgraph RBAC["③ RBAC — /api/v1/rbac"]
+            direction LR
+            RBAC_ROLES["GET /roles"]
+            RBAC_GRANTS["POST /grants · DELETE /grants/{id}"]
+        end
+
+        subgraph FINOPS["④ FinOps — /api/v1/finops"]
+            direction LR
+            FIN_SUM["GET /summary<br/>Cost by team · project · model"]
+            FIN_BURN["GET /burn-rate<br/>vs MONTHLY_BUDGET_USD"]
+            FIN_TOP["GET /top-consumers"]
+        end
+
+        subgraph EVENTS["⑤ Events / Telemetry — /v1/events"]
+            direction LR
+            EV_INGEST["POST /events (batch)<br/>ADR-0001 schema<br/>Long-term home for telemetry"]
+            EV_QUERY["GET /events · GET /aggregate"]
+        end
+
+        subgraph MCP_CAT["⑥ MCP Catalog — /api/v1/mcp"]
+            direction LR
+            MCP_REG["POST /register<br/>Opens PR on &lt;org&gt;/crisol-gateway"]
+            MCP_LIST["GET /catalog · PATCH /catalog/{name}"]
+        end
+
+        subgraph SYSTEM["System Probes"]
+            direction LR
+            HEALTHZ["GET /v1/healthz<br/>(cornerstone doctor check · ADR-0089)"]
+            READY["GET /v1/ready<br/>(DB + IdP probes)"]
+        end
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    PG[("PostgreSQL 16<br/>users · api_keys · rbac_grants<br/>projects · events · mcp_catalog")]
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    subgraph OUTBOUND["Outbound Integrations"]
+        direction LR
+        IDP_EXT["Identity Provider<br/>(github.com · google · azure · okta · keycloak)<br/>&lt;idp-provider&gt;"]
+        GH_GATEWAY["GitHub<br/>&lt;org&gt;/crisol-gateway<br/>(MCP catalog PRs)"]
+        WEBHOOKS["Outbound Webhooks<br/>lodge.project.registered<br/>lodge.finops.budget_alert<br/>lodge.mcp.audit_failed"]
+    end
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    %% Client → Lodge flows
+    CLI       -->|"cornerstone login"| DEV_REQ
+    CLI       -->|"cornerstone new"| PROJ_INIT
+    CLI       -->|"cornerstone doctor"| HEALTHZ
+    CLI       -->|"cornerstone mcp register"| MCP_REG
+    AGENTS    -->|"MCP tool calls"| MCP_CAT
+    BROWSER   -->|"Admin UI"| FINOPS
+    BROWSER   -->|"RBAC management"| RBAC_GRANTS
+
+    %% Auth domain internal flow
+    DEV_REQ   --> IDP_GW
+    DEV_EXC   --> IDP_GW
+    IDP_GW    -->|"Validate identity"| IDP_EXT
+    IDP_GW    -->|"Issue scoped API key"| AUTH_ME
+
+    %% Domain → DB
+    PROJ_INIT --> PG
+    PROJ_CRUD --> PG
+    RBAC_ROLES  --> PG
+    RBAC_GRANTS --> PG
+    FIN_SUM   --> PG
+    FIN_BURN  --> PG
+    EV_INGEST --> PG
+    EV_QUERY  --> PG
+    MCP_LIST  --> PG
+
+    %% Domain → Outbound
+    MCP_REG   -->|"Open catalog PR"| GH_GATEWAY
+    PROJ_INIT -.->|"lodge.project.registered"| WEBHOOKS
+    RBAC_GRANTS -.->|"lodge.rbac.grant_created"| WEBHOOKS
+
+    %% System
+    HEALTHZ   --> READY
+
+    %% ─────────────────────────────────────────────────────────────────────────
+    class CLI,AGENTS,BROWSER agent
+    class DEV_REQ,DEV_EXC,AUTH_ME,PROJ_INIT,PROJ_CRUD artifact
+    class RBAC_ROLES,RBAC_GRANTS,FIN_SUM,FIN_BURN,FIN_TOP artifact
+    class EV_INGEST,EV_QUERY,MCP_REG,MCP_LIST artifact
+    class HEALTHZ,READY external
+    class IDP_GW decision
+    class PG artifact
+    class IDP_EXT,GH_GATEWAY,WEBHOOKS neutral

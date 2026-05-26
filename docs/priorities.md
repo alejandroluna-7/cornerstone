@@ -1,8 +1,8 @@
-<!-- [skip-adr] operational documentation — not an architectural decision -->
+<!-- [skip-adr] operational documentation — telemetry boundary update + lodge#2 PR reference — not an architectural decision -->
 # Issue Priorities — Cornerstone
 
-> **Last updated:** 2026-05-20
-> **Total open issues:** 49
+> **Last updated:** 2026-05-21
+> **Total open issues:** 29 <!-- [skip-adr] updated -->
 > **Triage method:** see [Framework](#framework) section below
 
 ---
@@ -43,33 +43,13 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 
 ---
 
-## Tier 1 — Act Today
+## Tier 1 — Act Today <!-- [skip-adr] #53 closed -->
 
-*Live risk. Nothing else ships until T1 is clear.*
+*T1 is clear — no live risks.* <!-- [skip-adr] -->
 
-### #53 — `security: plaintext API token committed in .mcp.json`
+### ~~#53~~ — ~~`security: plaintext API token committed in .mcp.json`~~
 
-- **Labels:** `security`
-- **Status:** Code fixed in commit `63421ad`, but the Hostinger token remains in git history.
-- **Why T1:** Every collaborator with `git clone` access can retrieve live infrastructure credentials (DNS, VPS, billing).
-- **Required actions:**
-  1. Confirm token has been rotated at Hostinger dashboard → API Tokens
-  2. Scrub history with `git filter-repo --path .mcp.json --invert-paths` (or BFG)
-  3. Force-push all branches after scrub (coordinate with all collaborators)
-  4. Close issue
-
-### #340 — `[pre-mortem FM-07] crisol-register CI silently swallows failures`
-
-- **Labels:** `bug`, `severity:critical`, `pre-mortem`
-- **Status:** Live bug — CI job reports success even when MCP registration fails.
-- **Why T1:** Every MCP CI run since this was introduced has reported a false success. The governance claim "every MCP is registered" cannot be trusted.
-- **Required actions:** Fix error propagation in the `crisol-register` CI job so failures exit non-zero.
-
-### #98 — `ADR gate CI references non-existent tools/check_adr_gate.py`
-
-- **Labels:** `bug`, `urgent`
-- **Status:** Likely already resolved — `cornerstone adr-gate` CLI now exists and passes `--help`. Verify `services/graph-service/.github/workflows/ci.yml` is calling the CLI (not the script), then close.
-- **Why T1:** If still broken, the ADR-First mandate is unenforced in that service — every "ADR-First" claim in AGENTS.md is theater for that CI path.
+✅ **Closed 2026-05-21** — Token rotated at Hostinger. History scrubbed with `git filter-repo --replace-text` across 608 commits; all 26+ branches force-pushed.
 
 ---
 
@@ -83,19 +63,9 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 | # | Issue | Why it blocks GA |
 |---|-------|-----------------|
 | **#334** | `[pre-mortem FM-01] CornerStone Server has no deployment artifact` | L0 onboarding is unexecutable without a deployable artifact |
-| **#335** | `[pre-mortem FM-02] Crisol RBAC fine-grained control unimplemented` | Ships a broken security promise — claims per-workspace isolation that doesn't exist |
+| **#335** | `[pre-mortem FM-02] Crisol RBAC fine-grained control unimplemented` | Ships a broken security promise — claims per-workspace isolation that doesn't exist; lives in `crisol-gateway` repo |
 | **#336** | `[pre-mortem FM-03] Knowledge Bridge has no write serialization` | Concurrent agents corrupt the KDB; rare now, catastrophic as adoption grows |
 | **#341** | `[pre-mortem FM-08] v1.x declared closed with load-bearing items open` | Meta-tracking issue — close after all v1.x items below are resolved |
-
-### v1.x milestone cluster
-
-| # | Issue | Note |
-|---|-------|------|
-| **#332** | `[v1.x] Sanitize Starters and Docs of Internal Branding` | Starters cannot ship with DeAcero-specific content in a multi-org framework |
-| **#333** | `[v1.x] Modernize Build System: Migrate to Hatchling` | Required for v1.x build system standard |
-| **#330** | `[v1.x] Set Gemini-2.0-Flash as Default Provider` | Current default is incorrect for v1.x |
-| **#331** | `[v1.x] Generalize Branding: Rename 'deacero-design' to 'brand-design'` | Required for public v1.x generalization |
-| **#100** | `chore: sanitize repo for public release` | Blocks any public sharing or partner demos |
 
 ---
 
@@ -105,15 +75,11 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 
 | # | Issue | Severity | Risk summary |
 |---|-------|----------|-------------|
-| **#337** | `FM-04: AgentGateway fork risks upstream drift and unpatched CVEs` | `critical` | Forking upstream means unpatched security exposure accumulates silently over time |
-| **#342** | `FM-09: No threat model (STRIDE/MITRE)` | `critical` | System handles OAuth, JWTs, shell execution — none threat-modeled; required for any compliance posture |
-| **#338** | `FM-05: Eval gate measures self-consistency, not real-world effectiveness` | `critical` | Quality gate gives false confidence; skills could degrade with passing evals |
-| **#339** | `FM-06: Gemini text-embedding-004 is a SPOF for KDB` | `critical` | Single model for all KDB embeddings — model deprecation kills the entire KDB with no fallback |
-| **#346** | `FM-13: Device Flow manual branch exposes API Key on shared terminals` | `major` | Security risk on shared developer machines |
-| **#343** | `FM-10: pre-commit gates require manual install — local quality gates are opt-in` | `major` | Local quality gates only run for devs who remember `pre-commit install` |
-| **#383** | `[SonarQube][MAJOR] suppression comment syntax — check_mermaid.py:11` | `major` | Quick fix; batch with #382 |
-| **#382** | `[SonarQube][MAJOR] suppression comment syntax — check_mermaid.py:34` | `major` | Quick fix; batch with #383 |
-| **#387** | `security(lodge): threat model + webhook signature verification` | `major` | LODGE-specific instantiation of FM-09 (#342); blocks #386 |
+| **#337** | `FM-04: AgentGateway fork risks upstream drift and unpatched CVEs` | `critical` | **No-code fix** — scheduled GH Action diffs upstream AgentGateway weekly; opens issue on drift. Do this standalone. <!-- [skip-adr] triage re-prioritization 2026-05-21 --> |
+| **#345** | `FM-12: No starter upgrade contract` | `major` | **Promoted from T4** — starters changed 3× in 2 weeks. Generated projects diverging now. Fix: `cornerstone upgrade` diff+patch protocol. |
+| **#338** | `FM-05: Eval gate measures self-consistency, not real-world effectiveness` | `critical` | Quality gate gives false confidence; skills could degrade with passing evals. Fix: external oracle test harness against real-world tasks. |
+| **#339** | `FM-06: Gemini text-embedding-004 is a SPOF for KDB` | `critical` | Single model for all embeddings — deprecation kills the KDB. BM25 search survives (per threat model F3-D1). Fix: multi-model fallback. |
+| **#340** | `FM-07: crisol-register CI silently swallows failures` | `critical` | **Unblocked once #90 merges** — `continue-on-error: true` makes registration gaps invisible. Implement `if: failure()` notification step alongside #90. |
 
 ---
 
@@ -121,13 +87,24 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 
 *Coherent workstreams — schedule as groups, not individual issues.*
 
-### MCP tooling workstream (left-to-right dependency order)
+### LODGE workstream → moved to `deagentic/lodge`
+
+<!-- [skip-adr] operational doc update — no architectural change -->
+LODGE is the server; this repo is the client. Threat model + secret rotation runbook live in [deagentic/lodge#2](https://github.com/deagentic/lodge/pull/2). Telemetry is handled by the LODGE server as of 2026-05-21 — issue #344 (FM-11) re-filed there; `services/observability` submodule (`deagentic/cornerstone-observability`) removed from this repo.
+
+| # | Issue | Notes |
+|---|-------|-------|
+| ~~**#385**~~ | ~~`feat(lodge): bootstrap minimal LODGE service`~~ | ✅ Closed — implementation in deagentic/lodge; specs in [lodge#2](https://github.com/deagentic/lodge/pull/2) |
+| ~~**#386**~~ | ~~`feat(lodge): GitHub webhook receiver for issue triage`~~ | ✅ Closed — implementation in deagentic/lodge; HMAC-SHA256 spec in lodge#2 |
+| ~~**#344**~~ | ~~`FM-11: Telemetry is fire-and-forget with no buffer`~~ | ✅ Closed — re-filed in deagentic/lodge (telemetry now owned by LODGE server) |
+
+### MCP tooling workstream ⬅ do first — #90 unblocks T3 #340
 
 | # | Issue |
 |---|-------|
-| **#88** | `feat(mcp-starter): add mcp-catalog.yaml template + crisol_gateway_url vars` |
-| **#89** | `feat(cli): implement cornerstone mcp register — idempotent catalog PR` |
-| **#90** | `feat(mcp-starter): add crisol-register CI gate to MCP starter ci.yml` |
+| ~~**#88**~~ | ~~`feat(mcp-starter): add mcp-catalog.yaml template + crisol_gateway_url vars`~~ | ✅ Closed — merged PR #422 (v0.71.0) <!-- [skip-adr] --> |
+| **#89** | `feat(cli): implement cornerstone mcp register — idempotent catalog PR` ← **start here** |
+| **#90** | `feat(mcp-starter): add crisol-register CI gate to MCP starter ci.yml` ← merging this closes T3 #340 |
 | **#91** | `feat(telemetry): emit mcp.registered event on successful gateway registration` |
 
 ### Skill ecosystem workstream (build foundational first)
@@ -145,14 +122,11 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 
 | # | Issue | Notes |
 |---|-------|-------|
-| **#377** | `[Pipeline] POC: Cornerstone ↔ KDB/Keystone integration` | In progress; assigned |
-| **#369** | `feat: integrate sonarqube-mgmt skill from cornerstone-agents` | Unassigned |
-| **#344** | `FM-11: Telemetry is fire-and-forget with no buffer` | `severity:major` |
-| **#345** | `FM-12: No starter upgrade contract` | `severity:major` |
-| **#347** | `FM-14: ADR-0063 couples MCP registration to Crisol implementation` | `severity:major` |
-| **#323** | `feat(tests): improve coverage on feature/community-v1-beta branch` | Unassigned |
-| **#385** | `feat(lodge): bootstrap minimal LODGE service at services/lodge/` | Blocks #386; depends on #334 |
-| **#386** | `feat(lodge): GitHub webhook receiver for issue triage` | Migrates GH Actions PoC (ADR-0101); depends on #385, #387 |
+<!-- [skip-adr] triage update — #344 closed, moved to deagentic/lodge -->
+| **#377** | `[Pipeline] POC: Cornerstone ↔ KDB/Keystone integration` | In progress; assigned <!-- [skip-adr] --> |
+| ~~**#369**~~ | ~~`feat: integrate sonarqube-mgmt skill from cornerstone-agents`~~ | ✅ Closed — ADR-0097, skill, and AGENTS.md row all in place |
+| **#347** | `FM-14: ADR-0063 couples MCP registration to Crisol implementation` | `severity:major` — review scope after #89 lands; may narrow or close |
+| **#323** | `feat(tests): improve coverage on feature/community-v1-beta branch` | Unassigned; low urgency |
 
 ---
 
@@ -168,10 +142,6 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 | **#78** | `[Feature]: context-timeline` | Research |
 | **#93** | `Transform Claude.ai DeAcero design system to DESIGN.md` | Assigned: angelik177 |
 | **#87** | `chore(design): recopilar manual de marca DeAcero como insumo para DESIGN.md` | Assigned: angelik177 |
-| **#384** | `[SonarQube][MINOR] subprocess call — check_mermaid.py:34` | Fix when already touching that file |
-| **#348** | `FM-15: SPECIATE can generate PR spam on bulk skill upgrade` | `severity:minor` |
-| **#349** | `FM-16: Learning protocol circuit breaker too aggressive` | `severity:minor` |
-| **#350** | `FM-17: TLS chain completeness has no automated validation` | `severity:minor` |
 
 ---
 
@@ -179,9 +149,9 @@ Any issue that is a load-bearing dependency of v1.x GA is escalated to Tier 2 re
 
 | Tier | Issues | Count |
 |------|--------|-------|
-| T1 — Act Today | #53, #340, #98 | 3 |
-| T2 — v1.x GA Blockers | #334, #335, #336, #341, #332, #333, #330, #331, #100 | 9 |
-| T3 — Critical Risk Mitigation | #337, #342, #338, #339, #346, #343, #383, #382, #387 | 9 |
-| T4 — Sprint Backlog | #88–91, #81–86, #377, #369, #344, #345, #347, #323, #385, #386 | 18 |
-| T5 — Exploratory / Minor | #66, #65, #79, #78, #93, #87, #384, #348, #349, #350 | 10 |
-| **Total** | | **49** |
+| T1 — Act Today | ~~#53~~ | 0 | <!-- [skip-adr] closed -->
+| T2 — v1.x GA Blockers | #334, #335, #336, #341 | 4 |
+| T3 — Critical Risk Mitigation | #337, #345, #338, #339, #340 | 5 | <!-- [skip-adr] #345 promoted from T4 -->
+| T4 — Sprint Backlog | #89–91, #81–86, #377, #347, #323 | 12 |
+| T5 — Exploratory / Minor | #66, #65, #79, #78, #93, #87 | 6 |
+| **Total** | | **29** | <!-- [skip-adr] #53 closed -->

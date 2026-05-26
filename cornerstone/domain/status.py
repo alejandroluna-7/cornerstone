@@ -9,7 +9,7 @@ import urllib.request
 from datetime import datetime, timedelta
 from pathlib import Path
 
-REQUIRED_ENV_KEYS = ["AGENTIC_TELEMETRY_URL", "SQUIT_API_KEY"]
+REQUIRED_ENV_KEYS = ["AGENTIC_TELEMETRY_URL"]
 SYNC_MAX_AGE_HOURS = 24
 
 

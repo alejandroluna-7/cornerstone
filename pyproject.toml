@@ -1,6 +1,6 @@
 [project]
 name = "cornerstone-agentic-ci"
-version = "0.66.0"
+version = "0.73.2"
 description = "Open Governance & Modernization Framework for Agentic Software Engineering"
 requires-python = ">=3.11"
 dependencies = [
@@ -33,18 +33,11 @@ lint = [
 cornerstone = "cornerstone.adapters.inbound.cli:main"
 
 [build-system]
-requires = ["setuptools>=68"]
-build-backend = "setuptools.build_meta"
+requires = ["hatchling"]
+build-backend = "hatchling.build"
 
-[tool.setuptools.packages.find]
-include = ["tools*", "cornerstone*"]
-
-[tool.setuptools.package-data]
-cornerstone = [
-    "data/starters.yml",
-    "data/starters/**/*",
-    "data/starters/**/.*",
-]
+[tool.hatch.build.targets.wheel]
+packages = ["cornerstone", "tools"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

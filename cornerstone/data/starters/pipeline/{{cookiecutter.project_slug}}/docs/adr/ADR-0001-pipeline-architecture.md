@@ -15,7 +15,7 @@
 
 ## Decision Drivers
 
-- Kedro 0.19 is the standard data pipeline framework at DeAcero (ADR-0040)
+- Kedro 0.19 is the standard data pipeline framework for this project (ADR-0040)
 - FastMCP is the standard MCP protocol layer (CORNERSTONE pipeline starter)
 - Nodes must be pure functions (no I/O) to enable testing with `MemoryDataset`
 - 100% test coverage is a non-negotiable gate

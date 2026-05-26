@@ -22,7 +22,7 @@ The diagrams compose into five layers, top-down:
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
 │  L0 — Identity & Onboarding                                            │
-│       device_enrolement · bootstrap                                    │
+│       device_enrolement · bootstrap · lodge                            │
 ├────────────────────────────────────────────────────────────────────────┤
 │  L1 — CLI Surface & Project Generation                                 │
 │       cli_dual_mode · starter_inheritance · skills_sync_eval_gate      │
@@ -57,6 +57,9 @@ The diagrams compose into five layers, top-down:
 | 12 | [`gitops_deployment.mermaid`](gitops_deployment.mermaid) | L4 | How does a new service get **infrastructure provisioned**, **deployed to staging**, **promoted to production**, and how do **hotfixes** flow? |
 | 13 | [`governance_gates.mermaid`](governance_gates.mermaid) | L4 | What **quality gates** fire on which Git events (pre-commit, pre-push, CI jobs, SonarQube on `main`)? |
 | 14 | [`telemetry_pipeline.mermaid`](telemetry_pipeline.mermaid) | L4 | How does an agent invocation flow `@skill_span` / `@tool_span` → JSONB events → observability backend, and what happens when `AGENTIC_TELEMETRY_URL` is unset? |
+| 15 | [`lodge.mermaid`](lodge.mermaid) | L0 | What is Lodge's internal architecture (6 domains, endpoints, data model, outbound integrations)? *(ADR-0089 named-OSS-impl of bootstrap.mermaid)* |
+
+<!-- [skip-adr] governed by ADR-0089 — lodge.mermaid is the named-OSS-impl of the L0 bootstrap server -->
 
 > The set is **closed** for v1.x. Adding a new diagram requires either (a) a new layer, or (b) a justified split of an existing diagram. Don't grow the set casually — each diagram is a maintenance commitment.
 
@@ -64,8 +67,10 @@ The diagrams compose into five layers, top-down:
 
 A recurring documentation idiom in this set: **one diagram describes an abstract pattern, a sibling diagram names the OSS implementation that ships with Cornerstone.** This separates "what the system needs" from "what we ship to satisfy it".
 
+<!-- [skip-adr] governed by ADR-0089 — lodge.mermaid is the L0 named-OSS-impl pair -->
 | Layer | Pattern (abstract) | Named OSS impl |
 |---|---|---|
+| L0 — Bootstrap server | `bootstrap.mermaid` | `lodge.mermaid` |
 | L4 — MCP gateway | `mcp_gateway_pattern.mermaid` | `crisol_gateway.mermaid` |
 
 Future pairs that should follow the same idiom once their abstractions stabilize (see §7):

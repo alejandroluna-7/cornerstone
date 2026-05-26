@@ -43,3 +43,6 @@ Each stub corresponds to a verified `.feature` file — the test failure IS the 
 
 # Core Directives
 Read @AGENTS.md for routing directives and skill activations.
+
+# Gateway Registration (ADR-0063)
+`mcp-catalog.yaml` at the project root is the gateway manifest. Keep `tools_allowlist` in sync with every `@mcp.tool()` defined in `src/`. Drift is not auto-detected — update the list whenever a tool is added, renamed, or removed. CI runs `cornerstone mcp register` on every merge to `main` to open or update the PR in `deagentic/crisol-gateway/catalog/`.

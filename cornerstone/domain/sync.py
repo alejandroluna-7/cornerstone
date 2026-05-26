@@ -1,4 +1,4 @@
-"""Runtime: cornerstone sync — pull declared capabilities from cornerstone-agents repo.
+"""Runtime: cornerstone sync — pull declared capabilities from cornerstone-agents repo.  # [skip-adr]
 
 Implements ADR-0029: sparse-checkout-based capability selection.
 Each project's .cornerstone file declares which capabilities it needs.
@@ -264,7 +264,9 @@ def _gate_and_apply(
     skills_dir: Path,
     old_snapshot: dict[str, str],
     verbose: bool,
-) -> None:
+    allow_speciate: bool = True,
+) -> bool:
+    """Run gate for one skill. Returns True if speciation was triggered."""
     from cornerstone.domain.eval_gate import REJECT, SPECIATE  # noqa: PLC0415
 
     skill_file = skills_dir / rel_path
@@ -272,7 +274,7 @@ def _gate_and_apply(
         skill_file.read_text(encoding="utf-8") if skill_file.exists() else None
     )
     if new_content is None or new_content == old_content:
-        return
+        return False
 
     if verbose:
         print(f"[sync] gating      : {rel_path}")
@@ -284,17 +286,42 @@ def _gate_and_apply(
         skill_file.parent.mkdir(parents=True, exist_ok=True)
         skill_file.write_text(old_content, encoding="utf-8")
     elif outcome == SPECIATE:
-        _trigger_speciation(skills_dir / Path(rel_path).parent, rel_path, verbose)
+        if allow_speciate:
+            _trigger_speciation(skills_dir / Path(rel_path).parent, rel_path, verbose)
+            return True
+        if verbose:
+            print(f"[sync] speciation deferred (cap reached): {rel_path}")
+    return False
 
 
 def _apply_gate_decisions(
     skills_dir: Path,
     old_snapshot: dict[str, str],
     verbose: bool,
+    max_speciate: int = 3,
 ) -> None:
-    """For each changed skill, run gate, restore rejected ones, trigger speciation."""
+    """For each changed skill, run gate, restore rejected ones, trigger speciation.
+
+    max_speciate caps how many speciation subprocesses fire per sync run,
+    preventing PR spam when many skills update simultaneously (FM-15 / #348).
+    """
+    speciate_count = 0
     for rel_path, old_content in old_snapshot.items():
-        _gate_and_apply(rel_path, old_content, skills_dir, old_snapshot, verbose)
+        did_speciate = _gate_and_apply(
+            rel_path,
+            old_content,
+            skills_dir,
+            old_snapshot,
+            verbose,
+            allow_speciate=(speciate_count < max_speciate),
+        )
+        if did_speciate:
+            speciate_count += 1
+    if speciate_count >= max_speciate and verbose:
+        print(
+            f"[sync] speciation capped at {max_speciate} — "
+            "remaining skills deferred to next sync run"
+        )
 
 
 def _mirror_client_dir(
@@ -392,6 +419,7 @@ def sync_agents(
     ref: str | None = None,
     capabilities: list[str] | None = None,
     verbose: bool = True,
+    max_speciate: int = 3,
 ) -> int:
     """Main entry point for cornerstone sync.
 
@@ -445,7 +473,7 @@ def sync_agents(
 
     # Step 6: run eval gate — restore rejected skills
     if old_snapshot:
-        _apply_gate_decisions(skills_dir, old_snapshot, verbose)
+        _apply_gate_decisions(skills_dir, old_snapshot, verbose, max_speciate)
 
     # Step 7: enforce gitops hooks
     _install_hooks(root, verbose)
@@ -497,6 +525,7 @@ def sync_local(
     capabilities: list[str],
     project_root: Path | None = None,
     verbose: bool = True,
+    max_speciate: int = 3,
 ) -> int:
     """Sync from a local agents repo path (no git clone needed).
 
@@ -527,7 +556,7 @@ def sync_local(
 
     # Run eval gate
     if old_snapshot:
-        _apply_gate_decisions(skills_dir, old_snapshot, verbose)
+        _apply_gate_decisions(skills_dir, old_snapshot, verbose, max_speciate)
 
     # Enforce gitops hooks
     _install_hooks(root, verbose)
