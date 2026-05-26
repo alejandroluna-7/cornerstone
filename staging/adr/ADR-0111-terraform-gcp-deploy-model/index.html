@@ -8,13 +8,13 @@
       
       
       
-        <link rel="canonical" href="https://cornerstone.kronosb.com/staging/adr/ADR-0095-ci-cornerstone-command-path/">
+        <link rel="canonical" href="https://cornerstone.kronosb.com/staging/adr/ADR-0111-terraform-gcp-deploy-model/">
       
       
-        <link rel="prev" href="../ADR-0095-bdd-pipeline-enforcement/">
+        <link rel="prev" href="../ADR-0107-branch-protection-as-code/">
       
       
-        <link rel="next" href="../ADR-0097-sonarqube-mgmt-skill-integration/">
+        <link rel="next" href="../../knowledge/">
       
       
         
@@ -25,7 +25,7 @@
     
     
       
-        <title>ADR-0095: Ci cornerstone command path - Cornerstone Agentic CI</title>
+        <title>ADR-0111: Terraform gcp deploy model - Cornerstone Agentic CI</title>
       
     
     
@@ -66,7 +66,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#adr-0095-use-path-resolved-cornerstone-in-ci-workflow-steps" class="md-skip">
+        <a href="#adr-0111-terraform-gcp-deploy-model-for-stoneworks" class="md-skip">
           Skip to content
         </a>
       
@@ -104,7 +104,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              ADR-0095: Ci cornerstone command path
+              ADR-0111: Terraform gcp deploy model
             
           </span>
         </div>
@@ -186,6 +186,25 @@
     
   
   Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how_it_works/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How it Works
 
       </a>
     </li>
@@ -344,6 +363,47 @@
 
       </a>
     </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../pre_mortem_2026_05_23/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Pre-Mortem (2026-05-23)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../infra/gcp_deploy_design/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Infrastructure
+
+        </a>
+      </li>
+    
   
 
       
@@ -539,6 +599,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../how_it_works/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How it Works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../getting_started/" class="md-nav__link">
         
   
@@ -709,10 +796,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
         
           
-          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
             
   
   
@@ -730,8 +817,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1106,6 +1193,152 @@
   
 
       </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pre_mortem_2026_05_23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pre-Mortem (2026-05-23)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Infrastructure
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Infrastructure
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../infra/gcp_deploy_design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GCP Deploy Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../infra/gcp_iam_audit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GCP IAM Audit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -1542,6 +1775,30 @@
       
         
       
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1556,7 +1813,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_16" checked>
         
           
           <div class="md-nav__link md-nav__container">
@@ -1578,14 +1835,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_13" id="__nav_13_label" tabindex="">
+              <label class="md-nav__link " for="__nav_16" id="__nav_16_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_13">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_16_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_16">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -4149,164 +4406,6 @@
                 
   
   
-    
-  
-  
-  
-    <li class="md-nav__item md-nav__item--active">
-      
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-      
-      
-        
-      
-      
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ADR-0095: Ci cornerstone command path
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <a href="./" class="md-nav__link md-nav__link--active">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ADR-0095: Ci cornerstone command path
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#context-and-problem-statement" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Context and Problem Statement
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#decision-drivers" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Decision Drivers
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#considered-options" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Considered Options
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#decision-outcome" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Decision Outcome
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Decision Outcome">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#positive-consequences" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Positive Consequences
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#negative-consequences" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Negative Consequences
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#links" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Links
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
   
   
     <li class="md-nav__item">
@@ -4450,34 +4549,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../ADR-0102-enforce-gitops-and-lodge-integration-on-project-scaffolding/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ADR-0102: Enforce gitops and lodge integration on project scaffolding
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../ADR-0102-vertex-ai-backend-for-issue-triage/" class="md-nav__link">
         
   
@@ -4522,6 +4593,504 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0104-stride-threat-modeling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0104: Stride threat modeling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0105-ci-cornerstone-command-path/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0105: Ci cornerstone command path
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0106-enforce-gitops-and-lodge-integration-on-project-scaffolding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0106: Enforce gitops and lodge integration on project scaffolding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0107-branch-protection-as-code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0107: Branch protection as code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0108-rtk-binary-download/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0108: Rtk binary download
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0109-gitops-gate-hardening/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0109: Gitops gate hardening
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0110-scaffold-subprocess-hardening/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0110: Scaffold subprocess hardening
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0111: Terraform gcp deploy model
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0111: Terraform gcp deploy model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#context-and-problem-statement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context and Problem Statement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decision-drivers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision Drivers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#considered-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Considered Options
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Considered Options">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#option-a-cloud-build-triggers-nativo-gcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option A — Cloud Build triggers (nativo GCP)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#option-b-terraform-cloud-terraform-enterprise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option B — Terraform Cloud / Terraform Enterprise
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#option-c-github-actions-workload-identity-federation-elegida" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option C — GitHub Actions + Workload Identity Federation ✓ (elegida)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decision-outcome" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision Outcome
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#normative-specification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Normative Specification
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Normative Specification">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#estructura-del-repo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estructura del repo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tecnologias-por-servicio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tecnologías por servicio
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cloud-run-v2-mandatories" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cloud Run v2 mandatories
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cloud-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cloud SQL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modelo-de-ejecucion-ci" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modelo de ejecución CI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bootstrap-prerequisito-ejecutar-antes-del-primer-apply" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bootstrap (prerequisito — ejecutar antes del primer apply)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#consequences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consequences
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Consequences">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#positive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Positive
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#negative" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Negative
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deferred" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deferred
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#links" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Links
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
     </li>
   
 
@@ -6382,6 +6951,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../ADR-0095-bdd-pipeline-enforcement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0095: Bdd pipeline enforcement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../ADR-0101-issue-triage-heartbeat-gh-actions/" class="md-nav__link">
         
   
@@ -6431,6 +7028,420 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0104-stride-threat-modeling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0104: Stride threat modeling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0105-ci-cornerstone-command-path/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0105: Ci cornerstone command path
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0106-enforce-gitops-and-lodge-integration-on-project-scaffolding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0106: Enforce gitops and lodge integration on project scaffolding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0107-branch-protection-as-code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0107: Branch protection as code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0111: Terraform gcp deploy model
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0111: Terraform gcp deploy model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#context-and-problem-statement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context and Problem Statement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decision-drivers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision Drivers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#considered-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Considered Options
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Considered Options">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#option-a-cloud-build-triggers-nativo-gcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option A — Cloud Build triggers (nativo GCP)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#option-b-terraform-cloud-terraform-enterprise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option B — Terraform Cloud / Terraform Enterprise
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#option-c-github-actions-workload-identity-federation-elegida" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option C — GitHub Actions + Workload Identity Federation ✓ (elegida)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decision-outcome" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision Outcome
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#normative-specification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Normative Specification
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Normative Specification">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#estructura-del-repo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estructura del repo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tecnologias-por-servicio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tecnologías por servicio
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cloud-run-v2-mandatories" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cloud Run v2 mandatories
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cloud-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cloud SQL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modelo-de-ejecucion-ci" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modelo de ejecución CI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bootstrap-prerequisito-ejecutar-antes-del-primer-apply" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bootstrap (prerequisito — ejecutar antes del primer apply)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#consequences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consequences
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Consequences">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#positive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Positive
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#negative" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Negative
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deferred" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deferred
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#links" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Links
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -6471,6 +7482,8 @@
       
         
       
+        
+      
     
     
     
@@ -6482,7 +7495,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_17" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -6504,14 +7517,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_14" id="__nav_14_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_17" id="__nav_17_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_14">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -6782,6 +7795,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../knowledge/terraform-gcp-stoneworks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terraform GCP Stoneworks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../knowledge/windows-developer-guide/" class="md-nav__link">
         
   
@@ -6834,7 +7875,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_15" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_18" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -6857,8 +7898,8 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_15_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_15">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_18_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_18">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -6934,6 +7975,45 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Considered Options">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#option-a-cloud-build-triggers-nativo-gcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option A — Cloud Build triggers (nativo GCP)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#option-b-terraform-cloud-terraform-enterprise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option B — Terraform Cloud / Terraform Enterprise
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#option-c-github-actions-workload-identity-federation-elegida" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option C — GitHub Actions + Workload Identity Federation ✓ (elegida)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -6945,14 +8025,25 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Decision Outcome">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#normative-specification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Normative Specification
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Normative Specification">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#positive-consequences" class="md-nav__link">
+  <a href="#estructura-del-repo" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Positive Consequences
+        Estructura del repo
       
     </span>
   </a>
@@ -6960,10 +8051,104 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#negative-consequences" class="md-nav__link">
+  <a href="#tecnologias-por-servicio" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Negative Consequences
+        Tecnologías por servicio
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cloud-run-v2-mandatories" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cloud Run v2 mandatories
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cloud-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cloud SQL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modelo-de-ejecucion-ci" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modelo de ejecución CI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bootstrap-prerequisito-ejecutar-antes-del-primer-apply" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bootstrap (prerequisito — ejecutar antes del primer apply)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#consequences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consequences
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Consequences">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#positive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Positive
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#negative" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Negative
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deferred" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deferred
       
     </span>
   </a>
@@ -7003,42 +8188,186 @@
 
 
 
-<h1 id="adr-0095-use-path-resolved-cornerstone-in-ci-workflow-steps">ADR-0095: Use PATH-resolved <code>cornerstone</code> in CI Workflow Steps</h1>
-<p><strong>Status:</strong> accepted
-<strong>Deciders:</strong> Juan Jose Alban Ortiz, Claude Sonnet 4.6
-<strong>Date:</strong> 2026-05-18
-<strong>Technical Story:</strong> Pre-existing CI failure — Mermaid validation step used <code>.venv/bin/cornerstone</code> which does not exist in the GitHub Actions runner (pip installs to system Python, not a venv).</p>
+<h1 id="adr-0111-terraform-gcp-deploy-model-for-stoneworks">ADR-0111: Terraform GCP Deploy Model for Stoneworks</h1>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Status</strong></td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><strong>Date</strong></td>
+<td>2026-05-23</td>
+</tr>
+<tr>
+<td><strong>Deciders</strong></td>
+<td>Juan Jose Alban Ortiz, Architect</td>
+</tr>
+<tr>
+<td><strong>Related</strong></td>
+<td>ADR-0015 (Kubernetes ecosystem — superseded for GCP), ADR-0073 (v1.x architecture), ADR-0047 (Agent GitOps gate)</td>
+</tr>
+<tr>
+<td><strong>Implements</strong></td>
+<td><code>docs/infra/gcp_deploy_design.md</code>, <code>grupodeacero/stoneworks-infra</code></td>
+</tr>
+</tbody>
+</table>
 <hr />
 <h2 id="context-and-problem-statement">Context and Problem Statement</h2>
-<p>The CI <code>Test &amp; Lint</code> workflow used <code>.venv/bin/cornerstone check-mermaid</code> to validate Mermaid diagrams. GitHub Actions runners install <code>cornerstone</code> with <code>pip install -e ".[dev]"</code> into the system Python PATH, not into a local <code>.venv</code> directory. The hard-coded path caused exit 127 (command not found) on every CI run.</p>
+<p>Con la consolidación de la arquitectura Stoneworks v1.x (Lodge + Keystone + cornerstone-agents + deacero-context), necesitamos un modelo de deploy para los 4 proyectos GCP existentes (<code>dea-cornerstone-prj-{dev,qa}</code> y <code>dea-keystone-prj-{dev,qa}</code>).</p>
+<p>Los proyectos ya son Terraform-provisioned (<code>goog-terraform-provisioned: true</code>), propiedad de <code>anmartinez@deacero.com</code>, y están vacíos de recursos. La cuenta operativa <code>jalban-ext@deacero.com</code> tiene permisos de lectura amplia pero no puede crear recursos.</p>
+<p><strong>La pregunta:</strong> ¿Cómo estructura el equipo el IaC, el modelo de ejecución de Terraform, y la autenticación de CI/CD?</p>
 <hr />
 <h2 id="decision-drivers">Decision Drivers</h2>
 <ul>
-<li>CI must work on GitHub-hosted runners where no <code>.venv</code> directory exists.</li>
-<li>The <code>cornerstone</code> binary must always be addressable via PATH.</li>
+<li>Los proyectos son Terraform-provisioned — cualquier recurso creado fuera de Terraform puede ser destruido en el próximo <code>apply</code></li>
+<li><code>jalban-ext@deacero.com</code> no tiene permisos de escritura — se necesita una SA de CI con los permisos correctos</li>
+<li>Principio de least privilege — SAs de servicio (Lodge, Keystone) deben tener solo los roles que necesitan</li>
+<li>No hay service account keys en disco ni en repos — se requiere Workload Identity Federation</li>
+<li>Bootstrap único (Angélica) — el equipo no debe depender de ejecutar comandos manuales en cada deploy</li>
 </ul>
 <hr />
 <h2 id="considered-options">Considered Options</h2>
-<ul>
-<li>Use <code>.venv/bin/cornerstone</code> (hard-coded path — current broken state)</li>
-<li>Use <code>cornerstone</code> (PATH-resolved — works on both local venv and CI)</li>
-<li>Add a venv creation step before the Mermaid step</li>
-</ul>
+<h3 id="option-a-cloud-build-triggers-nativo-gcp">Option A — Cloud Build triggers (nativo GCP)</h3>
+<p>Terraform ejecutado por Cloud Build triggers en cada proyecto.
+- Bad: Cloud Build no tiene acceso cross-project a un estado central fácilmente
+- Bad: Requiere configurar triggers con credenciales en cada proyecto — más overhead de bootstrap
+- Bad: No hay preview de plan en PRs (la UX de developer es peor)</p>
+<h3 id="option-b-terraform-cloud-terraform-enterprise">Option B — Terraform Cloud / Terraform Enterprise</h3>
+<p>Ejecución remota gestionada por HashiCorp.
+- Good: plan/apply en la nube, no en el runner de CI
+- Bad: costo adicional para una org pequeña
+- Bad: requiere configurar workspace por env — overhead similar al bootstrap propio</p>
+<h3 id="option-c-github-actions-workload-identity-federation-elegida">Option C — GitHub Actions + Workload Identity Federation ✓ (elegida)</h3>
+<p>GitHub Actions ejecuta <code>terraform plan/apply</code> usando WIF para autenticarse en GCP sin keys.
+- Good: integración nativa con el repo — plan como comentario en PRs
+- Good: WIF elimina las SA keys de disco y de secretos
+- Good: GitHub Environments para aprobación manual antes de apply en QA
+- Good: <code>workflow_dispatch</code> para apply manual por env cuando se necesite
+- Neutral: requiere bootstrap único por Angélica (WIF pool + SA de CI)</p>
 <hr />
 <h2 id="decision-outcome">Decision Outcome</h2>
-<p><strong>Chosen option:</strong> <code>cornerstone</code> (PATH-resolved), because GitHub Actions runners install packages into the system Python, not a local <code>.venv</code>. Using the bare command works on both CI (system install) and local runs (venv activated). Adding a redundant venv step would slow CI and is unnecessary.</p>
-<h3 id="positive-consequences">Positive Consequences</h3>
+<p><strong>Elegida: Option C — GitHub Actions + Workload Identity Federation.</strong></p>
+<p>El repo <code>grupodeacero/stoneworks-infra</code> es el único lugar donde se define y aplica la infraestructura de los 4 proyectos GCP.</p>
+<hr />
+<h2 id="normative-specification">Normative Specification</h2>
+<h3 id="estructura-del-repo">Estructura del repo</h3>
+<div class="highlight"><pre><span></span><code>stoneworks-infra/
+├── modules/lodge/        # Módulo reutilizable: AR, Cloud SQL, SA, Secrets, Cloud Run
+├── modules/keystone/     # Módulo reutilizable: AR, GCS, SA, Cloud Run
+├── envs/
+│   ├── cornerstone-dev/  # Lodge en dea-cornerstone-prj-dev
+│   ├── cornerstone-qa/   # Lodge en dea-cornerstone-prj-qa
+│   ├── keystone-dev/     # Keystone en dea-keystone-prj-dev
+│   └── keystone-qa/      # Keystone en dea-keystone-prj-qa
+├── scripts/bootstrap.sh  # Ejecutar UNA VEZ por anmartinez@deacero.com
+└── .github/workflows/terraform.yml
+</code></pre></div>
+<h3 id="tecnologias-por-servicio">Tecnologías por servicio</h3>
+<table>
+<thead>
+<tr>
+<th>Servicio</th>
+<th>Compute</th>
+<th>Base de datos</th>
+<th>Storage</th>
+<th>Auth</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lodge</td>
+<td>Cloud Run v2 (512Mi, 1 CPU)</td>
+<td>Cloud SQL PG15 (Auth Proxy via volumes)</td>
+<td>—</td>
+<td>Secret Manager (OAuth + JWT)</td>
+</tr>
+<tr>
+<td>Keystone</td>
+<td>Cloud Run v2 (2Gi, 2 CPU, 300s timeout)</td>
+<td>—</td>
+<td>GCS bucket (corpus)</td>
+<td>Vertex AI text-embedding-004</td>
+</tr>
+</tbody>
+</table>
+<h3 id="cloud-run-v2-mandatories">Cloud Run v2 mandatories</h3>
 <ul>
-<li>Mermaid validation step no longer fails with exit 127 in CI.</li>
+<li>Provider: <code>google_cloud_run_v2_service</code> (no <code>google_cloud_run_service</code>)</li>
+<li>Cloud SQL Auth Proxy: via <code>volumes { cloud_sql_instance }</code> — <strong>no</strong> anotaciones v1</li>
+<li>Socket URL para DB: <code>postgresql+asyncpg://user:pass@/db?host=/cloudsql/CONNECTION_NAME</code></li>
+<li><code>allowUnauthenticated: false</code> en ambos servicios — tráfico solo desde SAs autorizadas</li>
+<li>Keystone: <code>cpu_idle = false</code> (índice BM25 en RAM) + <code>timeout = "300s"</code></li>
 </ul>
-<h3 id="negative-consequences">Negative Consequences</h3>
+<h3 id="cloud-sql">Cloud SQL</h3>
+<p>Dev y QA usan Public IP + SSL (<code>ENCRYPTED_ONLY</code>) para simplicidad. Migrar a Private IP requiere VPC peering — decisión diferida hasta que haya datos en producción.</p>
+<h3 id="modelo-de-ejecucion-ci">Modelo de ejecución CI</h3>
+<table>
+<thead>
+<tr>
+<th>Evento</th>
+<th>Acción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PR abierto/actualizado</td>
+<td><code>terraform plan</code> por cada env afectado → comentario en PR</td>
+</tr>
+<tr>
+<td>Merge a <code>main</code></td>
+<td><code>terraform apply</code> automático en dev; requiere aprobación en qa (GitHub Environment)</td>
+</tr>
+<tr>
+<td><code>workflow_dispatch</code></td>
+<td>Plan o apply manual para un env específico</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bootstrap-prerequisito-ejecutar-antes-del-primer-apply">Bootstrap (prerequisito — ejecutar antes del primer apply)</h3>
+<p><code>scripts/bootstrap.sh</code> crea:
+1. Bucket GCS <code>stoneworks-tf-state</code> en <code>dea-cornerstone-prj-dev</code>
+2. SA <code>terraform-ci@dea-cornerstone-prj-dev.iam.gserviceaccount.com</code>
+3. Permisos de la SA en los 4 proyectos (Editor + IAM Admin + SA Admin)
+4. WIF Pool + Provider + Binding para <code>grupodeacero/stoneworks-infra</code></p>
+<p>El bucket de estado <strong>no se gestiona con Terraform</strong> para evitar la dependencia circular.</p>
+<hr />
+<h2 id="consequences">Consequences</h2>
+<h3 id="positive">Positive</h3>
 <ul>
-<li>None; local runs with an activated venv still resolve <code>cornerstone</code> correctly.</li>
+<li>Todos los recursos GCP son auditables vía git history del repo de infra</li>
+<li>WIF elimina el riesgo de SA keys comprometidas en CI</li>
+<li>El módulo por servicio permite instanciar el mismo stack en múltiples envs con variables mínimas</li>
+<li>GitHub Environments con aprobación manual previene deploys accidentales a QA</li>
+</ul>
+<h3 id="negative">Negative</h3>
+<ul>
+<li>Bootstrap único requiere intervención de Angélica — bloqueante hasta que ejecute el script</li>
+<li>Cloud SQL con Public IP no es ideal para producción — deuda técnica documentada en FIN-001</li>
+<li>Los placeholder secrets de OAuth requieren paso manual post-apply</li>
+</ul>
+<h3 id="deferred">Deferred</h3>
+<ul>
+<li>Private IP para Cloud SQL (requiere VPC peering con anmartinez)</li>
+<li>Cloud Build triggers para build/push de imágenes Docker (cornerstone#468)</li>
+<li>ADR para el modelo de deploy de Lodge y Keystone a nivel de aplicación (imagen, variables de app)</li>
 </ul>
 <hr />
 <h2 id="links">Links</h2>
 <ul>
-<li><a href="../ADR-0084-mermaid-check-standard/">ADR-0084</a> — Mermaid Syntax Check as Cornerstone Standard Gate</li>
+<li>Repo: <code>grupodeacero/stoneworks-infra</code></li>
+<li>Diseño detallado: <code>docs/infra/gcp_deploy_design.md</code></li>
+<li>Auditoría IAM: <code>docs/infra/gcp_iam_audit.md</code></li>
+<li>Issue de permisos: <code>grupodeacero/cornerstone#468</code></li>
+<li>Knowledge article: <code>docs/knowledge/terraform-gcp-stoneworks.md</code></li>
+<li>Findings: <code>findings/FINDINGS.md</code> (FIN-001 a FIN-004)</li>
 </ul>
 
 
