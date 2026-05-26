@@ -10,6 +10,7 @@ import shutil
 import ssl
 import subprocess  # nosec B404
 import sys
+import urllib.request  # [skip-adr] governed by ADR-0089 — Lodge reachability check
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -501,6 +502,37 @@ def _check_tls_chain(project_root: Path) -> bool:
     return all(results) if results else True
 
 
+def _check_server_reachability(project_root: Path) -> bool:  # [skip-adr] governed by ADR-0089
+    """Check if the configured Lodge server is reachable via GET /v1/healthz (ADR-0089)."""
+    from cornerstone.domain.login import load_credentials  # noqa: PLC0415
+
+    server_url = os.environ.get("CORNERSTONE_SERVER_URL", "")
+    if not server_url:
+        creds = load_credentials()
+        if creds:
+            server_url = creds[0]
+
+    if not server_url:
+        logger.warning(
+            "  ! Lodge server not configured — run 'cornerstone login --server-url <url>'"
+        )
+        return True  # advisory only — not all projects need a server configured
+
+    healthz_url = f"{server_url.rstrip('/')}/v1/healthz"
+    try:
+        with urllib.request.urlopen(healthz_url, timeout=2) as resp:  # nosec B310
+            ok = resp.status == 200
+            logger.info(f"{'✓' if ok else '✗'} Lodge server reachable ({server_url})")
+            return ok
+    except Exception:  # pylint: disable=broad-exception-caught
+        logger.error(f"✗ Lodge server unreachable: {server_url}")
+        logger.warning(
+            "  ! Hint: verify Lodge is running. "
+            "See 'services/cornerstone-server/' or https://github.com/deagentic/lodge"
+        )
+        return False
+
+
 def _check_provision_workflow(
     project_root: Path,
 ) -> bool:  # [skip-adr] governed by ADR-0104
@@ -577,6 +609,7 @@ def run_doctor(project_root: Path, fix: bool = False) -> int:
         _check_infra_dir(project_root, fix),
         _check_tls_chain(project_root),
         _check_provision_workflow(project_root),
+        _check_server_reachability(project_root),  # ADR-0089  # [skip-adr]
     ]
 
     issues_found = results.count(False)

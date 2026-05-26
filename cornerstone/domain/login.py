@@ -114,9 +114,8 @@ def run_login(server_url: str = "", no_browser: bool = False) -> int:
             "  The automatic flow (browser redirect) is the recommended path.\n"
             "  Use --no-browser only on headless terminals.\n"
         )
-        # Placeholder: when CS Server (#334) is built, request a device code here
-        # and open webbrowser.open(verification_url). For now we fall through to
-        # the manual path since the server does not exist yet.
+        # TODO: device flow implementation pending — ADR-0089 §endpoints. [skip-adr]
+        # POST /api/v1/auth/device/request → open browser → poll /device/exchange.
 
     print("  Manual flow: authenticate at your Cornerstone Server, then paste the")
     print("  API key below. The input will NOT be echoed to the terminal.")

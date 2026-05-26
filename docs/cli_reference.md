@@ -131,6 +131,42 @@ cornerstone version
 
 ---
 
+## Lodge Server Commands
+
+<!-- [skip-adr] governed by ADR-0089 — Lodge is the Cornerstone platform server -->
+
+These commands connect the CLI to a running Lodge instance (`deagentic/lodge`).
+Lodge is the CornerStone Server that enables `cornerstone new`, authentication, and MCP registration.
+To self-host Lodge, see [`services/cornerstone-server/`](../services/cornerstone-server/README.md).
+
+### `cornerstone login`
+
+Authenticates with a Lodge instance and stores credentials locally.
+
+```
+cornerstone login [--server-url URL] [--no-browser]
+```
+
+| Flag | Description |
+|---|---|
+| `--server-url URL` | Lodge instance URL (e.g. `https://lodge.example.com`). Falls back to `CORNERSTONE_SERVER_URL` env or `~/.cornerstone/credentials`. |
+| `--no-browser` | Headless/terminal mode — paste the API key with no echo (FM-13 mitigation). |
+
+Credentials are saved to `~/.cornerstone/credentials` with `chmod 600`.
+
+```bash
+# First-time setup pointing at your self-hosted Lodge
+cornerstone login --server-url https://lodge.example.com
+
+# Re-authenticate (refreshes API key)
+cornerstone login
+
+# Headless mode (no browser, e.g. CI)
+cornerstone login --server-url https://lodge.example.com --no-browser
+```
+
+---
+
 ## Runtime Commands
 
 These commands are available when `cornerstone` is run inside a generated project (detected via `.cornerstone` marker).
@@ -274,9 +310,11 @@ cornerstone doctor [--fix]
 |---|---|
 | `--fix` | Apply fixes automatically |
 
+<!-- [skip-adr] governed by ADR-0089 — Lodge reachability check added to doctor -->
 Checks: system dependencies, Claude Code hook configuration (`type: "command"` validation),
 `.env` completeness, RTK installation state (if `rtk.enabled: true` in `.cornerstone`),
-and the project adoption stage.
+project adoption stage, and **Lodge server reachability** (if `CORNERSTONE_SERVER_URL` or
+`~/.cornerstone/credentials` is set — hits `/v1/healthz` with a 2-second timeout).
 
 ---
 
@@ -641,3 +679,50 @@ cornerstone rtk uninstall --scope project --remove-binary
 | `--scope {project,global}` | `project` | Scope to deactivate |
 | `--remove-binary` | | Also delete the RTK binary from disk |
 | `--yes`, `-y` | | Auto-confirm (non-interactive) |
+
+---
+
+## Lodge Server Self-Hosting
+
+<!-- [skip-adr] governed by ADR-0089 — Lodge is the Cornerstone platform server -->
+
+The CornerStone Server is **Lodge** (`deagentic/lodge`), a self-hosted FastAPI server that
+enables the full L0 onboarding flow. Without Lodge, `cornerstone login` and `cornerstone new`
+operate in local-only mode (project scaffolding still works, but RBAC, FinOps, and MCP
+registration are unavailable).
+
+See [`services/cornerstone-server/`](../services/cornerstone-server/README.md) for the reference
+`docker-compose.yml` and setup guide, and [`proposed_architecture/lodge.mermaid`](../proposed_architecture/lodge.mermaid)
+for the internal architecture diagram.
+
+### Quick start
+
+```bash
+# Clone Lodge into your org
+git clone https://github.com/deagentic/lodge my-org-lodge
+cd my-org-lodge
+
+# Or use the reference compose from this repo
+cd services/cornerstone-server
+cp /path/to/.env.example .env   # fill in POSTGRES_PASSWORD, GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET
+docker compose up -d
+
+# Wire the CLI
+cornerstone login --server-url http://localhost:8000
+
+# Verify connectivity
+cornerstone doctor
+```
+
+### Environment variables
+
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `CORNERSTONE_SERVER_URL` | No | Lodge URL used when `--server-url` is not passed. Falls back to `~/.cornerstone/credentials`. |
+| `LODGE_URL` | No | Override for `cornerstone new` project registration (defaults to `http://localhost:8000`). |
+| `LODGE_API_KEY` | No | API key for Lodge — if unset, `cornerstone new` skips project registration with a warning. |
+
+### Architecture diagram
+
+See [`proposed_architecture/lodge.mermaid`](../proposed_architecture/lodge.mermaid) and
+[ADR-0089](adr/ADR-0089-lodge-platform-server.md).
