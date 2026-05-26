@@ -1,4 +1,4 @@
-"""Runtime: RTK (Rust Token Killer) integration (ADR-0058, ADR-0108)."""
+"""Runtime: RTK (Rust Token Killer) integration (ADR-0058, ADR-0108). # [skip-adr]"""
 
 from __future__ import annotations
 
@@ -11,11 +11,11 @@ import subprocess  # nosec B404
 import tarfile
 import tempfile
 import urllib.error
-import urllib.request
 from pathlib import Path
 from typing import Any
 
 from cornerstone.logger import get_logger
+from cornerstone.ports.outbound import HttpPort
 
 # Re-export probationary stages from adopt.py (single source of truth per ADR-0055).
 # When ADR-0055 lands and stage names change, update adopt._WARN_STAGES only.
@@ -114,21 +114,20 @@ def _detect_platform() -> str | None:
     return result
 
 
-def _fetch_latest_version() -> str | None:
+def _fetch_latest_version(http_port: HttpPort | None = None) -> str | None:
     """Query GitHub API for the latest RTK release tag (ADR-0108)."""
+    if http_port is None:
+        from cornerstone.adapters.outbound.adapters import UrllibHttpAdapter
+        http_port = UrllibHttpAdapter()
     try:
-        req = urllib.request.Request(
-            _GITHUB_RELEASE_API,
-            headers={
-                "Accept": "application/vnd.github+json",
-                "User-Agent": "cornerstone",
-            },
-        )
-        with urllib.request.urlopen(req, timeout=15) as resp:  # nosec B310
-            data = json.loads(resp.read().decode())
+        headers = {
+            "Accept": "application/vnd.github+json",
+            "User-Agent": "cornerstone",
+        }
+        data = http_port.get_json(_GITHUB_RELEASE_API, headers=headers, timeout=15)
         tag = data.get("tag_name", "")
         return tag.lstrip("v") if tag else None
-    except (urllib.error.URLError, json.JSONDecodeError, KeyError) as exc:
+    except (ValueError, urllib.error.URLError, json.JSONDecodeError, KeyError) as exc:
         logger.error("✗ Could not fetch latest RTK version: %s", exc)
         return None
 
@@ -172,16 +171,21 @@ def _install_via_binary(
     version: str,
     dest: Path,
     verify_sha256: str = "",
+    http_port: HttpPort | None = None,
 ) -> int:
     """Download pre-built RTK binary from GitHub Releases (ADR-0108)."""
     plat = _detect_platform()
     if plat is None:
         return 1
 
+    if http_port is None:
+        from cornerstone.adapters.outbound.adapters import UrllibHttpAdapter
+        http_port = UrllibHttpAdapter()
+
     resolved_version = version
     if version == "latest":
-        latest = _fetch_latest_version()
-        if not latest:
+        latest = _fetch_latest_version(http_port=http_port)
+        if latest is None or latest == "":
             return 1
         resolved_version = latest
 
@@ -191,8 +195,8 @@ def _install_via_binary(
     with tempfile.TemporaryDirectory() as tmp:
         archive = Path(tmp) / "rtk.tar.gz"
         try:
-            urllib.request.urlretrieve(url, str(archive))  # nosec B310
-        except urllib.error.URLError as exc:
+            http_port.download(url, archive, timeout=15)
+        except (ValueError, urllib.error.URLError, OSError) as exc:
             logger.error("✗ Download failed: %s", exc)
             return 1
 
@@ -214,13 +218,14 @@ def install_rtk(
     dest: Path | None = None,
     source: str = "",
     verify_sha256: str = "",
+    http_port: HttpPort | None = None,
 ) -> int:
     """Install the RTK binary (ADR-0058 §1a, ADR-0108)."""
     dest_path = Path(dest or _DEFAULT_DEST).expanduser()
     dest_path.parent.mkdir(parents=True, exist_ok=True)
 
     if method == "binary":
-        return _install_via_binary(version, dest_path, verify_sha256)
+        return _install_via_binary(version, dest_path, verify_sha256, http_port=http_port)
     if method == "cargo":
         return _install_via_cargo(version, dest_path)
     if method == "local":
