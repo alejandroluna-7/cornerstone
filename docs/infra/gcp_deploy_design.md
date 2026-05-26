@@ -436,7 +436,7 @@ Propuesta: **ADR-0108 — GCP Infrastructure Design for Stoneworks Ecosystem**
 
 ## Recursos relacionados
 
-- [ADR-0089 — Lodge Platform Server](adr/ADR-0089-lodge-platform-server.md)
-- [pre_mortem_2026_05_23.md](pre_mortem_2026_05_23.md) — NM-01 (Lodge SPOF), NM-02 (MCP catalog), NM-03 (Keystone resilience)
-- [how_it_works.md](how_it_works.md) — overview del ecosistema
+- [ADR-0089 — Lodge Platform Server](../adr/ADR-0089-lodge-platform-server.md) <!-- [skip-adr] path fix only -->
+- [pre_mortem_2026_05_23.md](../pre_mortem_2026_05_23.md) — NM-01 (Lodge SPOF), NM-02 (MCP catalog), NM-03 (Keystone resilience)
+- [how_it_works.md](../how_it_works.md) — overview del ecosistema
 - GitHub Project: [Stoneworks — Pre-Mortem Resolutions](https://github.com/orgs/grupodeacero/projects/3)

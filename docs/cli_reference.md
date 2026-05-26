@@ -137,7 +137,7 @@ cornerstone version
 
 These commands connect the CLI to a running Lodge instance (`deagentic/lodge`).
 Lodge is the CornerStone Server that enables `cornerstone new`, authentication, and MCP registration.
-To self-host Lodge, see [`services/cornerstone-server/`](../services/cornerstone-server/README.md).
+To self-host Lodge, see [`services/cornerstone-server/`](https://github.com/deagentic/cornerstone/tree/main/services/cornerstone-server). [skip-adr]
 
 ### `cornerstone login`
 
@@ -691,8 +691,9 @@ enables the full L0 onboarding flow. Without Lodge, `cornerstone login` and `cor
 operate in local-only mode (project scaffolding still works, but RBAC, FinOps, and MCP
 registration are unavailable).
 
-See [`services/cornerstone-server/`](../services/cornerstone-server/README.md) for the reference
-`docker-compose.yml` and setup guide, and [`proposed_architecture/lodge.mermaid`](../proposed_architecture/lodge.mermaid)
+<!-- [skip-adr] link-only fix — no architectural change -->
+See [`services/cornerstone-server/`](https://github.com/deagentic/cornerstone/tree/main/services/cornerstone-server) for the reference
+`docker-compose.yml` and setup guide, and [`proposed_architecture/lodge.mermaid`](https://github.com/deagentic/cornerstone/blob/main/proposed_architecture/lodge.mermaid)
 for the internal architecture diagram.
 
 ### Quick start
@@ -724,5 +725,5 @@ cornerstone doctor
 
 ### Architecture diagram
 
-See [`proposed_architecture/lodge.mermaid`](../proposed_architecture/lodge.mermaid) and
-[ADR-0089](adr/ADR-0089-lodge-platform-server.md).
+See [`proposed_architecture/lodge.mermaid`](https://github.com/deagentic/cornerstone/blob/main/proposed_architecture/lodge.mermaid) and
+[ADR-0089](adr/ADR-0089-lodge-platform-server.md). <!-- [skip-adr] link-only fix -->
