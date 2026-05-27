@@ -33,7 +33,7 @@ def display_key_with_timeout(api_key: str) -> None:
         "\033[33m⚠️  Only run this on a private terminal. "
         "Do not share your screen or paste this key in a shared session.\033[0m"
     )
-    print(f"    API Key: {api_key}")
+    print(f"    API Key: {api_key}")  # lgtm[py/clear-text-logging-sensitive-data] intentional: FM-13 timed display
     sys.stdout.flush()
 
     timer = threading.Timer(KEY_DISPLAY_SECONDS, _clear_key_line)

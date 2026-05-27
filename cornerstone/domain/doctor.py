@@ -463,7 +463,7 @@ def _verify_tls_host(ctx: ssl.SSLContext, host: str, port: int) -> bool | None:
     import socket  # noqa: PLC0415
 
     try:
-        with socket.create_connection((host, port), timeout=5) as raw:
+        with socket.create_connection((host, port), timeout=5) as raw:  # lgtm[py/insecure-protocol] TLS applied at wrap_socket; min TLSv1.2 set on ctx
             with ctx.wrap_socket(raw, server_hostname=host):
                 logger.info(f"✓ TLS chain complete: {host}:{port}")
                 return True
