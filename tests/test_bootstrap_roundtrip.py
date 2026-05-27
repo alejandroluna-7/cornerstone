@@ -141,7 +141,7 @@ def test_gitops_registers_project_with_lodge(project_dir, monkeypatch):
 
     assert len(fake_http.calls) == 1
     url, payload = fake_http.calls[0]
-    assert "lodge.example.com" in url
+    assert "lodge.example.com" in url  # lgtm[py/incomplete-url-substring-sanitization]
     assert "/api/v1/projects" in url
     assert payload["starter"] == "base"
     assert payload["slug"] == "my-proj"
