@@ -258,7 +258,7 @@ def _trigger_speciation(skill_dir: Path, rel_path: str, verbose: bool) -> None:
     )
 
 
-def _gate_and_apply(
+def _gate_and_apply(  # pylint: disable=too-many-arguments,too-many-positional-arguments
     rel_path: str,
     old_content: str,
     skills_dir: Path,
@@ -413,7 +413,7 @@ def _inject_kdb_mcp(project_root: Path, verbose: bool = False) -> None:
             print("[sync] injected     : cornerstone-kdb into .mcp.json")
 
 
-def sync_agents(
+def sync_agents(  # pylint: disable=too-many-arguments,too-many-positional-arguments
     project_root: Path | None = None,
     repo_url: str | None = None,
     ref: str | None = None,

@@ -92,7 +92,7 @@ def get_starter_schema(starter: str) -> dict:
         return json.load(fh)
 
 
-def scaffold_project(
+def scaffold_project(  # pylint: disable=too-many-arguments,too-many-positional-arguments,too-many-locals
     starter: str,
     name: str,
     output_dir: str = ".",
@@ -205,7 +205,7 @@ def scaffold_project(
     }
 
 
-def _run_gitops_and_lodge(
+def _run_gitops_and_lodge(  # pylint: disable=too-many-locals
     output_path: Path,
     starter: str,
     git_port: GitPort,

@@ -212,7 +212,7 @@ def _install_via_binary(
     return _finalize_install(dest, resolved_version, "binary")
 
 
-def install_rtk(
+def install_rtk(  # pylint: disable=too-many-arguments,too-many-positional-arguments
     method: str = "binary",
     version: str = "latest",
     dest: Path | None = None,

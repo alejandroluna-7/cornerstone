@@ -132,7 +132,7 @@ class SubprocessGitHubCliAdapter(GitHubCliPort):
         )
         return res.returncode == 0
 
-    def create_repo(
+    def create_repo(  # pylint: disable=too-many-arguments,too-many-positional-arguments
         self,
         repo_dir: Path,
         name: str,

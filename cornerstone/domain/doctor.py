@@ -503,7 +503,7 @@ def _check_tls_chain(project_root: Path) -> bool:
     return all(results) if results else True
 
 
-def _check_server_reachability(project_root: Path) -> bool:  # [skip-adr] governed by ADR-0089
+def _check_server_reachability(_project_root: Path) -> bool:  # [skip-adr] governed by ADR-0089
     """Check if the configured Lodge server is reachable via GET /v1/healthz (ADR-0089)."""
     from cornerstone.domain.login import load_credentials  # noqa: PLC0415
 
