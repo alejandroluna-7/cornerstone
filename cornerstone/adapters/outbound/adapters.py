@@ -60,7 +60,9 @@ class SubprocessGitAdapter(GitPort):
 
     def sparse_checkout(self, repo_dir: Path, paths: list[str]) -> None:
         git = self._get_git()
-        subprocess.run([git, "sparse-checkout", "set"] + paths, cwd=str(repo_dir), check=True)  # nosec B603
+        subprocess.run(
+            [git, "sparse-checkout", "set"] + paths, cwd=str(repo_dir), check=True
+        )  # nosec B603
 
     def current_branch(self, repo_dir: Path) -> str:
         res = subprocess.run(  # nosec B603
@@ -158,7 +160,9 @@ class UrllibHttpAdapter(HttpPort):
 
     def _validate_url(self, url: str) -> None:
         if not (url.startswith("http://") or url.startswith("https://")):
-            raise ValueError(f"Forbidden URL scheme: {url!r}. Only HTTP/HTTPS protocols are permitted.")
+            raise ValueError(
+                f"Forbidden URL scheme: {url!r}. Only HTTP/HTTPS protocols are permitted."
+            )
 
     def post_json(self, url: str, payload: dict, timeout: int = 5) -> int:
         self._validate_url(url)
@@ -209,6 +213,7 @@ class CookiecutterTemplateEngineAdapter(TemplateEnginePort):
         no_input: bool = True,
     ) -> Path:
         from cookiecutter.main import cookiecutter  # lazy import
+
         res_dir = cookiecutter(
             str(template_dir),
             no_input=no_input,

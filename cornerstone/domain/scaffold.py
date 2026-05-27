@@ -204,6 +204,37 @@ def scaffold_project(  # pylint: disable=too-many-arguments,too-many-positional-
     }
 
 
+def _register_with_lodge(
+    http_port: HttpPort,
+    project_slug: str,
+    starter: str,
+    github_username: str,
+    org: str,
+) -> None:
+    lodge_url = os.environ.get("LODGE_URL", "http://localhost:8000")
+    lodge_api_key = os.environ.get("LODGE_API_KEY", "")
+    if not lodge_api_key:
+        print(
+            "Warning: LODGE_API_KEY not set. Skipping LODGE registration.",
+            file=sys.stderr,
+        )
+        return
+    payload = {
+        "slug": project_slug,
+        "starter": starter,
+        "github_repo": f"github.com/{github_username}/{project_slug}",
+        "org": org,
+    }
+    lodge_endpoint = f"{lodge_url.rstrip('/')}/api/v1/projects"
+    if not (
+        lodge_endpoint.startswith("http://") or lodge_endpoint.startswith("https://")
+    ):
+        raise ValueError(f"Forbidden LODGE_URL scheme: {lodge_url}")
+    status = http_port.post_json(lodge_endpoint, payload, timeout=5)
+    if status >= 400:
+        raise urllib.error.URLError(f"LODGE returned error status code: {status}")
+
+
 def _run_gitops_and_lodge(  # pylint: disable=too-many-locals
     output_path: Path,
     starter: str,
@@ -269,24 +300,4 @@ def _run_gitops_and_lodge(  # pylint: disable=too-many-locals
     )
 
     # Register with LODGE via http_port
-    lodge_url = os.environ.get("LODGE_URL", "http://localhost:8000")
-    lodge_api_key = os.environ.get("LODGE_API_KEY", "")
-    if lodge_api_key:
-        payload = {
-            "slug": project_slug,
-            "starter": starter,
-            "github_repo": f"github.com/{repo_name}",
-            "org": org,
-        }
-        lodge_endpoint = f"{lodge_url.rstrip('/')}/api/v1/projects"
-        if not (lodge_endpoint.startswith("http://") or lodge_endpoint.startswith("https://")):
-            raise ValueError(f"Forbidden LODGE_URL scheme: {lodge_url}")
-
-        status = http_port.post_json(lodge_endpoint, payload, timeout=5)
-        if status >= 400:
-            raise urllib.error.URLError(f"LODGE returned error status code: {status}")
-    else:
-        print(
-            "Warning: LODGE_API_KEY not set. Skipping LODGE registration.",
-            file=sys.stderr,
-        )
+    _register_with_lodge(http_port, project_slug, starter, github_username, org)

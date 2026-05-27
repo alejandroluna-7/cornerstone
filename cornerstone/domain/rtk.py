@@ -118,6 +118,7 @@ def _fetch_latest_version(http_port: HttpPort | None = None) -> str | None:
     """Query GitHub API for the latest RTK release tag (ADR-0108)."""
     if http_port is None:
         from cornerstone.adapters.outbound.adapters import UrllibHttpAdapter
+
         http_port = UrllibHttpAdapter()
     try:
         headers = {
@@ -180,6 +181,7 @@ def _install_via_binary(
 
     if http_port is None:
         from cornerstone.adapters.outbound.adapters import UrllibHttpAdapter
+
         http_port = UrllibHttpAdapter()
 
     resolved_version = version
@@ -225,7 +227,9 @@ def install_rtk(  # pylint: disable=too-many-arguments,too-many-positional-argum
     dest_path.parent.mkdir(parents=True, exist_ok=True)
 
     if method == "binary":
-        return _install_via_binary(version, dest_path, verify_sha256, http_port=http_port)
+        return _install_via_binary(
+            version, dest_path, verify_sha256, http_port=http_port
+        )
     if method == "cargo":
         return _install_via_cargo(version, dest_path)
     if method == "local":
