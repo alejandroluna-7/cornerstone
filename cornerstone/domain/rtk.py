@@ -127,7 +127,7 @@ def _fetch_latest_version(http_port: HttpPort | None = None) -> str | None:
         data = http_port.get_json(_GITHUB_RELEASE_API, headers=headers, timeout=15)
         tag = data.get("tag_name", "")
         return tag.lstrip("v") if tag else None
-    except (ValueError, urllib.error.URLError, json.JSONDecodeError, KeyError) as exc:
+    except (ValueError, urllib.error.URLError, KeyError) as exc:
         logger.error("✗ Could not fetch latest RTK version: %s", exc)
         return None
 
@@ -196,7 +196,7 @@ def _install_via_binary(
         archive = Path(tmp) / "rtk.tar.gz"
         try:
             http_port.download(url, archive, timeout=15)
-        except (ValueError, urllib.error.URLError, OSError) as exc:
+        except (ValueError, OSError) as exc:
             logger.error("✗ Download failed: %s", exc)
             return 1
 

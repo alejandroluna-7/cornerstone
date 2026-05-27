@@ -36,6 +36,7 @@ class GitHubCliPort(Protocol):
     """Contract for GitHub CLI operations used by domain services."""
 
     def is_authenticated(self) -> bool: ...
+
     def create_repo(  # pylint: disable=too-many-arguments,too-many-positional-arguments
         self,
         repo_dir: Path,

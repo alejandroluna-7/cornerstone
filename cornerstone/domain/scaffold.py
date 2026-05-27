@@ -184,7 +184,6 @@ def scaffold_project(  # pylint: disable=too-many-arguments,too-many-positional-
         except (
             ValueError,
             subprocess.SubprocessError,
-            urllib.error.URLError,
             OSError,
             KeyError,
             AttributeError,

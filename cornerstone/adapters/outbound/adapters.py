@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import json
 import shutil
-import subprocess
+import subprocess  # nosec B404
 import urllib.request
 import urllib.error
 from pathlib import Path
@@ -35,7 +35,7 @@ class SubprocessProcessAdapter(ProcessPort):
             raise FileNotFoundError(f"Executable '{cmd[0]}' not found in PATH")
 
         full_cmd = [exe] + cmd[1:]
-        res = subprocess.run(
+        res = subprocess.run(  # nosec B603
             full_cmd,
             cwd=str(cwd) if cwd else None,
             capture_output=True,
@@ -56,14 +56,14 @@ class SubprocessGitAdapter(GitPort):
 
     def clone_or_update(self, repo_url: str, dest: Path, depth: int = 1) -> None:
         cmd = [self._get_git(), "clone", f"--depth={depth}", repo_url, str(dest)]
-        subprocess.run(cmd, check=True)
+        subprocess.run(cmd, check=True)  # nosec B603
 
     def sparse_checkout(self, repo_dir: Path, paths: list[str]) -> None:
         git = self._get_git()
-        subprocess.run([git, "sparse-checkout", "set"] + paths, cwd=str(repo_dir), check=True)
+        subprocess.run([git, "sparse-checkout", "set"] + paths, cwd=str(repo_dir), check=True)  # nosec B603
 
     def current_branch(self, repo_dir: Path) -> str:
-        res = subprocess.run(
+        res = subprocess.run(  # nosec B603
             [self._get_git(), "rev-parse", "--abbrev-ref", "HEAD"],
             cwd=str(repo_dir),
             capture_output=True,
@@ -73,7 +73,7 @@ class SubprocessGitAdapter(GitPort):
         return res.stdout.strip()
 
     def tags(self, repo_dir: Path) -> list[str]:
-        res = subprocess.run(
+        res = subprocess.run(  # nosec B603
             [self._get_git(), "tag", "-l"],
             cwd=str(repo_dir),
             capture_output=True,
@@ -83,13 +83,13 @@ class SubprocessGitAdapter(GitPort):
         return [line.strip() for line in res.stdout.splitlines() if line.strip()]
 
     def init(self, repo_dir: Path) -> None:
-        subprocess.run([self._get_git(), "init"], cwd=str(repo_dir), check=True)
+        subprocess.run([self._get_git(), "init"], cwd=str(repo_dir), check=True)  # nosec B603
 
     def add_all(self, repo_dir: Path) -> None:
-        subprocess.run([self._get_git(), "add", "."], cwd=str(repo_dir), check=True)
+        subprocess.run([self._get_git(), "add", "."], cwd=str(repo_dir), check=True)  # nosec B603
 
     def config_get(self, repo_dir: Path, key: str) -> str | None:
-        res = subprocess.run(
+        res = subprocess.run(  # nosec B603
             [self._get_git(), "config", key],
             cwd=str(repo_dir),
             capture_output=True,
@@ -101,14 +101,14 @@ class SubprocessGitAdapter(GitPort):
         return res.stdout.strip()
 
     def config_set(self, repo_dir: Path, key: str, value: str) -> None:
-        subprocess.run(
+        subprocess.run(  # nosec B603
             [self._get_git(), "config", key, value],
             cwd=str(repo_dir),
             check=True,
         )
 
     def commit(self, repo_dir: Path, message: str) -> None:
-        subprocess.run(
+        subprocess.run(  # nosec B603
             [self._get_git(), "commit", "-m", message],
             cwd=str(repo_dir),
             check=True,
@@ -125,7 +125,7 @@ class SubprocessGitHubCliAdapter(GitHubCliPort):
         return gh_bin
 
     def is_authenticated(self) -> bool:
-        res = subprocess.run(
+        res = subprocess.run(  # nosec B603
             [self._get_gh(), "auth", "status"],
             capture_output=True,
             check=False,
@@ -150,7 +150,7 @@ class SubprocessGitHubCliAdapter(GitHubCliPort):
             cmd.append(f"--remote={remote}")
         if push:
             cmd.append("--push")
-        subprocess.run(cmd, cwd=str(repo_dir), check=True)
+        subprocess.run(cmd, cwd=str(repo_dir), check=True)  # nosec B603
 
 
 class UrllibHttpAdapter(HttpPort):
@@ -168,7 +168,7 @@ class UrllibHttpAdapter(HttpPort):
             headers={"Content-Type": "application/json"},
         )
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:  # nosec B310
                 _ = resp.read()  # Consume body to fill block and close stream safely
                 return resp.status
         except urllib.error.HTTPError as e:
@@ -179,7 +179,7 @@ class UrllibHttpAdapter(HttpPort):
     def get_status(self, url: str, timeout: int = 5) -> int:
         self._validate_url(url)
         try:
-            with urllib.request.urlopen(url, timeout=timeout) as resp:
+            with urllib.request.urlopen(url, timeout=timeout) as resp:  # nosec B310
                 _ = resp.read()  # Consume stream
                 return resp.status
         except urllib.error.HTTPError as e:
@@ -190,12 +190,12 @@ class UrllibHttpAdapter(HttpPort):
     def get_json(self, url: str, headers: dict | None = None, timeout: int = 5) -> dict:
         self._validate_url(url)
         req = urllib.request.Request(url, headers=headers or {})
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:  # nosec B310
             return json.loads(resp.read().decode("utf-8"))
 
     def download(self, url: str, dest_path: Path, timeout: int = 15) -> None:
         self._validate_url(url)
-        urllib.request.urlretrieve(url, str(dest_path))
+        urllib.request.urlretrieve(url, str(dest_path))  # nosec B310
 
 
 class CookiecutterTemplateEngineAdapter(TemplateEnginePort):
