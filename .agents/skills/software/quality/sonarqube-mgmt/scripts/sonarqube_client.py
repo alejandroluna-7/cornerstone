@@ -4,13 +4,12 @@ import json
 import argparse
 import requests
 
-DEFAULT_HOST = "https://snr.kronosb.com"
-
+DEFAULT_HOST = "https://snr.kronosb.com"  # [skip-adr]
 
 class SonarClient:
     def __init__(self, host=None, token=None):
         self.host = host or os.environ.get("SONAR_HOST", DEFAULT_HOST)
-        self.token = token or os.environ.get("SONAR_TOKEN", "")
+        self.token = token or os.environ.get("SONAR_TOKEN")
         if not self.token:
             print("Error: SONAR_TOKEN not found.", file=sys.stderr)
             sys.exit(1)
@@ -19,7 +18,7 @@ class SonarClient:
     def _get(self, endpoint, params=None):
         url = f"{self.host.rstrip('/')}/api/{endpoint}"
         try:
-            response = requests.get(url, params=params, auth=self.auth, timeout=30)
+            response = requests.get(url, params=params, auth=self.auth)
             response.raise_for_status()
             return response.json()
         except requests.exceptions.RequestException as e:
@@ -28,16 +27,11 @@ class SonarClient:
                 print(f"Response: {response.text}", file=sys.stderr)
             return None
 
-    def search_issues(
-        self,
-        project=None,
-        component=None,
-        statuses="OPEN,CONFIRMED",
-        types=None,
-        severities=None,
-        ps=100,
-    ):
-        params = {"statuses": statuses, "ps": ps}
+    def search_issues(self, project=None, component=None, statuses="OPEN,CONFIRMED", types=None, severities=None, ps=100):
+        params = {
+            "statuses": statuses,
+            "ps": ps
+        }
         if project:
             params["projectKeys"] = project
         if component:
@@ -46,7 +40,7 @@ class SonarClient:
             params["types"] = types
         if severities:
             params["severities"] = severities
-
+            
         return self._get("issues/search", params)
 
     def get_components(self, project=None):
@@ -54,7 +48,6 @@ class SonarClient:
         if project:
             params["project"] = project
         return self._get("components/search", params)
-
 
 def main():
     parser = argparse.ArgumentParser(description="SonarQube API Client")
@@ -64,13 +57,9 @@ def main():
     search_parser = subparsers.add_parser("search", help="Search issues")
     search_parser.add_argument("--project", help="Project key")
     search_parser.add_argument("--component", help="Component/File key")
-    search_parser.add_argument(
-        "--statuses", default="OPEN,CONFIRMED", help="Statuses (comma separated)"
-    )
+    search_parser.add_argument("--statuses", default="OPEN,CONFIRMED", help="Statuses (comma separated)")
     search_parser.add_argument("--types", help="Types (BUG, VULNERABILITY, CODE_SMELL)")
-    search_parser.add_argument(
-        "--severities", help="Severities (BLOCKER, CRITICAL, MAJOR, MINOR, INFO)"
-    )
+    search_parser.add_argument("--severities", help="Severities (BLOCKER, CRITICAL, MAJOR, MINOR, INFO)")
     search_parser.add_argument("--ps", type=int, default=100, help="Page size")
 
     # List projects
@@ -87,7 +76,7 @@ def main():
             statuses=args.statuses,
             types=args.types,
             severities=args.severities,
-            ps=args.ps,
+            ps=args.ps
         )
         if result:
             print(json.dumps(result, indent=2))
@@ -98,7 +87,6 @@ def main():
             print(json.dumps(result, indent=2))
     else:
         parser.print_help()
-
 
 if __name__ == "__main__":
     main()

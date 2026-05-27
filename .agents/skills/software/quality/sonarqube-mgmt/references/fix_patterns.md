@@ -11,7 +11,7 @@ This guide provides common fix patterns for issues reported by SonarQube, specif
   ```python
   # Bad
   assert user_id is not None
-
+  
   # Good
   if user_id is None:
       raise ValueError("user_id must not be None")
@@ -27,7 +27,7 @@ This guide provides common fix patterns for issues reported by SonarQube, specif
       do_something()
   except:
       pass
-
+      
   # Good
   try:
       do_something()
@@ -42,10 +42,10 @@ This guide provides common fix patterns for issues reported by SonarQube, specif
   ```python
   import shlex
   import subprocess
-
+  
   # Bad
   subprocess.run(f"ls {user_input}", shell=True)
-
+  
   # Good
   safe_input = shlex.quote(user_input)
   subprocess.run(["ls", safe_input])
@@ -63,7 +63,7 @@ This guide provides common fix patterns for issues reported by SonarQube, specif
       save_file()
   except Exception:
       ...
-
+      
   # Good
   try:
       save_file()
