@@ -256,20 +256,6 @@ jobs:
           oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
           tags: tag:ci
 
-      - name: Override SonarQube host via Tailscale
-        if: ${{ vars.TS_OAUTH_CLIENT_ID != '' && vars.SONAR_TAILSCALE_HOST != '' }}
-        run: echo "SONAR_HOST_URL=${{ vars.SONAR_TAILSCALE_HOST }}" >> "$GITHUB_ENV"
-
-      - name: Warm up Tailscale tunnel
-        if: ${{ vars.TS_OAUTH_CLIENT_ID != '' }}
-        run: |
-          for i in $(seq 1 15); do
-            CODE=$(curl -s -o /dev/null -w "%{http_code}" --max-time 3 http://100.79.108.118:9000/api/v2/analysis/version 2>/dev/null || echo "000")
-            [ "$CODE" != "000" ] && echo "Tunnel ready (HTTP $CODE)" && break
-            echo "Attempt $i: tunnel not ready yet, retrying..."
-            sleep 2
-          done
-
       - name: Download reports and coverage
         uses: actions/download-artifact@v4
         with:
