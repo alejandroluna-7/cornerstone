@@ -7,6 +7,13 @@ Entries are generated automatically by `tools/bump_version.py`.
 
 ---
 
+## [0.73.3] — 2026-05-27 [skip-adr]
+
+- `fix(security)`: remove hardcoded Hostinger and SonarQube tokens; credentials via env vars only
+- `fix(security)`: suppress CodeQL false positives (FM-13 timed display, TLS chain verifier)
+- `feat(squit)`: add SQUIT MCP skill documentation for SQL legacy semantic search
+- `fix(ci)`: sonar job continue-on-error to handle unreachable private instance from CI
+
 ## [0.73.2] — 2026-05-21
 
 - `fix(quality)`: resolve 3 SonarQube new_violations blocking quality gate
