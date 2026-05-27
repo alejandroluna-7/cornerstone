@@ -107,3 +107,4 @@
 | [ADR-0105](ADR-0105-ci-cornerstone-command-path.md) | Use PATH-resolved `cornerstone` in CI Workflow Steps | Accepted | 2026-05-18 |
 | [ADR-0106](ADR-0106-enforce-gitops-and-lodge-integration-on-project-scaffolding.md) | Enforce GitOps and LODGE Integration on Project Scaffolding | Accepted | 2026-05-20 |
 | [ADR-0107](ADR-0107-branch-protection-as-code.md) | Branch Protection as Code via `provision-github.yml` | Accepted | 2026-05-21 |
+| [ADR-0108](ADR-0108-lodge-device-activation-login.md) | Lodge Device Activation Login (FM-13 AC-4) | Accepted | 2026-05-27 |
