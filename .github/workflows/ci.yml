@@ -260,6 +260,10 @@ jobs:
         if: ${{ vars.TS_OAUTH_CLIENT_ID != '' && vars.SONAR_TAILSCALE_HOST != '' }}
         run: echo "SONAR_HOST_URL=${{ vars.SONAR_TAILSCALE_HOST }}" >> "$GITHUB_ENV"
 
+      - name: Warm up Tailscale tunnel
+        if: ${{ vars.TS_OAUTH_CLIENT_ID != '' }}
+        run: tailscale ping --c 5 100.79.108.118
+
       - name: Download reports and coverage
         uses: actions/download-artifact@v4
         with:
