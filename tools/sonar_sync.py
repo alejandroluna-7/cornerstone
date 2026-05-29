@@ -311,6 +311,36 @@ def create_issue(
 
 
 # ---------------------------------------------------------------------------
+# Close resolved issues
+# ---------------------------------------------------------------------------
+
+
+def close_resolved_issues(
+    existing: dict[str, int], open_sq_keys: set[str], dry_run: bool
+) -> int:
+    """Close GitHub Issues whose SonarQube counterpart is no longer OPEN/CONFIRMED."""
+    stale = {k: v for k, v in existing.items() if k not in open_sq_keys}
+    for sq_key, gh_number in stale.items():
+        print(f"  Closing GH #{gh_number} (SQ {sq_key[:8]}… resolved)")
+        if not dry_run:
+            subprocess.run(  # nosec B603, B607
+                [
+                    "gh",
+                    "issue",
+                    "close",
+                    str(gh_number),
+                    "--repo",
+                    GH_REPO,
+                    "--comment",
+                    "Automatically closed: SonarQube issue is no longer OPEN/CONFIRMED. ✓",
+                ],
+                capture_output=True,
+                cwd=REPO_ROOT,
+            )
+    return len(stale)
+
+
+# ---------------------------------------------------------------------------
 # Helpers extracted to keep main() under cognitive complexity threshold
 # ---------------------------------------------------------------------------
 
@@ -390,23 +420,29 @@ def main() -> None:
     print(f"Dry-run:  {args.dry_run}")
     print()
 
-    print("[1/5] Ensuring GitHub labels...")
+    print("[1/6] Ensuring GitHub labels...")
     ensure_labels(args.dry_run)
 
-    print("\n[2/5] Loading already-synced issues...")
+    print("\n[2/6] Loading already-synced issues...")
     existing = get_existing_sq_issues()
-    print(f"  Skipping {len(existing)} already-synced issues")
+    print(f"  Found {len(existing)} open GitHub issues with sonarqube label")
 
-    print("\n[3/5] Fetching open SonarQube issues...")
+    print("\n[3/6] Fetching open SonarQube issues...")
     all_issues, new_issues = _fetch_and_filter(severity_filter, existing)
     print(f"  Open: {len(all_issues)} total, {len(new_issues)} new")
 
-    print("\n[4/5] Resolving git blame & GitHub logins...")
-    print("\n[5/5] Creating GitHub issues...")
+    print("\n[4/6] Closing resolved GitHub issues...")
+    open_sq_keys = {i["key"] for i in all_issues}
+    closed = close_resolved_issues(existing, open_sq_keys, args.dry_run)
+    print(f"  Closed: {closed}")
+
+    print("\n[5/6] Resolving git blame & GitHub logins...")
+    print("\n[6/6] Creating GitHub issues...")
     created, skipped, errors = _process_issues(new_issues, args.dry_run)
 
     print("\n=== Done ===")
     print(f"  Created:  {created}")
+    print(f"  Closed:   {closed}")
     print(f"  Dry-run:  {skipped}")
     print(f"  Errors:   {errors}")
     print(f"  Existing: {len(existing)}")
