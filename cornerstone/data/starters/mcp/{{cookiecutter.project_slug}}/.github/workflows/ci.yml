@@ -119,7 +119,18 @@ jobs:
         run: cornerstone check-mermaid
 
       - name: ADR gate
-        run: cornerstone adr-gate
+        run: |
+          BASE=${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD=${{ github.sha }}
+          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then
+            BASE=$(git rev-parse HEAD~1 2>/dev/null || git rev-parse HEAD)
+          fi
+          CHANGED=$(git diff --name-only "$BASE" "$HEAD" 2>/dev/null || git diff --name-only HEAD~1 HEAD)
+          NEW=$(git diff --name-only --diff-filter=A "$BASE" "$HEAD" 2>/dev/null || git diff --name-only --diff-filter=A HEAD~1 HEAD)
+          cornerstone adr-gate \
+            --changed-files "$CHANGED" \
+            --new-files "$NEW" \
+            --commit-message "${{ github.event.head_commit.message || '' }}"
         continue-on-error: false
 
       - name: Full suite with 100% coverage (non-negotiable)

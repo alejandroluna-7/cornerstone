@@ -317,13 +317,20 @@ def init_rtk(
 
 def _init_project(dry_run: bool, root: Path) -> int:
     script_path = root / "activate_rtk.sh"
-    rtk_binary = shutil.which("rtk") or str(_DEFAULT_DEST)
+    rtk_binary = Path(shutil.which("rtk") or str(_DEFAULT_DEST))
+
+    # Use $HOME-relative path so activate_rtk.sh is portable across machines.
+    try:
+        rel = rtk_binary.parent.relative_to(Path.home())
+        rtk_dir_expr = f'"$HOME/{rel}"'
+    except ValueError:
+        rtk_dir_expr = f'"{rtk_binary.parent}"'
 
     stanza = (
         f"#!/usr/bin/env bash\n"
         f"{_RTK_SENTINEL}\n"
         f"# Source this file to activate RTK token compression for this shell session.\n"
-        f'export PATH="{Path(rtk_binary).parent}:$PATH"\n'
+        f"export PATH={rtk_dir_expr}:$PATH\n"
         f"for _cmd in git pytest ls ruff; do\n"
         f'  alias "$_cmd"="rtk run -- $_cmd"\n'
         f"done\n"
