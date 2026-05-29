@@ -48,7 +48,7 @@ _EXEMPT_FRAGMENTS = [
     "/tests/",
     "migrations/",
     "/migrations/",
-    "{{cookiecutter.",  # cookiecutter template variables -- never block
+    "cookiecutter.",  # cookiecutter template variables -- never block
 ]
 
 _EXEMPT_BRANCH_PREFIXES = ("hotfix/",)
