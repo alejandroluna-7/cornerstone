@@ -71,6 +71,18 @@ def _add_runtime_commands(subparsers: argparse._SubParsersAction) -> None:
         help="Git branch name for the adoption (default: adopt/<project-name>)",
     )
 
+    register_p = subparsers.add_parser(
+        "register", help="Register this project in Lodge (ADR-0112)"
+    )
+    register_p.add_argument(
+        "--path", "-p", default="", help="Project path (default: current directory)"
+    )
+    register_p.add_argument("--slug", default="", help="Override project slug")
+    register_p.add_argument("--starter", default="", help="Override starter name")
+    register_p.add_argument(
+        "--github-repo", default="", help="Override GitHub repo (owner/repo)"
+    )
+
     config_p = subparsers.add_parser("config", help="Configure project settings")
     config_p.add_argument(
         "--provider", choices=["claude", "gemini"], help="Set the primary LLM provider"
@@ -663,6 +675,18 @@ def _run_runtime_core(command: str, args: argparse.Namespace) -> int | None:  # 
     return None
 
 
+def _runtime_register(args: argparse.Namespace) -> int:
+    from cornerstone.domain.register import register_project  # noqa: PLC0415
+
+    raw_path = getattr(args, "path", "")
+    return register_project(
+        path=Path(raw_path) if raw_path else None,
+        slug=getattr(args, "slug", "") or None,
+        starter=getattr(args, "starter", "") or None,
+        github_repo=getattr(args, "github_repo", "") or None,
+    )
+
+
 def _run_runtime_extended(command: str, args: argparse.Namespace) -> int | None:  # pylint: disable=too-many-return-statements
     """Handle extended runtime commands."""
     if command == "status":
@@ -707,6 +731,8 @@ def _run_runtime_extended(command: str, args: argparse.Namespace) -> int | None:
             server_url=getattr(args, "server_url", ""),
             no_browser=getattr(args, "no_browser", False),
         )
+    if command == "register":
+        return _runtime_register(args)
     return None
 
 
