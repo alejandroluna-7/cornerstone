@@ -14,6 +14,7 @@
     "enable_rtk": true,
     "_copy_without_render": [
         ".github/workflows/ci.yml",
-        ".github/workflows/provision-github.yml"
+        ".github/workflows/provision-github.yml",
+        ".github/workflows/sonar-gh-sync.yml"
     ]
 }

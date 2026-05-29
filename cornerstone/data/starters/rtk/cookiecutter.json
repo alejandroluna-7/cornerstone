@@ -17,6 +17,7 @@
         ".github/workflows/ci.yml",
         ".github/workflows/build.yml",
         ".agents",
-        ".github/workflows/provision-github.yml"
+        ".github/workflows/provision-github.yml",
+        ".github/workflows/sonar-gh-sync.yml"
     ]
 }
