@@ -12,6 +12,12 @@
       "args": ["-y", "mcp-remote", "https://<KEDRO_DOCS_MCP_URL>/mcp",
                "--header", "X-API-Key: ${KEDRO_DOCS_API_KEY}"],
       "description": "Kedro documentation MCP — concepts, patterns, API reference"
+    },
+    "cornerstone-kdb": {
+      "command": "cornerstone-kdb",
+      "args": [],
+      "envFile": ".env",
+      "description": "Keystone KDB — conocimiento organizacional cross-proyecto."
     }
   }
 }
